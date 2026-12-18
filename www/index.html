@@ -120,10 +120,52 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 @media (max-width: 520px) { h1 { font-size: 1.5rem; } .msg { max-width: 94%; } }
   .generated-image-wrap { margin-top: 10px; max-width: min(100%, 720px); }
   .generated-image { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
-.app-header{display:flex;align-items:center}.header-actions{display:flex;align-items:center;gap:8px}.menu-wrap{position:relative}.menu-trigger{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--fg);font-size:1.5rem}.menu-pop{position:absolute;right:0;top:46px;z-index:50;min-width:185px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0005}.menu-pop button{display:block;width:100%;text-align:left;padding:11px;border:0;border-radius:8px;background:transparent;color:var(--fg)}.menu-sep{height:1px;background:var(--line);margin:5px}.tool-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.muted{font-size:.78rem;color:var(--muted)}</style><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body>
+.app-header{display:flex;align-items:center}.header-actions{display:flex;align-items:center;gap:8px}.menu-wrap{position:relative}.menu-trigger{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--fg);font-size:1.5rem}.menu-pop{position:absolute;right:0;top:46px;z-index:50;min-width:185px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0005}.menu-pop button{display:block;width:100%;text-align:left;padding:11px;border:0;border-radius:8px;background:transparent;color:var(--fg)}.menu-sep{height:1px;background:var(--line);margin:5px}.tool-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.muted{font-size:.78rem;color:var(--muted)}
+/* Navegação lateral inspirada em layouts de assistentes conversacionais */
+.wrap{max-width:none;width:100%;min-height:100dvh;margin:0;display:grid;grid-template-columns:264px minmax(0,1fr);gap:0}
+.app-main{min-width:0;min-height:100dvh;display:flex;flex-direction:column;padding:0 clamp(14px,2.4vw,34px)}
+.sidebar{position:sticky;top:0;height:100dvh;min-height:100dvh;background:var(--surface);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:7px;z-index:60;overflow-y:auto}
+.side-new{width:100%;display:flex;align-items:center;gap:10px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--fg);font:600 .92rem var(--font-body);text-align:left;cursor:pointer}
+.side-new span{font-size:1.25rem;color:var(--accent)}
+.side-label{padding:17px 10px 5px;color:var(--muted);font:600 .68rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
+.side-link{width:100%;display:flex;align-items:center;gap:10px;padding:10px 11px;border:0;border-radius:9px;background:transparent;color:var(--fg);font:400 .88rem var(--font-body);text-align:left;cursor:pointer}
+.side-link span{width:18px;color:var(--muted);text-align:center}
+.side-link:hover,.side-link.active{background:var(--surface2);color:var(--accent)}
+.side-chat-list{display:flex;flex-direction:column;gap:4px}
+.side-bottom{margin-top:auto}
+.side-brand{border-top:1px solid var(--line);margin-top:12px;padding:14px 10px 4px;font:700 .9rem var(--font-display);letter-spacing:.08em}
+.side-brand small{display:block;color:var(--muted);font:400 .72rem var(--font-body);letter-spacing:0}
+.brand-area{display:flex;align-items:center;gap:12px;min-width:0}
+.sidebar-toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font-size:1.1rem;cursor:pointer}
+.app-header{min-height:68px;padding-block:12px 8px}
+.app-header h1{font-size:1.55rem;letter-spacing:.14em}
+nav[role=tablist]{display:none}
+#panel-chat{flex:1}
+.sidebar-backdrop{display:none}
+@media(max-width:760px){
+ .wrap{display:block}
+ .app-main{padding-inline:12px}
+ .sidebar{position:fixed;left:0;top:0;width:min(82vw,290px);height:100dvh;min-height:0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 36px #0006}
+ body.sidebar-open .sidebar{transform:translateX(0)}
+ .sidebar-backdrop{position:fixed;inset:0;z-index:55;background:#0008;border:0}
+ body.sidebar-open .sidebar-backdrop{display:block}
+ .app-header h1{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+</style><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body>
 
-<div class="wrap">
-  <header class="app-header"><h1>DG IA</h1><div class="header-actions"><span class="chip" id="status" data-state="idle">Pronto</span><div class="menu-wrap"><button class="menu-trigger" id="menuTrigger" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu-pop" id="menuPop" hidden><button type="button" id="menuSettings">⚙ Configurações</button><div class="menu-sep"></div><button type="button" id="menuNewChat">＋ New chat</button></div></div></div></header>
+<div class="wrap"><aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+  <button class="side-new" id="sideNewChat" type="button"><span>＋</span> New chat</button>
+  <div class="side-label">Biblioteca</div>
+  <button class="side-link" id="sideLibrary" type="button"><span>▤</span> Biblioteca de prompts</button>
+  <button class="side-link" id="sideCreate" type="button"><span>✧</span> Criações</button>
+  <div class="side-label">Chats</div>
+  <div class="side-chat-list" id="sideChatList"><button class="side-link active" id="sideCurrentChat" type="button"><span>◌</span> Chat atual</button></div>
+  <div class="side-bottom"><button class="side-link" id="sideSettings" type="button"><span>⚙</span> Configurações</button><div class="side-brand">DG IA <small>Assistente pessoal</small></div></div>
+</aside>
+<button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Fechar navegação" hidden></button>
+<div class="app-main">
+  <header class="app-header"><div class="brand-area"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Abrir navegação">☰</button><h1>DG IA</h1></div><div class="header-actions"><span class="chip" id="status" data-state="idle">Pronto</span><div class="menu-wrap"><button class="menu-trigger" id="menuTrigger" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu-pop" id="menuPop" hidden><button type="button" id="menuSettings">⚙ Configurações</button><div class="menu-sep"></div><button type="button" id="menuNewChat">＋ New chat</button></div></div></div></header>
 
   <nav role="tablist" aria-label="Seções">
     <button role="tab" id="tab-chat" aria-selected="true" aria-controls="panel-chat">Conversa</button><button role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools">Criar</button>
@@ -250,6 +292,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
       <div class="logbox" id="errBox">Nenhum erro até agora.</div>
     </div>
   </section>
+</div>
 </div>
 
 <script src="config.js"></script>
