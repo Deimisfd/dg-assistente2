@@ -3,7 +3,7 @@ name: Compilar DG
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 12 * * *"   # confere todo dia às 09:00 (Brasília); só compila se a última versão tiver 20 dias ou mais
+    - cron: "0 12 * * *"   # confere todo dia às 09:00 (Brasília); só compila se a última versão tiver 25 dias ou mais
   push:
     branches: [main, master]
 
@@ -27,7 +27,7 @@ jobs:
           if [ -z "$ult" ]; then echo "rodar=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           dias=$(( ( $(date +%s) - $(date -d "$ult" +%s) ) / 86400 ))
           echo "Última versão tem $dias dia(s)."
-          if [ "$dias" -ge 20 ]; then echo "rodar=true" >> "$GITHUB_OUTPUT"; else echo "rodar=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$dias" -ge 25 ]; then echo "rodar=true" >> "$GITHUB_OUTPUT"; else echo "rodar=false" >> "$GITHUB_OUTPUT"; fi
 
   android:
     name: APK para Android
@@ -66,6 +66,29 @@ jobs:
         run: npx cap add android
       - name: Exigir Android 8 ou mais novo
         run: sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 26/' android/variables.gradle && grep minSdkVersion android/variables.gradle
+      - name: Adicionar o DG como assistente padrão do Android
+        run: |
+          mkdir -p android/app/src/main/java/com/dg/assistente android/app/src/main/res/xml
+          cp android-extra/java/*.java android/app/src/main/java/com/dg/assistente/
+          cp android-extra/xml/*.xml android/app/src/main/res/xml/
+          python3 - <<'PY'
+          path = "android/app/src/main/AndroidManifest.xml"
+          s = open(path, encoding="utf-8").read()
+          if "DgInteractionService" not in s:
+              svc = (
+                  '        <service android:name="com.dg.assistente.DgInteractionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true">\n'
+                  '            <meta-data android:name="android.voice_interaction" android:resource="@xml/dg_interaction" />\n'
+                  '            <intent-filter>\n'
+                  '                <action android:name="android.service.voice.VoiceInteractionService" />\n'
+                  '            </intent-filter>\n'
+                  '        </service>\n'
+                  '        <service android:name="com.dg.assistente.DgSessionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true" />\n'
+                  '        <service android:name="com.dg.assistente.DgRecognitionService" android:exported="true" />\n'
+              )
+              s = s.replace("</application>", svc + "    </application>")
+              open(path, "w", encoding="utf-8").write(s)
+          print("Assistente adicionado ao manifest.")
+          PY
       - name: Ajustar permissões
         run: |
           python3 - <<'PY'

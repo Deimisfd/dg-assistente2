@@ -1,5 +1,6 @@
 "use strict";
-const { app, BrowserWindow, globalShortcut, ipcMain, session, Menu, shell, protocol, net } = require("electron");
+const { app, BrowserWindow, globalShortcut, ipcMain, session, Menu, shell, protocol, net, dialog } = require("electron");
+const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
 
@@ -40,6 +41,29 @@ function createWindow() {
   win.on("closed", () => { win = null; });
 }
 
+/* Pergunta se o DG deve ser o padrão deste computador (abrir sozinho quando o Windows liga). */
+function prefsFile() { return path.join(app.getPath("userData"), "prefs.json"); }
+function readPrefs() { try { return JSON.parse(fs.readFileSync(prefsFile(), "utf8")); } catch (e) { return {}; } }
+function writePrefs(p) { try { fs.writeFileSync(prefsFile(), JSON.stringify(p)); } catch (e) {} }
+function applyAutostart(on) {
+  try { app.setLoginItemSettings({ openAtLogin: on, path: process.env.PORTABLE_EXECUTABLE_FILE || process.execPath }); } catch (e) {}
+}
+async function askDefault() {
+  const r = await dialog.showMessageBox(win || undefined, {
+    type: "question",
+    buttons: ["Sim, deixar como padrão", "Agora não"],
+    defaultId: 0,
+    cancelId: 1,
+    title: "DG",
+    message: "Deixar o DG como padrão neste computador?",
+    detail: "O DG abre sozinho quando o Windows liga e fica pronto para você chamar com Ctrl + Alt + D. Você pode mudar isso depois em Ajustes."
+  });
+  const on = r.response === 0;
+  writePrefs(Object.assign(readPrefs(), { asked: true, autostart: on }));
+  applyAutostart(on);
+  return on;
+}
+
 function toggleWindow() {
   if (!win) { createWindow(); return; }
   if (win.isVisible() && win.isFocused()) win.hide();
@@ -64,15 +88,17 @@ app.whenReady().then(() => {
   ses.setPermissionRequestHandler((wc, permission, cb) => cb(permission === "media" || permission === "audioCapture"));
   ses.setPermissionCheckHandler((wc, permission) => permission === "media" || permission === "audioCapture");
 
-  // Abre o DG sozinho quando o Windows liga (instalado ou portátil).
-  try {
-    if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: true, path: process.env.PORTABLE_EXECUTABLE_FILE || process.execPath });
-  } catch (e) {}
-
   createWindow();
   // Atalho global: Ctrl + Alt + D abre ou esconde o DG de qualquer programa.
   globalShortcut.register("Control+Alt+D", toggleWindow);
+  if (app.isPackaged) {
+    const prefs = readPrefs();
+    if (prefs.asked) applyAutostart(!!prefs.autostart);
+    else setTimeout(() => { askDefault(); }, 1500);
+  }
 });
+
+ipcMain.handle("dg:default", () => askDefault());
 
 // A chamada à IA sai pelo processo principal para evitar bloqueios de CORS.
 ipcMain.handle("dg:anthropic", async (_event, { key, body }) => {

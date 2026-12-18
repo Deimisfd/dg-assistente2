@@ -287,6 +287,40 @@
       msg.textContent = v ? "Chave salva neste aparelho." : "Chave removida. A IA fica desligada.";
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireKeyField);
-  else wireKeyField();
+  /* ---------- Padrão do aparelho: Windows abre ao ligar; Android vira assistente digital ---------- */
+  function androidAssist() {
+    var cap = window.Capacitor;
+    if (!(cap && cap.isNativePlatform && cap.isNativePlatform())) return null;
+    try { return cap.registerPlugin("DgAssist"); } catch (e) { return null; }
+  }
+  function wireDefault() {
+    var btn = document.getElementById("setDefault");
+    var msg = document.getElementById("defMsg");
+    function say(t, ok) { if (msg) { msg.className = "msgline " + (ok ? "ok" : "err"); msg.textContent = t; } }
+    var ASK = "Deixar o DG como assistente padrão deste celular?\n\nVou abrir as configurações do Android. Em “App assistente digital”, escolha DG.";
+    function run() {
+      if (window.dgNative && window.dgNative.setDefault) {
+        window.dgNative.setDefault().then(function (on) { say(on ? "Pronto: o DG vai abrir sozinho quando o computador ligar." : "Ok. O DG não vai abrir sozinho.", true); });
+        return;
+      }
+      var a = androidAssist();
+      if (a) {
+        a.openSettings().then(function () { say("Escolha o DG em “App assistente digital”.", true); })
+          .catch(function () { say("Abra Configurações > Apps > Apps padrão > App assistente digital e escolha DG.", false); });
+        return;
+      }
+      say("Isto só funciona no app do Android ou do Windows.", false);
+    }
+    if (btn) btn.addEventListener("click", run);
+    /* Primeira vez no Android: pergunta se quer deixar como padrão. (No Windows a pergunta vem do próprio programa.) */
+    var a = androidAssist();
+    if (a) {
+      var asked = false;
+      try { asked = !!localStorage.getItem("dg:askedDefault"); localStorage.setItem("dg:askedDefault", "1"); } catch (e) {}
+      if (!asked) setTimeout(function () { if (confirm(ASK)) run(); }, 2500);
+    }
+  }
+  function wireAll() { wireKeyField(); wireDefault(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireAll);
+  else wireAll();
 })();
