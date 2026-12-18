@@ -178,12 +178,12 @@ jobs:
         run: |
           set -e
           gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG Assistente - última versão" --notes "APK Android e EXE portátil do DG Assistente."
-          gh release upload ultima "android/app/build/outputs/apk/debug/app-debug.apk#DG-Assistente.apk" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload ultima "android/app/build/outputs/apk/debug/app-debug.apk#DG-IA-1.1.0.apk" --repo "$GITHUB_REPOSITORY" --clobber
       - name: Remover arquivos antigos e duplicados da publicação
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
-          for asset in app-debug.apk build.yml DG.arquivos.corrigidos.zip index.html main.js shim.js DG-Instalador.exe; do
+          for asset in app-debug.apk DG-Assistente.apk build.yml DG.arquivos.corrigidos.zip index.html main.js shim.js DG-Instalador.exe; do
             gh release delete-asset ultima "$asset" --repo "$GITHUB_REPOSITORY" --yes 2>/dev/null || true
           done
