@@ -64,6 +64,11 @@ app.whenReady().then(() => {
   ses.setPermissionRequestHandler((wc, permission, cb) => cb(permission === "media" || permission === "audioCapture"));
   ses.setPermissionCheckHandler((wc, permission) => permission === "media" || permission === "audioCapture");
 
+  // Abre o DG sozinho quando o Windows liga (instalado ou portátil).
+  try {
+    if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: true, path: process.env.PORTABLE_EXECUTABLE_FILE || process.execPath });
+  } catch (e) {}
+
   createWindow();
   // Atalho global: Ctrl + Alt + D abre ou esconde o DG de qualquer programa.
   globalShortcut.register("Control+Alt+D", toggleWindow);

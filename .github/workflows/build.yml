@@ -3,9 +3,13 @@ name: Compilar DG
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 12 * * *"   # confere todo dia às 09:00 (Brasília); só compila se a última versão tiver 10 dias ou mais
+    - cron: "0 12 * * *"   # confere todo dia às 09:00 (Brasília); só compila se a última versão tiver 20 dias ou mais
   push:
     branches: [main, master]
+
+concurrency:
+  group: compilar-dg
+  cancel-in-progress: true
 
 jobs:
   verificar:
@@ -23,7 +27,7 @@ jobs:
           if [ -z "$ult" ]; then echo "rodar=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           dias=$(( ( $(date +%s) - $(date -d "$ult" +%s) ) / 86400 ))
           echo "Última versão tem $dias dia(s)."
-          if [ "$dias" -ge 10 ]; then echo "rodar=true" >> "$GITHUB_OUTPUT"; else echo "rodar=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$dias" -ge 20 ]; then echo "rodar=true" >> "$GITHUB_OUTPUT"; else echo "rodar=false" >> "$GITHUB_OUTPUT"; fi
 
   android:
     name: APK para Android

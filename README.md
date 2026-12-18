@@ -12,7 +12,7 @@ Os arquivos são baixados direto, sem zip:
 | Windows (portátil, sem instalar) | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
 | Windows (instalável) | [DG-Instalador.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador.exe) |
 
-Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). Os arquivos são atualizados automaticamente a cada 10 dias.
+Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). Os arquivos são atualizados automaticamente a cada 20 dias.
 
 ## Como usar
 
@@ -27,6 +27,7 @@ Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-
 - Conversa por voz em português do Brasil.
 - Respostas faladas em voz alta.
 - Modo "DG": diga "DG" para chamar o assistente.
+- No Windows, o DG abre sozinho quando o computador liga.
 - No Windows, **Ctrl + Alt + D** abre ou esconde o DG de qualquer programa.
 - No Windows, a voz é reconhecida no próprio computador (modelo Whisper). Na primeira vez ele baixa o modelo e precisa de internet.
 

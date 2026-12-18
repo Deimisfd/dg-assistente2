@@ -14,7 +14,7 @@
     var key = getKey();
     if (!key) throw { code: "not_granted", message: "Cole sua chave da API em Ajustes." };
     var messages = typeof input === "string" ? [{ role: "user", content: input }] : input;
-    var body = { model: MODEL, max_tokens: 1024, messages: messages };
+    var body = { model: MODEL, max_tokens: 4096, messages: messages };
     var status, data;
     if (window.dgNative) {
       var r = await window.dgNative.anthropic(key, body);
