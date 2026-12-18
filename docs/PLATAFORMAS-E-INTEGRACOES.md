@@ -60,7 +60,7 @@ O aplicativo agora possui um caminho de fallback para conversar com o serviço r
 O Worker em `server/worker.js`:
 - recebe mensagens de usuário e assistente e valida papéis, quantidade e tamanho;
 - envia uma instrução de sistema separada ao provedor;
-- usa a API Messages da Anthropic e permite selecionar o modelo pelo segredo/variável `ANTHROPIC_MODEL`;
+- possui adaptadores diretos para OpenAI Chat Completions, Google Gemini `generateContent` e Anthropic Messages; a seleção vem do campo `provider` (`openai`, `gemini` ou `claude`);
 - oferece uma rota GET terminada em `/health` para verificar se o serviço está ativo e se existe uma chave configurada;
 - aplica limite de requisições quando o binding `RATE_LIMITER` estiver habilitado;
 - mantém a chave do provedor somente no ambiente do Worker.
@@ -88,14 +88,14 @@ O Worker em `server/worker.js`:
 | Análise de imagens | Ainda não implementada no fluxo conversacional |
 | Execução de tarefas locais | Plugins/comandos existentes são limitados; não há execução irrestrita. Ações sensíveis devem exigir confirmação |
 | Compartilhamento e análise de tela | Ainda não implementado; requer permissão explícita e suporte do sistema |
-| Integração multimodelo | Não implementada; o Worker atual usa Anthropic |
+| Integração multimodelo | Adaptadores de texto para OpenAI, Google Gemini e Anthropic Claude presentes no Worker; ativação depende de secrets, endpoint e testes reais |
 
 Esses estados evitam apresentar recursos planejados como se já estivessem funcionando. Cada item só deve ser marcado como concluído depois de teste verificável.
 
 
 ## Arquitetura multimodelo (implementação inicial)
 
-O aplicativo permite selecionar OpenAI, Google Gemini ou Anthropic Claude em **Ajustes → Inteligência artificial**. A seleção é enviada ao Worker; as chaves permanecem exclusivamente como secrets no servidor.
+O aplicativo permite selecionar OpenAI, Google Gemini ou Anthropic Claude em **Ajustes → Inteligência artificial**. O Worker contém adaptadores diretos para as APIs de texto desses três provedores e roteia a chamada conforme o provedor escolhido. Isso não significa integração com todas as empresas/modelos de IA existentes, nem confirma que os serviços estejam ativos. A seleção é enviada ao Worker; as chaves permanecem exclusivamente como secrets no servidor.
 
 Secrets necessários no Cloudflare Worker:
 - `OPENAI_API_KEY`
@@ -110,3 +110,8 @@ Modelos opcionais por variável de ambiente:
 Configure apenas as chaves dos provedores que deseja habilitar usando `wrangler secret put NOME_DA_CHAVE`. Nunca coloque chaves no aplicativo, em arquivos versionados ou em mensagens. O seletor não cria contas, não fornece créditos e não ativa provedores sem credenciais válidas. A disponibilidade e os nomes dos modelos devem ser conferidos nos painéis e documentos oficiais de cada fornecedor antes do deploy.
 
 A implementação inicial envia texto e histórico recente. Ainda não implementa ferramentas nativas de navegação, leitura de anexos, visão, compartilhamento de tela ou execução geral de comandos. Esses recursos exigem módulos separados, permissões e testes de segurança.
+
+
+### Opção de centralização com Cloudflare AI Gateway
+
+A Cloudflare também oferece uma REST API do AI Gateway que pode encaminhar solicitações a modelos de diferentes fornecedores por uma interface centralizada. Essa é uma alternativa arquitetural aos três adaptadores diretos, mas não está ativada neste repositório. Para adotá-la, será necessário configurar no Cloudflare a conta/gateway, autenticação e faturamento aplicáveis, adaptar e testar o Worker e então configurar o endpoint HTTPS. Não reutilize tokens que tenham sido compartilhados em conversas; revogue-os e crie credenciais novas com escopo mínimo. Consulte a documentação oficial: https://developers.cloudflare.com/ai-gateway/usage/rest-api/ e https://developers.cloudflare.com/workers/configuration/integrations/external-services/.
