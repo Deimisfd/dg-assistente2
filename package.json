@@ -59,14 +59,15 @@
       "category": "Utility",
       "artifactName": "DG-IA-${version}-linux-${arch}.${ext}",
       "synopsis": "DG IA — sistema pessoal de inteligência artificial",
-      "description": "Sistema pessoal de IA com voz, prompts e plugins locais."
+      "description": "Sistema pessoal de IA com voz, prompts e plugins locais.",
+      "executableName": "dg-ia"
     },
     "deb": {
       "depends": [
         "libgtk-3-0",
         "libnss3",
         "libxss1",
-        "libasound2"
+        "libasound2t64 | libasound2"
       ]
     }
   }
