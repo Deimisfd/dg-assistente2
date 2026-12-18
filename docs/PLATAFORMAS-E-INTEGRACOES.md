@@ -211,3 +211,12 @@ Esta atualização implementa a narração de texto para áudio. Não significa 
 ## Seleção de voz OpenAI, Gemini e Cloudflare
 
 O endpoint `generate-speech` aceita `provider: cloudflare|openai|gemini`. Cloudflare usa Workers AI `xai/grok-tts`; OpenAI usa `/v1/audio/speech` com `OPENAI_API_KEY`; Gemini usa `gemini-3.8-flash-tts:generateContent` com `GEMINI_API_KEY`. O cliente reproduz áudio retornado em URL ou data URI. OpenAI `gpt-4o-mini-tts` é uma integração transitória: a documentação oficial atual informa desligamento em 6 de janeiro de 2027. A integração não oferece a voz interna exata do app ChatGPT. Fontes: https://developers.openai.com/api/docs/guides/text-to-speech/ e https://docs.cloud.google.com/gemini/platform/models/text-to-speech.
+
+
+## Ferramentas de documentos, apresentações e jogos
+
+A interface possui uma aba **Criar**. A leitura no navegador usa PDF.js para PDFs com camada de texto e Mammoth para DOCX; TXT, MD e RTF são lidos como texto. O limite de upload é 10 MB, até 30 páginas de PDF e 30.000 caracteres de contexto. Exportação Word usa DOCX; exportação PDF abre a janela de impressão do navegador. PowerPoint usa PptxGenJS para produzir .pptx. Essas bibliotecas são carregadas sob demanda por CDN.
+
+O detector de escrita por IA é somente uma análise probabilística de sinais linguísticos e deve sempre comunicar incerteza; não é prova de autoria. A função de humanização é revisão de clareza, naturalidade e preservação do sentido, não uma promessa de contornar detectores. O gerador Roblox entrega código Luau para revisão no Roblox Studio; o gerador Android entrega código inicial Kotlin para abrir no Android Studio. Nenhum deles compila, testa ou publica automaticamente.
+
+Não é correto prometer suporte universal a todos os formatos. Arquivos .doc antigos, documentos protegidos por senha, PDFs de imagem sem OCR, formatos de editoração especializados, planilhas complexas e mídia binária ainda precisam de conversores/integrações específicos.
