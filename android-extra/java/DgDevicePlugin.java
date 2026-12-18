@@ -1,6 +1,13 @@
 package com.dg.assistente;
 
 import android.content.Intent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.media.session.MediaController;
+import android.media.session.MediaSessionManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import java.text.Normalizer;
@@ -10,6 +17,7 @@ import android.net.Uri;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Collections;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -119,6 +127,108 @@ public class DgDevicePlugin extends Plugin {
         if(matches.size()>1){call.reject("Encontrei mais de um aplicativo parecido com esse nome. Diga o nome completo.");return;}
         call.reject("Não encontrei um aplicativo com esse nome na lista de apps que o Android permite consultar.");
     }
+    private ComponentName spotifyListenerComponent() {
+        return new ComponentName(getContext(), DgMediaNotificationListener.class);
+    }
+
+    private boolean hasMediaControlAccess() {
+        String enabled = Settings.Secure.getString(getContext().getContentResolver(), "enabled_notification_listeners");
+        return enabled != null && enabled.contains(spotifyListenerComponent().flattenToString());
+    }
+
+    @PluginMethod
+    public void requestSpotifyAccess(PluginCall call) {
+        if (hasMediaControlAccess()) {
+            JSObject out = new JSObject();
+            out.put("ok", true);
+            out.put("granted", true);
+            call.resolve(out);
+            return;
+        }
+        try {
+            Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(intent);
+            JSObject out = new JSObject();
+            out.put("ok", true);
+            out.put("granted", false);
+            out.put("settingsOpened", true);
+            call.resolve(out);
+        } catch (Exception e) {
+            call.reject("Não consegui abrir as configurações de acesso às notificações.");
+        }
+    }
+
+    @PluginMethod
+    public void spotifyControl(PluginCall call) {
+        String action = call.getString("action", "play");
+        if (!"play".equals(action) && !"next".equals(action)) {
+            call.reject("Comando de Spotify inválido.");
+            return;
+        }
+        if (!hasMediaControlAccess()) {
+            JSObject out = new JSObject();
+            out.put("ok", false);
+            out.put("needsPermission", true);
+            call.resolve(out);
+            return;
+        }
+
+        if ("play".equals(action)) {
+            try {
+                Intent launch = getContext().getPackageManager().getLaunchIntentForPackage("com.spotify.music");
+                if (launch == null) {
+                    call.reject("O aplicativo Spotify não está instalado.");
+                    return;
+                }
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(launch);
+            } catch (Exception e) {
+                call.reject("Não consegui iniciar o aplicativo Spotify.");
+                return;
+            }
+        }
+
+        Handler handler = new Handler(Looper.getMainLooper());
+        final int[] attempts = {0};
+        Runnable control = new Runnable() {
+            @Override public void run() {
+                attempts[0]++;
+                try {
+                    MediaSessionManager manager = (MediaSessionManager) getContext().getSystemService(Context.MEDIA_SESSION_SERVICE);
+                    List<MediaController> sessions = manager == null
+                        ? Collections.emptyList()
+                        : manager.getActiveSessions(spotifyListenerComponent());
+                    for (MediaController controller : sessions) {
+                        if (!"com.spotify.music".equals(controller.getPackageName())) continue;
+                        if ("next".equals(action)) controller.getTransportControls().skipToNext();
+                        else controller.getTransportControls().play();
+                        JSObject out = new JSObject();
+                        out.put("ok", true);
+                        out.put("action", action);
+                        call.resolve(out);
+                        return;
+                    }
+                } catch (SecurityException e) {
+                    JSObject out = new JSObject();
+                    out.put("ok", false);
+                    out.put("needsPermission", true);
+                    call.resolve(out);
+                    return;
+                } catch (Exception ignored) { }
+                if ("play".equals(action) && attempts[0] < 20) {
+                    handler.postDelayed(this, 500);
+                } else {
+                    JSObject out = new JSObject();
+                    out.put("ok", false);
+                    out.put("error", "Não encontrei uma sessão ativa do Spotify. Abra o Spotify e tente novamente.");
+                    call.resolve(out);
+                }
+            }
+        };
+        handler.post(control);
+    }
+
     @PluginMethod
     public void playMusic(PluginCall call) {
         String query=call.getString("query","").trim(),provider=call.getString("provider","spotify");
