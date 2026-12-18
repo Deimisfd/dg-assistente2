@@ -178,7 +178,8 @@ jobs:
         run: |
           set -e
           gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG Assistente - última versão" --notes "APK Android e EXE portátil do DG Assistente."
-          gh release upload ultima "android/app/build/outputs/apk/debug/app-debug.apk#DG-IA-1.1.0.apk" --repo "$GITHUB_REPOSITORY" --clobber
+          cp "android/app/build/outputs/apk/debug/app-debug.apk" "DG-IA-1.1.0.apk"
+          gh release upload ultima "DG-IA-1.1.0.apk" --repo "$GITHUB_REPOSITORY" --clobber
       - name: Remover arquivos antigos e duplicados da publicação
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
