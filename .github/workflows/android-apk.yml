@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: dg-android-apk
+  group: dg-release-publish
   cancel-in-progress: true
 
 permissions:
@@ -185,6 +185,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
-          for asset in app-debug.apk DG-Assistente.apk build.yml DG.arquivos.corrigidos.zip index.html main.js shim.js DG-Instalador.exe; do
+          for asset in app-debug.apk DG-Assistente.apk DG-IA-1.1.0.apk build.yml DG.arquivos.corrigidos.zip index.html main.js shim.js DG-Instalador.exe; do
             gh release delete-asset ultima "$asset" --repo "$GITHUB_REPOSITORY" --yes 2>/dev/null || true
           done
