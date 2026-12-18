@@ -14,7 +14,7 @@
     "build:win:portable": "electron-builder --win portable --publish never",
     "build:win:installer": "electron-builder --win nsis --x64 --publish never",
     "build:linux": "electron-builder --linux AppImage deb --x64 --publish never",
-    "build:mac": "electron-builder --mac dmg zip --publish never"
+    "build:mac": "electron-builder --mac dmg zip --x64 --arm64 --publish never"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^6.0.0",
@@ -39,7 +39,10 @@
       "package.json"
     ],
     "win": {
-      "target": ["portable", "nsis"]
+      "target": [
+        "portable",
+        "nsis"
+      ]
     },
     "portable": {
       "artifactName": "DG-Portatil.${ext}"
@@ -53,7 +56,10 @@
       "artifactName": "DG-Instalador-Setup.${ext}"
     },
     "linux": {
-      "target": ["AppImage", "deb"],
+      "target": [
+        "AppImage",
+        "deb"
+      ],
       "category": "Utility",
       "artifactName": "DG-IA-${version}-linux-${arch}.${ext}",
       "synopsis": "DG IA — assistente pessoal",
@@ -61,11 +67,19 @@
       "executableName": "dg-ia"
     },
     "deb": {
-      "depends": ["libgtk-3-0", "libnss3", "libxss1", "libasound2t64 | libasound2"],
+      "depends": [
+        "libgtk-3-0",
+        "libnss3",
+        "libxss1",
+        "libasound2t64 | libasound2"
+      ],
       "packageName": "dg-ia"
     },
     "mac": {
-      "target": ["dmg", "zip"],
+      "target": [
+        "dmg",
+        "zip"
+      ],
       "category": "public.app-category.utilities",
       "artifactName": "DG-IA-${version}-mac-${arch}.${ext}"
     }
