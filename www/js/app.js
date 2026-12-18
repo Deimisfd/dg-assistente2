@@ -22,7 +22,7 @@
 
   /* ---------- estado ---------- */
   const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
-  const settings = Object.assign({ provider: "claude", name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voice: "ara", wake: false }, store.get("settings", {}));
+  const settings = Object.assign({ provider: "claude", name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
   store.set("history", history);
@@ -73,24 +73,33 @@
   }
   function updateSuggestions() { $("#suggestions").hidden = history.filter((m) => m.role === "user").length > 0; }
 
-  /* ---------- fala gerada na nuvem ---------- */
-  const CLOUD_VOICES = [
-    { id: "ara", label: "Ara — acolhedora" },
-    { id: "eve", label: "Eve — expressiva" },
-    { id: "rex", label: "Rex — confiante" },
-    { id: "sal", label: "Sal — equilibrada" },
-    { id: "leo", label: "Leo — firme" }
-  ];
+  /* ---------- fala neural: Cloudflare, OpenAI e Gemini ---------- */
+  const VOICE_CATALOG = {
+    cloudflare: [
+      { id: "ara", label: "Ara — acolhedora" }, { id: "eve", label: "Eve — expressiva" },
+      { id: "rex", label: "Rex — confiante" }, { id: "sal", label: "Sal — equilibrada" }, { id: "leo", label: "Leo — firme" }
+    ],
+    openai: ["alloy","ash","ballad","coral","echo","fable","nova","onyx","sage","shimmer","verse","marin","cedar"].map(id => ({ id, label: id[0].toUpperCase()+id.slice(1) })),
+    gemini: ["Kore","Puck","Charon","Aoede"].map(id => ({ id, label: id }))
+  };
   let cloudAudio = null;
   function loadVoices() {
-    const sel = $("#setVoice");
-    if (!sel) return;
-    sel.textContent = "";
-    for (const voice of CLOUD_VOICES) sel.append(h("option", { value: voice.id, text: voice.label + " (nuvem)" }));
-    if (!CLOUD_VOICES.some((v) => v.id === settings.voice)) settings.voice = "ara";
-    sel.value = settings.voice;
+    const providerSel = $("#setVoiceProvider"), voiceSel = $("#setVoice");
+    if (!voiceSel) return;
+    const provider = VOICE_CATALOG[settings.voiceProvider] ? settings.voiceProvider : "cloudflare";
+    settings.voiceProvider = provider;
+    if (providerSel) providerSel.value = provider;
+    const choices = VOICE_CATALOG[provider];
+    if (!choices.some(v => v.id === settings.voice)) settings.voice = choices[0].id;
+    voiceSel.textContent = "";
+    for (const voice of choices) voiceSel.append(h("option", { value: voice.id, text: voice.label }));
+    voiceSel.value = settings.voice;
     const help = $("#voiceHelp");
-    if (help) help.textContent = "Vozes geradas na nuvem pelo Cloudflare. Não depende de vozes instaladas neste aparelho.";
+    if (help) help.textContent = provider === "openai"
+      ? "Vozes OpenAI TTS (API). Requer OPENAI_API_KEY no Worker."
+      : provider === "gemini"
+        ? "Vozes Gemini 3.8 TTS. Requer GEMINI_API_KEY e acesso ao modelo."
+        : "Vozes xAI Grok TTS via Cloudflare Workers AI. Requer binding AI.";
     store.set("settings", settings);
   }
   async function speak(text, force) {
@@ -102,18 +111,21 @@
     try {
       if (cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; }
       const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ action: "generate-speech", text: clean, language: detectLanguage(clean) === "en-US" ? "en" : "pt-BR", voice: settings.voice || "ara" }),
-        signal: AbortSignal.timeout(45000)
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          action: "generate-speech", text: clean,
+          language: detectLanguage(clean) === "en-US" || settings.language === "en-US" ? "en-US" : "pt-BR",
+          provider: settings.voiceProvider || "cloudflare", voice: settings.voice || "ara"
+        }),
+        signal: AbortSignal.timeout(60000)
       });
       let data = null;
       try { data = await response.json(); } catch (e) {}
-      if (!response.ok || !data || typeof data.audioUrl !== "string" || !data.audioUrl.startsWith("https://")) {
-        throw new Error((data && data.error) || "O serviço de voz na nuvem não retornou áudio válido.");
+      if (!response.ok || !data || (!data.audioData && !data.audioUrl)) {
+        throw new Error((data && data.error) || "O serviço de voz não retornou áudio válido.");
       }
       speaking = true; setStatus("speaking");
-      cloudAudio = new Audio(data.audioUrl);
+      cloudAudio = new Audio(data.audioData || data.audioUrl);
       cloudAudio.onended = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); armWake(800); };
       cloudAudio.onerror = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); logErr("Voz na nuvem: falha ao reproduzir o áudio."); };
       await cloudAudio.play();
@@ -571,7 +583,7 @@
     try {
       if (window.claude && claude.use) dict = await claude.use("dictation");
       if (dict) {
-        if (dict.setLanguage) dict.setLanguage(settings.language === "en-US" ? "en-US" : "pt-BR");
+        if (dict.setLanguage) dict.setLanguage(settings.language === "en-US" ? "en-US" : settings.language === "auto" && navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en-US" : "pt-BR");
         dict.onPartial(({ text }) => { input.value = text; });
         dict.onFinal(({ text }) => {
           if (!text || !text.trim()) return;
@@ -584,7 +596,7 @@
           else {
             if (status === "listening") setStatus("idle");
             hint.classList.remove("warn"); hint.textContent = "Toque no círculo para falar ou digite abaixo.";
-            if (reason === "error") { hint.classList.add("warn"); hint.textContent = "Não consegui entender o áudio" + (message ? " (" + message + ")" : "") + ". Na primeira vez, confira a internet: o modelo de voz precisa ser baixado."; }
+            if (reason === "error") { hint.classList.add("warn"); hint.textContent = "Falha ao transcrever o áudio" + (message ? " (" + message + ")" : "") + ". Confira a permissão do microfone e a conexão para baixar o modelo Whisper."; }
             if (!hint.classList.contains("warn") && settings.wake) hint.textContent = "Diga “DG” ou toque no círculo.";
             if (pending) send(pending);
             else if (wakeAck) { wakeAck = false; hint.textContent = "Pois não? Estou ouvindo."; startMic(); }
@@ -593,7 +605,8 @@
         });
       } else {
         hint.classList.add("warn");
-        hint.textContent = "Microfone do site indisponível aqui. Toque no campo e use o microfone do teclado; as respostas continuam em voz alta.";
+        hint.textContent = "Este ambiente não oferece reconhecimento de voz nem gravação de áudio. Abra a DG IA por HTTPS ou pelo aplicativo instalado e permita o microfone.";
+        logErr("Ditado indisponível: SpeechRecognition e MediaRecorder/getUserMedia não encontrados.");
       }
     } catch (e) { window.__dgDictErr = String((e && e.message) || e); logErr("dictation: " + window.__dgDictErr); }
     if (!sample) logErr("IA indisponível nesta visualização.");
@@ -635,7 +648,7 @@
   /* ---------- interface: ajustes ---------- */
   function bindSettings() {
     $("#setName").value = settings.name; $("#setPersona").value = settings.persona;
-    $("#setLanguage").value = settings.language || "auto";
+    $("#setLanguage").value = settings.language || "auto"; input.lang = settings.language === "en-US" ? "en-US" : "pt-BR";
     $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
     const save = () => store.set("settings", settings);
     if ($("#setProvider")) { $("#setProvider").value = settings.provider || "claude"; window.DG_PROVIDER = settings.provider || "claude"; $("#setProvider").addEventListener("change", (e) => { settings.provider = e.target.value; window.DG_PROVIDER = settings.provider; save(); }); }
@@ -645,7 +658,8 @@
     $("#setHands").addEventListener("change", (e) => { settings.handsfree = e.target.checked; save(); });
     $("#setWake").checked = !!settings.wake;
     $("#setWake").addEventListener("change", (e) => { settings.wake = e.target.checked; save(); wakeFails = 0; if (settings.wake) armWake(300); else { clearTimeout(wakeTimer); if (wakeMode && dict) dict.stop().catch(() => {}); wakeMode = false; } });
-    $("#setLanguage").addEventListener("change", (e) => { settings.language = e.target.value; save(); if (dict && dict.setLanguage) dict.setLanguage(settings.language === "auto" ? "pt-BR" : settings.language); });
+    $("#setLanguage").addEventListener("change", (e) => { settings.language = e.target.value; input.lang = settings.language === "en-US" ? "en-US" : "pt-BR"; save(); if (dict && dict.setLanguage) dict.setLanguage(settings.language === "auto" ? (navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en-US" : "pt-BR") : settings.language); });
+    $("#setVoiceProvider").addEventListener("change", (e) => { settings.voiceProvider = e.target.value; settings.voice = ""; loadVoices(); save(); });
     $("#setVoice").addEventListener("change", (e) => { settings.voice = e.target.value; save(); });
     $("#testVoice").addEventListener("click", () => speak("Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA, e minha voz está funcionando.", true));
     $("#clearHist").addEventListener("click", () => { history = []; persist(); logEl.textContent = ""; greet(); updateSuggestions(); $("#dataMsg").className = "msgline ok"; $("#dataMsg").textContent = "Conversa limpa."; });
