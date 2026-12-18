@@ -13,7 +13,7 @@
     photos:{url:"https://photos.google.com"}, drive:{url:"https://drive.google.com"}, calendar:{url:"https://calendar.google.com"},
     keep:{url:"https://keep.google.com"}, play_store:{url:"https://play.google.com/store"}, clock:{url:null},
     camera:{url:null}, phone:{url:null}, messages:{url:"https://messages.google.com/web"}, files:{url:null}, settings:{url:null},
-    roblox:{url:"https://www.roblox.com"}
+    roblox:{url:"https://www.roblox.com"}, apple_music:{url:"https://music.apple.com"}, deezer:{url:"https://www.deezer.com"}, tidal:{url:"https://tidal.com"}, soundcloud:{url:"https://soundcloud.com"}, amazon_music:{url:"https://music.amazon.com"}
   };
   const musicUrls = {
     spotify:q=>"https://open.spotify.com/search/"+encodeURIComponent(q),
