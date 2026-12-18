@@ -202,3 +202,12 @@ O servidor usa transporte MCP por entrada/saída padrão (stdio). Ele não acess
 
 
 <!-- android-apk-build-trigger -->
+
+
+## Serviço de IA hospedado na Cloudflare
+
+O backend em `server/worker.js` agora pode usar **Cloudflare Workers AI** também para conversas, além dos provedores OpenAI, Gemini e Claude. A opção aparece em **Ajustes → Provedor de IA**. O binding `AI` já está declarado em `server/wrangler.toml`, e o modelo padrão é `@cf/google/gemma-4-26b-a4b-it`.
+
+A publicação ainda exige configurar `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` nos Secrets do GitHub e executar o workflow **Deploy DG IA Worker**. Depois, configure `DG_AI_ENDPOINT` nas Variables do GitHub e gere novamente os instaladores. Consulte o passo a passo em [server/LEIA-ME.md](server/LEIA-ME.md).
+
+**Importante:** adicionar o código ao GitHub não publica automaticamente o serviço na sua conta Cloudflare. Não coloque tokens ou chaves de API no repositório.
