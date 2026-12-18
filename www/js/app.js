@@ -782,7 +782,8 @@
     $("#runGame").addEventListener("click",runGame);
     $("#downloadGame").addEventListener("click",()=>downloadFile(new Blob([gameOutput],{type:"text/plain"}),$("#gamePlatform").value==="roblox"?"jogo-roblox.lua":"jogo-android-kotlin.txt"));
   }
-\n  /* ---------- abas ---------- */
+
+  /* ---------- abas ---------- */
   const tabs = ["chat", "tools", "plugins", "prompts", "settings"];
   function show(name) {
     for (const t of tabs) {
