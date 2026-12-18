@@ -118,10 +118,11 @@ ipcMain.handle("dg:open-app", async (_event, name) => {
   const key = String(name || "").toLowerCase().replace(/[^a-z0-9_]/g, "");
   try {
     if (WINDOWS_APP_COMMANDS[key]) {
-      const child = spawn(WINDOWS_APP_COMMANDS[key], [], { detached: true, stdio: "ignore", windowsHide: true });
-      child.once("error", () => {});
-      child.unref();
-      return { ok: true, app: key };
+      return await new Promise(resolve => {
+        const child = spawn(WINDOWS_APP_COMMANDS[key], [], { detached: true, stdio: "ignore", windowsHide: true });
+        child.once("spawn", () => { child.unref(); resolve({ ok: true, app: key }); });
+        child.once("error", () => resolve({ ok: false, error: "Não encontrei esse aplicativo no Windows." }));
+      });
     }
     if (APP_PROTOCOLS[key]) { await shell.openExternal(APP_PROTOCOLS[key]); return { ok: true, app: key }; }
     return { ok: false, error: "Este aplicativo ainda não tem abertura direta integrada no Windows." };
