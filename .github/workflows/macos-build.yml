@@ -55,7 +55,7 @@ jobs:
           test -n "$(find dist -maxdepth 1 -type f \( -name '*.dmg' -o -name '*.zip' \) -print -quit)"
           ls -lh dist
 
-      - name: Disponibilizar artefatos
+      - name: Guardar pacotes macOS como artefato
         uses: actions/upload-artifact@v4
         with:
           name: DG-IA-macOS-iMac-MacBook
@@ -64,3 +64,11 @@ jobs:
             dist/*.zip
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publicar DMG e ZIP na página de downloads
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG IA - última versão" --notes "Downloads oficiais do DG IA para todas as plataformas."
+          gh release upload ultima dist/*.dmg dist/*.zip --repo "$GITHUB_REPOSITORY" --clobber
