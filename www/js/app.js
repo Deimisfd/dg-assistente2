@@ -156,14 +156,42 @@
     if (c === "rate_limited") return "Muitas perguntas seguidas. Espere um pouco e tente de novo.";
     return "Não consegui falar com a IA agora. Tente novamente em instantes.";
   }
+  async function callConfiguredAI(messages) {
+    const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
+    if (!endpoint) {
+      const error = new Error("O serviço remoto de IA não foi configurado. Defina DG_AI_ENDPOINT no ambiente de publicação.");
+      error.code = "not_configured";
+      throw error;
+    }
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages }),
+      signal: AbortSignal.timeout(60000)
+    });
+    let data = null;
+    try { data = await response.json(); } catch (e) {}
+    if (!response.ok) {
+      const error = new Error((data && data.error) || "O serviço remoto de IA retornou um erro.");
+      error.code = response.status === 429 ? "rate_limited" : "remote_error";
+      throw error;
+    }
+    if (!data || typeof data.text !== "string") throw new Error("Resposta inválida do serviço de IA.");
+    return data.text.trim();
+  }
   async function askLLM() {
-    if (!sample) { reply("A IA não está disponível nesta visualização. Os plugins e comandos locais continuam funcionando."); return; }
     const msgs = buildMessages();
     if (!msgs) return;
     const b = push("assistant", "…");
     try {
-      const r = await sample(msgs, { cache: false, onText: ({ text }) => { if (text) b.body.textContent = text; } });
-      const final = (r && r.text || "").trim() || "Não tenho uma resposta para isso.";
+      let final = "";
+      if (sample) {
+        const r = await sample(msgs, { cache: false, onText: ({ text }) => { if (text) b.body.textContent = text; } });
+        final = (r && r.text || "").trim();
+      } else {
+        final = await callConfiguredAI(msgs);
+      }
+      final = final || "Não tenho uma resposta para isso.";
       b.m.text = final; b.body.textContent = final; persist(); speak(final);
     } catch (e) {
       logErr("IA: " + (e && (e.code || "") + " " + (e && e.message || e)));
@@ -172,9 +200,12 @@
     }
   }
   async function ask(prompt) {
-    if (!sample) throw new Error("IA indisponível");
-    const r = await sample([{ role: "user", content: "Instruções da DG IA: " + persona() + "\n\nTarefa: " + prompt }], { cache: false });
-    return (r && r.text || "").trim();
+    const messages = [{ role: "user", content: "Instruções da DG IA: " + persona() + "\n\nTarefa: " + prompt }];
+    if (sample) {
+      const r = await sample(messages, { cache: false });
+      return (r && r.text || "").trim();
+    }
+    return callConfiguredAI(messages);
   }
   async function generateImage(prompt) {
     const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
