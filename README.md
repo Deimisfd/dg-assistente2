@@ -81,7 +81,7 @@ Compartilhe uma **recomendação positiva** depois de instalar e testar o DG IA.
 
 ## Suporte e relato de erros
 
-Encontrou um problema? Abra um relato pelo [formulário de erros do DG IA](https://github.com/Deimisfd/dg-assistente2/issues/new?template=relatar-erro.yml). Informe a versão, a plataforma e os passos para reproduzir a falha. Não publique senhas, tokens nem dados pessoais.
+Encontrou um problema? Você pode falar diretamente pelo [WhatsApp Business do DG IA](https://wa.me/5541995040923) ou registrar os detalhes pelo [formulário de erros do DG IA](https://github.com/Deimisfd/dg-assistente2/issues/new?template=relatar-erro.yml). Informe a versão, a plataforma e os passos para reproduzir a falha. Não envie senhas, tokens, chaves de API nem outros dados confidenciais pelo WhatsApp ou pelo formulário.
 
 ## Cronograma de atualizações
 
