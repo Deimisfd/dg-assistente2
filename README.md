@@ -34,9 +34,10 @@ A IA responde por um serviço próprio do projeto (`server/worker.js`, um Cloudf
 
 ## Recursos
 
-- Conversa por voz em português brasileiro e inglês dos Estados Unidos (selecione o idioma em Ajustes; no modo automático, a fala de saída acompanha o idioma detectado na resposta).
-- Seleção entre as vozes disponíveis no próprio aparelho; a quantidade e os nomes variam conforme Android/Windows e as vozes instaladas.
-- Respostas faladas em voz alta.
+- Respostas e fala em **português do Brasil (pt-BR)** ou **inglês dos Estados Unidos (en-US)**; o modo automático acompanha o idioma da conversa.
+- Seleção de vozes instaladas no próprio Android ou Windows, com opção automática. A lista mostra somente vozes do idioma/região escolhidos.
+- **A voz de saída não usa API externa**: utiliza a síntese de fala (TTS) fornecida pelo próprio sistema operacional. As vozes disponíveis dependem dos pacotes instalados no aparelho.
+- O reconhecimento de fala no Android usa o serviço de reconhecimento configurado no sistema; no Windows, a transcrição é processada localmente pelo Whisper após baixar o modelo pela primeira vez.
 - Modo "DG": diga "DG" para chamar o assistente.
 - No Windows, **Ctrl + Alt + D** abre ou esconde o DG de qualquer programa.
 - No Windows, a voz é reconhecida no próprio computador (modelo Whisper). Na primeira vez ele baixa o modelo e precisa de internet.
@@ -45,4 +46,4 @@ A IA responde por um serviço próprio do projeto (`server/worker.js`, um Cloudf
 
 O workflow `.github/workflows/build.yml` compila o APK Android e o EXE portátil para Windows no GitHub Actions e publica somente esses dois arquivos em Releases. Para compilar na hora, abra **Actions → Compilar DG → Run workflow**.
 
-Tecnologias: Capacitor (Android), Electron (Windows) e Whisper (transformers.js).
+Tecnologias: Capacitor (Android), Electron (Windows), síntese de fala nativa do sistema (TTS) e Whisper local (transformers.js) para reconhecimento no Windows.
