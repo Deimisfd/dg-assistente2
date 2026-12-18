@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: dg-release-publish
+  group: dg-linux-packages
   cancel-in-progress: false
 
 permissions:
