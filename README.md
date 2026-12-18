@@ -9,7 +9,7 @@ Os arquivos são baixados direto, sem zip:
 | Sistema | Arquivo |
 |---|---|
 | Android | [DG-Assistente.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Assistente.apk) |
-| Windows (instalável) | [DG-Instalavel.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalavel.exe) |\n| Windows (portátil, sem instalar) | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
+| Windows (instalável) | [DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) |\n| Windows (portátil, sem instalar) | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
 
 Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). As compilações Android e Windows agora são independentes: uma falha no APK não bloqueia o EXE, e vice-versa. Cada workflow também guarda seu artefato no GitHub Actions.
 
