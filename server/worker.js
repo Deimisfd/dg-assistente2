@@ -58,7 +58,7 @@ export default {
       try {
         const generated = await env.AI.run("xai/grok-tts", { text, language, voice_id: voice });
         const audioUrl = generated && (generated.audio || (generated.result && generated.result.audio));
-        if (typeof audioUrl !== "string" || !/^https:\/\//i.test(audioUrl)) return json({ error: "O serviço de voz não retornou um endereço de áudio válido." }, 502);
+        if (typeof audioUrl !== "string" || !audioUrl.startsWith("https://")) return json({ error: "O serviço de voz não retornou um endereço de áudio válido." }, 502);
         return json({ audioUrl, voice, language, provider: "cloudflare-workers-ai" });
       } catch (e) {
         return json({ error: "Não foi possível gerar a voz na nuvem. Verifique a disponibilidade e o faturamento do modelo de voz no Cloudflare." }, 502);
@@ -78,7 +78,7 @@ export default {
           ]
         });
         const moderationText = String(moderation && (moderation.response || moderation.output || moderation) || "").trim().toLowerCase();
-        if (!moderationText || !/^safe\\b/.test(moderationText)) return json({ error: "Pedido recusado pela moderação de segurança da DG IA." }, 400);
+        if (!(moderationText === "safe" || moderationText.startsWith("safe\n"))) return json({ error: "Pedido recusado pela moderação de segurança da DG IA." }, 400);
       } catch (e) {
         return json({ error: "A moderação de segurança está indisponível. A geração foi bloqueada por precaução." }, 503);
       }
