@@ -15,6 +15,7 @@ public class DgSession extends VoiceInteractionSession {
         super.onShow(args, showFlags);
         Intent i = new Intent(getContext(), MainActivity.class);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        i.putExtra("dg_listen", true);
         startAssistantActivity(i);
         hide();
     }

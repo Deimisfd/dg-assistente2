@@ -2,47 +2,33 @@
    Define window.claude.use("sample") para a IA e window.claude.use("dictation") para a voz. */
 (function () {
   "use strict";
-  var MODEL = "claude-sonnet-5-5";
-  var KEY_NAME = "dg:apikey";
+  function endpoint() { var c = window.DG_CONFIG || {}; return String(c.aiEndpoint || "").trim(); }
 
-  function getKey() { try { return localStorage.getItem(KEY_NAME) || ""; } catch (e) { return ""; } }
-  function setKey(v) { try { localStorage.setItem(KEY_NAME, v); } catch (e) {} }
-
-  /* ---------- IA: API da Anthropic com a chave do próprio usuário ---------- */
+  /* ---------- IA: serviço próprio do projeto (sem chave de API no app) ---------- */
   async function sample(input, opts) {
     opts = opts || {};
-    var key = getKey();
-    if (!key) throw { code: "not_granted", message: "Cole sua chave da API em Ajustes." };
+    var url = endpoint();
+    if (!/^https:\/\//i.test(url)) throw { code: "not_configured", message: "O serviço de IA do DG ainda não foi configurado." };
     var messages = typeof input === "string" ? [{ role: "user", content: input }] : input;
-    var body = { model: MODEL, max_tokens: 4096, messages: messages };
+    var body = { messages: messages };
     var status, data;
-    if (window.dgNative) {
-      var r = await window.dgNative.anthropic(key, body);
+    if (window.dgNative && window.dgNative.ai) {
+      var r = await window.dgNative.ai(url, body);
       status = r.status; data = r.data;
       if (!status) throw { code: "network", message: r.error || "Sem conexão." };
     } else {
       var res;
       try {
-        res = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-            "x-api-key": key,
-            "anthropic-version": "2023-06-01",
-            "anthropic-dangerous-direct-browser-access": "true"
-          },
-          body: JSON.stringify(body)
-        });
+        res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       } catch (e) { throw { code: "network", message: "Sem conexão com a internet." }; }
       status = res.status;
       try { data = await res.json(); } catch (e) { data = null; }
     }
-    if (status === 429) throw { code: "rate_limited", message: "Limite de uso atingido." };
-    if (status === 401 || status === 403) throw { code: "not_granted", message: "Chave da API inválida." };
-    if (status < 200 || status >= 300) throw { code: "api_error", message: (data && data.error && data.error.message) || ("Erro " + status) };
-    var text = ((data && data.content) || []).filter(function (b) { return b.type === "text"; }).map(function (b) { return b.text; }).join("");
+    if (status === 429) throw { code: "rate_limited", message: "Muitas perguntas seguidas." };
+    if (status < 200 || status >= 300) throw { code: "api_error", message: (data && data.error) || ("Erro " + status) };
+    var text = String((data && data.text) || "");
     if (opts.onText) opts.onText({ text: text, delta: text });
-    return { text: text, truncated: !!(data && data.stop_reason === "max_tokens") };
+    return { text: text, truncated: !!(data && data.truncated) };
   }
 
   /* ---------- Voz de entrada ---------- */
@@ -273,58 +259,12 @@
     }
   };
 
-  /* ---------- Campo da chave da API (aba Ajustes) ---------- */
-  function wireKeyField() {
-    var input = document.getElementById("setKey");
-    var btn = document.getElementById("saveKey");
-    var msg = document.getElementById("keyMsg");
-    if (!input || !btn) return;
-    input.value = getKey();
-    function save() {
-      var v = input.value.trim();
-      setKey(v);
-      msg.className = "msgline " + (v ? "ok" : "err");
-      msg.textContent = v ? "Chave salva neste aparelho." : "Chave removida. A IA fica desligada.";
-    }
-    btn.addEventListener("click", save);
-    /* Salva sozinho ao colar ou digitar, para não depender de tocar em “Salvar chave”. */
-    input.addEventListener("input", save);
-    input.addEventListener("change", save);
+  /* Remove qualquer chave de API guardada por versões antigas e mostra o estado do serviço de IA. */
+  function wireAll() {
+    try { localStorage.removeItem("dg:apikey"); } catch (e) {}
+    var st = document.getElementById("aiStatus");
+    if (st) st.textContent = endpoint() ? "Serviço de IA: ligado." : "Serviço de IA: ainda não configurado. Os plugins e os comandos locais funcionam normalmente.";
   }
-  /* ---------- Padrão do aparelho: Windows abre ao ligar; Android vira assistente digital ---------- */
-  function androidAssist() {
-    var cap = window.Capacitor;
-    if (!(cap && cap.isNativePlatform && cap.isNativePlatform())) return null;
-    try { return cap.registerPlugin("DgAssist"); } catch (e) { return null; }
-  }
-  function wireDefault() {
-    var btn = document.getElementById("setDefault");
-    var msg = document.getElementById("defMsg");
-    function say(t, ok) { if (msg) { msg.className = "msgline " + (ok ? "ok" : "err"); msg.textContent = t; } }
-    var ASK = "Deixar o DG como assistente padrão deste celular?\n\nVou abrir as configurações do Android. Em “App assistente digital”, escolha DG.";
-    function run() {
-      if (window.dgNative && window.dgNative.setDefault) {
-        window.dgNative.setDefault().then(function (on) { say(on ? "Pronto: o DG vai abrir sozinho quando o computador ligar." : "Ok. O DG não vai abrir sozinho.", true); });
-        return;
-      }
-      var a = androidAssist();
-      if (a) {
-        a.openSettings().then(function () { say("Escolha o DG em “App assistente digital”.", true); })
-          .catch(function () { say("Abra Configurações > Apps > Apps padrão > App assistente digital e escolha DG.", false); });
-        return;
-      }
-      say("Isto só funciona no app do Android ou do Windows.", false);
-    }
-    if (btn) btn.addEventListener("click", run);
-    /* Primeira vez no Android: pergunta se quer deixar como padrão. (No Windows a pergunta vem do próprio programa.) */
-    var a = androidAssist();
-    if (a) {
-      var asked = false;
-      try { asked = !!localStorage.getItem("dg:askedDefault"); localStorage.setItem("dg:askedDefault", "1"); } catch (e) {}
-      if (!asked) setTimeout(function () { if (confirm(ASK)) run(); }, 2500);
-    }
-  }
-  function wireAll() { wireKeyField(); wireDefault(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireAll);
   else wireAll();
 })();

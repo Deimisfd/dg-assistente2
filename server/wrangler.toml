@@ -1,0 +1,10 @@
+name = "dg-assistente-ia"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Limite por IP (opcional, mas recomendado): 30 pedidos por minuto.
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }

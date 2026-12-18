@@ -60,6 +60,13 @@ jobs:
             "server": { "androidScheme": "https" }
           }
           JSON
+      - name: Configurar o serviço de IA (endereço público, sem chave)
+        shell: bash
+        env:
+          DG_AI_ENDPOINT: ${{ vars.DG_AI_ENDPOINT }}
+        run: |
+          printf 'window.DG_CONFIG = { aiEndpoint: "%s" };\n' "$DG_AI_ENDPOINT" > www/config.js
+          cat www/config.js
       - name: Instalar dependências
         run: npm install
       - name: Criar o projeto Android
@@ -86,6 +93,13 @@ jobs:
                   '        <service android:name="com.dg.assistente.DgRecognitionService" android:exported="true" />\n'
               )
               s = s.replace("</application>", svc + "    </application>")
+              assist = (
+                  '            <intent-filter>\n'
+                  '                <action android:name="android.intent.action.ASSIST" />\n'
+                  '                <category android:name="android.intent.category.DEFAULT" />\n'
+                  '            </intent-filter>\n'
+              )
+              s = s.replace("</activity>", assist + "        </activity>", 1)
               open(path, "w", encoding="utf-8").write(s)
           print("Assistente adicionado ao manifest.")
           PY
@@ -140,6 +154,13 @@ jobs:
           for f in package.json main.js preload.js www/index.html www/shim.js; do
             test -f "$f" || { echo "Arquivo faltando no repositório: $f"; exit 1; }
           done
+      - name: Configurar o serviço de IA (endereço público, sem chave)
+        shell: bash
+        env:
+          DG_AI_ENDPOINT: ${{ vars.DG_AI_ENDPOINT }}
+        run: |
+          printf 'window.DG_CONFIG = { aiEndpoint: "%s" };\n' "$DG_AI_ENDPOINT" > www/config.js
+          cat www/config.js
       - name: Instalar dependências
         run: npm install
       - name: Compilar EXE portátil e instalador

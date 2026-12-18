@@ -51,15 +51,15 @@ function applyAutostart(on) {
 async function askDefault() {
   const r = await dialog.showMessageBox(win || undefined, {
     type: "question",
-    buttons: ["Sim, deixar como padrão", "Agora não"],
+    buttons: ["Sim, configurar", "Agora não"],
     defaultId: 0,
     cancelId: 1,
-    title: "DG",
-    message: "Deixar o DG como padrão neste computador?",
-    detail: "O DG abre sozinho quando o Windows liga e fica pronto para você chamar com Ctrl + Alt + D. Você pode mudar isso depois em Ajustes."
+    title: "DG Assistente",
+    message: "Deseja usar o DG Assistente como seu assistente principal neste computador?",
+    detail: "O Windows não oferece uma opção nativa para trocar o assistente padrão por um app de terceiros. Se você confirmar, o DG configura o que o sistema permite: abrir sozinho quando o Windows liga, abrir de qualquer programa com Ctrl + Alt + D e ficar pronto para ouvir. Você pode mudar ou remover isso a qualquer momento em Ajustes."
   });
   const on = r.response === 0;
-  writePrefs(Object.assign(readPrefs(), { asked: true, autostart: on }));
+  writePrefs(Object.assign(readPrefs(), { asked: true, autostart: on, choice: on ? "yes" : "no" }));
   applyAutostart(on);
   return on;
 }
@@ -67,7 +67,7 @@ async function askDefault() {
 function toggleWindow() {
   if (!win) { createWindow(); return; }
   if (win.isVisible() && win.isFocused()) win.hide();
-  else { win.show(); win.focus(); }
+  else { win.show(); win.focus(); try { win.webContents.send("dg:summon"); } catch (e) {} }
 }
 
 app.on("second-instance", () => {
@@ -99,17 +99,17 @@ app.whenReady().then(() => {
 });
 
 ipcMain.handle("dg:default", () => askDefault());
+ipcMain.handle("dg:prefs:get", () => { const p = readPrefs(); return { asked: !!p.asked, autostart: !!p.autostart, choice: p.choice || "" }; });
+ipcMain.handle("dg:prefs:reset", () => { writePrefs({ asked: true, autostart: false, choice: "no" }); applyAutostart(false); return true; });
 
-// A chamada à IA sai pelo processo principal para evitar bloqueios de CORS.
-ipcMain.handle("dg:anthropic", async (_event, { key, body }) => {
+// A chamada à IA sai pelo processo principal (evita bloqueios de CORS). Não há chave no app:
+// o endereço é do serviço próprio do projeto e a chave fica só no servidor.
+ipcMain.handle("dg:ai", async (_event, { endpoint, body }) => {
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    if (!/^https:\/\//i.test(String(endpoint || ""))) return { status: 0, data: null, error: "Serviço de IA não configurado." };
+    const res = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": key,
-        "anthropic-version": "2023-06-01"
-      },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify(body)
     });
     let data = null;

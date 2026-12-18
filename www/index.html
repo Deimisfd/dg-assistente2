@@ -184,13 +184,20 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
       <div class="buttons"><button class="btn ghost small" id="testVoice" type="button">Testar voz</button></div>
     </div>
     <div class="card">
-      <h3>Chave da IA</h3>
-      <p>O DG usa a API do Claude. Crie uma chave em console.anthropic.com e cole aqui. Ela fica salva só neste aparelho.</p>
-      <div class="field"><span>Chave da API</span><input type="password" id="setKey" placeholder="sk-ant-..." autocomplete="off"></div>
-      <div class="buttons"><button class="btn ghost small" id="saveKey" type="button">Salvar chave</button></div>
-      <p class="msgline" id="keyMsg" role="status"></p>
-      <div class="buttons"><button class="btn ghost small" id="setDefault" type="button">Definir o DG como padrão</button></div>
+      <h3>Inteligência artificial</h3>
+      <p id="aiStatus">Verificando o serviço de IA…</p>
+      <p>O DG não pede chave de API. A IA responde por um serviço próprio do projeto, e nenhuma chave fica guardada neste aparelho.</p>
+    </div>
+    <div class="card">
+      <h3>Assistente padrão</h3>
+      <p id="defStatus">Verificando…</p>
+      <div class="row" style="margin:10px 0"><label class="sw"><input type="checkbox" id="defAlways"> Sempre usar o DG Assistente (quando ele for chamado pelo assistente do celular ou por Ctrl + Alt + D, já começa a ouvir)</label></div>
+      <div class="buttons">
+        <button class="btn ghost small" id="defSet" type="button">Definir como padrão</button>
+        <button class="btn ghost small" id="defClear" type="button">Remover minha escolha</button>
+      </div>
       <p class="msgline" id="defMsg" role="status"></p>
+      <p id="winNote" hidden>O Windows não tem uma opção oficial para trocar o assistente padrão por um app de terceiros. O DG faz o que o sistema permite: abrir sozinho quando o computador liga, abrir de qualquer programa com Ctrl + Alt + D e ficar pronto para ouvir.</p>
     </div>
     <div class="card">
       <h3>Dados</h3>
@@ -208,6 +215,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
   </section>
 </div>
 
+<script src="config.js"></script>
 <script src="shim.js"></script>
 <script>
 (() => {
@@ -341,7 +349,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
   }
   function explain(e) {
     const c = e && e.code;
-    if (c === "not_granted") return "Cole sua chave da API em Ajustes para ativar a IA. Os plugins já funcionam.";
+    if (c === "not_configured") return "A IA do DG ainda não está ligada: o serviço de IA não foi configurado. Os plugins e os comandos locais continuam funcionando.";
     if (c === "rate_limited") return "Muitas perguntas seguidas. Espere um pouco e tente de novo.";
     return "Não consegui falar com a IA agora. Tente novamente em instantes.";
   }
@@ -557,6 +565,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
       input.focus();
     });
   }
+  window.__dgStartMic = startMic;
   orb.addEventListener("click", () => {
     if (status === "listening") {
       if (wakeMode) { wakeMode = false; hint.textContent = "Pode falar o comando."; return; }
@@ -679,4 +688,5 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
   initCaps();
 })();
 </script>
+<script src="padrao.js"></script>
 </body></html>

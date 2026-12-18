@@ -17,17 +17,27 @@ Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-
 ## Como usar
 
 1. Instale o app.
-   - **Android:** abra o APK e permita instalar apps de fontes desconhecidas.
-   - **Windows:** abra o EXE. Se aparecer o aviso do SmartScreen, clique em "Mais informações" e depois em "Executar assim mesmo". O app não é assinado.
-2. Abra **Ajustes** e cole a sua chave da API da Anthropic. Ela fica guardada só no seu aparelho.
+   - **Android 8 ou mais novo:** abra o APK e permita instalar apps de fontes desconhecidas.
+   - **Windows 10 ou mais novo:** abra o EXE. Se aparecer o aviso do SmartScreen, clique em "Mais informações" e depois em "Executar assim mesmo". O app não é assinado.
+2. Na primeira abertura, o DG pergunta se você quer usá-lo como assistente padrão. Você decide, e pode mudar depois em **Ajustes → Assistente padrão**.
 3. Toque no círculo e fale, ou digite o comando.
+
+O DG **não pede chave de API**. Nenhuma chave fica guardada no app.
+
+## Inteligência artificial (sem chave no app)
+
+A IA responde por um serviço próprio do projeto (`server/worker.js`, um Cloudflare Worker). A chave da Anthropic fica só nesse servidor, como segredo. Se o serviço ainda não estiver configurado, o app avisa com clareza e os plugins e comandos locais continuam funcionando. O passo a passo para colocar o serviço no ar está em [`server/LEIA-ME.md`](server/LEIA-ME.md).
+
+## Assistente padrão
+
+- **Android:** usa o papel oficial de assistente do Android (`RoleManager`). O DG abre a tela do sistema e só vira padrão se você confirmar. Para voltar ao assistente anterior, use **Remover minha escolha** em Ajustes e escolha o outro assistente na tela que abrir. O DG nunca troca o Gemini ou outro assistente sem a sua confirmação.
+- **Windows:** o sistema não oferece uma opção nativa para trocar o assistente padrão por um app de terceiros. O DG faz o que o Windows permite: abrir sozinho ao ligar o computador, abrir de qualquer programa com **Ctrl + Alt + D** e já começar a ouvir (se você marcar "Sempre usar o DG Assistente").
 
 ## Recursos
 
 - Conversa por voz em português do Brasil.
 - Respostas faladas em voz alta.
 - Modo "DG": diga "DG" para chamar o assistente.
-- No Windows, o DG abre sozinho quando o computador liga.
 - No Windows, **Ctrl + Alt + D** abre ou esconde o DG de qualquer programa.
 - No Windows, a voz é reconhecida no próprio computador (modelo Whisper). Na primeira vez ele baixa o modelo e precisa de internet.
 
