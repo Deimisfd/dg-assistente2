@@ -2,6 +2,8 @@ name: Compilar DG
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * 1"   # toda segunda-feira, 09:00 no horário de Brasília
   push:
     branches: [main, master]
 
