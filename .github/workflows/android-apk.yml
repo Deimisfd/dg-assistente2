@@ -40,7 +40,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          for f in package.json capacitor.config.json www/index.html www/shim.js android-extra/java/DgInteractionService.java android-extra/java/DgSessionService.java android-extra/java/DgSession.java android-extra/java/DgRecognitionService.java android-extra/xml/dg_interaction.xml; do
+          for f in package.json capacitor.config.json www/index.html www/shim.js android-extra/java/DgInteractionService.java android-extra/java/DgSessionService.java android-extra/java/DgSession.java android-extra/xml/dg_interaction.xml; do
             test -f "$f" || { echo "::error::Arquivo obrigatório ausente: $f"; exit 1; }
           done
 
@@ -105,7 +105,7 @@ jobs:
               marker = f'<uses-permission android:name="{permission}"'
               if marker not in s:
                   s = s.replace("</manifest>", f'    <uses-permission android:name="{permission}" />\n</manifest>')
-          if 'android.speech.RecognitionService' not in s:
+          if 'com.spotify.music' not in s:
               query = '''    <queries>
                   <intent><action android:name="android.speech.RecognitionService" /></intent>
                   <package android:name="com.spotify.music" />
