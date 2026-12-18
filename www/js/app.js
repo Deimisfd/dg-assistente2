@@ -714,6 +714,22 @@
     $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
     const save = () => store.set("settings", settings);
     if ($("#setProvider")) { $("#setProvider").value = settings.provider || "claude"; window.DG_PROVIDER = settings.provider || "claude"; $("#setProvider").addEventListener("change", (e) => { settings.provider = e.target.value; window.DG_PROVIDER = settings.provider; save(); }); }
+    const aiEndpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
+    $("#aiStatus").textContent = aiEndpoint ? "Endpoint configurado. Teste a conexão para conferir os provedores ativos." : "Serviço remoto ainda não ativado: falta configurar a variável DG_AI_ENDPOINT no build.";
+    $("#testAI").addEventListener("click", async () => {
+      const status = $("#aiStatus");
+      const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
+      if (!endpoint) { status.textContent = "Não conectado: DG_AI_ENDPOINT está vazio. Publique o Worker e configure a variável de build."; return; }
+      status.textContent = "Verificando serviço…";
+      try {
+        const base = endpoint.endsWith("/") ? endpoint.slice(0, -1) : endpoint;
+        const response = await fetch(base + "/health", { method: "GET", signal: AbortSignal.timeout(12000) });
+        const data = await response.json();
+        if (!response.ok || !data || data.ok !== true) throw new Error("O serviço não confirmou disponibilidade.");
+        const p = data.providers || {};
+        status.textContent = "Serviço online. Provedores configurados — OpenAI: " + (p.openai ? "sim" : "não") + "; Gemini: " + (p.gemini ? "sim" : "não") + "; Claude: " + (p.claude ? "sim" : "não") + ". Workers AI: " + (data.workersAI ? "sim" : "não") + ".";
+      } catch (e) { status.textContent = "Não consegui confirmar a conexão: " + (e.message || "verifique o endpoint e a publicação."); }
+    });
     $("#setName").addEventListener("input", (e) => { settings.name = e.target.value.trim(); save(); });
     $("#setPersona").addEventListener("input", (e) => { settings.persona = e.target.value || DEFAULT_PERSONA; save(); });
     $("#setSpeak").addEventListener("change", (e) => { settings.speak = e.target.checked; save(); if (!settings.speak && cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; speaking = false; if (!busy) setStatus("idle"); } });
