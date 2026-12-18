@@ -1,30 +1,28 @@
 #!/usr/bin/env bash
-# Acrescenta ao AndroidManifest as permissões de internet e microfone
-# e a declaração que o Android exige para usar o reconhecimento de voz.
+# Atualiza o AndroidManifest de forma idempotente para permissões de áudio/rede
+# e visibilidade do serviço de reconhecimento de fala.
 set -euo pipefail
-MANIFEST="android/app/src/main/AndroidManifest.xml"
-
+MANIFEST="${1:-android/app/src/main/AndroidManifest.xml}"
+if [[ ! -f "$MANIFEST" ]]; then
+  echo "Manifesto não encontrado: $MANIFEST" >&2
+  exit 1
+fi
 python3 - "$MANIFEST" <<'PY'
 import sys
-path = sys.argv[1]
-s = open(path, encoding="utf-8").read()
-
-perms = [
-    "android.permission.INTERNET",
-    "android.permission.RECORD_AUDIO",
-    "android.permission.MODIFY_AUDIO_SETTINGS",
-]
-add = "".join('    <uses-permission android:name="%s" />\n' % p for p in perms if p not in s)
-if "android.speech.RecognitionService" not in s:
-    add += (
-        "    <queries>\n"
-        "        <intent>\n"
-        '            <action android:name="android.speech.RecognitionService" />\n'
-        "        </intent>\n"
-        "    </queries>\n"
-    )
-if add:
-    s = s.replace("</manifest>", add + "</manifest>")
-open(path, "w", encoding="utf-8").write(s)
-print("AndroidManifest atualizado.")
+from pathlib import Path
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+for permission in ["android.permission.INTERNET", "android.permission.RECORD_AUDIO", "android.permission.MODIFY_AUDIO_SETTINGS"]:
+    marker = f'<uses-permission android:name="{permission}"'
+    if marker not in text:
+        text = text.replace("</manifest>", f'    <uses-permission android:name="{permission}" />\n</manifest>')
+query = """        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>"""
+if "<queries>" not in text:
+    text = text.replace("</manifest>", f"    <queries>\n{query}\n    </queries>\n</manifest>")
+elif "android.speech.RecognitionService" not in text:
+    text = text.replace("</queries>", f"\n{query}\n    </queries>", 1)
+path.write_text(text, encoding="utf-8")
+print(f"Manifesto atualizado: {path}")
 PY
