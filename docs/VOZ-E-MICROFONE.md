@@ -8,6 +8,12 @@ Permitir que a pessoa faça pedidos falando com a DG IA, sem precisar digitar ca
 
 A transcrição é uma etapa técnica interna: o usuário fala, a DG IA reconhece as palavras e envia o pedido à IA configurada. Isso não significa que o modelo conversacional esteja recebendo áudio bruto ou entendendo áudio diretamente.
 
+## Voz de resposta automática em cada aparelho
+
+O código cliente usa a API de síntese de fala do navegador/sistema (`speechSynthesis`). No modo automático, ele procura primeiro uma voz no idioma da resposta, depois uma voz do mesmo idioma-base e, se necessário, qualquer voz instalada; se a lista estiver vazia, solicita a voz padrão do próprio sistema. Assim, cada instalação pode usar a voz que aquele aparelho disponibiliza, sem depender do nome de uma voz específica.
+
+**Limite importante:** não existe uma voz instalada universalmente por esta alteração. As vozes disponíveis variam por Android, Windows, macOS, Linux e navegador. Se o dispositivo não tiver mecanismo de síntese de fala ou voz habilitada, a resposta falada pode não funcionar até que uma voz seja instalada/ativada nas configurações do sistema. A alteração não baixa nem instala pacotes de voz, e precisa ser validada em cada dispositivo.
+
 ## Caminhos de reconhecimento previstos no código atual
 
 O arquivo `www/shim.js` seleciona o mecanismo conforme o ambiente:
