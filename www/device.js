@@ -7,7 +7,7 @@
     chrome:{url:"https://www.google.com/chrome"}, edge:{url:"https://www.microsoft.com/edge"},
     discord:{url:"https://discord.com/app"}, steam:{url:"https://store.steampowered.com"},
     gmail:{url:"https://mail.google.com"}, maps:{url:"https://maps.google.com"},
-    netflix:{url:"https://www.netflix.com"}, calculator:{url:null}, notepad:{url:null}, explorer:{url:null}
+    netflix:{url:"https://www.netflix.com"}, calculator:{url:null}, notepad:{url:null}, explorer:{url:null}, terminal:{url:null}
   };
   const musicUrls = {
     spotify:q=>"https://open.spotify.com/search/"+encodeURIComponent(q),
