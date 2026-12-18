@@ -91,3 +91,22 @@ O Worker em `server/worker.js`:
 | Integração multimodelo | Não implementada; o Worker atual usa Anthropic |
 
 Esses estados evitam apresentar recursos planejados como se já estivessem funcionando. Cada item só deve ser marcado como concluído depois de teste verificável.
+
+
+## Arquitetura multimodelo (implementação inicial)
+
+O aplicativo permite selecionar OpenAI, Google Gemini ou Anthropic Claude em **Ajustes → Inteligência artificial**. A seleção é enviada ao Worker; as chaves permanecem exclusivamente como secrets no servidor.
+
+Secrets necessários no Cloudflare Worker:
+- `OPENAI_API_KEY`
+- `GEMINI_API_KEY`
+- `ANTHROPIC_API_KEY`
+
+Modelos opcionais por variável de ambiente:
+- `OPENAI_MODEL` (padrão: `gpt-4.1-mini`)
+- `GEMINI_MODEL` (padrão: `gemini-2.5-flash`)
+- `ANTHROPIC_MODEL` (padrão: `claude-3-7-sonnet-latest`)
+
+Configure apenas as chaves dos provedores que deseja habilitar usando `wrangler secret put NOME_DA_CHAVE`. Nunca coloque chaves no aplicativo, em arquivos versionados ou em mensagens. O seletor não cria contas, não fornece créditos e não ativa provedores sem credenciais válidas. A disponibilidade e os nomes dos modelos devem ser conferidos nos painéis e documentos oficiais de cada fornecedor antes do deploy.
+
+A implementação inicial envia texto e histórico recente. Ainda não implementa ferramentas nativas de navegação, leitura de anexos, visão, compartilhamento de tela ou execução geral de comandos. Esses recursos exigem módulos separados, permissões e testes de segurança.
