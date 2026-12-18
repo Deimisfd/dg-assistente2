@@ -226,7 +226,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
     </div>
     <div class="card">
       <h3>Dados</h3>
-      <p>O histórico, as notas e os plugins ficam salvos só neste navegador.</p>
+      <p>O histórico, as notas, os prompts e os plugins ficam salvos só neste aparelho.</p>
       <div class="buttons">
         <button class="btn ghost small" id="clearHist" type="button">Limpar conversa</button>
         <button class="btn ghost small danger" id="resetAll" type="button">Apagar tudo</button>
@@ -299,7 +299,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
   /* ---------- mensagens ---------- */
   function renderMsg(m) {
     const body = h("div", { class: "body", text: m.text });
-    const wrap = h("div", { class: "msg " + m.role }, h("div", { class: "who", text: m.role === "user" ? (settings.name || "Você") : "DG" }), body);
+    const wrap = h("div", { class: "msg " + m.role }, h("div", { class: "who", text: m.role === "user" ? (settings.name || "Você") : "DG IA" }), body);
     for (const l of m.links || []) {
       if (typeof l.url === "string" && /^https:\/\//.test(l.url)) wrap.append(h("a", { class: "lnk", href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.label || l.url }));
     }
@@ -732,12 +732,12 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
     $("#setLanguage").addEventListener("change", (e) => { settings.language = e.target.value; settings.voice = ""; save(); loadVoices(); if (dict && dict.setLanguage) dict.setLanguage(settings.language === "auto" ? "pt-BR" : settings.language); });
     $("#setVoice").addEventListener("change", (e) => { settings.voice = e.target.value; save(); });
     $("#setRate").addEventListener("input", (e) => { settings.rate = Number(e.target.value); $("#rateOut").textContent = settings.rate.toFixed(1); save(); });
-    $("#testVoice").addEventListener("click", () => speak("Olá" + (settings.name ? ", " + settings.name : "") + ". Sou o DG, e minha voz está funcionando.", true));
+    $("#testVoice").addEventListener("click", () => speak("Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA, e minha voz está funcionando.", true));
     $("#clearHist").addEventListener("click", () => { history = []; persist(); logEl.textContent = ""; greet(); updateSuggestions(); $("#dataMsg").className = "msgline ok"; $("#dataMsg").textContent = "Conversa limpa."; });
     let armed = false;
     $("#resetAll").addEventListener("click", (e) => {
       if (!armed) { armed = true; e.target.textContent = "Toque de novo para confirmar"; setTimeout(() => { armed = false; e.target.textContent = "Apagar tudo"; }, 4000); return; }
-      ["settings", "history", "enabled", "customs", "notes"].forEach((k) => store.del(k));
+      ["settings", "history", "enabled", "customs", "notes", "prompts"].forEach((k) => store.del(k));
       $("#dataMsg").className = "msgline ok"; $("#dataMsg").textContent = "Tudo apagado. Recarregue a página para começar do zero."; armed = false; e.target.textContent = "Apagar tudo";
     });
   }
