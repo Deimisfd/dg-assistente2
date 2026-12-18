@@ -95,7 +95,7 @@
   }
   async function speak(text, force) {
     if (!settings.speak && !force) return;
-    const clean = String(text).replace(/https?:\\/\\/\\S+/g, "").replace(/[*_`#>]/g, "").trim().slice(0, 12000);
+    const clean = String(text).replace(/[*_`#>]/g, "").trim().slice(0, 12000);
     if (!clean) return;
     const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
     if (!endpoint) { logErr("Voz na nuvem: configure DG_AI_ENDPOINT no servidor."); return; }
@@ -109,7 +109,7 @@
       });
       let data = null;
       try { data = await response.json(); } catch (e) {}
-      if (!response.ok || !data || typeof data.audioUrl !== "string" || !/^https:\\/\\//i.test(data.audioUrl)) {
+      if (!response.ok || !data || typeof data.audioUrl !== "string" || !data.audioUrl.startsWith("https://")) {
         throw new Error((data && data.error) || "O serviço de voz na nuvem não retornou áudio válido.");
       }
       speaking = true; setStatus("speaking");
@@ -501,7 +501,7 @@
     text = String(text || "").trim();
     if (!text || busy) return;
     busy = true; pending = "";
-    try { speechSynthesis.cancel(); } catch (e) {}
+    if (cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; }
     speaking = false;
     input.value = "";
     push("user", text); updateSuggestions();
@@ -549,7 +549,7 @@
     }
     hint.classList.remove("warn");
     wakeMode = false;
-    try { speechSynthesis.cancel(); } catch (e) {}
+    if (cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; }
     dict.start().catch((e) => {
       logErr("Ditado: " + (e && (e.code || e.message)));
       hint.classList.add("warn");
