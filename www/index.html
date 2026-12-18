@@ -286,9 +286,17 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
     if (!("speechSynthesis" in window)) return;
     voices = speechSynthesis.getVoices().slice().sort((a, b) => (/^pt/i.test(b.lang) - /^pt/i.test(a.lang)) || a.name.localeCompare(b.name));
     const sel = $("#setVoice"); sel.textContent = "";
-    sel.append(h("option", { value: "", text: "Automática (português)" }));
+    sel.append(h("option", { value: "", text: "Automática (voz masculina, português)" }));
     for (const v of voices) sel.append(h("option", { value: v.name, text: v.name + " (" + v.lang + ")" }));
     sel.value = settings.voice;
+  }
+  /* Voz base do DG: masculina, português do Brasil. */
+  function pickMale() {
+    const br = voices.filter((x) => /^pt[-_]BR/i.test(x.lang));
+    const pool = br.length ? br : voices.filter((x) => /^pt/i.test(x.lang));
+    return pool.find((x) => /antonio|ant[ôo]nio|daniel|felipe|ricardo|luciano|thiago|jorge|male|masculin|x-ptd|ptd/i.test(x.name))
+      || pool.find((x) => !/francisca|maria|luciana|camila|vit[óo]ria|thalita|female|feminin|x-afs|x-pte/i.test(x.name))
+      || pool[0];
   }
   function speak(text, force) {
     if ((!settings.speak && !force) || !("speechSynthesis" in window)) return;
@@ -298,8 +306,10 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
       if (!clean) return;
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = "pt-BR"; u.rate = Number(settings.rate) || 1;
-      const v = voices.find((x) => x.name === settings.voice) || voices.find((x) => /^pt-BR/i.test(x.lang)) || voices.find((x) => /^pt/i.test(x.lang));
+      const chosen = voices.find((x) => x.name === settings.voice);
+      const v = chosen || pickMale();
       if (v) u.voice = v;
+      if (!chosen) u.pitch = 0.85; /* voz base: masculina, um pouco mais grave */
       speaking = true; setStatus("speaking");
       const done = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); armWake(800); };
       u.onend = done; u.onerror = done;

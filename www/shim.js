@@ -280,12 +280,16 @@
     var msg = document.getElementById("keyMsg");
     if (!input || !btn) return;
     input.value = getKey();
-    btn.addEventListener("click", function () {
+    function save() {
       var v = input.value.trim();
       setKey(v);
       msg.className = "msgline " + (v ? "ok" : "err");
       msg.textContent = v ? "Chave salva neste aparelho." : "Chave removida. A IA fica desligada.";
-    });
+    }
+    btn.addEventListener("click", save);
+    /* Salva sozinho ao colar ou digitar, para não depender de tocar em “Salvar chave”. */
+    input.addEventListener("input", save);
+    input.addEventListener("change", save);
   }
   /* ---------- Padrão do aparelho: Windows abre ao ligar; Android vira assistente digital ---------- */
   function androidAssist() {
