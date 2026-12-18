@@ -139,7 +139,7 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
   windows:
-    name: EXE portátil e instalador para Windows
+    name: EXE portátil para Windows
     needs: verificar
     if: needs.verificar.outputs.rodar == 'true'
     runs-on: windows-latest
@@ -163,18 +163,13 @@ jobs:
           cat www/config.js
       - name: Instalar dependências
         run: npm install
-      - name: Compilar EXE portátil e instalador
+      - name: Compilar EXE portátil
         run: npm run build:win
       - name: Guardar EXE portátil
         uses: actions/upload-artifact@v4
         with:
           name: DG-Assistente-Windows-Portatil
           path: dist/DG-Portatil.exe
-      - name: Guardar instalador do Windows
-        uses: actions/upload-artifact@v4
-        with:
-          name: DG-Assistente-Windows-Instalador
-          path: dist/DG-Instalador.exe
 
   publicar:
     name: Publicar arquivos para baixar
@@ -194,5 +189,5 @@ jobs:
         run: |
           mv arquivos/app-debug.apk arquivos/DG-Assistente.apk
           ls -la arquivos
-          gh release view ultima -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create ultima -R "${{ github.repository }}" --target "${{ github.sha }}" --title "DG - última versão" --notes "Baixe direto: DG-Assistente.apk (Android), DG-Portatil.exe (Windows portátil) ou DG-Instalador.exe (Windows instalável)."
+          gh release view ultima -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create ultima -R "${{ github.repository }}" --target "${{ github.sha }}" --title "DG - última versão" --notes "Baixe direto: DG-Assistente.apk (Android) ou DG-Portatil.exe (Windows portátil)."
           gh release upload ultima arquivos/* -R "${{ github.repository }}" --clobber
