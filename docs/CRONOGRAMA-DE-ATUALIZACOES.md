@@ -26,6 +26,10 @@
 
 **Importante:** este documento registra a regra de recorrência. As datas exatas de cada marco podem ser deslocadas por feriados nacionais e bloqueios; portanto, não devem ser interpretadas como uma lista fixa de datas de publicação.
 
+## Aperfeiçoamento antecipado — 18/12/2026
+
+Foi iniciada uma primeira etapa da integração com o Google Maps: pesquisa de locais por link, busca de lugares próximos usando a localização do dispositivo após solicitação explícita de permissão e abertura de rotas com origem atual quando autorizada. A localização é usada para montar o link e não é gravada pelo recurso no histórico do DG. Esta etapa abre o Google Maps; não equivale a uma integração Google Places/API, não fornece resultados estruturados dentro do chat e ainda precisa de testes em Android, Windows, Linux e macOS. O aperfeiçoamento continuará dentro do cronograma até 25/01/2037.
+
 ## Escopo das manutenções
 
 Em cada marco, revisar e aperfeiçoar, conforme viabilidade e testes:
