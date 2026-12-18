@@ -11,7 +11,7 @@ Os arquivos são baixados direto, sem zip:
 | Android | [DG-Assistente.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Assistente.apk) |
 | Windows (portátil, sem instalar) | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
 
-Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). O workflow verifica diariamente se a versão publicada tem pelo menos 25 dias; também é possível iniciar uma compilação manual em Actions.
+Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). As compilações Android e Windows agora são independentes: uma falha no APK não bloqueia o EXE, e vice-versa. Cada workflow também guarda seu artefato no GitHub Actions.
 
 ## Como usar
 
@@ -44,6 +44,6 @@ A IA responde por um serviço próprio do projeto (`server/worker.js`, um Cloudf
 
 ## Compilar sozinho
 
-O workflow `.github/workflows/build.yml` compila o APK Android e o EXE portátil para Windows no GitHub Actions e publica somente esses dois arquivos em Releases. Para compilar na hora, abra **Actions → Compilar DG → Run workflow**.
+Os workflows ficam em `.github/workflows/`:\n\n- `android-apk.yml`: compila e publica o APK Android, com cache do Gradle e novas tentativas para falhas temporárias de download.\n- `windows-portable.yml`: compila e publica o EXE portátil do Windows de forma independente.\n\nPara iniciar uma compilação manual, abra **Actions** e execute **Android APK** ou **Windows portátil**.
 
 Tecnologias: Capacitor (Android), Electron (Windows), síntese de fala nativa do sistema (TTS) e Whisper local (transformers.js) para reconhecimento no Windows.
