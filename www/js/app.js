@@ -95,9 +95,11 @@
     }
     voices = speechSynthesis.getVoices().slice().sort((a, b) => a.name.localeCompare(b.name));
     const isBrazilian = (v) => normalizeLocale(v.lang) === "pt-br";
-    const matching = settings.voiceRegion === "other"
-      ? voices.filter((v) => !isBrazilian(v))
-      : voices.filter(isBrazilian);
+    const matching = settings.voiceRegion === "all"
+      ? voices
+      : settings.voiceRegion === "other"
+        ? voices.filter((v) => !isBrazilian(v))
+        : voices.filter(isBrazilian);
     for (const v of matching) {
       const value = v.name + "|" + v.lang;
       sel.append(h("option", { value, text: v.name + " (" + v.lang + ")" }));
@@ -109,15 +111,17 @@
     if (help) help.textContent = matching.length
       ? matching.length + " voz(es) encontrada(s) neste aparelho. No modo automático, a DG IA escolhe a melhor voz disponível neste dispositivo."
       : voices.length
-        ? "Não há voz nessa região de idioma. No modo automático, a DG IA usará outra voz instalada neste dispositivo."
+        ? "Não há voz nessa região de idioma. Escolha “Todas as vozes instaladas” para ver as demais opções ou use o modo automático."
         : "Nenhuma voz foi listada pelo sistema. A DG IA tentará a voz padrão do navegador/sistema; se não houver mecanismo de fala instalado, será necessário ativar uma voz nas configurações do aparelho.";
     store.set("settings", settings);
   }
   function pickVoice(locale) {
     const wanted = normalizeLocale(locale);
-    const allowed = settings.voiceRegion === "other"
-      ? voices.filter((v) => normalizeLocale(v.lang) !== "pt-br")
-      : voices.filter((v) => normalizeLocale(v.lang) === "pt-br");
+    const allowed = settings.voiceRegion === "all"
+      ? voices
+      : settings.voiceRegion === "other"
+        ? voices.filter((v) => normalizeLocale(v.lang) !== "pt-br")
+        : voices.filter((v) => normalizeLocale(v.lang) === "pt-br");
     if (settings.voice) {
       const chosen = voices.find((v) => v.name + "|" + v.lang === settings.voice || v.name === settings.voice);
       if (chosen) return chosen;
@@ -588,7 +592,7 @@
     dict.start().catch((e) => {
       logErr("Ditado: " + (e && (e.code || e.message)));
       hint.classList.add("warn");
-      hint.textContent = e && e.code === "not_granted" ? "Microfone negado. Libere o acesso ou digite os comandos." : "Não consegui ouvir agora" + (e && e.message ? " (" + e.message + ")" : "") + ". Toque de novo ou digite.";
+      hint.textContent = e && e.code === "not_granted" ? "Permissão do microfone negada. Libere o acesso nas configurações do aparelho." : "Não consegui iniciar o microfone" + (e && e.message ? ": " + e.message : ".") + " Confira as permissões e tente novamente.";
       input.focus();
     });
   }
