@@ -68,6 +68,10 @@ Consulte [Plataformas e integrações](docs/PLATAFORMAS-E-INTEGRACOES.md) para r
 
 A lista de fornecedores é um catálogo de integrações possíveis. Cada fornecedor exige um adaptador real, permissões e, em alguns casos, conta ou credenciais. Nenhum plugin é considerado conectado apenas por estar documentado.
 
+## Cronograma de atualizações
+
+O cronograma de manutenção do projeto está publicado em [docs/CRONOGRAMA-DE-ATUALIZACOES.md](docs/CRONOGRAMA-DE-ATUALIZACOES.md). A contagem começa em 25/01/2027 e segue ciclos contínuos de 25 dias úteis, com exclusão de feriados nacionais e datas bloqueadas. O período de aperfeiçoamentos termina em 31/12/2036; a liberação final está prevista para 25/01/2037, somente com pacotes compilados e verificados.
+
 ## Workflows de compilação
 
 - `.github/workflows/android-apk.yml`: APK Android.
