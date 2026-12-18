@@ -1,95 +1,101 @@
-# DG Assistente
+# DG IA
 
-**DG** é um assistente pessoal com voz e recursos locais, com integração de IA disponível somente quando um serviço autorizado estiver configurado.
+**DG IA** é um sistema pessoal de inteligência artificial para Android, Windows e Linux/Ubuntu. Inclui conversa por voz e texto, comandos locais, biblioteca de prompts e plugins.
 
-**Última atualização da documentação: 18 de dezembro de 2026.**
+**Versão do projeto:** 1.2.0  
+**Última revisão da documentação:** 18 de dezembro de 2026.
 
 ## Downloads
 
-O projeto oferece três pacotes separados: um para Android e **duas versões para Windows**.
+A release `ultima` mantém os pacotes mais recentes. Consulte também as versões anteriores na página de Releases.
 
-| Plataforma | Tipo | Download |
+| Plataforma | Pacote | Download |
 |---|---|---|
-| Android | APK | [DG-IA-1.1.0.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.1.0.apk) |
-| Windows | **Instalável (instalador Setup)** | [DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) |
-| Windows | **Portátil (sem instalação)** | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
+| Android | APK | [DG-IA-1.2.0.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.2.0.apk) |
+| Windows | Instalador Setup | [DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) |
+| Windows | Portátil | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
+| Linux/Ubuntu | Debian 64-bit | [DG-IA-1.2.0-linux-x64.deb](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.2.0-linux-x64.deb) |
+| Linux | AppImage 64-bit | [DG-IA-1.2.0-linux-x64.AppImage](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.2.0-linux-x64.AppImage) |
 
-Acesse também a página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima) para consultar os arquivos publicados. Os links acima apontam para os nomes de assets esperados na release `ultima`; a disponibilidade e a atualização de cada binário devem ser confirmadas na própria página de Releases.
+Os pacotes Linux serão disponibilizados após a primeira compilação Linux bem-sucedida. Confirme a presença dos arquivos na página de Releases antes de instalar.
 
-## Como escolher a versão do Windows
-
-- **Instalável — instalador Setup (.exe):** executa o assistente de instalação e permite instalar o DG no computador.
-- **Portátil (.exe):** executa a versão portátil sem passar por um processo tradicional de instalação.
-
-## Como instalar e abrir
+## Instalação
 
 ### Android
+1. Baixe o APK.
+2. Abra o arquivo e autorize a instalação para essa origem, se solicitado.
+3. Conceda acesso ao microfone somente se desejar usar comandos por voz.
 
-1. Baixe o APK pelo link acima.
-2. Abra o arquivo no aparelho.
-3. Se o Android solicitar, autorize a instalação para essa origem.
-4. Abra o DG e conceda as permissões necessárias para os recursos que decidir usar.
+### Windows
+- **Instalável:** baixe e execute `DG-Instalador-Setup.exe`.
+- **Portátil:** baixe e execute `DG-Portatil.exe`.
 
-### Windows instalável
+### Ubuntu e distribuições baseadas em Debian
 
-1. Baixe `DG-Instalador-Setup.exe`.
-2. Execute o instalador e siga as etapas exibidas.
-3. Abra o DG pelo atalho criado, se selecionado durante a instalação.
+Baixe o pacote `.deb` e, no terminal, execute na pasta onde ele foi salvo:
 
-### Windows portátil
+```bash
+sudo apt install ./DG-IA-1.2.0-linux-x64.deb
+```
 
-1. Baixe `DG-Portatil.exe`.
-2. Abra o executável diretamente.
+Para abrir pelo terminal:
 
-Se o Windows exibir um aviso de segurança, confira a origem e a integridade do arquivo antes de decidir executá-lo.
+```bash
+dg-ia
+```
 
-## Voz: entrada e saída
+Também existe um script auxiliar no repositório:
 
-- **Reconhecimento de fala (entrada):** transforma a fala em texto. No Android, depende do serviço de reconhecimento de fala configurado no sistema e da permissão de microfone. No Windows, o projeto utiliza reconhecimento local conforme a implementação disponível.
-- **Síntese de fala (saída/TTS):** lê as respostas em voz alta usando as vozes instaladas no próprio sistema operacional; não depende de uma API externa de voz.
-- Os idiomas pretendidos são português do Brasil (`pt-BR`) e inglês dos Estados Unidos (`en-US`), conforme a disponibilidade real dos serviços e pacotes de voz instalados.
-- A disponibilidade de idiomas e vozes varia por aparelho e computador. Se uma voz não aparecer, verifique as configurações de fala/acessibilidade e instale os dados de voz oferecidos pelo próprio sistema.
+```bash
+bash scripts/install-ubuntu.sh ./DG-IA-1.2.0-linux-x64.deb
+```
 
-## Inteligência artificial
+Para AppImage:
 
-A IA só funciona quando um endpoint real e autorizado estiver configurado. Enquanto isso não estiver pronto, o aplicativo deve informar:
+```bash
+chmod +x DG-IA-1.2.0-linux-x64.AppImage
+./DG-IA-1.2.0-linux-x64.AppImage
+```
 
-> A IA do DG ainda não está ligada: o serviço de IA não foi configurado
+O pacote `.deb` é a opção recomendada no Ubuntu. O AppImage pode exigir suporte FUSE instalado no sistema.
 
-Os comandos e plugins locais disponíveis podem continuar funcionando sem esse serviço. Nenhuma chave ou token deve ser colocado no código-fonte, no README ou nos artefatos públicos.
+Para remover o pacote instalado via APT, use `sudo apt remove dg-ia` ou execute `bash scripts/uninstall-ubuntu.sh` e confirme a operação.
+
+## Recursos do DG IA
+
+- Conversa por texto e voz, conforme o serviço de reconhecimento e as vozes instaladas no sistema.
+- Abertura de aplicativos compatíveis por integrações específicas de cada sistema. No Linux, calculadora GNOME, editor de texto, gerenciador de arquivos e terminal dependem de estarem instalados.
+- Pesquisa de músicas em Spotify, YouTube Music, YouTube, Apple Music e Deezer. A busca abre o serviço; a escolha da faixa e a reprodução permanecem sob controle do usuário.
+- Biblioteca de prompts: criar, salvar, editar, aplicar e reutilizar instruções personalizadas localmente.
+- Plugins locais: ativar e desativar funções, criar plugins personalizados e usar exemplos.
+- Criação de roteiros para YouTube, Shorts, Reels e TikTok quando o serviço de IA estiver conectado.
+- Ajustes de personalidade, idioma, voz e velocidade.
+
+### Prompts e plugins
+
+A biblioteca de prompts fica na aba **Prompts**. Os itens salvos ficam no armazenamento local do aplicativo e não são sincronizados automaticamente entre aparelhos.
+
+A aba **Plugins** inclui funções internas e permite adicionar código personalizado. Instale somente plugins de fontes confiáveis: scripts personalizados executam código no contexto do aplicativo e podem acessar recursos disponíveis à página. Ações locais do sistema devem passar pelas integrações explícitas e permitidas da DG IA.
+
+## Serviço de inteligência artificial
+
+O aplicativo só oferece respostas generativas quando um endpoint real está configurado. O serviço Cloudflare Worker fica em `server/worker.js`; instruções em `server/LEIA-ME.md`. A chave do provedor deve ficar somente como segredo do serviço, nunca no código, APK, EXE ou repositório.
+
+Sem endpoint ativo, comandos locais, prompts salvos e plugins locais continuam disponíveis, mas a geração de respostas e roteiros por IA não funciona. Não declare a IA conectada sem teste de ponta a ponta.
 
 ## Compilações
 
-Os três pacotes são gerados separadamente pelos workflows:
+- `.github/workflows/android-apk.yml`: APK Android.
+- `.github/workflows/windows-installer.yml`: instalador Windows.
+- `.github/workflows/windows-portable.yml`: Windows portátil.
+- `.github/workflows/linux-packages.yml`: AppImage e pacote Debian.
 
-- `.github/workflows/android-apk.yml` — APK Android.
-- `.github/workflows/windows-installer.yml` — Windows instalável (instalador Setup).
-- `.github/workflows/windows-portable.yml` — Windows portátil.
+Os workflows usam um grupo de publicação compartilhado para evitar que diferentes plataformas sobrescrevam a release ao mesmo tempo. Uma compilação só é considerada concluída quando o workflow termina com sucesso e os assets aparecem na release.
 
-Cada workflow valida a existência do seu arquivo de saída e guarda o artefato no GitHub Actions. Uma compilação só deve ser considerada concluída depois que o respectivo workflow terminar com sucesso e o asset correspondente estiver visível na release.
+## Manutenção e histórico
 
-## Histórico e versões
+As versões anteriores e os commits permanecem no histórico do Git. A release `ultima` contém os pacotes atuais; releases versionadas preservam o histórico. Arquivos duplicados ou obsoletos do código ativo podem ser removidos, mas o histórico de commits não deve ser apagado.
 
-Android, Windows instalável e Windows portátil devem manter versionamento independente. Consulte as tags e releases do repositório para verificar o histórico e a versão efetivamente publicada de cada pacote. Não considere uma versão nova publicada apenas porque o workflow foi iniciado.
+## Nome do repositório
 
-## Repositório
-
-[Código-fonte e workflows do DG Assistente](https://github.com/Deimisfd/dg-assistente2)
-
-
-## DG IA 1.1.0 — comandos de dispositivo
-
-Esta versão inicia a camada de ações locais do DG IA:
-
-- Comandos de voz ou texto para abrir aplicativos conhecidos e compatíveis no Windows e Android, como Spotify, WhatsApp, YouTube, Instagram, Discord e utilitários do sistema, conforme o aplicativo instalado e a plataforma.
-- Pesquisa de músicas em Spotify, YouTube Music, YouTube, Apple Music e Deezer.
-- O streaming abre a busca; selecionar a faixa e iniciar/continuar a reprodução permanece sob controle do serviço. Reprodução automática completa depende das APIs oficiais, autenticação e permissões de cada provedor, ainda não integradas.
-- Aplicativos fora da lista suportada ainda não têm abertura universal.
-
-### IA generativa
-
-O código do serviço está em `server/worker.js`, mas a IA generativa só funciona depois que o Worker é publicado, a chave é cadastrada como segredo no provedor e a variável `DG_AI_ENDPOINT` é configurada no GitHub Actions. Não há chave de API embutida no app ou no repositório. Portanto, esta publicação não deve ser descrita como IA generativa conectada enquanto essa configuração não for feita.
-
-### Verificação
-
-As compilações do GitHub Actions validam a geração dos pacotes. Elas não substituem testes em aparelhos Android e Windows reais; a disponibilidade dos aplicativos, os links universais e o comportamento dos streamings variam conforme instalação, versão e conta.
+O nome de exibição do produto é **DG IA**. O endereço do repositório ainda usa o nome antigo: [Deimisfd/dg-assistente2](https://github.com/Deimisfd/dg-assistente2). O nome de repositório recomendado é `DG-IA`, pois o GitHub não aceita espaços em nomes de repositório.
