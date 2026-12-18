@@ -171,3 +171,18 @@ A arquitetura usa uma credencial administrativa por provedor, guardada no Cloudf
 O app não recebe as chaves. Configure-as como **Worker Secrets** no Cloudflare, nunca em `www/config.js`, no navegador, APK, EXE, GitHub ou mensagens. O identificador `gen-lang-client-0421620063` anteriormente informado não foi validado como chave Gemini e não deve ser usado como `GEMINI_API_KEY`; da mesma forma, IDs de projeto não substituem chaves secretas de API.
 
 **Custos e proteção:** as chamadas de todos os usuários serão faturadas nas contas dos respectivos provedores administradas pelo responsável do serviço. Antes de liberar publicamente, configure limites de uso e faturamento, um binding de rate limiting obrigatório ou mecanismo equivalente, monitoramento e proteção contra abuso. O rate limiter atual do Worker só atua quando o binding `RATE_LIMITER` está configurado. A existência do código e dos secrets não comprova que o Worker foi publicado ou testado.
+
+
+## MCP para Roblox Studio: mapas e criação de jogos
+
+O repositório agora inclui um servidor MCP inicial em `integrations/roblox-mcp/server.mjs`. Ele disponibiliza ferramentas para gerar scripts Luau de mapa-base (cidade, floresta, deserto, neve, ilhas e obby) e estruturas iniciais de jogos (obby, coletar moedas, plataforma e aventura). Os scripts são devolvidos para revisão e execução manual no Roblox Studio.
+
+### Preparar
+1. Instale Node.js 18 ou superior.
+2. Na raiz do repositório, execute `npm install`.
+3. Inicie o servidor com `npm run mcp:roblox`.
+4. Configure o caminho absoluto de `integrations/roblox-mcp/server.mjs` em um cliente compatível com MCP, usando o comando `node`.
+
+O servidor usa transporte MCP por entrada/saída padrão (stdio). Ele não acessa nem controla automaticamente uma sessão aberta do Roblox Studio: gera código Luau que deve ser revisado e executado no Studio. Não publique nem execute scripts desconhecidos em experiências de produção. Faça cópia do projeto e teste primeiro em uma experiência privada.
+
+**Estado:** servidor MCP e ferramentas iniciais adicionados ao repositório. A conexão direta dentro da interface da DG IA ainda não está implementada; é necessário adicionar um cliente MCP ao aplicativo para que a própria DG IA descubra e invoque essas ferramentas.
