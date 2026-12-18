@@ -224,7 +224,7 @@
 
   /* ---------- plugins ---------- */
   const store2 = (id) => ({ get: (k, d) => store.get("p:" + id + ":" + k, d), set: (k, v) => store.set("p:" + id + ":" + k, v) });
-  const SITES = { youtube: "https://www.youtube.com", google: "https://www.google.com", gmail: "https://mail.google.com", maps: "https://maps.google.com", mapas: "https://maps.google.com", wikipedia: "https://pt.wikipedia.org", github: "https://github.com", whatsapp: "https://web.whatsapp.com", spotify: "https://open.spotify.com", netflix: "https://www.netflix.com", instagram: "https://www.instagram.com", twitter: "https://x.com", x: "https://x.com", linkedin: "https://www.linkedin.com" };
+  const SITES = { youtube: "https://www.youtube.com", google: "https://www.google.com", gmail: "https://mail.google.com", maps: "https://maps.google.com", mapas: "https://maps.google.com", wikipedia: "https://pt.wikipedia.org", github: "https://github.com", whatsapp: "https://web.whatsapp.com", spotify: "https://open.spotify.com", netflix: "https://www.netflix.com", "prime video": "https://www.primevideo.com", "disney+": "https://www.disneyplus.com", max: "https://www.max.com", crunchyroll: "https://www.crunchyroll.com", twitch: "https://www.twitch.tv", "youtube music": "https://music.youtube.com", instagram: "https://www.instagram.com", twitter: "https://x.com", x: "https://x.com", linkedin: "https://www.linkedin.com" };
   const WORDS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, quinze: 15, vinte: 20, trinta: 30 };
 
   function toExpr(t) {
@@ -263,6 +263,34 @@
   }
 
   const BUILTINS = [
+    { id: "servicos-digitais", name: "GitHub, Spotify e plataformas de streaming", description: "Abre serviços oficiais e prepara pesquisas de repositórios, músicas, filmes, séries, canais e transmissões. São atalhos de navegação; não acessam contas nem reproduzem conteúdo dentro do DG.", examples: ["Pesquisar projetos JavaScript no GitHub", "Buscar música no Spotify", "Procurar uma série na Netflix", "Abrir Prime Video", "Abrir Disney+", "Buscar canais na Twitch"],
+      match: (t) => /^(abrir|abra|acesse|pesquise|pesquisar|buscar|busque|procure|encontre|tocar|ouvir|assistir)\b.*\b(github|spotify|netflix|prime video|disney ?\+|max|crunchyroll|twitch|youtube music)\b/i.test(String(t || "")),
+      run: (t) => {
+        const raw = String(t || "").trim();
+        const n = norm(raw);
+        const services = [
+          ["prime video", "Prime Video", "https://www.primevideo.com", (q) => "https://www.primevideo.com/search/ref=atv_nb_sr?phrase=" + encodeURIComponent(q)],
+          ["disney+", "Disney+", "https://www.disneyplus.com", (q) => "https://www.disneyplus.com/search"],
+          ["disney", "Disney+", "https://www.disneyplus.com", (q) => "https://www.disneyplus.com/search"],
+          ["crunchyroll", "Crunchyroll", "https://www.crunchyroll.com", (q) => "https://www.crunchyroll.com/search?q=" + encodeURIComponent(q)],
+          ["youtube music", "YouTube Music", "https://music.youtube.com", (q) => "https://music.youtube.com/search?q=" + encodeURIComponent(q)],
+          ["spotify", "Spotify", "https://open.spotify.com", (q) => "https://open.spotify.com/search/" + encodeURIComponent(q)],
+          ["netflix", "Netflix", "https://www.netflix.com", (q) => "https://www.netflix.com/search?q=" + encodeURIComponent(q)],
+          ["github", "GitHub", "https://github.com", (q) => "https://github.com/search?q=" + encodeURIComponent(q) + "&type=repositories"],
+          ["twitch", "Twitch", "https://www.twitch.tv", (q) => "https://www.twitch.tv/search?term=" + encodeURIComponent(q)],
+          ["max", "Max", "https://www.max.com", (q) => "https://www.max.com/search?query=" + encodeURIComponent(q)]
+        ];
+        const found = services.find(([key]) => n.includes(norm(key)));
+        if (!found) return "Não reconheci a plataforma. Tente GitHub, Spotify, Netflix, Prime Video, Disney+, Max, Crunchyroll, Twitch ou YouTube Music.";
+        const [key, label, home, searchUrl] = found;
+        let query = raw.replace(/^(abrir|abra|acesse|pesquise|pesquisar|buscar|busque|procure|encontre|tocar|ouvir|assistir)\s*/i, "");
+        const at = norm(query).indexOf(norm(key));
+        if (at >= 0) query = query.slice(0, at) + query.slice(at + key.length);
+        query = query.replace(/^\s*(no|na|em|pelo|pela|do|da)\s*/i, "").replace(/^\s*(por|sobre)\s*/i, "").trim();
+        const searching = !!query && !/^(site|plataforma|servico)$/i.test(query);
+        const url = searching ? searchUrl(query) : home;
+        return { text: searching ? "Pesquisa pronta no " + label + ". Abra o link para continuar no serviço oficial." : "Link oficial do " + label + " pronto para abrir.", links: [{ label: searching ? "Pesquisar no " + label + ": " + query : "Abrir " + label, url }] };
+      } },
     { id: "google-maps", name: "Google Maps e localização", description: "Pesquisa lugares, encontra opções próximas e abre rotas no Google Maps. A localização só é solicitada quando você pede algo baseado em sua posição.", examples: ["Restaurantes perto de mim", "Como chegar ao centro de Curitiba", "Abrir Google Maps"],
       match: (t) => /\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor|minha localizacao|onde estou|como chegar|rota para|tracar rota|trajeto para|google maps|google mapas|abrir mapas)\b/.test(norm(t)) || /\b(pesquise|encontre|procure|mostre)\b.*\b(perto|proximo|proximos)\b/.test(norm(t)),
       run: async (t) => {
