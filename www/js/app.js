@@ -22,7 +22,7 @@
 
   /* ---------- estado ---------- */
   const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
-  const settings = Object.assign({ provider: "claude", name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voice: "", rate: 1, wake: false }, store.get("settings", {}));
+  const settings = Object.assign({ provider: "claude", name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceRegion: "pt-BR", voice: "", rate: 1, wake: false }, store.get("settings", {}));
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
   store.set("history", history);
@@ -85,29 +85,43 @@
   function normalizeLocale(lang) { return String(lang || "").toLowerCase().replace(/_/g, "-"); }
   function loadVoices() {
     const sel = $("#setVoice");
+    if (!sel) return;
+    const previous = settings.voice;
     sel.textContent = "";
-    sel.append(h("option", { value: "", text: "Automática (voz padrão do idioma)" }));
+    sel.append(h("option", { value: "", text: "Automática (melhor voz disponível)" }));
     if (!("speechSynthesis" in window)) {
       sel.append(h("option", { value: "", text: "Vozes do sistema indisponíveis" }));
       return;
     }
     voices = speechSynthesis.getVoices().slice().sort((a, b) => a.name.localeCompare(b.name));
-    const locale = settings.language === "en-US" ? "en-us" : "pt-br";
-    const matching = voices.filter((v) => normalizeLocale(v.lang) === locale);
-    for (const v of matching) sel.append(h("option", { value: v.name, text: v.name + " (" + v.lang + ")" }));
-    if (matching.some((v) => v.name === settings.voice)) sel.value = settings.voice;
-    else { settings.voice = ""; sel.value = ""; }
+    const isBrazilian = (v) => normalizeLocale(v.lang) === "pt-br";
+    const matching = settings.voiceRegion === "other"
+      ? voices.filter((v) => !isBrazilian(v))
+      : voices.filter(isBrazilian);
+    for (const v of matching) {
+      const value = v.name + "|" + v.lang;
+      sel.append(h("option", { value, text: v.name + " (" + v.lang + ")" }));
+    }
+    const selected = matching.find((v) => v.name + "|" + v.lang === previous || v.name === previous);
+    settings.voice = selected ? selected.name + "|" + selected.lang : "";
+    sel.value = settings.voice;
     const help = $("#voiceHelp");
     if (help) help.textContent = matching.length
-      ? "Vozes locais do sistema. O DG não usa API externa para falar. Para mais opções, instale vozes " + (locale === "en-us" ? "em inglês dos Estados Unidos" : "em português do Brasil") + " nas configurações do aparelho."
-      : "Nenhuma voz " + (locale === "en-us" ? "en-US" : "pt-BR") + " foi encontrada neste aparelho. Instale um pacote de voz desse idioma nas configurações do Android ou Windows.";
+      ? matching.length + " voz(es) encontrada(s) neste aparelho. A lista vem do Android, Windows ou navegador; a DG IA usa a voz escolhida para falar."
+      : "Nenhuma voz " + (settings.voiceRegion === "other" ? "de outro idioma" : "brasileira (pt-BR)") + " foi encontrada. Instale/ative vozes nas configurações de texto para fala do aparelho e reabra a DG IA.";
+    store.set("settings", settings);
   }
   function pickVoice(locale) {
     const wanted = normalizeLocale(locale);
-    const matching = voices.filter((v) => normalizeLocale(v.lang) === wanted);
-    if (settings.voice) { const chosen = matching.find((v) => v.name === settings.voice); if (chosen) return chosen; }
-    const female = /female|femin|samantha|zira|aria|jenny|ava|sara|francisca|maria|luciana|camila/i;
-    return matching.find((v) => !female.test(v.name)) || matching[0] || null;
+    const allowed = settings.voiceRegion === "other"
+      ? voices.filter((v) => normalizeLocale(v.lang) !== "pt-br")
+      : voices.filter((v) => normalizeLocale(v.lang) === "pt-br");
+    if (settings.voice) {
+      const chosen = allowed.find((v) => v.name + "|" + v.lang === settings.voice || v.name === settings.voice);
+      if (chosen) return chosen;
+    }
+    const matching = allowed.filter((v) => normalizeLocale(v.lang) === wanted);
+    return matching[0] || allowed[0] || null;
   }
   function speak(text, force) {
     if ((!settings.speak && !force) || !("speechSynthesis" in window)) return;
@@ -119,7 +133,7 @@
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = locale; u.rate = Number(settings.rate) || 1;
       const v = pickVoice(locale);
-      if (v) u.voice = v;
+      if (v) { u.voice = v; u.lang = v.lang; }
       if (!settings.voice) u.pitch = 0.95;
       speaking = true; setStatus("speaking");
       const done = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); armWake(800); };
@@ -649,6 +663,7 @@
   function bindSettings() {
     $("#setName").value = settings.name; $("#setPersona").value = settings.persona;
     $("#setLanguage").value = settings.language || "auto";
+    $("#setVoiceRegion").value = settings.voiceRegion || "pt-BR";
     $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
     $("#setRate").value = settings.rate; $("#rateOut").textContent = Number(settings.rate).toFixed(1);
     const save = () => store.set("settings", settings);
@@ -660,6 +675,7 @@
     $("#setWake").checked = !!settings.wake;
     $("#setWake").addEventListener("change", (e) => { settings.wake = e.target.checked; save(); wakeFails = 0; if (settings.wake) armWake(300); else { clearTimeout(wakeTimer); if (wakeMode && dict) dict.stop().catch(() => {}); wakeMode = false; } });
     $("#setLanguage").addEventListener("change", (e) => { settings.language = e.target.value; settings.voice = ""; save(); loadVoices(); if (dict && dict.setLanguage) dict.setLanguage(settings.language === "auto" ? "pt-BR" : settings.language); });
+    $("#setVoiceRegion").addEventListener("change", (e) => { settings.voiceRegion = e.target.value; settings.voice = ""; save(); loadVoices(); });
     $("#setVoice").addEventListener("change", (e) => { settings.voice = e.target.value; save(); });
     $("#setRate").addEventListener("input", (e) => { settings.rate = Number(e.target.value); $("#rateOut").textContent = settings.rate.toFixed(1); save(); });
     $("#testVoice").addEventListener("click", () => speak("Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA, e minha voz está funcionando.", true));
@@ -739,7 +755,7 @@
   $("#suggestions").append(...SUG.map((s) => h("button", { class: "sug", type: "button", text: s, onclick: () => send(s) })));
 
   bindSettings(); renderPlugins(); bindPrompts(); renderPrompts(); setStatus("idle");
-  if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", loadVoices); }
+  if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", loadVoices); setTimeout(loadVoices, 500); setTimeout(loadVoices, 1500); }
   if (history.length) history.forEach(renderMsg); else greet();
   updateSuggestions();
   window.scrollTo(0, 0);
