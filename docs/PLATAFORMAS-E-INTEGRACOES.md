@@ -251,3 +251,21 @@ Referências oficiais:
 - Escopos do Drive: https://developers.google.com/workspace/drive/api/guides/api-specific-auth
 - Google Picker: https://developers.google.com/workspace/drive/picker/guides/overview
 - Edição de imagens com Gemini: https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-edit-images
+
+
+## Credenciais centralizadas para todos os usuários
+
+A DG IA pode operar com credenciais administrativas compartilhadas no backend, sem solicitar que cada usuário faça login nos portais da OpenAI, Google ou Anthropic. O fluxo é: aplicativo do usuário → endpoint HTTPS do DG IA → adaptador do provedor escolhido → resposta ao aplicativo. O cliente nunca deve receber a chave secreta.
+
+Configure **uma chave independente por provedor** nos Worker Secrets:
+- `OPENAI_API_KEY`: chave de API da OpenAI.
+- `GEMINI_API_KEY`: chave de API do Google AI/Gemini.
+- `ANTHROPIC_API_KEY`: chave de API da Anthropic/Claude.
+
+Não existe uma única chave que autentique simultaneamente os três fornecedores. Um identificador de projeto ou de cliente Google não substitui uma API key. Não reutilize credenciais que tenham sido publicadas em conversas; revogue-as no painel do fornecedor e gere novas chaves.
+
+O seletor do aplicativo escolhe qual adaptador do Worker será chamado. Os usuários finais não precisam fornecer suas próprias chaves, mas o uso será contabilizado nas contas do administrador que configurou os secrets. O responsável pela DG IA deve controlar custos, cotas e disponibilidade de cada provedor.
+
+**Antes de disponibilizar publicamente:** configure o binding `RATE_LIMITER` (o código atual aplica limite por IP somente se esse binding existir), monitore erros e consumo, defina limites e políticas de uso e considere autenticação/quotas por usuário para impedir que terceiros consumam ilimitadamente os créditos compartilhados. CORS aberto não é controle de acesso. Não publique o endpoint como serviço irrestrito sem essas proteções.
+
+**Estado:** o Worker já contém adaptadores de conversa para OpenAI, Gemini e Claude e verifica a presença dos três secrets em `/health`. Esta documentação não confirma que as chaves foram configuradas, que o Worker foi implantado, nem que uma chamada real funcionou.
