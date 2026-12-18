@@ -68,7 +68,8 @@
         "libnss3",
         "libxss1",
         "libasound2t64 | libasound2"
-      ]
+      ],
+      "packageName": "dg-ia"
     }
   }
 }
