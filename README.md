@@ -44,6 +44,11 @@ A IA responde por um serviço próprio do projeto (`server/worker.js`, um Cloudf
 
 ## Compilar sozinho
 
-Os workflows ficam em `.github/workflows/`:\n\n- `android-apk.yml`: compila e publica o APK Android, com cache do Gradle e novas tentativas para falhas temporárias de download.\n- `windows-portable.yml`: compila e publica o EXE portátil do Windows de forma independente.\n\nPara iniciar uma compilação manual, abra **Actions** e execute **Android APK** ou **Windows portátil**.
+Os workflows ficam em `.github/workflows/`:
+
+- `android-apk.yml`: compila e publica o APK Android, com cache do Gradle e novas tentativas para falhas temporárias de download.
+- `windows-portable.yml`: compila e publica o EXE portátil do Windows de forma independente.
+
+Para iniciar uma compilação manual, abra **Actions** e execute **Android APK** ou **Windows portátil**.
 
 Tecnologias: Capacitor (Android), Electron (Windows), síntese de fala nativa do sistema (TTS) e Whisper local (transformers.js) para reconhecimento no Windows.
