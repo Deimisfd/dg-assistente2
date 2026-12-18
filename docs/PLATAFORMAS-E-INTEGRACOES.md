@@ -5,7 +5,7 @@
 | Plataforma | Alvo do projeto | Observações |
 |---|---|---|
 | Android | Android 8.0 (API 26) ou superior | O workflow define `minSdkVersion 26`; recursos específicos ainda dependem do fabricante e das permissões; recursos de voz dependem do aparelho e dos serviços instalados. |
-| Windows | Windows 10 ou superior (Electron 33) | Windows 8/8.1 não são suportados pelo Electron 33 usado atualmente; suporte legado exigiria uma versão separada e testes próprios. |
+| Windows | Instalador e versão portátil | A compatibilidade deve ser validada nas versões do Windows pretendidas; não elevar os requisitos sem necessidade. |
 | macOS | macOS compatível com a versão do Electron empacotada | Build `.dmg` e `.zip` em runner macOS; validar em hardware Apple antes de distribuir. |
 | iMac / MacBook | macOS | São computadores Apple; não são alvos separados do macOS. |
 | Linux / Ubuntu | x64 | Pacotes AppImage e Debian, quando a compilação correspondente concluir com sucesso. |
