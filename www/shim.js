@@ -163,7 +163,7 @@
         try {
           var a = await getAsr(false);
           var buf = await new Blob(chunks).arrayBuffer();
-          var dc = new AudioContext({ sampleRate: 16000 });
+          var AudioCtor = window.AudioContext || window.webkitAudioContext; if (!AudioCtor) throw new Error("AudioContext indisponível para transcrever o áudio."); var dc = new AudioCtor({ sampleRate: 16000 });
           var dec = await dc.decodeAudioData(buf);
           var audio = dec.getChannelData(0);
           try { dc.close(); } catch (e) {}
@@ -213,8 +213,8 @@
           var sum = 0;
           for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; }
           var now = Date.now();
-          if (Math.sqrt(sum / buf.length) > 0.03) { spoken = true; lastVoice = now; }
-          if ((spoken && now - lastVoice > 1400) || (!spoken && now - t0 > 7000) || now - t0 > 20000) stopRec();
+          if (Math.sqrt(sum / buf.length) > 0.012) { spoken = true; lastVoice = now; }
+          if ((spoken && now - lastVoice > 1800) || (!spoken && now - t0 > 7000) || now - t0 > 30000) stopRec();
         }, 100);
         ev.emit("state", { state: "listening" });
       },
@@ -247,7 +247,6 @@
         got = false;
         try { await active.start(); }
         catch (e) {
-          if (e && e.code === "not_granted") throw e;
           if (active !== primary) throw e;
           fb = fb || makeFallback(); wire(fb, false); active = fb;
           await active.start();
@@ -266,7 +265,7 @@
     }
     if (/Electron/i.test(navigator.userAgent)) return whisperDictation();
     var W = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (W) return webDictation(W);
+    if (W) return withFallback(webDictation(W), whisperDictation);
     /* Último recurso: gravar o áudio e transcrever com o Whisper (funciona em qualquer navegador moderno) */
     if (navigator.mediaDevices && window.MediaRecorder) return whisperDictation();
     return null;
