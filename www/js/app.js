@@ -25,6 +25,17 @@
   const settings = Object.assign({ provider: "claude", name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
+  let chats = store.get("chats", []);
+  if (!Array.isArray(chats)) chats = [];
+  let activeChatId = store.get("activeChatId", "");
+  if (!activeChatId || !chats.some(c => c.id === activeChatId)) {
+    activeChatId = "chat-" + Date.now().toString(36);
+    chats.unshift({ id: activeChatId, title: "Conversa anterior", history: history.slice(), updatedAt: Date.now() });
+  } else {
+    const activeChat = chats.find(c => c.id === activeChatId);
+    if (activeChat && Array.isArray(activeChat.history)) history = activeChat.history;
+  }
+  store.set("activeChatId", activeChatId);
   store.set("history", history);
   let enabled = store.get("enabled", {});
   let customs = store.get("customs", []);
@@ -64,7 +75,46 @@
     wrap.scrollIntoView({ block: "end" });
     return { wrap, body };
   }
-  function persist() { store.set("history", history.slice(-60).map(({ image, ...m }) => m)); }
+  function persist() {
+    const snapshot = history.slice(-60).map(({ image, ...m }) => m);
+    store.set("history", snapshot);
+    const current = chats.find(c => c.id === activeChatId);
+    if (current) {
+      current.history = snapshot;
+      const firstUser = snapshot.find(m => m.role === "user" && m.text);
+      current.title = firstUser ? String(firstUser.text).trim().slice(0, 34) : "Novo chat";
+      current.updatedAt = Date.now();
+    }
+    chats.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    chats = chats.slice(0, 30);
+    store.set("chats", chats);
+    renderSidebarChats();
+  }
+  function renderSidebarChats() {
+    const list = $("#sideChatList");
+    if (!list) return;
+    list.textContent = "";
+    for (const chat of chats) {
+      const button = h("button", { class: "side-link" + (chat.id === activeChatId ? " active" : ""), type: "button", title: chat.title || "Conversa", "data-chat-id": chat.id }, h("span", { text: "◌" }), (chat.title || "Novo chat").slice(0, 34));
+      button.addEventListener("click", () => switchChat(chat.id));
+      list.append(button);
+    }
+  }
+  function switchChat(id) {
+    const selected = chats.find(c => c.id === id);
+    if (!selected) return;
+    persist();
+    activeChatId = id;
+    history = Array.isArray(selected.history) ? selected.history.slice() : [];
+    store.set("activeChatId", activeChatId);
+    store.set("history", history);
+    logEl.textContent = "";
+    if (history.length) history.forEach(renderMsg); else greet();
+    updateSuggestions();
+    show("chat");
+    renderSidebarChats();
+    closeSidebar();
+  }
   function push(role, text, links, image) {
     const m = { role, text, links: links || [] };
     if (typeof image === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(image)) m.image = image;
@@ -666,7 +716,7 @@
     let armed = false;
     $("#resetAll").addEventListener("click", (e) => {
       if (!armed) { armed = true; e.target.textContent = "Toque de novo para confirmar"; setTimeout(() => { armed = false; e.target.textContent = "Apagar tudo"; }, 4000); return; }
-      ["settings", "history", "enabled", "customs", "notes", "prompts"].forEach((k) => store.del(k));
+      ["settings", "history", "chats", "activeChatId", "enabled", "customs", "notes", "prompts"].forEach((k) => store.del(k));
       $("#dataMsg").className = "msgline ok"; $("#dataMsg").textContent = "Tudo apagado. Recarregue a página para começar do zero."; armed = false; e.target.textContent = "Apagar tudo";
     });
   }
@@ -790,14 +840,23 @@
       $("#panel-" + t).hidden = t !== name;
       $("#tab-" + t).setAttribute("aria-selected", String(t === name));
     }
-    const sideMap = { chat: "sideCurrentChat", prompts: "sideLibrary", tools: "sideCreate", settings: "sideSettings" };
+    const sideMap = { prompts: "sideLibrary", tools: "sideCreate", settings: "sideSettings" };
     document.querySelectorAll(".sidebar .side-link").forEach(el => el.classList.remove("active"));
     const active = sideMap[name] && $("#" + sideMap[name]);
     if (active) active.classList.add("active");
+    if (name === "chat") renderSidebarChats();
   }
   for (const t of tabs) $("#tab-" + t).addEventListener("click", () => show(t));
   function newChat() {
-    history = []; persist(); logEl.textContent = ""; input.value = ""; updateSuggestions(); greet(); show("chat");
+    persist();
+    activeChatId = "chat-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
+    history = [];
+    chats.unshift({ id: activeChatId, title: "Novo chat", history: [], updatedAt: Date.now() });
+    chats = chats.slice(0, 30);
+    store.set("activeChatId", activeChatId);
+    store.set("chats", chats);
+    store.set("history", history);
+    logEl.textContent = ""; input.value = ""; updateSuggestions(); greet(); show("chat"); renderSidebarChats();
     if (cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; }
     speaking = false; busy = false; pending = ""; setStatus("idle");
   }
@@ -812,7 +871,6 @@
   $("#sideNewChat").addEventListener("click", () => { newChat(); closeSidebar(); });
   $("#sideLibrary").addEventListener("click", () => { show("prompts"); closeSidebar(); });
   $("#sideCreate").addEventListener("click", () => { show("tools"); closeSidebar(); });
-  $("#sideCurrentChat").addEventListener("click", () => { show("chat"); closeSidebar(); });
   $("#sideSettings").addEventListener("click", () => { show("settings"); closeSidebar(); });
   document.addEventListener("click", e => { if (!e.target.closest(".menu-wrap")) menuPop.hidden = true; });
 
@@ -826,6 +884,7 @@
 
   bindSettings(); bindTools(); renderPlugins(); bindPrompts(); renderPrompts(); setStatus("idle");
   loadVoices();
+  renderSidebarChats();
   if (history.length) history.forEach(renderMsg); else greet();
   updateSuggestions();
   window.scrollTo(0, 0);
