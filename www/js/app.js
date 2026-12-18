@@ -69,7 +69,11 @@
     }
     const wrap = h("div", { class: "msg " + m.role }, h("div", { class: "who", text: m.role === "user" ? (settings.name || "Você") : "DG IA" }), body);
     for (const l of m.links || []) {
-      if (typeof l.url === "string" && /^https:\/\//.test(l.url)) wrap.append(h("a", { class: "lnk", href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.label || l.url }));
+      if (typeof l.url === "string" && /^https:\/\//.test(l.url)) {
+      const link = h("a", { class: "lnk", href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.label || l.url });
+      link.addEventListener("click", () => { if (window.DG_DEVICE && window.DG_DEVICE.recordNavigation) window.DG_DEVICE.recordNavigation("link", l.label || l.url, l.url); });
+      wrap.append(link);
+    }
     }
     logEl.append(wrap);
     wrap.scrollIntoView({ block: "end" });
