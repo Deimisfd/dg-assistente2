@@ -51,3 +51,43 @@ Não compartilhe esses valores em conversas, capturas de tela ou commits. Use se
 ## Privacidade e segurança
 
 Plugins de terceiros podem executar código ou acessar dados conforme as permissões concedidas. Instale apenas código revisado. Integrações com contas devem usar OAuth ou tokens de escopo mínimo sempre que possível. A DG IA não deve armazenar senhas em texto puro.
+
+
+## Núcleo conversacional remoto — atualização de 18/12/2026
+
+O aplicativo agora possui um caminho de fallback para conversar com o serviço remoto configurado em `DG_CONFIG.aiEndpoint`. Quando o recurso de IA incorporado à visualização não estiver disponível, o app envia o histórico recente ao endpoint e trata erros de configuração, limite de uso e indisponibilidade. O endpoint não deve conter chaves secretas.
+
+O Worker em `server/worker.js`:
+- recebe mensagens de usuário e assistente e valida papéis, quantidade e tamanho;
+- envia uma instrução de sistema separada ao provedor;
+- usa a API Messages da Anthropic e permite selecionar o modelo pelo segredo/variável `ANTHROPIC_MODEL`;
+- oferece uma rota GET terminada em `/health` para verificar se o serviço está ativo e se existe uma chave configurada;
+- aplica limite de requisições quando o binding `RATE_LIMITER` estiver habilitado;
+- mantém a chave do provedor somente no ambiente do Worker.
+
+### Configuração obrigatória para ativar a IA remota
+
+1. Um responsável pela publicação deve criar e administrar a conta do provedor, conferir idade/termos, custos e limites de uso.
+2. Publicar o Worker a partir da pasta `server` usando Wrangler e configurar `ANTHROPIC_API_KEY` como segredo do Worker. Nunca inserir a chave em `www/config.js`, no aplicativo, no GitHub ou em mensagens.
+3. Configurar `ANTHROPIC_MODEL` como variável do Worker se desejar escolher outro modelo disponível na conta.
+4. Configurar a variável de build `DG_AI_ENDPOINT` com a URL HTTPS pública do Worker, por exemplo a URL base terminada em `.workers.dev`. A rota de conversa usa essa URL; o diagnóstico usa a mesma URL acrescida de `/health`.
+5. Gerar novamente os pacotes depois que o endpoint estiver configurado e testar uma conversa real em cada plataforma.
+
+**Estado nesta publicação:** o código cliente e o Worker foram preparados, mas não foi possível publicar o Worker, configurar a chave do provedor nem confirmar uma chamada real. Como `www/config.js` ainda contém `aiEndpoint: ""`, a IA remota não fica ativa até a configuração e um novo build. A rota de saúde só funciona depois da implantação do Worker.
+
+### Recursos e estado de implementação
+
+| Recurso | Situação |
+|---|---|
+| Conversa remota com histórico recente | Código preparado; depende do Worker implantado e credenciais válidas |
+| Voz de entrada e saída | Recursos locais existentes; variam por dispositivo |
+| Memória persistente entre conversas | Histórico local já existe; memória semântica e controles avançados ainda precisam ser implementados |
+| Pesquisa geral na internet | Não implementada como ferramenta integrada; links/aberturas de sites não equivalem a busca com fontes |
+| Leitura e análise de arquivos | Ainda precisa de fluxo de upload, extração e envio controlado ao modelo |
+| Geração de imagens | Rota Worker existente; depende do binding Workers AI e de testes de implantação |
+| Análise de imagens | Ainda não implementada no fluxo conversacional |
+| Execução de tarefas locais | Plugins/comandos existentes são limitados; não há execução irrestrita. Ações sensíveis devem exigir confirmação |
+| Compartilhamento e análise de tela | Ainda não implementado; requer permissão explícita e suporte do sistema |
+| Integração multimodelo | Não implementada; o Worker atual usa Anthropic |
+
+Esses estados evitam apresentar recursos planejados como se já estivessem funcionando. Cada item só deve ser marcado como concluído depois de teste verificável.
