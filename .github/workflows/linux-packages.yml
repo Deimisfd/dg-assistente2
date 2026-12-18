@@ -74,8 +74,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build-output/linux
-          cp "$DEB_TARGET" build-output/linux/
-          cp "$APPIMAGE_TARGET" build-output/linux/
+          cp "dist/DG-IA-${VERSION}-linux-x64.deb" build-output/linux/
+          cp "dist/DG-IA-${VERSION}-linux-x64.AppImage" build-output/linux/
 
       - uses: actions/upload-artifact@v4
         name: Guardar pacotes Linux
