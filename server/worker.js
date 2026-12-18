@@ -63,7 +63,7 @@ export default {
       }
     }
 
-    if (!env.ANTHROPIC_API_KEY) return json({ error: "Serviço sem chave configurada. Configure ANTHROPIC_API_KEY como segredo do Worker." }, 503);
+    const provider = ["openai", "gemini", "claude"].includes(body && body.provider) ? body.provider : "claude";
     const msgs = Array.isArray(body && body.messages) ? body.messages.slice(-MAX_MESSAGES) : null;
     if (!msgs || !msgs.length) return json({ error: "Sem mensagens." }, 400);
     const clean = [];
@@ -75,22 +75,36 @@ export default {
     }
     if (total > MAX_CHARS) return json({ error: "Conversa grande demais." }, 413);
 
-    const system = typeof body.system === "string" ? body.system.slice(0, 4000) : "Você é a DG IA, uma assistente útil, honesta e segura. Responda em português brasileiro quando o usuário escrever em português. Admita incertezas e não invente fatos.";
-    let res;
-    try {
-      res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2026-10-21" },
-      body: JSON.stringify({ model: env.ANTHROPIC_MODEL || MODEL, max_tokens: MAX_TOKENS, system, messages: clean }),
-      signal: AbortSignal.timeout(55000)
-      });
-    } catch (e) {
-      return json({ error: "Não foi possível conectar ao provedor de IA. Tente novamente." }, 502);
+    let url, headers, payload;
+    if (provider === "openai") {
+      if (!env.OPENAI_API_KEY) return json({ error: "OpenAI não configurada neste serviço." }, 503);
+      url = "https://api.openai.com/v1/chat/completions";
+      headers = { "content-type": "application/json", authorization: "Bearer " + env.OPENAI_API_KEY };
+      payload = { model: env.OPENAI_MODEL || "gpt-4.1-mini", messages: clean, max_tokens: MAX_TOKENS };
+    } else if (provider === "gemini") {
+      if (!env.GEMINI_API_KEY) return json({ error: "Gemini não configurado neste serviço." }, 503);
+      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY);
+      headers = { "content-type": "application/json" };
+      payload = { contents: clean.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })), generationConfig: { maxOutputTokens: MAX_TOKENS } };
+    } else {
+      if (!env.ANTHROPIC_API_KEY) return json({ error: "Claude não configurado neste serviço." }, 503);
+      url = "https://api.anthropic.com/v1/messages";
+      headers = { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" };
+      payload = { model: env.ANTHROPIC_MODEL || "claude-3-7-sonnet-latest", max_tokens: MAX_TOKENS, messages: clean };
     }
-    let data = null;
-    try { data = await res.json(); } catch (e) {}
-    if (!res.ok) return json({ error: (data && data.error && data.error.message) || "Erro no serviço de IA." }, res.status === 429 ? 429 : 502);
-    const text = ((data && data.content) || []).filter((b) => b.type === "text").map((b) => b.text).join("");
-    return json({ text, truncated: !!(data && data.stop_reason === "max_tokens") });
+
+    let res, data = null;
+    try {
+      res = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload) });
+      data = await res.json();
+    } catch (e) { return json({ error: "Não foi possível conectar ao provedor selecionado." }, 502); }
+    if (!res.ok) return json({ error: "O provedor " + provider + " retornou um erro. Verifique a configuração e os limites da conta." }, res.status === 429 ? 429 : 502);
+    let answer = "";
+    if (provider === "openai") answer = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "";
+    else if (provider === "gemini") answer = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts || []).map(p => p.text || "").join("");
+    else answer = ((data && data.content) || []).filter(b => b.type === "text").map(b => b.text).join("");
+    if (!answer) return json({ error: "O provedor não retornou texto." }, 502);
+    return json({ text: answer, provider, truncated: false });
   }
 };
