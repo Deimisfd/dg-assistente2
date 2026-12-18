@@ -1,55 +1,77 @@
 # DG Assistente
 
-**DG** é um assistente pessoal com voz e inteligência artificial. Você fala (ou digita), e o DG responde em voz alta. Funciona no Android e no Windows.
+**DG** é um assistente pessoal com voz e recursos locais, com integração de IA disponível somente quando um serviço autorizado estiver configurado.
 
-## Baixar
+**Última atualização da documentação: 18 de dezembro de 2026.**
 
-Os arquivos são baixados direto, sem zip:
+## Downloads
 
-| Sistema | Arquivo |
-|---|---|
-| Android | [DG-Assistente.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Assistente.apk) |
-| Windows (instalável) | [DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) |\n| Windows (portátil, sem instalar) | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
+O projeto oferece três pacotes separados: um para Android e **duas versões para Windows**.
 
-Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). As compilações Android e Windows agora são independentes: uma falha no APK não bloqueia o EXE, e vice-versa. Cada workflow também guarda seu artefato no GitHub Actions.
+| Plataforma | Tipo | Download |
+|---|---|---|
+| Android | APK | [DG-Assistente.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Assistente.apk) |
+| Windows | **Instalável (instalador Setup)** | [DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) |
+| Windows | **Portátil (sem instalação)** | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
 
-## Como usar
+Acesse também a página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima) para consultar os arquivos publicados. Os links acima apontam para os nomes de assets esperados na release `ultima`; a disponibilidade e a atualização de cada binário devem ser confirmadas na própria página de Releases.
 
-1. Abra o aplicativo.
-   - **Android 8 ou mais novo:** abra o APK e permita instalar apps de fontes desconhecidas, se solicitado.
-   - **Windows 10 ou mais novo:** execute o instalador para instalar o DG ou use a versão portátil sem instalação. Se aparecer o aviso do SmartScreen, confira a origem do arquivo antes de decidir executá-lo; o app não é assinado.
-2. Na primeira abertura, o DG pergunta se você quer usá-lo como assistente padrão. Você decide, e pode mudar depois em **Ajustes → Assistente padrão**.
-3. Toque no círculo e fale, ou digite o comando.
+## Como escolher a versão do Windows
 
-O DG **não pede chave de API**. Nenhuma chave fica guardada no app.
+- **Instalável — instalador Setup (.exe):** executa o assistente de instalação e permite instalar o DG no computador.
+- **Portátil (.exe):** executa a versão portátil sem passar por um processo tradicional de instalação.
 
-## Inteligência artificial (sem chave no app)
+## Como instalar e abrir
 
-A IA responde por um serviço próprio do projeto (`server/worker.js`, um Cloudflare Worker). A chave da Anthropic fica só nesse servidor, como segredo. Se o serviço ainda não estiver configurado, o app avisa com clareza e os plugins e comandos locais continuam funcionando. O passo a passo para colocar o serviço no ar está em [`server/LEIA-ME.md`](server/LEIA-ME.md).
+### Android
 
-## Assistente padrão
+1. Baixe o APK pelo link acima.
+2. Abra o arquivo no aparelho.
+3. Se o Android solicitar, autorize a instalação para essa origem.
+4. Abra o DG e conceda as permissões necessárias para os recursos que decidir usar.
 
-- **Android:** usa o papel oficial de assistente do Android (`RoleManager`). O DG abre a tela do sistema e só vira padrão se você confirmar. Para voltar ao assistente anterior, use **Remover minha escolha** em Ajustes e escolha o outro assistente na tela que abrir. O DG nunca troca o Gemini ou outro assistente sem a sua confirmação.
-- **Windows:** o sistema não oferece uma opção nativa para trocar o assistente padrão por um app de terceiros. O DG faz o que o Windows permite: abrir sozinho ao ligar o computador, abrir de qualquer programa com **Ctrl + Alt + D** e já começar a ouvir (se você marcar "Sempre usar o DG Assistente").
+### Windows instalável
 
-## Recursos
+1. Baixe `DG-Instalador-Setup.exe`.
+2. Execute o instalador e siga as etapas exibidas.
+3. Abra o DG pelo atalho criado, se selecionado durante a instalação.
 
-- Respostas e fala em **português do Brasil (pt-BR)** ou **inglês dos Estados Unidos (en-US)**; o modo automático acompanha o idioma da conversa.
-- Seleção de vozes instaladas no próprio Android ou Windows, com opção automática. A lista mostra somente vozes do idioma/região escolhidos.
-- **A voz de saída não usa API externa**: utiliza a síntese de fala (TTS) fornecida pelo próprio sistema operacional. As vozes disponíveis dependem dos pacotes instalados no aparelho.
-- O reconhecimento de fala no Android usa o serviço de reconhecimento configurado no sistema; no Windows, a transcrição é processada localmente pelo Whisper após baixar o modelo pela primeira vez.
-- Modo "DG": diga "DG" para chamar o assistente.
-- No Windows, **Ctrl + Alt + D** abre ou esconde o DG de qualquer programa.
-- No Windows, a voz é reconhecida no próprio computador (modelo Whisper). Na primeira vez ele baixa o modelo e precisa de internet.
+### Windows portátil
 
-## Compilar sozinho
+1. Baixe `DG-Portatil.exe`.
+2. Abra o executável diretamente.
 
-As compilações são independentes e cada workflow gera somente seu pacote:
+Se o Windows exibir um aviso de segurança, confira a origem e a integridade do arquivo antes de decidir executá-lo.
+
+## Voz: entrada e saída
+
+- **Reconhecimento de fala (entrada):** transforma a fala em texto. No Android, depende do serviço de reconhecimento de fala configurado no sistema e da permissão de microfone. No Windows, o projeto utiliza reconhecimento local conforme a implementação disponível.
+- **Síntese de fala (saída/TTS):** lê as respostas em voz alta usando as vozes instaladas no próprio sistema operacional; não depende de uma API externa de voz.
+- Os idiomas pretendidos são português do Brasil (`pt-BR`) e inglês dos Estados Unidos (`en-US`), conforme a disponibilidade real dos serviços e pacotes de voz instalados.
+- A disponibilidade de idiomas e vozes varia por aparelho e computador. Se uma voz não aparecer, verifique as configurações de fala/acessibilidade e instale os dados de voz oferecidos pelo próprio sistema.
+
+## Inteligência artificial
+
+A IA só funciona quando um endpoint real e autorizado estiver configurado. Enquanto isso não estiver pronto, o aplicativo deve informar:
+
+> A IA do DG ainda não está ligada: o serviço de IA não foi configurado
+
+Os comandos e plugins locais disponíveis podem continuar funcionando sem esse serviço. Nenhuma chave ou token deve ser colocado no código-fonte, no README ou nos artefatos públicos.
+
+## Compilações
+
+Os três pacotes são gerados separadamente pelos workflows:
 
 - `.github/workflows/android-apk.yml` — APK Android.
-- `.github/workflows/windows-installer.yml` — instalador tradicional Windows (`.exe`).
-- `.github/workflows/windows-portable.yml` — Windows portátil (`.exe`).
+- `.github/workflows/windows-installer.yml` — Windows instalável (instalador Setup).
+- `.github/workflows/windows-portable.yml` — Windows portátil.
 
-Execute cada fluxo separadamente em **GitHub → Actions**. Uma falha em uma plataforma não cancela as outras.
+Cada workflow valida a existência do seu arquivo de saída e guarda o artefato no GitHub Actions. Uma compilação só deve ser considerada concluída depois que o respectivo workflow terminar com sucesso e o asset correspondente estiver visível na release.
 
-Tecnologias: Capacitor (Android), Electron (Windows), NSIS (instalador Windows), síntese de fala nativa do sistema (TTS) e Whisper local (reconhecimento no Windows).
+## Histórico e versões
+
+Android, Windows instalável e Windows portátil devem manter versionamento independente. Consulte as tags e releases do repositório para verificar o histórico e a versão efetivamente publicada de cada pacote. Não considere uma versão nova publicada apenas porque o workflow foi iniciado.
+
+## Repositório
+
+[Código-fonte e workflows do DG Assistente](https://github.com/Deimisfd/dg-assistente2)
