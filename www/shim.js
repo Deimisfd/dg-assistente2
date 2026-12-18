@@ -224,6 +224,10 @@
     wire(primary, true);
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
+      setLanguage: function (lang) {
+        if (primary && primary.setLanguage) primary.setLanguage(lang);
+        if (fb && fb.setLanguage) fb.setLanguage(lang);
+      },
       start: async function () {
         got = false;
         try { await active.start(); }
