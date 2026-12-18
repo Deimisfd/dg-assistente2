@@ -1,7 +1,7 @@
 {
   "name": "dg-assistente",
-  "version": "1.0.0",
-  "description": "DG, assistente pessoal com voz e IA",
+  "version": "1.1.0",
+  "description": "DG IA, sistema pessoal de inteligência artificial com voz e ações locais",
   "main": "main.js",
   "author": "DG",
   "license": "MIT",
@@ -23,7 +23,7 @@
   },
   "build": {
     "appId": "com.dg.assistente",
-    "productName": "DG",
+    "productName": "DG IA",
     "directories": {
       "output": "dist"
     },
