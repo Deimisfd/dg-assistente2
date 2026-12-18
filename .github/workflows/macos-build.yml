@@ -1,0 +1,55 @@
+name: macOS — iMac e MacBook
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: dg-macos-build
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compilar DG IA para macOS
+    runs-on: macos-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Validar arquivos necessários
+        run: |
+          test -f package.json
+          test -f main.js
+          test -f preload.js
+          test -f www/index.html
+
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+
+      - name: Compilar DMG e ZIP para macOS
+        run: npm run build:mac
+
+      - name: Validar artefatos
+        run: |
+          test -n "$(find dist -maxdepth 1 -type f \( -name '*.dmg' -o -name '*.zip' \) -print -quit)"
+          ls -lh dist
+
+      - name: Disponibilizar artefatos
+        uses: actions/upload-artifact@v4
+        with:
+          name: DG-IA-macOS-iMac-MacBook
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
