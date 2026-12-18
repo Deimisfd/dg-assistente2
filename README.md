@@ -119,3 +119,12 @@ O histórico Git e os arquivos atuais são coisas diferentes. Remover arquivos o
 ## Voz gerada na nuvem
 
 A narração das respostas usa Cloudflare Workers AI (`xai/grok-tts`) quando o Worker e o binding `AI` estiverem configurados. A seleção de voz oferece Ara, Eve, Rex, Sal e Leo; não depende das vozes instaladas no aparelho. O recurso depende da disponibilidade e do faturamento do modelo na conta Cloudflare. Consulte [a documentação da voz](https://developers.cloudflare.com/ai/models/xai/grok-tts/) e [a documentação de microfone e voz](docs/VOZ-E-MICROFONE.md).
+
+
+## Vozes neurais e microfone
+
+Em **Ajustes > Voz**, selecione Cloudflare/Grok, OpenAI TTS ou Gemini TTS e escolha uma voz do provedor. O microfone usa reconhecimento do navegador com fallback para captura de áudio e Whisper; no aplicativo nativo também solicita a permissão de reconhecimento de fala. O recurso requer permissão de microfone, ambiente seguro (HTTPS ou app nativo) e, no fallback Whisper, conexão para baixar o modelo na primeira utilização. Idiomas: português brasileiro (pt-BR) e inglês dos Estados Unidos (en-US).
+
+**Configuração do Worker:** Cloudflare requer binding `AI`; OpenAI requer o secret `OPENAI_API_KEY`; Gemini requer `GEMINI_API_KEY`. Não coloque chaves no código do app nem no repositório. A rota OpenAI TTS usa atualmente `gpt-4o-mini-tts`, cuja descontinuação está programada para 6 de janeiro de 2027; migre antes dessa data. A voz da API OpenAI não é a voz interna idêntica ao modo de voz do aplicativo ChatGPT.
+
+Veja [Microfone e vozes](docs/VOZ-E-MICROFONE.md) e [Integrações](docs/PLATAFORMAS-E-INTEGRACOES.md).
