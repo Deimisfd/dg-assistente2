@@ -16,6 +16,16 @@ const CORS = {
   "access-control-allow-methods": "POST, OPTIONS",
   "access-control-allow-headers": "content-type"
 };
+function bytesToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", ...CORS } });
 
@@ -51,18 +61,54 @@ export default {
 
     if (body && body.action === "generate-speech") {
       const text = typeof body.text === "string" ? body.text.trim() : "";
-      const voice = ["ara", "eve", "rex", "sal", "leo"].includes(body.voice) ? body.voice : "ara";
-      const language = body.language === "en" ? "en" : "pt-BR";
+      const provider = ["cloudflare", "openai", "gemini"].includes(body.provider) ? body.provider : "cloudflare";
       if (!text || text.length > 12000) return json({ error: "O texto para narração deve ter entre 1 e 12000 caracteres." }, 400);
-      if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Workers AI não está habilitado neste Worker." }, 503);
-      try {
-        const generated = await env.AI.run("xai/grok-tts", { text, language, voice_id: voice });
-        const audioUrl = generated && (generated.audio || (generated.result && generated.result.audio));
-        if (typeof audioUrl !== "string" || !audioUrl.startsWith("https://")) return json({ error: "O serviço de voz não retornou um endereço de áudio válido." }, 502);
-        return json({ audioUrl, voice, language, provider: "cloudflare-workers-ai" });
-      } catch (e) {
-        return json({ error: "Não foi possível gerar a voz na nuvem. Verifique a disponibilidade e o faturamento do modelo de voz no Cloudflare." }, 502);
+      const language = body.language === "en-US" || body.language === "en" ? "en" : "pt-BR";
+      if (provider === "cloudflare") {
+        const voice = ["ara", "eve", "rex", "sal", "leo"].includes(body.voice) ? body.voice : "ara";
+        if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Workers AI não está habilitado neste Worker." }, 503);
+        try {
+          const generated = await env.AI.run("xai/grok-tts", { text, language, voice_id: voice });
+          const audioUrl = generated && (generated.audio || (generated.result && generated.result.audio));
+          if (typeof audioUrl !== "string" || !audioUrl.startsWith("https://")) return json({ error: "Cloudflare não retornou um áudio válido." }, 502);
+          return json({ audioUrl, voice, language, provider });
+        } catch (e) { return json({ error: "Falha na voz Cloudflare. Confira o binding AI e a disponibilidade do modelo." }, 502); }
       }
+      if (provider === "openai") {
+        const voices = ["alloy", "ash", "ballad", "coral", "echo", "fable", "nova", "onyx", "sage", "shimmer", "verse", "marin", "cedar"];
+        const voice = voices.includes(body.voice) ? body.voice : "coral";
+        if (!env.OPENAI_API_KEY) return json({ error: "OpenAI TTS não configurado: falta OPENAI_API_KEY no Worker." }, 503);
+        try {
+          const res = await fetch("https://api.openai.com/v1/audio/speech", {
+            method: "POST",
+            headers: { "content-type": "application/json", authorization: "Bearer " + env.OPENAI_API_KEY },
+            body: JSON.stringify({ model: env.OPENAI_TTS_MODEL || "gpt-4o-mini-tts", voice, input: text, response_format: "mp3" })
+          });
+          if (!res.ok) return json({ error: "OpenAI TTS retornou HTTP " + res.status + ". Confira a chave, a cota e a disponibilidade do modelo." }, 502);
+          const audioData = "data:audio/mpeg;base64," + bytesToBase64(await res.arrayBuffer());
+          return json({ audioData, voice, language, provider });
+        } catch (e) { return json({ error: "Não foi possível gerar áudio pela OpenAI." }, 502); }
+      }
+      const geminiVoices = ["Kore", "Puck", "Charon", "Aoede"];
+      const voice = geminiVoices.includes(body.voice) ? body.voice : "Kore";
+      if (!env.GEMINI_API_KEY) return json({ error: "Gemini TTS não configurado: falta GEMINI_API_KEY no Worker." }, 503);
+      try {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text }] }],
+            generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { voice } } }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) return json({ error: "Gemini TTS retornou HTTP " + res.status + ". Confira a chave, a cota e o acesso ao modelo." }, 502);
+        const part = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+        const audio = part.find((p) => p.inlineData && p.inlineData.data);
+        if (!audio) return json({ error: "Gemini não retornou dados de áudio." }, 502);
+        const mime = audio.inlineData.mimeType || "audio/wav";
+        return json({ audioData: "data:" + mime + ";base64," + audio.inlineData.data, voice, language, provider });
+      } catch (e) { return json({ error: "Não foi possível gerar áudio pelo Gemini." }, 502); }
     }
 
     if (body && body.action === "generate-image") {
