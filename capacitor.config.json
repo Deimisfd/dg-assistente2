@@ -1,6 +1,6 @@
 {
   "appId": "com.dg.assistente",
-  "appName": "DG IA",
+  "appName": "DGA",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
