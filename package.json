@@ -7,7 +7,9 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win portable --publish never"
+    "build:win": "electron-builder --win portable --publish never",
+    "build:win:portable": "electron-builder --win portable --publish never",
+    "build:win:installer": "electron-builder --win nsis --publish never"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^6.0.0",
@@ -33,11 +35,19 @@
     ],
     "win": {
       "target": [
-        "portable"
+        "portable",
+        "nsis"
       ]
     },
     "portable": {
       "artifactName": "DG-Portatil.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "DG-Instalavel.${ext}"
     }
   }
 }
