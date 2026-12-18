@@ -23,8 +23,6 @@ export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (request.method !== "POST") return json({ error: "Use POST." }, 405);
-    if (!env.ANTHROPIC_API_KEY) return json({ error: "Serviço sem chave configurada." }, 503);
-
     if (env.RATE_LIMITER) {
       const ip = request.headers.get("cf-connecting-ip") || "anon";
       const { success } = await env.RATE_LIMITER.limit({ key: ip });
@@ -33,6 +31,21 @@ export default {
 
     let body;
     try { body = await request.json(); } catch (e) { return json({ error: "JSON inválido." }, 400); }
+
+    if (body && body.action === "generate-image") {
+      const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
+      if (!prompt || prompt.length > 2048) return json({ error: "Descreva a imagem em até 2048 caracteres." }, 400);
+      if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Workers AI ainda não está habilitado neste Worker." }, 503);
+      try {
+        const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt, steps: 4 });
+        if (!generated || typeof generated.image !== "string") return json({ error: "O modelo não retornou uma imagem válida." }, 502);
+        return json({ dataURI: "data:image/jpeg;base64," + generated.image });
+      } catch (e) {
+        return json({ error: "Falha ao gerar imagem no Workers AI." }, 502);
+      }
+    }
+
+    if (!env.ANTHROPIC_API_KEY) return json({ error: "Serviço sem chave configurada." }, 503);
     const msgs = Array.isArray(body && body.messages) ? body.messages.slice(-MAX_MESSAGES) : null;
     if (!msgs || !msgs.length) return json({ error: "Sem mensagens." }, 400);
     const clean = [];
