@@ -114,7 +114,10 @@ const MUSIC_SEARCH_URLS = {
   youtube_music: q => "https://music.youtube.com/search?q=" + encodeURIComponent(q),
   youtube: q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q),
   apple_music: q => "https://music.apple.com/search?term=" + encodeURIComponent(q),
-  deezer: q => "https://www.deezer.com/search/" + encodeURIComponent(q)
+  deezer: q => "https://www.deezer.com/search/" + encodeURIComponent(q),
+  tidal: q => "https://tidal.com/search?q=" + encodeURIComponent(q),
+  soundcloud: q => "https://soundcloud.com/search?q=" + encodeURIComponent(q),
+  amazon_music: q => "https://music.amazon.com/search/" + encodeURIComponent(q)
 };
 ipcMain.handle("dg:open-app", async (_event, name) => {
   const key = String(name || "").toLowerCase().replace(/[^a-z0-9_]/g, "");
