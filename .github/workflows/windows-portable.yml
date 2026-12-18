@@ -1,0 +1,75 @@
+name: Windows portátil
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: dg-windows-portable
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Compilar EXE portátil
+    runs-on: windows-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Conferir arquivos necessários
+        shell: bash
+        run: |
+          set -e
+          for f in package.json main.js preload.js www/index.html www/shim.js; do
+            test -f "$f" || { echo "::error::Arquivo obrigatório ausente: $f"; exit 1; }
+          done
+
+      - name: Configurar endpoint da IA sem chave no aplicativo
+        shell: bash
+        env:
+          DG_AI_ENDPOINT: ${{ vars.DG_AI_ENDPOINT }}
+        run: |
+          python - <<'PY'
+          import json, os
+          config = {"aiEndpoint": os.environ.get("DG_AI_ENDPOINT", "")}
+          with open("www/config.js", "w", encoding="utf-8") as f:
+              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\\n")
+          PY
+
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+
+      - name: Compilar EXE portátil
+        run: npm run build:win
+
+      - name: Validar EXE gerado
+        shell: bash
+        run: |
+          test -s dist/DG-Portatil.exe || { echo "::error::O EXE portátil não foi gerado."; exit 1; }
+          ls -lh dist/DG-Portatil.exe
+
+      - name: Guardar EXE como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: DG-Assistente-Windows-Portatil
+          path: dist/DG-Portatil.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publicar EXE na versão ultima
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -e
+          gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG Assistente - última versão" --notes "APK Android e EXE portátil do DG Assistente."
+          gh release upload ultima "dist/DG-Portatil.exe#DG-Portatil.exe" --repo "$GITHUB_REPOSITORY" --clobber
