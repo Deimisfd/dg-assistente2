@@ -1,6 +1,6 @@
 # DG IA
 
-**DG IA** é um assistente pessoal multiplataforma para conversa, voz local, comandos permitidos, prompts e plugins. Também oferece suporte à criação assistida de scripts para jogos e aplicativos.
+**DG IA** é um assistente pessoal multiplataforma para conversa, voz local, comandos permitidos, prompts e plugins. Também oferece suporte à criação assistida de scripts para jogos e aplicativos. **Suporte:** [fale pelo WhatsApp Business](https://wa.me/5541995040923).
 
 **Versão da documentação:** 18 de dezembro de 2026.
 
@@ -43,6 +43,8 @@ Para AppImage:
 chmod +x DG-IA-1.3.0-linux-x64.AppImage
 ./DG-IA-1.2.0-linux-x64.AppImage
 ```
+
+Precisa de ajuda com a instalação no Linux? [Entre em contato pelo WhatsApp Business do DG IA](https://wa.me/5541995040923).
 
 ## Recursos existentes
 
