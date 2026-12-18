@@ -1,0 +1,44 @@
+name: "Relatar erro ou problema"
+description: "Informe uma falha encontrada no DG IA."
+title: "[Erro] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o DG IA. Não inclua senhas, tokens, endereços, números de telefone ou outros dados pessoais. Para sua segurança, descreva o problema aqui no GitHub.
+  - type: input
+    id: version
+    attributes:
+      label: Versão do DG IA
+      placeholder: "Ex.: 1.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Plataforma
+      options:
+        - Android
+        - Windows
+        - Linux / Ubuntu
+        - macOS
+        - Navegador
+        - Outra
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: O que aconteceu?
+      description: "Descreva o erro e, se possível, os passos para reproduzi-lo. Até 1.500 caracteres."
+      placeholder: "1. O que você fez?\n2. O que esperava que acontecesse?\n3. O que aconteceu?"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Mensagem de erro (opcional)
+      description: "Cole a mensagem de erro, removendo qualquer dado pessoal ou segredo."
+    validations:
+      required: false
