@@ -20,6 +20,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Extrair arquivos do zip
+        run: |
+          unzip -o -q "DG-Assistente-Android-APK-e-Windows-Portatil.zip" -d _src
+          for i in main.js preload.js www scripts; do
+            test -e "$i" || cp -r "_src/dg-assistente/$i" .
+          done
       - name: Conferir arquivos
         run: |
           for f in package.json www/index.html www/shim.js; do
@@ -82,6 +88,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Extrair arquivos do zip
+        shell: pwsh
+        run: |
+          Expand-Archive -Path "DG-Assistente-Android-APK-e-Windows-Portatil.zip" -DestinationPath _src -Force
+          foreach ($i in "main.js","preload.js","www","scripts") {
+            if (-not (Test-Path $i)) { Copy-Item "_src/dg-assistente/$i" . -Recurse }
+          }
       - name: Conferir arquivos
         shell: bash
         run: |
