@@ -541,7 +541,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
     dict.start().catch((e) => {
       logErr("Ditado: " + (e && (e.code || e.message)));
       hint.classList.add("warn");
-      hint.textContent = e && e.code === "not_granted" ? "Microfone negado. Libere o acesso ou digite os comandos." : "Não consegui ouvir agora. Toque de novo ou digite.";
+      hint.textContent = e && e.code === "not_granted" ? "Microfone negado. Libere o acesso ou digite os comandos." : "Não consegui ouvir agora" + (e && e.message ? " (" + e.message + ")" : "") + ". Toque de novo ou digite.";
       input.focus();
     });
   }

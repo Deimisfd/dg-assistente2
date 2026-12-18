@@ -1,35 +1,37 @@
-# DG Assistente — Android e Windows (portátil e instalável)
+# DG Assistente
 
-Este projeto gera **três aplicativos**:
+**DG** é um assistente pessoal com voz e inteligência artificial. Você fala (ou digita), e o DG responde em voz alta. Funciona no Android e no Windows.
 
-| Arquivo | Para quê |
+## Baixar
+
+Os arquivos são baixados direto, sem zip:
+
+| Sistema | Arquivo |
 |---|---|
-| `app-debug.apk` | Android |
-| `DG-Portatil.exe` | Windows portátil (abre direto, sem instalar) |
-| `DG-Instalador.exe` | Windows instalável (instala, cria atalhos na área de trabalho e no menu Iniciar) |
+| Android | [DG-Assistente.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Assistente.apk) |
+| Windows (portátil, sem instalar) | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
+| Windows (instalável) | [DG-Instalador.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador.exe) |
 
-## Compilar pelo GitHub
+Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). Os arquivos são atualizados automaticamente a cada 10 dias.
 
-1. Envie todo o conteúdo desta pasta para o repositório GitHub `dg-assistente1`, mantendo a pasta oculta `.github`.
-2. Abra a aba **Actions**.
-3. Selecione **Compilar DG** e clique em **Run workflow** (ou aguarde a compilação automática após enviar os arquivos).
-4. Quando terminar, abra a execução e baixe:
-   - `DG-Assistente-Android-APK`
-   - `DG-Assistente-Windows-Portatil`
-   - `DG-Assistente-Windows-Instalador`
+## Como usar
 
-Cada item é um pacote de download do GitHub Actions (um .zip) que contém o aplicativo compilado.
+1. Instale o app.
+   - **Android:** abra o APK e permita instalar apps de fontes desconhecidas.
+   - **Windows:** abra o EXE. Se aparecer o aviso do SmartScreen, clique em "Mais informações" e depois em "Executar assim mesmo". O app não é assinado.
+2. Abra **Ajustes** e cole a sua chave da API da Anthropic. Ela fica guardada só no seu aparelho.
+3. Toque no círculo e fale, ou digite o comando.
 
-## Instalar
+## Recursos
 
-- **Android:** copie o `app-debug.apk` para o celular, abra e permita "instalar apps desconhecidos". Dê permissão ao microfone.
-- **Windows portátil:** execute `DG-Portatil.exe`. Nada é instalado.
-- **Windows instalável:** execute `DG-Instalador.exe` e siga o assistente. O Windows pode mostrar o aviso do SmartScreen porque o app não é assinado: clique em "Mais informações" e "Executar assim mesmo".
-
-## Uso
-
-- Em **Ajustes**, cole sua chave da API da Anthropic para ligar a IA.
+- Conversa por voz em português do Brasil.
+- Respostas faladas em voz alta.
+- Modo "DG": diga "DG" para chamar o assistente.
 - No Windows, **Ctrl + Alt + D** abre ou esconde o DG de qualquer programa.
-- Na primeira vez que usar a voz no Windows, o app baixa o modelo de voz (precisa de internet).
+- No Windows, a voz é reconhecida no próprio computador (modelo Whisper). Na primeira vez ele baixa o modelo e precisa de internet.
 
-**Observação:** este ZIP contém o código-fonte e a configuração de compilação, não os binários já compilados. Os arquivos reais só existem depois que o workflow terminar com sucesso.
+## Compilar sozinho
+
+O workflow `.github/workflows/build.yml` compila o APK e os EXE no GitHub Actions e publica em Releases. Para compilar na hora, abra **Actions → Compilar DG → Run workflow**.
+
+Tecnologias: Capacitor (Android), Electron (Windows) e Whisper (transformers.js).

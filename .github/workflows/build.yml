@@ -3,13 +3,32 @@ name: Compilar DG
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 12 1,11,21 * *"   # dias 1, 11 e 21 de cada mês, 09:00 no horário de Brasília
+    - cron: "0 12 * * *"   # confere todo dia às 09:00 (Brasília); só compila se a última versão tiver 10 dias ou mais
   push:
     branches: [main, master]
 
 jobs:
+  verificar:
+    name: Conferir se precisa atualizar
+    runs-on: ubuntu-latest
+    outputs:
+      rodar: ${{ steps.dec.outputs.rodar }}
+    steps:
+      - id: dec
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "rodar=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          ult=$(gh api "repos/${{ github.repository }}/releases/tags/ultima" --jq '[.assets[].updated_at] | max' 2>/dev/null || echo "")
+          if [ -z "$ult" ]; then echo "rodar=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          dias=$(( ( $(date +%s) - $(date -d "$ult" +%s) ) / 86400 ))
+          echo "Última versão tem $dias dia(s)."
+          if [ "$dias" -ge 10 ]; then echo "rodar=true" >> "$GITHUB_OUTPUT"; else echo "rodar=false" >> "$GITHUB_OUTPUT"; fi
+
   android:
     name: APK para Android
+    needs: verificar
+    if: needs.verificar.outputs.rodar == 'true'
     runs-on: ubuntu-latest
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
@@ -78,6 +97,8 @@ jobs:
 
   windows:
     name: EXE portátil e instalador para Windows
+    needs: verificar
+    if: needs.verificar.outputs.rodar == 'true'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -107,7 +128,8 @@ jobs:
 
   publicar:
     name: Publicar arquivos para baixar
-    needs: [android, windows]
+    needs: [verificar, android, windows]
+    if: needs.verificar.outputs.rodar == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -207,9 +207,33 @@
     };
   }
 
+  /* Se o reconhecimento nativo do aparelho falhar, usa o plano B: gravar o áudio e transcrever com o Whisper. */
+  function withFallback(primary, makeFallback) {
+    var ev = emitter(), fb = null, active = primary;
+    function wire(d) {
+      d.onPartial(function (v) { ev.emit("partial", v); });
+      d.onFinal(function (v) { ev.emit("final", v); });
+      d.onState(function (v) { ev.emit("state", v); });
+    }
+    wire(primary);
+    return {
+      onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
+      start: async function () {
+        try { await active.start(); }
+        catch (e) {
+          if (e && e.code === "not_granted") throw e;
+          if (active !== primary) throw e;
+          fb = makeFallback(); wire(fb); active = fb;
+          await active.start();
+        }
+      },
+      stop: function () { return active.stop(); }
+    };
+  }
+
   function makeDictation() {
     var cap = window.Capacitor;
-    if (cap && cap.isNativePlatform && cap.isNativePlatform()) return nativeDictation(cap.registerPlugin("SpeechRecognition"));
+    if (cap && cap.isNativePlatform && cap.isNativePlatform()) return withFallback(nativeDictation(cap.registerPlugin("SpeechRecognition")), whisperDictation);
     if (/Electron/i.test(navigator.userAgent)) return whisperDictation();
     var W = window.SpeechRecognition || window.webkitSpeechRecognition;
     return W ? webDictation(W) : null;
