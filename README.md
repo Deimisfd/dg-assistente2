@@ -10,8 +10,8 @@ Os pacotes só devem ser considerados disponíveis quando a compilação termina
 
 | Plataforma | Pacote / destino | Observação |
 |---|---|---|
-| Android | APK, Android 9+ (API 28+) | A compilação define API mínima 28. |
-| Windows | Instalador e portátil, Windows 10+ | O Electron atual não promete suporte ao Windows 8/8.1. |
+| Android | APK, Android 8.0+ (API 26+) | A compilação define API mínima 28. |
+| Windows | Instalador e portátil, Windows 10+ (Electron 33; Windows 8/8.1 não suportados) | O Electron atual não promete suporte ao Windows 8/8.1. |
 | macOS | DMG e ZIP | Workflow para iMac e MacBook; validar em dispositivo Apple antes de distribuir. |
 | Linux / Ubuntu | AppImage e Debian x64 | Verifique os artefatos publicados na release. |
 
@@ -29,17 +29,17 @@ Os pacotes só devem ser considerados disponíveis quando a compilação termina
 - Portátil: execute `DG-Portatil.exe`.
 
 ### macOS (iMac e MacBook)
-Baixe o DMG ou ZIP produzido pelo workflow macOS. A assinatura e a notarização para distribuição pública precisam ser configuradas antes de oferecer um pacote assinado. O primeiro build deve ser validado em um Mac real.
+Baixe o DMG ou ZIP produzido pelo workflow macOS. O workflow gera pacotes para Intel e Apple Silicon; assinatura e notarização precisam ser configuradas antes da distribuição pública. O primeiro build deve ser validado em um Mac real.
 
 ### Ubuntu / Debian
 Para pacote Debian:
 ```bash
-sudo apt install ./DG-IA-1.2.0-linux-x64.deb
+sudo apt install ./DG-IA-1.3.0-linux-x64.deb
 ```
 
 Para AppImage:
 ```bash
-chmod +x DG-IA-1.2.0-linux-x64.AppImage
+chmod +x DG-IA-1.3.0-linux-x64.AppImage
 ./DG-IA-1.2.0-linux-x64.AppImage
 ```
 
@@ -87,4 +87,4 @@ Consulte a aba **Actions** para ver o resultado de cada build. Um workflow confi
 
 ## Histórico e limpeza
 
-O histórico Git e os arquivos atuais são coisas diferentes. Remover arquivos obsoletos da versão atual não apaga os commits anteriores. O histórico de commits será preservado; builds antigos e duplicados devem ser limpos das publicações sem remover código necessário ao aplicativo.
+O histórico Git e os arquivos atuais são coisas diferentes. Remover arquivos obsoletos da versão atual não apaga os commits anteriores. O histórico de commits será preservado para recuperação. A limpeza da versão atual remove apenas arquivos obsoletos identificados, sem apagar o histórico. O objetivo de memória é ficar abaixo de 1 GB em uso leve, sujeito a validação prática e sem garantia universal.
