@@ -790,6 +790,10 @@
       $("#panel-" + t).hidden = t !== name;
       $("#tab-" + t).setAttribute("aria-selected", String(t === name));
     }
+    const sideMap = { chat: "sideCurrentChat", prompts: "sideLibrary", tools: "sideCreate", settings: "sideSettings" };
+    document.querySelectorAll(".sidebar .side-link").forEach(el => el.classList.remove("active"));
+    const active = sideMap[name] && $("#" + sideMap[name]);
+    if (active) active.classList.add("active");
   }
   for (const t of tabs) $("#tab-" + t).addEventListener("click", () => show(t));
   function newChat() {
@@ -799,8 +803,17 @@
   }
   const menuTrigger = $("#menuTrigger"), menuPop = $("#menuPop");
   menuTrigger.addEventListener("click", () => { const open = menuPop.hidden; menuPop.hidden = !open; menuTrigger.setAttribute("aria-expanded", String(open)); });
-  $("#menuSettings").addEventListener("click", () => { menuPop.hidden = true; show("settings"); });
-  $("#menuNewChat").addEventListener("click", () => { menuPop.hidden = true; newChat(); });
+  $("#menuSettings").addEventListener("click", () => { menuPop.hidden = true; show("settings"); closeSidebar(); });
+  $("#menuNewChat").addEventListener("click", () => { menuPop.hidden = true; newChat(); closeSidebar(); });
+  function closeSidebar() { document.body.classList.remove("sidebar-open"); }
+  function openSidebar() { document.body.classList.add("sidebar-open"); }
+  $("#sidebarToggle").addEventListener("click", () => document.body.classList.contains("sidebar-open") ? closeSidebar() : openSidebar());
+  $("#sidebarBackdrop").addEventListener("click", closeSidebar);
+  $("#sideNewChat").addEventListener("click", () => { newChat(); closeSidebar(); });
+  $("#sideLibrary").addEventListener("click", () => { show("prompts"); closeSidebar(); });
+  $("#sideCreate").addEventListener("click", () => { show("tools"); closeSidebar(); });
+  $("#sideCurrentChat").addEventListener("click", () => { show("chat"); closeSidebar(); });
+  $("#sideSettings").addEventListener("click", () => { show("settings"); closeSidebar(); });
   document.addEventListener("click", e => { if (!e.target.closest(".menu-wrap")) menuPop.hidden = true; });
 
 
