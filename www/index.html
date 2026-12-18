@@ -219,6 +219,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 
 <script src="config.js"></script>
 <script src="shim.js"></script>
+<script src="device.js"></script>
 <script>
 (() => {
   "use strict";
@@ -454,6 +455,34 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
           notes.push(txt); store.set("notes", notes); return "Anotado: " + txt + ".";
         }
         return notes.length ? "Suas notas:\n" + notes.map((x, i) => (i + 1) + ". " + x).join("\n") : "Você ainda não tem notas.";
+      } },
+    { id: "musica", name: "Música em streaming", description: "Abre a busca da música em um streaming compatível; a reprodução é controlada pelo próprio serviço.", examples: ["Tocar música de Ana Castela no Spotify", "Buscar música no YouTube Music"],
+      match: (t) => /\b(tocar|toque|toca|reproduzir|reproduza|colocar|coloque|poe)\b.*\b(musica|playlist|som)\b/.test(norm(t)),
+      run: async (t) => {
+        const n = norm(t);
+        const provider = /youtube music/.test(n) ? "youtube_music" : /apple music/.test(n) ? "apple_music" : /deezer/.test(n) ? "deezer" : /youtube/.test(n) ? "youtube" : "spotify";
+        let query = t.replace(/^.*?\b(?:musica|playlist|som)\b\s*(?:de|do|da|dos|das)?\s*/i, "");
+        query = query.replace(/\s+(?:no|na|pelo|pela)\s+(?:spotify|youtube music|youtube|apple music|deezer)\s*$/i, "").trim();
+        if (!query) return "Qual música ou artista você quer procurar?";
+        const r = await window.DG_DEVICE.playMusic(query, provider);
+        if (!r || !r.ok) return (r && r.error) || "Não consegui abrir o streaming.";
+        return "Abri a busca de “" + query + "” no streaming escolhido. A reprodução é controlada pelo próprio serviço.";
+      } },
+    { id: "apps", name: "Abrir aplicativos", description: "Abre aplicativos compatíveis instalados no dispositivo.", examples: ["Abrir Spotify", "Abrir calculadora", "Abrir WhatsApp"],
+      match: (t) => /^(abrir|abre|abra|iniciar|inicie|executar|execute)\b/.test(norm(t)),
+      run: async (t) => {
+        const target = norm(t).replace(/^(abrir|abre|abra|iniciar|inicie|executar|execute)\s+(?:o\s+|a\s+|app\s+|aplicativo\s+|do\s+|da\s+)?/, "").trim();
+        const aliases = {
+          "calculadora":"calculator","calculadora do windows":"calculator","calculator":"calculator",
+          "bloco de notas":"notepad","notepad":"notepad","explorador de arquivos":"explorer","arquivos":"explorer","explorer":"explorer",
+          "microsoft edge":"edge","edge":"edge","chrome":"chrome","google chrome":"chrome",
+          "spotify":"spotify","whatsapp":"whatsapp","discord":"discord","steam":"steam","instagram":"instagram","tiktok":"tiktok",
+          "youtube":"youtube","youtube music":"youtube_music","gmail":"gmail","google maps":"maps","maps":"maps","netflix":"netflix"
+        };
+        const key = aliases[target];
+        if (!key) return "Ainda não tenho abertura direta integrada para “" + target + "”.";
+        const r = await window.DG_DEVICE.openApp(key);
+        return r && r.ok ? "Comando enviado para abrir " + target + "." : ((r && r.error) || "Não consegui abrir esse aplicativo.");
       } },
     { id: "web", name: "Abrir sites e buscar", description: "Gera um link para abrir um site ou pesquisar.", examples: ["Abrir YouTube", "Pesquise receita de pão"],
       match: (t) => /^(abr(a|ir|e)|acesse|ir para|va para|buscar|busque|pesquise|pesquisar|procure|procurar)\b/.test(norm(t)),
@@ -700,7 +729,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
   function greet() {
     push("assistant", "Olá" + (settings.name ? ", " + settings.name : "") + ". Sou o DG. Toque no círculo para falar ou digite um comando. Diga “o que você faz?” para ver tudo o que sei fazer.");
   }
-  const SUG = ["Que horas são?", "Quanto é 15 vezes 8?", "Timer de 1 minuto", "Anota comprar café", "Abrir YouTube", "Me explique o que é uma API"];
+  const SUG = ["Que horas são?", "Quanto é 15 vezes 8?", "Timer de 1 minuto", "Anota comprar café", "Abrir Spotify", "Tocar música de Ana Castela no Spotify"];
   $("#suggestions").append(...SUG.map((s) => h("button", { class: "sug", type: "button", text: s, onclick: () => send(s) })));
 
   bindSettings(); renderPlugins(); setStatus("idle");
