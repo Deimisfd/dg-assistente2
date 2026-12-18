@@ -358,7 +358,7 @@
         return { text: searching ? "Pesquisa preparada para " + label + ". Continue no site oficial." : "Abrindo a página oficial de " + label + ".", links: [{ label: searching ? "Pesquisar em " + label : "Abrir " + label, url }] };
       } },
     { id: "servicos-digitais", name: "GitHub, Spotify e plataformas de streaming", description: "Abre serviços oficiais e prepara pesquisas de repositórios, músicas, filmes, séries, canais e transmissões. São atalhos de navegação; não acessam contas nem reproduzem conteúdo dentro do DG.", examples: ["Pesquisar projetos JavaScript no GitHub", "Buscar música no Spotify", "Procurar uma série na Netflix", "Abrir Prime Video", "Abrir Disney+", "Buscar canais na Twitch"],
-      match: (t) => /^(abrir|abra|acesse|pesquise|pesquisar|buscar|busque|procure|encontre|tocar|ouvir|assistir)\b.*\b(github|spotify|netflix|prime video|disney ?\+|max|crunchyroll|twitch|youtube music)\b/i.test(String(t || "")),
+      match: (t) => /^(abrir|abra|acesse|pesquise|pesquisar|buscar|busque|procure|encontre|assistir)\b.*\b(github|spotify|netflix|prime video|disney ?\+|max|crunchyroll|twitch|youtube music)\b/i.test(String(t || "")),
       run: (t) => {
         const raw = String(t || "").trim();
         const n = norm(raw);
@@ -454,24 +454,28 @@
         }
         return notes.length ? "Suas notas:\n" + notes.map((x, i) => (i + 1) + ". " + x).join("\n") : "Você ainda não tem notas.";
       } },
-    { id: "musica", name: "Música em streaming", description: "Abre o aplicativo de música ou encaminha uma pesquisa para o streaming escolhido. A reprodução é controlada pelo próprio serviço.", examples: ["Tocar Spotify", "Tocar música de Ana Castela no Spotify", "Abrir YouTube Music"],
-      match: (t) => (/\b(tocar|toque|toca|reproduzir|reproduza|colocar|coloque|poe)\b.*\b(musica|playlist|som)\b/.test(norm(t))) || (/\b(tocar|toque|toca|reproduzir|reproduza)\b.*\b(spotify|youtube music|youtube|apple music|deezer|tidal|soundcloud|amazon music)\b/.test(norm(t))),
+    { id: "musica", name: "Controle do Spotify", description: "Inicia a reprodução e pula para a próxima faixa no Spotify pelo aplicativo Android.", examples: ["Tocar Spotify", "Mudar música do Spotify", "Próxima música do Spotify"],
+      match: (t) => /\bspotify\b/.test(norm(t)) && /\b(tocar|toque|toca|reproduzir|reproduza|iniciar|inicie|mudar|trocar|pular|proxima|seguinte)\b/.test(norm(t)),
       run: async (t) => {
         const n = norm(t);
-        const provider = /youtube music/.test(n) ? "youtube_music" : /apple music/.test(n) ? "apple_music" : /deezer/.test(n) ? "deezer" : /tidal/.test(n) ? "tidal" : /soundcloud/.test(n) ? "soundcloud" : /amazon music/.test(n) ? "amazon_music" : /youtube/.test(n) ? "youtube" : "spotify";
-        let query = /\b(musica|playlist|som)\b/.test(n)
-          ? t.replace(/^.*?\b(?:musica|playlist|som)\b\s*(?:de|do|da|dos|das)?\s*/i, "")
-          : t.replace(/^\s*(?:tocar|toque|toca|reproduzir|reproduza|colocar|coloque|poe)\s+/i, "");
-        query = query.replace(/\s+(?:no|na|pelo|pela|em)\s+(?:spotify|youtube music|youtube|apple music|deezer|tidal|soundcloud|amazon music)\s*$/i, "").trim();
-        if (["spotify","youtube","youtube music","apple music","deezer","tidal","soundcloud","amazon music"].includes(norm(query))) query = "";
-        if (!query) {
-          const r = await window.DG_DEVICE.openApp(provider);
-          if (!r || !r.ok) return (r && r.error) || "Não consegui abrir o aplicativo de música.";
-          return "Abri " + provider.replace("_"," ") + ".";
+        const action = /\b(mudar|trocar|pular|proxima|seguinte)\b/.test(n) ? "next" : "play";
+        const r = await window.DG_DEVICE.spotifyControl(action);
+        if (r && r.needsPermission) {
+          await window.DG_DEVICE.requestSpotifyAccess();
+          return "Para controlar o Spotify, ative o acesso às notificações para a DG IA nas configurações que foram abertas. Depois volte e repita o comando.";
         }
-        const r = await window.DG_DEVICE.playMusic(query, provider);
-        if (!r || !r.ok) return (r && r.error) || "Não consegui abrir o streaming.";
-        return "Abri a pesquisa de “" + query + "” em " + provider.replace("_"," ") + ". Escolha a faixa no aplicativo para iniciar a reprodução.";
+        if (!r || !r.ok) return (r && r.error) || "Não consegui controlar o Spotify.";
+        return action === "next" ? "Solicitei a próxima música no Spotify." : "Solicitei a reprodução no Spotify.";
+      } },
+    { id: "musica-pesquisa", name: "Pesquisar música em streaming", description: "Pesquisa músicas e artistas quando você pedir uma faixa específica em um serviço.", examples: ["Pesquisar música de Ana Castela no Spotify", "Buscar artista no YouTube Music"],
+      match: (t) => /\b(pesquisar|pesquise|buscar|busque|procurar|procure)\b.*\b(musica|artista|spotify|youtube music|deezer)\b/.test(norm(t)),
+      run: async (t) => {
+        const n = norm(t), provider = /youtube music/.test(n) ? "youtube_music" : /deezer/.test(n) ? "deezer" : "spotify";
+        const query = t.replace(/^.*?\b(?:musica|artista)\b\s*(?:de|do|da)?\s*/i, "").replace(/\s+(?:no|na|em)\s+(?:spotify|youtube music|deezer)\s*$/i, "").trim();
+        if (!query) return "Diga o nome da música ou do artista que deseja pesquisar.";
+        const result = await window.DG_DEVICE.playMusic(query, provider);
+        if (!result || !result.ok) return (result && result.error) || "Não consegui pesquisar a música.";
+        return "Pesquisa aberta no serviço escolhido. Selecione a faixa para reproduzir.";
       } },
     { id: "roteiros", name: "Criar roteiros", description: "Cria roteiros estruturados para vídeos, Shorts, Reels, TikTok e apresentações usando o serviço de IA configurado.", examples: ["Criar roteiro de 5 minutos para YouTube", "Criar roteiro curto para TikTok"],
       match: (t) => /\b(criar|escrever|montar|fazer|produzir)\b.*\b(roteiro|script|shorts|reels|video|videos|apresentacao)\b/.test(norm(t)),
@@ -643,6 +647,7 @@
     } else if (!busy) startMic();
   });
   $("#form").addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
+  $("#spotifyNextBtn").addEventListener("click", () => send("Mudar música do Spotify"));
 
   async function initCaps() {
     try { if (window.claude && claude.use) sample = await claude.use("sample"); } catch (e) { logErr("sample: " + e.message); }
