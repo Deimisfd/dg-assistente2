@@ -34,7 +34,8 @@ A IA responde por um serviço próprio do projeto (`server/worker.js`, um Cloudf
 
 ## Recursos
 
-- Conversa por voz em português do Brasil.
+- Conversa por voz em português brasileiro e inglês dos Estados Unidos (selecione o idioma em Ajustes; no modo automático, a fala de saída acompanha o idioma detectado na resposta).
+- Seleção entre as vozes disponíveis no próprio aparelho; a quantidade e os nomes variam conforme Android/Windows e as vozes instaladas.
 - Respostas faladas em voz alta.
 - Modo "DG": diga "DG" para chamar o assistente.
 - No Windows, **Ctrl + Alt + D** abre ou esconde o DG de qualquer programa.
