@@ -37,7 +37,13 @@
   async function nativeCall(method,...args) {
     if(window.dgNative&&typeof window.dgNative[method]==="function") return window.dgNative[method](...args);
     const cap=window.Capacitor;
-    if(cap&&cap.isNativePlatform&&cap.isNativePlatform()) { const plugin=cap.registerPlugin("DgDevice"); return method==="openApp" ? plugin.openApp({name:args[0]}) : plugin.playMusic({query:args[0],provider:args[1]}); }
+    if(cap&&cap.isNativePlatform&&cap.isNativePlatform()) {
+      const plugin=cap.registerPlugin("DgDevice");
+      if(method==="openApp") return plugin.openApp({name:args[0]});
+      if(method==="playMusic") return plugin.playMusic({query:args[0],provider:args[1]});
+      if(method==="spotifyControl") return plugin.spotifyControl({action:args[0]});
+      if(method==="requestSpotifyAccess") return plugin.requestSpotifyAccess();
+    }
     return null;
   }
   window.DG_DEVICE={
@@ -63,6 +69,17 @@
       window.open(musicUrls[p](q),"_blank","noopener");
       record("music-search", p, q);
       return {ok:true,provider:p,query:q,mode:"search"};
+    },
+    async spotifyControl(action) {
+      const a=action==="next"?"next":"play";
+      const result=await nativeCall("spotifyControl",a);
+      if(!result) return {ok:false,error:"O controle direto do Spotify requer o aplicativo Android da DG IA."};
+      if(result.ok) record("spotify-control",a,a==="next"?"Próxima faixa":"Reprodução solicitada");
+      return result;
+    },
+    async requestSpotifyAccess() {
+      const result=await nativeCall("requestSpotifyAccess");
+      return result || {ok:false,error:"A autorização de controle de mídia só está disponível no aplicativo Android."};
     }
   };
 })();
