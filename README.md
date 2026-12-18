@@ -75,3 +75,21 @@ Android, Windows instalável e Windows portátil devem manter versionamento inde
 ## Repositório
 
 [Código-fonte e workflows do DG Assistente](https://github.com/Deimisfd/dg-assistente2)
+
+
+## DG IA 1.1.0 — comandos de dispositivo
+
+Esta versão inicia a camada de ações locais do DG IA:
+
+- Comandos de voz ou texto para abrir aplicativos conhecidos e compatíveis no Windows e Android, como Spotify, WhatsApp, YouTube, Instagram, Discord e utilitários do sistema, conforme o aplicativo instalado e a plataforma.
+- Pesquisa de músicas em Spotify, YouTube Music, YouTube, Apple Music e Deezer.
+- O streaming abre a busca; selecionar a faixa e iniciar/continuar a reprodução permanece sob controle do serviço. Reprodução automática completa depende das APIs oficiais, autenticação e permissões de cada provedor, ainda não integradas.
+- Aplicativos fora da lista suportada ainda não têm abertura universal.
+
+### IA generativa
+
+O código do serviço está em `server/worker.js`, mas a IA generativa só funciona depois que o Worker é publicado, a chave é cadastrada como segredo no provedor e a variável `DG_AI_ENDPOINT` é configurada no GitHub Actions. Não há chave de API embutida no app ou no repositório. Portanto, esta publicação não deve ser descrita como IA generativa conectada enquanto essa configuração não for feita.
+
+### Verificação
+
+As compilações do GitHub Actions validam a geração dos pacotes. Elas não substituem testes em aparelhos Android e Windows reais; a disponibilidade dos aplicativos, os links universais e o comportamento dos streamings variam conforme instalação, versão e conta.
