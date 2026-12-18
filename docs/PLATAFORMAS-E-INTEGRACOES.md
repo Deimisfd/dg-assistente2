@@ -271,9 +271,9 @@ O seletor do aplicativo escolhe qual adaptador do Worker será chamado. Os usuá
 **Estado:** o Worker já contém adaptadores de conversa para OpenAI, Gemini e Claude e verifica a presença dos três secrets em `/health`. Esta documentação não confirma que as chaves foram configuradas, que o Worker foi implantado, nem que uma chamada real funcionou.
 
 
-## MCP para criação assistida no Roblox Studio
+## Roblox MPC — criação assistida no Roblox Studio
 
-Foi adicionado o servidor MCP `integrations/roblox-mcp/server.mjs`, com transporte stdio e duas ferramentas:
+Foi adicionado o servidor identificado no projeto como **Roblox MPC**, no arquivo `integrations/roblox-mpc/server.mjs`. Tecnicamente, ele usa o protocolo padrão **MCP (Model Context Protocol)**, com transporte stdio e duas ferramentas:
 - `roblox_generate_map_script`: produz código Luau para um mapa-base com tema, tamanho e ponto de nascimento opcionais.
 - `roblox_generate_game_script`: produz uma estrutura inicial para obby, coleta de moedas, plataforma ou aventura, com dificuldade configurável.
 
@@ -283,9 +283,9 @@ Requisitos: Node.js 18+ e um cliente que suporte Model Context Protocol (MCP).
 Na raiz do repositório:
 ```bash
 npm install
-npm run mcp:roblox
+npm run mpc:roblox
 ```
 
-No cliente MCP, cadastre o servidor usando o executável `node` e o caminho absoluto para `integrations/roblox-mcp/server.mjs`. O processo comunica-se por stdio. As ferramentas retornam scripts Luau para inspeção; a pessoa desenvolvedora deve revisar e executar os scripts no Roblox Studio, em uma cópia de teste.
+No cliente MCP, cadastre o servidor usando o executável `node` e o caminho absoluto para `integrations/roblox-mpc/server.mjs`. O processo comunica-se por stdio. As ferramentas retornam scripts Luau para inspeção; a pessoa desenvolvedora deve revisar e executar os scripts no Roblox Studio, em uma cópia de teste.
 
-**Limite atual:** este é um servidor MCP local inicial, não uma integração direta com a sessão do Roblox Studio e ainda não é um cliente MCP embutido na DG IA. A integração interna da DG IA requer implementar descoberta, conexão e chamadas MCP no aplicativo, além de uma interface de permissões/confirmacão para ações de construção. O servidor não publica jogos, não altera experiências online e não acessa credenciais Roblox.
+**Limite atual:** este é um servidor local Roblox MPC, implementado sobre o protocolo MCP, não uma integração direta com a sessão do Roblox Studio e ainda não é um cliente MCP embutido na DG IA. A integração interna da DG IA requer implementar descoberta, conexão e chamadas MCP no aplicativo, além de uma interface de permissões/confirmacão para ações de construção. O servidor não publica jogos, não altera experiências online e não acessa credenciais Roblox.
