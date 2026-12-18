@@ -175,13 +175,13 @@ O app não recebe as chaves. Configure-as como **Worker Secrets** no Cloudflare,
 
 ## MCP para Roblox Studio: mapas e criação de jogos
 
-O repositório agora inclui um servidor MCP inicial em `integrations/roblox-mcp/server.mjs`. Ele disponibiliza ferramentas para gerar scripts Luau de mapa-base (cidade, floresta, deserto, neve, ilhas e obby) e estruturas iniciais de jogos (obby, coletar moedas, plataforma e aventura). Os scripts são devolvidos para revisão e execução manual no Roblox Studio.
+O repositório agora inclui um servidor MCP inicial em `integrations/roblox-mpc/server.mjs`. Ele disponibiliza ferramentas para gerar scripts Luau de mapa-base (cidade, floresta, deserto, neve, ilhas e obby) e estruturas iniciais de jogos (obby, coletar moedas, plataforma e aventura). Os scripts são devolvidos para revisão e execução manual no Roblox Studio.
 
 ### Preparar
 1. Instale Node.js 18 ou superior.
 2. Na raiz do repositório, execute `npm install`.
-3. Inicie o servidor com `npm run mcp:roblox`.
-4. Configure o caminho absoluto de `integrations/roblox-mcp/server.mjs` em um cliente compatível com MCP, usando o comando `node`.
+3. Inicie o servidor com `npm run mpc:roblox`.
+4. Configure o caminho absoluto de `integrations/roblox-mpc/server.mjs` em um cliente compatível com MCP, usando o comando `node`.
 
 O servidor usa transporte MCP por entrada/saída padrão (stdio). Ele não acessa nem controla automaticamente uma sessão aberta do Roblox Studio: gera código Luau que deve ser revisado e executado no Studio. Não publique nem execute scripts desconhecidos em experiências de produção. Faça cópia do projeto e teste primeiro em uma experiência privada.
 
