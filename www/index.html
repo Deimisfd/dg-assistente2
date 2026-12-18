@@ -179,7 +179,8 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
     <div class="card">
       <h3>Voz</h3>
       <div class="row" style="margin:10px 0"><label class="sw"><input type="checkbox" id="setSpeak"> Falar as respostas</label><label class="sw"><input type="checkbox" id="setHands"> Enviar sozinho ao terminar de falar</label><label class="sw" id="wakeRow" hidden><input type="checkbox" id="setWake"> Ficar ouvindo e acordar quando eu disser “DG” (só com o app aberto na tela)</label></div>
-      <div class="field"><span>Voz</span><select id="setVoice"></select></div>
+      <div class="field"><span>Idioma das respostas e da voz</span><select id="setLanguage"><option value="auto">Automático (acompanhar o idioma da conversa)</option><option value="pt-BR">Português brasileiro</option><option value="en-US">English (United States)</option></select></div>
+      <div class="field"><span>Voz disponível neste aparelho</span><select id="setVoice"></select></div>
       <div class="field"><span>Velocidade: <b id="rateOut">1.0</b>×</span><input type="range" id="setRate" min="0.6" max="1.6" step="0.1"></div>
       <div class="buttons"><button class="btn ghost small" id="testVoice" type="button">Testar voz</button></div>
     </div>
@@ -241,8 +242,8 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   /* ---------- estado ---------- */
-  const DEFAULT_PERSONA = "Você é o DG, um assistente pessoal educado, eficiente e com um leve humor seco. Responda sempre em português do Brasil, com no máximo três frases curtas, porque suas respostas serão faladas em voz alta. Não use markdown, listas nem emojis.";
-  const settings = Object.assign({ name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, voice: "", rate: 1, wake: false }, store.get("settings", {}));
+  const DEFAULT_PERSONA = "Você é o DG, um assistente pessoal educado, eficiente e claro. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
+  const settings = Object.assign({ name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voice: "", rate: 1, wake: false }, store.get("settings", {}));
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
   store.set("history", history);
@@ -290,21 +291,29 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 
   /* ---------- fala ---------- */
   let voices = [];
+  function detectLanguage(text) {
+    if (settings.language === "pt-BR" || settings.language === "en-US") return settings.language;
+    const s = " " + String(text || "").toLowerCase().replace(/[^a-záàâãéêíóôõúç ]/gi, " ") + " ";
+    const en = (s.match(/\b(the|and|what|how|when|where|why|hello|please|thanks|you|your|is|are|can|could|would|do|does|i|we|they|this|that)\b/g) || []).length;
+    const pt = (s.match(/\b(o|a|os|as|e|que|como|quando|onde|por|porque|olá|obrigado|você|vocês|é|são|pode|poderia|eu|nós|isso|essa|este|uma|um)\b/g) || []).length;
+    return en > pt ? "en-US" : "pt-BR";
+  }
   function loadVoices() {
     if (!("speechSynthesis" in window)) return;
-    voices = speechSynthesis.getVoices().slice().sort((a, b) => (/^pt/i.test(b.lang) - /^pt/i.test(a.lang)) || a.name.localeCompare(b.name));
+    voices = speechSynthesis.getVoices().slice().sort((a, b) => a.name.localeCompare(b.name));
+    const locale = settings.language === "auto" ? "pt-BR" : settings.language;
+    const matching = voices.filter((v) => v.lang.toLowerCase().replace("_","-").startsWith(locale.slice(0,2).toLowerCase()));
     const sel = $("#setVoice"); sel.textContent = "";
-    sel.append(h("option", { value: "", text: "Automática (voz masculina, português)" }));
-    for (const v of voices) sel.append(h("option", { value: v.name, text: v.name + " (" + v.lang + ")" }));
-    sel.value = settings.voice;
+    sel.append(h("option", { value: "", text: "Automática para o idioma selecionado" }));
+    for (const v of matching) sel.append(h("option", { value: v.name, text: v.name + " (" + v.lang + ")" }));
+    if (matching.some((v) => v.name === settings.voice)) sel.value = settings.voice;
+    else { settings.voice = ""; sel.value = ""; }
   }
-  /* Voz base do DG: masculina, português do Brasil. */
-  function pickMale() {
-    const br = voices.filter((x) => /^pt[-_]BR/i.test(x.lang));
-    const pool = br.length ? br : voices.filter((x) => /^pt/i.test(x.lang));
-    return pool.find((x) => /antonio|ant[ôo]nio|daniel|felipe|ricardo|luciano|thiago|jorge|male|masculin|x-ptd|ptd/i.test(x.name))
-      || pool.find((x) => !/francisca|maria|luciana|camila|vit[óo]ria|thalita|female|feminin|x-afs|x-pte/i.test(x.name))
-      || pool[0];
+  function pickVoice(locale) {
+    const matching = voices.filter((v) => v.lang.toLowerCase().replace("_","-").startsWith(locale.slice(0,2).toLowerCase()));
+    if (settings.voice) { const chosen = matching.find((v) => v.name === settings.voice); if (chosen) return chosen; }
+    const female = /female|femin|samantha|zira|aria|jenny|ava|sara|francisca|maria|luciana|camila/i;
+    return matching.find((v) => !female.test(v.name)) || matching[0] || voices[0];
   }
   function speak(text, force) {
     if ((!settings.speak && !force) || !("speechSynthesis" in window)) return;
@@ -312,12 +321,12 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
       speechSynthesis.cancel();
       const clean = String(text).replace(/https?:\/\/\S+/g, "").replace(/[*_`#>]/g, "").trim();
       if (!clean) return;
+      const locale = detectLanguage(clean);
       const u = new SpeechSynthesisUtterance(clean);
-      u.lang = "pt-BR"; u.rate = Number(settings.rate) || 1;
-      const chosen = voices.find((x) => x.name === settings.voice);
-      const v = chosen || pickMale();
+      u.lang = locale; u.rate = Number(settings.rate) || 1;
+      const v = pickVoice(locale);
       if (v) u.voice = v;
-      if (!chosen) u.pitch = 0.85; /* voz base: masculina, um pouco mais grave */
+      if (!settings.voice) u.pitch = 0.95;
       speaking = true; setStatus("speaking");
       const done = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); armWake(800); };
       u.onend = done; u.onerror = done;
@@ -344,7 +353,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
       if (l && l.role === t.role) l.content += "\n" + t.content; else merged.push({ role: t.role, content: t.content });
     }
     if (!merged.length) return null;
-    merged[0].content = "Instruções para você: " + persona() + "\n\n" + merged[0].content;
+    merged[0].content = "Instruções para você: " + persona() + "\nIdioma de resposta: " + (settings.language === "auto" ? "identifique e acompanhe o idioma do usuário; use português brasileiro ou inglês dos Estados Unidos conforme a conversa." : settings.language === "en-US" ? "inglês dos Estados Unidos (en-US)." : "português brasileiro (pt-BR).") + "\n\n" + merged[0].content;
     return merged;
   }
   function explain(e) {
@@ -642,6 +651,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
   /* ---------- interface: ajustes ---------- */
   function bindSettings() {
     $("#setName").value = settings.name; $("#setPersona").value = settings.persona;
+    $("#setLanguage").value = settings.language || "auto";
     $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
     $("#setRate").value = settings.rate; $("#rateOut").textContent = Number(settings.rate).toFixed(1);
     const save = () => store.set("settings", settings);
@@ -651,6 +661,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
     $("#setHands").addEventListener("change", (e) => { settings.handsfree = e.target.checked; save(); });
     $("#setWake").checked = !!settings.wake;
     $("#setWake").addEventListener("change", (e) => { settings.wake = e.target.checked; save(); wakeFails = 0; if (settings.wake) armWake(300); else { clearTimeout(wakeTimer); if (wakeMode && dict) dict.stop().catch(() => {}); wakeMode = false; } });
+    $("#setLanguage").addEventListener("change", (e) => { settings.language = e.target.value; settings.voice = ""; save(); loadVoices(); if (dict && dict.setLanguage) dict.setLanguage(settings.language === "auto" ? "pt-BR" : settings.language); });
     $("#setVoice").addEventListener("change", (e) => { settings.voice = e.target.value; save(); });
     $("#setRate").addEventListener("input", (e) => { settings.rate = Number(e.target.value); $("#rateOut").textContent = settings.rate.toFixed(1); save(); });
     $("#testVoice").addEventListener("click", () => speak("Olá" + (settings.name ? ", " + settings.name : "") + ". Sou o DG, e minha voz está funcionando.", true));
