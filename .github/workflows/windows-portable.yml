@@ -42,7 +42,7 @@ jobs:
           import json, os
           config = {"aiEndpoint": os.environ.get("DG_AI_ENDPOINT", "")}
           with open("www/config.js", "w", encoding="utf-8") as f:
-              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\\n")
+              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\n")
           PY
 
       - name: Instalar dependências
