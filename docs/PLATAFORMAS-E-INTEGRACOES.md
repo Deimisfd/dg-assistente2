@@ -115,3 +115,49 @@ A implementação inicial envia texto e histórico recente. Ainda não implement
 ### Opção de centralização com Cloudflare AI Gateway
 
 A Cloudflare também oferece uma REST API do AI Gateway que pode encaminhar solicitações a modelos de diferentes fornecedores por uma interface centralizada. Essa é uma alternativa arquitetural aos três adaptadores diretos, mas não está ativada neste repositório. Para adotá-la, será necessário configurar no Cloudflare a conta/gateway, autenticação e faturamento aplicáveis, adaptar e testar o Worker e então configurar o endpoint HTTPS. Não reutilize tokens que tenham sido compartilhados em conversas; revogue-os e crie credenciais novas com escopo mínimo. Consulte a documentação oficial: https://developers.cloudflare.com/ai-gateway/usage/rest-api/ e https://developers.cloudflare.com/workers/configuration/integrations/external-services/.
+
+
+## Geração multimídia: imagens, vídeos e áudio
+
+### Objetivo
+
+A DG IA deve oferecer provedores separados por modalidade, sem limitar a experiência a modelos de conversa:
+
+- **Texto e raciocínio:** OpenAI, Anthropic, Google Gemini e outros provedores compatíveis.
+- **Imagens:** geração e edição por texto e por imagem de referência.
+- **Vídeos:** geração texto-para-vídeo e imagem-para-vídeo, além de edição e extensão quando o modelo permitir.
+- **Áudio e música:** fala, narração, transcrição, efeitos sonoros e música, conforme APIs e licenças disponíveis.
+
+### Provedor multimídia candidato: Runway Dev
+
+A documentação pública do Runway Dev descreve uma API unificada para modelos de vídeo, imagem e áudio de diferentes laboratórios. O catálogo consultado em 18/12/2026 apresenta modelos de fornecedores como Runway, Google, OpenAI, ByteDance, Kling, MiniMax, Alibaba, PixVerse, Ideogram, Recraft e outros. O catálogo é dinâmico: modelos, disponibilidade, limites e preços podem mudar.
+
+Documentação:
+- Catálogo: https://docs.dev.runwayml.com/guides/models/
+- Guia de API: https://docs.dev.runwayml.com/guides/using-the-api/
+- Preços: https://docs.dev.runwayml.com/guides/pricing/
+
+A API documenta operações distintas para gerar imagens e vídeos, incluindo tarefas assíncronas. Portanto, a DG IA precisará iniciar a tarefa, acompanhar seu estado, tratar falhas e entregar o resultado ao usuário; não basta enviar uma pergunta ao endpoint de conversa.
+
+### Arquitetura planejada
+
+1. Manter o Worker Cloudflare como backend intermediário.
+2. Adicionar um adaptador multimídia no servidor para chamadas de imagem, vídeo e áudio.
+3. Guardar a credencial do provedor somente como secret do Worker (por exemplo, `RUNWAYML_API_SECRET`), nunca no navegador, APK, EXE ou Git.
+4. Criar interface própria na DG IA com seleção de modalidade, modelo, prompt, imagem/vídeo de referência e parâmetros suportados.
+5. Implementar fila/estado de geração, consulta de progresso, cancelamento quando suportado, limites de tamanho e validação dos arquivos.
+6. Exibir custo estimado e pedir confirmação antes de iniciar operações cobradas, sempre que o provedor disponibilizar preço calculável.
+7. Fazer testes reais com conta autorizada antes de marcar o recurso como ativo.
+
+### Estado real em 18/12/2026
+
+| Capacidade | Estado |
+|---|---|
+| Conversa com OpenAI, Gemini e Claude | Adaptadores de texto presentes no Worker; dependem de secrets, endpoint e testes reais |
+| Geração de imagem pelo Cloudflare Workers AI | Rota existente no Worker; depende do binding e de validação em produção |
+| Geração de imagem via catálogo multimídia externo | Planejada; adaptador ainda não implementado |
+| Geração e edição de vídeo | Planejada; adaptador, fila e interface ainda não implementados |
+| Áudio e música via catálogo multimídia | Planejada; integração ainda não implementada |
+| Catálogo dinâmico de modelos e preços | Ainda não implementado na interface |
+
+**Atenção:** não existe uma API que reúna literalmente todos os modelos de IA do mundo. Uma plataforma agregadora pode disponibilizar muitos modelos de vários laboratórios, mas cada modelo tem modalidades, restrições, preços, disponibilidade regional e termos próprios. O uso de APIs pagas e a administração das contas devem ficar a cargo de um responsável adulto; não envie chaves de API por conversa ou commit.
