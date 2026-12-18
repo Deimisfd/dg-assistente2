@@ -1,0 +1,104 @@
+name: Compilar DG
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  android:
+    name: APK para Android
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Conferir arquivos
+        run: |
+          for f in package.json www/index.html www/shim.js; do
+            test -f "$f" || { echo "Arquivo faltando no repositório: $f"; exit 1; }
+          done
+      - name: Garantir capacitor.config.json
+        run: |
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.dg.assistente",
+            "appName": "DG",
+            "webDir": "www",
+            "server": { "androidScheme": "https" }
+          }
+          JSON
+      - name: Instalar dependências
+        run: npm install
+      - name: Criar o projeto Android
+        run: npx cap add android
+      - name: Ajustar permissões
+        run: |
+          python3 - <<'PY'
+          path = "android/app/src/main/AndroidManifest.xml"
+          s = open(path, encoding="utf-8").read()
+          perms = [
+              "android.permission.INTERNET",
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+          ]
+          add = "".join('    <uses-permission android:name="%s" />\n' % p for p in perms if p not in s)
+          if "android.speech.RecognitionService" not in s:
+              add += (
+                  "    <queries>\n"
+                  "        <intent>\n"
+                  '            <action android:name="android.speech.RecognitionService" />\n'
+                  "        </intent>\n"
+                  "    </queries>\n"
+              )
+          if add:
+              s = s.replace("</manifest>", add + "</manifest>")
+          open(path, "w", encoding="utf-8").write(s)
+          print("AndroidManifest atualizado.")
+          PY
+      - name: Copiar o site para o app
+        run: npx cap sync android
+      - name: Compilar APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DG-Assistente-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  windows:
+    name: EXE portátil e instalador para Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Conferir arquivos
+        shell: bash
+        run: |
+          for f in package.json main.js preload.js www/index.html www/shim.js; do
+            test -f "$f" || { echo "Arquivo faltando no repositório: $f"; exit 1; }
+          done
+      - name: Instalar dependências
+        run: npm install
+      - name: Compilar EXE portátil e instalador
+        run: npm run build:win
+      - name: Guardar EXE portátil
+        uses: actions/upload-artifact@v4
+        with:
+          name: DG-Assistente-Windows-Portatil
+          path: dist/DG-Portatil.exe
+      - name: Guardar instalador do Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: DG-Assistente-Windows-Instalador
+          path: dist/DG-Instalador.exe
