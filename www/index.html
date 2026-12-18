@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DG</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+/* Layout: coluna única de painel de controle. Círculo de estado no topo, conversa no meio, barra de comando fixa embaixo. Abas para Plugins e Ajustes. */
+:root {
+  --bg: #0a1017;
+  --surface: #111a24;
+  --surface2: #17232f;
+  --line: #243545;
+  --fg: #dce8f2;
+  --muted: #8499ad;
+  --accent: #46d3e6;
+  --accent-ink: #04202a;
+  --warn: #f2b441;
+  --ok: #5fd39a;
+  --bad: #ff7a7a;
+  --font-display: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f1f5f8; --surface: #ffffff; --surface2: #e6edf3; --line: #cbd6e0;
+    --fg: #112030; --muted: #566b7f; --accent: #0a7f93; --accent-ink: #ffffff;
+    --warn: #a86400; --ok: #1c7a52; --bad: #c62f2f;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f1f5f8; --surface: #ffffff; --surface2: #e6edf3; --line: #cbd6e0;
+  --fg: #112030; --muted: #566b7f; --accent: #0a7f93; --accent-ink: #ffffff;
+  --warn: #a86400; --ok: #1c7a52; --bad: #c62f2f;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; min-height: 100vh; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px 6px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; letter-spacing: .22em; margin: 0; text-transform: uppercase; }
+.chip { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--surface); }
+.chip[data-state="listening"] { color: var(--accent); border-color: var(--accent); }
+.chip[data-state="thinking"] { color: var(--warn); border-color: var(--warn); }
+.chip[data-state="speaking"] { color: var(--ok); border-color: var(--ok); }
+
+nav[role="tablist"] { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 8px; }
+nav button { font: 600 .8rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; background: none; color: var(--muted); border: 0; padding: 10px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+nav button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.orbbox { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-block: 22px 10px; }
+.orb { width: 112px; height: 112px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--accent); border-radius: 50%; }
+.orb svg { width: 100%; height: 100%; overflow: visible; }
+.orb .r1 { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 5; opacity: .55; transform-origin: 50px 50px; }
+.orb .r2 { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .35; }
+.orb .core { fill: var(--surface2); stroke: currentColor; stroke-width: 2; transform-origin: 50px 50px; }
+.orb .mic { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.orb[data-state="thinking"] { color: var(--warn); }
+.orb[data-state="speaking"] { color: var(--ok); }
+.orb[data-state="thinking"] .r1 { animation: spin 3s linear infinite; }
+.orb[data-state="listening"] .core { animation: pulse 1.2s ease-in-out infinite; }
+.orb[data-state="speaking"] .core { animation: pulse .7s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .orb * { animation: none !important; } }
+.hint { font-size: .8rem; color: var(--muted); text-align: center; min-height: 1.2em; margin: 0; max-width: 34em; }
+.hint.warn { color: var(--warn); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-block: 6px 12px; }
+.sug { font: 400 .8rem var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.sug:hover { border-color: var(--accent); color: var(--accent); }
+
+main { flex: 1; padding-block: 8px 16px; }
+#log { display: flex; flex-direction: column; gap: 14px; }
+.msg { display: flex; flex-direction: column; gap: 3px; max-width: 88%; min-width: 0; }
+.msg.user { align-self: flex-end; align-items: flex-end; }
+.who { font: 400 .68rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.user .body { background: var(--surface2); border: 1px solid var(--line); border-radius: 14px 14px 4px 14px; padding: 8px 14px; }
+.msg.assistant .body { padding: 2px 0; }
+.lnk { display: inline-block; margin-top: 4px; color: var(--accent); font-weight: 500; overflow-wrap: anywhere; }
+
+.dock { position: sticky; bottom: 0; background: var(--bg); padding-block: 10px 14px; border-top: 1px solid var(--line); }
+.dock form { display: flex; gap: 8px; }
+.dock input { flex: 1; min-width: 0; font: 400 1rem var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; }
+.btn { font: 600 .85rem var(--font-mono); letter-spacing: .05em; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 10px; padding: 0 18px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 8px 14px; }
+.btn.small { padding: 7px 12px; font-size: .75rem; }
+.btn.danger { color: var(--bad); border-color: var(--bad); }
+
+section[role="tabpanel"] { padding-block: 16px 28px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+.card h3 { font: 600 1.1rem var(--font-display); letter-spacing: .06em; margin: 0 0 2px; }
+.card p { margin: 0 0 8px; color: var(--muted); font-size: .88rem; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ex { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex .sug { font-family: var(--font-mono); font-size: .72rem; padding: 4px 10px; }
+.tag { font: 400 .65rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--muted); margin-left: 8px; vertical-align: middle; }
+label.sw { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; cursor: pointer; }
+input[type="checkbox"], input[type="range"] { accent-color: var(--accent); }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; min-width: 0; }
+.field > span { font: 400 .72rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.field input[type="text"], .field select, .field textarea, details textarea { font: 400 .92rem var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; width: 100%; }
+details textarea { font-family: var(--font-mono); font-size: .8rem; min-height: 230px; margin-block: 10px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.msgline { font-size: .85rem; min-height: 1.3em; }
+.msgline.err { color: var(--bad); }
+.msgline.ok { color: var(--ok); }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.logbox { font: 400 .75rem var(--font-mono); color: var(--muted); max-height: 160px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) { h1 { font-size: 1.5rem; } .msg { max-width: 94%; } }
+</style><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body>
+
+<div class="wrap">
+  <header>
+    <h1>DG</h1>
+    <span class="chip" id="status" data-state="idle">Pronto</span>
+  </header>
+
+  <nav role="tablist" aria-label="Seções">
+    <button role="tab" id="tab-chat" aria-selected="true" aria-controls="panel-chat">Conversa</button>
+    <button role="tab" id="tab-plugins" aria-selected="false" aria-controls="panel-plugins">Plugins</button>
+    <button role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings">Ajustes</button>
+  </nav>
+
+  <section role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" style="padding:0; flex:1; display:flex; flex-direction:column;">
+    <div class="orbbox">
+      <button class="orb" id="orb" data-state="idle" aria-label="Falar com o DG">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="r1" cx="50" cy="50" r="47"/>
+          <circle class="r2" cx="50" cy="50" r="38"/>
+          <circle class="core" cx="50" cy="50" r="27"/>
+          <path class="mic" d="M50 38a6 6 0 0 1 6 6v7a6 6 0 0 1-12 0v-7a6 6 0 0 1 6-6zM42 51a8 8 0 0 0 16 0M50 59v6"/>
+        </svg>
+      </button>
+      <p class="hint" id="hint">Toque no círculo para falar ou digite abaixo.</p>
+    </div>
+    <div class="chips" id="suggestions"></div>
+    <main><div id="log" aria-live="polite"></div></main>
+    <div class="dock">
+      <form id="form" autocomplete="off">
+        <input id="cmd" type="text" lang="pt-BR" enterkeyhint="send" autocapitalize="sentences" placeholder="Digite ou dite um comando" aria-label="Comando">
+        <button class="btn" type="submit" style="min-height:44px">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-plugins" aria-labelledby="tab-plugins" hidden>
+    <div id="pluginList"></div>
+    <div class="card">
+      <details id="editor">
+        <summary>Criar meu próprio plugin</summary>
+        <p style="margin-top:8px">Um plugin é um objeto com <code>name</code>, <code>match</code> (expressão regular ou função), <code>run</code> e, se quiser, <code>description</code> e <code>examples</code>. Dentro de <code>run(texto, ctx)</code> você pode usar <code>ctx.ask("pergunta")</code> para consultar a IA e <code>ctx.store.get/set</code> para guardar dados.</p>
+        <textarea id="code" spellcheck="false" aria-label="Código do plugin"></textarea>
+        <div class="buttons">
+          <button class="btn small" id="addPlugin" type="button" style="min-height:36px">Adicionar plugin</button>
+          <button class="btn ghost small" id="tplPlugin" type="button">Voltar ao exemplo</button>
+        </div>
+        <p class="msgline" id="editorMsg" role="status"></p>
+      </details>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+    <div class="card">
+      <h3>Perfil</h3>
+      <div class="field" style="margin-top:10px"><span>Como devo chamar você</span><input type="text" id="setName" placeholder="Seu nome"></div>
+      <div class="field"><span>Personalidade (instruções para a IA)</span><textarea id="setPersona" rows="5"></textarea></div>
+    </div>
+    <div class="card">
+      <h3>Voz</h3>
+      <div class="row" style="margin:10px 0"><label class="sw"><input type="checkbox" id="setSpeak"> Falar as respostas</label><label class="sw"><input type="checkbox" id="setHands"> Enviar sozinho ao terminar de falar</label><label class="sw" id="wakeRow" hidden><input type="checkbox" id="setWake"> Ficar ouvindo e acordar quando eu disser “DG” (só com o app aberto na tela)</label></div>
+      <div class="field"><span>Voz</span><select id="setVoice"></select></div>
+      <div class="field"><span>Velocidade: <b id="rateOut">1.0</b>×</span><input type="range" id="setRate" min="0.6" max="1.6" step="0.1"></div>
+      <div class="buttons"><button class="btn ghost small" id="testVoice" type="button">Testar voz</button></div>
+    </div>
+    <div class="card">
+      <h3>Chave da IA</h3>
+      <p>O DG usa a API do Claude. Crie uma chave em console.anthropic.com e cole aqui. Ela fica salva só neste aparelho.</p>
+      <div class="field"><span>Chave da API</span><input type="password" id="setKey" placeholder="sk-ant-..." autocomplete="off"></div>
+      <div class="buttons"><button class="btn ghost small" id="saveKey" type="button">Salvar chave</button></div>
+      <p class="msgline" id="keyMsg" role="status"></p>
+    </div>
+    <div class="card">
+      <h3>Dados</h3>
+      <p>O histórico, as notas e os plugins ficam salvos só neste navegador.</p>
+      <div class="buttons">
+        <button class="btn ghost small" id="clearHist" type="button">Limpar conversa</button>
+        <button class="btn ghost small danger" id="resetAll" type="button">Apagar tudo</button>
+      </div>
+      <p class="msgline" id="dataMsg" role="status"></p>
+    </div>
+    <div class="card">
+      <h3>Registro de erros</h3>
+      <div class="logbox" id="errBox">Nenhum erro até agora.</div>
+    </div>
+  </section>
+</div>
+
+<script src="shim.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const h = (tag, props = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === "class") e.className = v;
+      else if (k === "text") e.textContent = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (v === true) e.setAttribute(k, "");
+      else if (v !== false && v != null) e.setAttribute(k, v);
+    }
+    for (const c of kids.flat()) { if (c == null) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+    return e;
+  };
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("jarvis:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("jarvis:" + k, JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem("jarvis:" + k); } catch (e) {} }
+  };
+  const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+  /* ---------- estado ---------- */
+  const DEFAULT_PERSONA = "Você é o DG, um assistente pessoal educado, eficiente e com um leve humor seco. Responda sempre em português do Brasil, com no máximo três frases curtas, porque suas respostas serão faladas em voz alta. Não use markdown, listas nem emojis.";
+  const settings = Object.assign({ name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, voice: "", rate: 1, wake: false }, store.get("settings", {}));
+  if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
+  let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
+  store.set("history", history);
+  let enabled = store.get("enabled", {});
+  let customs = store.get("customs", []);
+  let busy = false, speaking = false, status = "idle", pending = "";
+  let wakeMode = false, wakeAck = false, wakeTimer = null, wakeFails = 0;
+  const STANDALONE = !!document.querySelector('script[src="shim.js"]');
+  let sample = null, dict = null, capsReady = false;
+  const errors = [];
+
+  const logEl = $("#log"), input = $("#cmd"), chip = $("#status"), orb = $("#orb"), hint = $("#hint");
+
+  function logErr(msg) {
+    errors.unshift(new Date().toLocaleTimeString("pt-BR") + "  " + msg);
+    errors.length = Math.min(errors.length, 30);
+    $("#errBox").textContent = errors.join("\n");
+  }
+
+  /* ---------- status ---------- */
+  const LABEL = { idle: "Pronto", listening: "Ouvindo…", thinking: "Pensando…", speaking: "Falando…" };
+  function setStatus(s) {
+    status = s;
+    chip.textContent = LABEL[s]; chip.dataset.state = s; orb.dataset.state = s;
+  }
+
+  /* ---------- mensagens ---------- */
+  function renderMsg(m) {
+    const body = h("div", { class: "body", text: m.text });
+    const wrap = h("div", { class: "msg " + m.role }, h("div", { class: "who", text: m.role === "user" ? (settings.name || "Você") : "DG" }), body);
+    for (const l of m.links || []) {
+      if (typeof l.url === "string" && /^https:\/\//.test(l.url)) wrap.append(h("a", { class: "lnk", href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.label || l.url }));
+    }
+    logEl.append(wrap);
+    wrap.scrollIntoView({ block: "end" });
+    return { wrap, body };
+  }
+  function persist() { store.set("history", history.slice(-60)); }
+  function push(role, text, links) {
+    const m = { role, text, links: links || [] };
+    history.push(m); persist();
+    return Object.assign({ m }, renderMsg(m));
+  }
+  function updateSuggestions() { $("#suggestions").hidden = history.filter((m) => m.role === "user").length > 0; }
+
+  /* ---------- fala ---------- */
+  let voices = [];
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    voices = speechSynthesis.getVoices().slice().sort((a, b) => (/^pt/i.test(b.lang) - /^pt/i.test(a.lang)) || a.name.localeCompare(b.name));
+    const sel = $("#setVoice"); sel.textContent = "";
+    sel.append(h("option", { value: "", text: "Automática (português)" }));
+    for (const v of voices) sel.append(h("option", { value: v.name, text: v.name + " (" + v.lang + ")" }));
+    sel.value = settings.voice;
+  }
+  function speak(text, force) {
+    if ((!settings.speak && !force) || !("speechSynthesis" in window)) return;
+    try {
+      speechSynthesis.cancel();
+      const clean = String(text).replace(/https?:\/\/\S+/g, "").replace(/[*_`#>]/g, "").trim();
+      if (!clean) return;
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = "pt-BR"; u.rate = Number(settings.rate) || 1;
+      const v = voices.find((x) => x.name === settings.voice) || voices.find((x) => /^pt-BR/i.test(x.lang)) || voices.find((x) => /^pt/i.test(x.lang));
+      if (v) u.voice = v;
+      speaking = true; setStatus("speaking");
+      const done = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); armWake(800); };
+      u.onend = done; u.onerror = done;
+      speechSynthesis.speak(u);
+    } catch (e) { speaking = false; logErr("Fala: " + e.message); }
+  }
+  function beep() {
+    try {
+      const a = new (window.AudioContext || window.webkitAudioContext)();
+      const o = a.createOscillator(), g = a.createGain();
+      o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(a.destination); o.start();
+      setTimeout(() => { o.stop(); a.close(); }, 450);
+    } catch (e) {}
+  }
+
+  /* ---------- IA ---------- */
+  function persona() { return settings.persona + (settings.name ? " O usuário se chama " + settings.name + "." : ""); }
+  function buildMessages() {
+    const turns = history.filter((m) => m.text).slice(-14).map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.text }));
+    while (turns.length && turns[0].role !== "user") turns.shift();
+    const merged = [];
+    for (const t of turns) {
+      const l = merged[merged.length - 1];
+      if (l && l.role === t.role) l.content += "\n" + t.content; else merged.push({ role: t.role, content: t.content });
+    }
+    if (!merged.length) return null;
+    merged[0].content = "Instruções para você: " + persona() + "\n\n" + merged[0].content;
+    return merged;
+  }
+  function explain(e) {
+    const c = e && e.code;
+    if (c === "not_granted") return "Cole sua chave da API em Ajustes para ativar a IA. Os plugins já funcionam.";
+    if (c === "rate_limited") return "Muitas perguntas seguidas. Espere um pouco e tente de novo.";
+    return "Não consegui falar com a IA agora. Tente novamente em instantes.";
+  }
+  async function askLLM() {
+    if (!sample) { reply("A IA não está disponível nesta visualização. Os plugins e comandos locais continuam funcionando."); return; }
+    const msgs = buildMessages();
+    if (!msgs) return;
+    const b = push("assistant", "…");
+    try {
+      const r = await sample(msgs, { cache: false, onText: ({ text }) => { if (text) b.body.textContent = text; } });
+      const final = (r && r.text || "").trim() || "Não tenho uma resposta para isso.";
+      b.m.text = final; b.body.textContent = final; persist(); speak(final);
+    } catch (e) {
+      logErr("IA: " + (e && (e.code || "") + " " + (e && e.message || e)));
+      const msg = explain(e);
+      b.m.text = msg; b.body.textContent = msg; persist(); speak(msg);
+    }
+  }
+  async function ask(prompt) {
+    if (!sample) throw new Error("IA indisponível");
+    const r = await sample([{ role: "user", content: prompt }], { cache: false });
+    return (r && r.text || "").trim();
+  }
+
+  /* ---------- plugins ---------- */
+  const store2 = (id) => ({ get: (k, d) => store.get("p:" + id + ":" + k, d), set: (k, v) => store.set("p:" + id + ":" + k, v) });
+  const SITES = { youtube: "https://www.youtube.com", google: "https://www.google.com", gmail: "https://mail.google.com", maps: "https://maps.google.com", mapas: "https://maps.google.com", wikipedia: "https://pt.wikipedia.org", github: "https://github.com", whatsapp: "https://web.whatsapp.com", spotify: "https://open.spotify.com", netflix: "https://www.netflix.com", instagram: "https://www.instagram.com", twitter: "https://x.com", x: "https://x.com", linkedin: "https://www.linkedin.com" };
+  const WORDS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, quinze: 15, vinte: 20, trinta: 30 };
+
+  function toExpr(t) {
+    let s = norm(t).replace(/quanto (e|fica|da)|calcul(e|a|ar)|qual (e )?o resultado de|resultado de|\?|=/g, " ");
+    s = s.replace(/elevado a/g, "**").replace(/multiplicado por|vezes/g, "*").replace(/dividido por|dividido/g, "/").replace(/\bmais\b/g, "+").replace(/\bmenos\b/g, "-").replace(/\bx\b|×/g, "*").replace(/÷/g, "/").replace(/\^/g, "**").replace(/(\d),(\d)/g, "$1.$2").trim();
+    return /^[\d\s+\-*/().]+$/.test(s) && /\d/.test(s) && /[+\-*/]/.test(s.replace(/^\s*-/, "")) ? s : null;
+  }
+  function parseDuration(t) {
+    let s = norm(t).replace(/meia hora/g, "30 minutos").replace(/\b(um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|quinze|vinte|trinta)\b/g, (w) => WORDS[w]);
+    const m = s.match(/(\d+(?:[.,]\d+)?)\s*(segundos?|seg|s|minutos?|min|horas?|h)\b/);
+    if (!m) return null;
+    const n = parseFloat(m[1].replace(",", ".")), u = m[2];
+    const secs = /^(s|seg)/.test(u) ? n : /^(m)/.test(u) ? n * 60 : n * 3600;
+    return secs > 0 && secs <= 86400 ? Math.round(secs) : null;
+  }
+  const fmtDur = (s) => s >= 3600 ? (s / 3600).toLocaleString("pt-BR") + " hora(s)" : s >= 60 ? (s / 60).toLocaleString("pt-BR") + " minuto(s)" : s + " segundo(s)";
+
+  const BUILTINS = [
+    { id: "ajuda", name: "Ajuda", description: "Lista o que o DG sabe fazer.", examples: ["O que você faz?"],
+      match: (t) => /\b(ajuda|comandos)\b|o que voce (faz|sabe)/.test(norm(t)),
+      run: () => "Posso fazer isto:\n" + activePlugins().map((p) => "• " + p.name + (p.description ? ": " + p.description : "")).join("\n") + "\n• Conversar sobre qualquer assunto, usando a IA." },
+    { id: "limpar", name: "Limpar conversa", description: "Apaga o histórico da tela.", examples: ["Limpar conversa"],
+      match: (t) => /^(limpar|apagar|limpa|apaga) (a )?(conversa|tela|chat)/.test(norm(t)),
+      run: () => { history = []; persist(); logEl.textContent = ""; updateSuggestions(); return "Conversa limpa."; } },
+    { id: "relogio", name: "Hora e data", description: "Diz a hora e a data de hoje.", examples: ["Que horas são?", "Que dia é hoje?"],
+      match: (t) => /\bque horas\b|\bhoras sao\b|\bhora atual\b|\bque dia\b|\bdata de hoje\b|\bdia da semana\b|\bqual (e )?a data\b/.test(norm(t)),
+      run: (t) => /\bdia\b|\bdata\b/.test(norm(t)) && !/\bhoras?\b/.test(norm(t))
+        ? "Hoje é " + new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + "."
+        : "Agora são " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "." },
+    { id: "calculadora", name: "Calculadora", description: "Faz contas simples, por escrito ou por voz.", examples: ["Quanto é 15 vezes 8?", "120 dividido por 5"],
+      match: (t) => toExpr(t) !== null,
+      run: (t) => {
+        const ex = toExpr(t);
+        let v; try { v = Function('"use strict";return (' + ex + ")")(); } catch (e) { return "Não consegui entender essa conta."; }
+        if (!isFinite(v)) return "Essa conta não tem resultado, por exemplo uma divisão por zero.";
+        return "O resultado é " + v.toLocaleString("pt-BR", { maximumFractionDigits: 6 }) + ".";
+      } },
+    { id: "timer", name: "Timer", description: "Avisa com voz e som quando o tempo acabar (a página precisa ficar aberta).", examples: ["Timer de 5 minutos", "Me avise em 30 segundos"],
+      match: (t) => /\b(timer|cronometro|temporizador|daqui a|me avis[ae] em|me lembr[ae] em)\b/.test(norm(t)),
+      run: (t) => {
+        const s = parseDuration(t);
+        if (!s) return "Diga o tempo, por exemplo: timer de 5 minutos.";
+        const label = fmtDur(s);
+        setTimeout(() => { beep(); const msg = "Seu timer de " + label + " acabou."; push("assistant", msg); speak(msg); }, s * 1000);
+        return "Timer de " + label + " iniciado.";
+      } },
+    { id: "notas", name: "Anotações", description: "Guarda e lista notas neste navegador.", examples: ["Anota comprar café", "Minhas notas", "Apagar notas"],
+      match: (t) => /^(anota|anote|salva|salve|lembre-me de|me lembra de)\b|\b(minhas )?(notas|anotacoes)\b/.test(norm(t)),
+      run: (t) => {
+        const n = norm(t), notes = store.get("notes", []);
+        if (/(apaga|apagar|limpa|limpar)\b.*\b(notas|anotacoes)/.test(n)) { store.set("notes", []); return "Anotações apagadas."; }
+        if (/^(anota|anote|salva|salve|lembre-me de|me lembra de)\b/.test(n)) {
+          const txt = t.replace(/^\s*\S+(\s+de)?\s+/i, "").trim();
+          if (!txt) return "O que devo anotar?";
+          notes.push(txt); store.set("notes", notes); return "Anotado: " + txt + ".";
+        }
+        return notes.length ? "Suas notas:\n" + notes.map((x, i) => (i + 1) + ". " + x).join("\n") : "Você ainda não tem notas.";
+      } },
+    { id: "web", name: "Abrir sites e buscar", description: "Gera um link para abrir um site ou pesquisar.", examples: ["Abrir YouTube", "Pesquise receita de pão"],
+      match: (t) => /^(abr(a|ir|e)|acesse|ir para|va para|buscar|busque|pesquise|pesquisar|procure|procurar)\b/.test(norm(t)),
+      run: (t) => {
+        const rest = t.replace(/^\s*\S+(\s+(o|a|no|na|para|pelo|pela|por))?\s+/i, "").trim();
+        const key = norm(rest).replace(/[^a-z0-9]/g, "");
+        const isOpen = /^(abr|acesse|ir|va)/.test(norm(t));
+        if (isOpen && SITES[key]) return { text: "Pronto. Toque no link para abrir " + rest + ".", links: [{ label: "Abrir " + rest, url: SITES[key] }] };
+        if (!rest) return "O que devo abrir ou pesquisar?";
+        return { text: "Pesquisa pronta. Toque no link para ver os resultados.", links: [{ label: "Pesquisar: " + rest, url: "https://www.google.com/search?q=" + encodeURIComponent(rest) }] };
+      } }
+  ];
+
+  const TEMPLATE = `{
+  name: "Saudação",
+  description: "Responde quando você diz bom dia, boa tarde ou boa noite.",
+  examples: ["Bom dia"],
+  match: /^(bom dia|boa tarde|boa noite)/i,
+  run: (texto, ctx) => {
+    const vezes = ctx.store.get("vezes", 0) + 1;
+    ctx.store.set("vezes", vezes);
+    return texto.trim() + "! Esta é a saudação número " + vezes + " de hoje.";
+  }
+}`;
+
+  function compile(code) {
+    const o = Function('"use strict";return (' + code + "\n)")();
+    if (!o || typeof o !== "object") throw new Error("O plugin precisa ser um objeto { ... }.");
+    if (!o.name || typeof o.name !== "string") throw new Error('Falta o campo "name".');
+    if (!(o.match instanceof RegExp) && typeof o.match !== "function") throw new Error('"match" deve ser uma expressão regular ou uma função.');
+    if (typeof o.run !== "function") throw new Error('Falta a função "run".');
+    return o;
+  }
+  function customPlugins() {
+    const out = [];
+    for (const c of customs) {
+      try { const p = compile(c.code); p.id = c.id; p.custom = true; p.examples = p.examples || []; out.push(p); }
+      catch (e) { logErr("Plugin " + c.id + ": " + e.message); out.push({ id: c.id, custom: true, broken: e.message, name: "Plugin com erro", match: () => false, run: () => "", examples: [] }); }
+    }
+    return out;
+  }
+  const isOn = (p) => enabled[p.id] !== false;
+  let customCache = customPlugins();
+  const allPlugins = () => customCache.concat(BUILTINS);
+  const activePlugins = () => allPlugins().filter((p) => isOn(p) && !p.broken);
+
+  const ctx = () => ({ nome: settings.name, ask, speak: (t) => speak(t, true), norm });
+
+  async function route(text) {
+    for (const p of activePlugins()) {
+      let hit = false;
+      try { hit = typeof p.match === "function" ? !!p.match(text) : p.match.test(text); }
+      catch (e) { logErr('Plugin "' + p.name + '" (match): ' + e.message); }
+      if (!hit) continue;
+      try {
+        const c = Object.assign(ctx(), { store: store2(p.id) });
+        const r = await p.run(text, c);
+        if (r != null && r !== "") { reply(r); return; }
+      } catch (e) {
+        logErr('Plugin "' + p.name + '": ' + e.message);
+        reply('O plugin "' + p.name + '" falhou: ' + e.message);
+        return;
+      }
+    }
+    await askLLM();
+  }
+  function reply(r) {
+    const text = typeof r === "string" ? r : String(r.text || "");
+    push("assistant", text, typeof r === "object" ? r.links : []);
+    speak(text);
+  }
+  async function send(text) {
+    text = String(text || "").trim();
+    if (!text || busy) return;
+    busy = true; pending = "";
+    try { speechSynthesis.cancel(); } catch (e) {}
+    speaking = false;
+    input.value = "";
+    push("user", text); updateSuggestions();
+    setStatus("thinking");
+    try { await route(text); }
+    catch (e) { logErr("Falha geral: " + e.message); reply("Algo deu errado. Tente de novo."); }
+    finally { busy = false; if (!speaking) setStatus("idle"); armWake(800); }
+  }
+
+  /* ---------- modo "DG": ouvir sempre e acordar pelo nome ---------- */
+  function armWake(delay) {
+    clearTimeout(wakeTimer);
+    if (!settings.wake || !dict) return;
+    wakeTimer = setTimeout(() => {
+      if (busy || speaking || status !== "idle") { armWake(1500); return; }
+      wakeMode = true;
+      dict.start().then(() => { wakeFails = 0; }).catch((e) => {
+        wakeFails++; wakeMode = false;
+        logErr("Escuta: " + (e && (e.code || e.message)));
+        if (wakeFails >= 3 || (e && e.code === "not_granted")) {
+          settings.wake = false; store.set("settings", settings); $("#setWake").checked = false;
+          hint.classList.add("warn"); hint.textContent = "Não consegui ficar ouvindo. Desliguei o modo DG; você pode ligar de novo em Ajustes.";
+        } else armWake(2000);
+      });
+    }, delay == null ? 500 : delay);
+  }
+  function handleWake(text) {
+    const m = text.match(/(?:^|[\s,.!?])(d\.?\s?g\.?|d[eê]\s?g[eê]|d[eê]\s?j[eê]|di\s?g[ií])(?=$|[\s,.!?])[,!.\s]*(.*)$/i);
+    if (!m) return;
+    wakeMode = false;
+    const cmd = (m[2] || "").trim();
+    if (cmd) { pending = cmd; input.value = cmd; }
+    else { beep(); wakeAck = true; }
+  }
+
+  /* ---------- voz de entrada ---------- */
+  function startMic() {
+    if (!dict) {
+      hint.classList.add("warn");
+      hint.textContent = capsReady
+        ? "O microfone do site não funciona neste aparelho. Toque no campo e use o ícone de microfone do teclado."
+        : "Ainda preparando a voz. Toque de novo em um segundo.";
+      if (capsReady) input.focus();
+      return;
+    }
+    hint.classList.remove("warn");
+    wakeMode = false;
+    try { speechSynthesis.cancel(); } catch (e) {}
+    dict.start().catch((e) => {
+      logErr("Ditado: " + (e && (e.code || e.message)));
+      hint.classList.add("warn");
+      hint.textContent = e && e.code === "not_granted" ? "Microfone negado. Libere o acesso ou digite os comandos." : "Não consegui ouvir agora. Toque de novo ou digite.";
+      input.focus();
+    });
+  }
+  orb.addEventListener("click", () => {
+    if (status === "listening") {
+      if (wakeMode) { wakeMode = false; hint.textContent = "Pode falar o comando."; return; }
+      dict && dict.stop().catch(() => {});
+    } else if (!busy) startMic();
+  });
+  $("#form").addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
+
+  async function initCaps() {
+    try { if (window.claude && claude.use) sample = await claude.use("sample"); } catch (e) { logErr("sample: " + e.message); }
+    try {
+      if (window.claude && claude.use) dict = await claude.use("dictation");
+      if (dict) {
+        dict.onPartial(({ text }) => { input.value = text; });
+        dict.onFinal(({ text }) => {
+          if (!text || !text.trim()) return;
+          if (wakeMode) { handleWake(text); return; }
+          if (settings.handsfree) { pending = (pending + " " + text).trim(); input.value = pending; dict.stop().catch(() => {}); }
+          else { input.value = (input.value + " " + text).trim(); }
+        });
+        dict.onState(({ state, reason }) => {
+          if (state === "listening") { setStatus("listening"); hint.textContent = wakeMode ? "Diga “DG” para me chamar." : "Estou ouvindo. Fale o comando."; }
+          else {
+            if (status === "listening") setStatus("idle");
+            hint.classList.remove("warn"); hint.textContent = "Toque no círculo para falar ou digite abaixo.";
+            if (reason === "error") { hint.classList.add("warn"); hint.textContent = "Não consegui entender o áudio. Na primeira vez, confira a internet: o modelo de voz precisa ser baixado."; }
+            if (!hint.classList.contains("warn") && settings.wake) hint.textContent = "Diga “DG” ou toque no círculo.";
+            if (pending) send(pending);
+            else if (wakeAck) { wakeAck = false; hint.textContent = "Pois não? Estou ouvindo."; startMic(); }
+            else if (settings.wake) armWake(reason === "error" ? 2000 : 300);
+          }
+        });
+      } else {
+        hint.classList.add("warn");
+        hint.textContent = "Microfone do site indisponível aqui. Toque no campo e use o microfone do teclado; as respostas continuam em voz alta.";
+      }
+    } catch (e) { logErr("dictation: " + e.message); }
+    if (!sample) logErr("IA indisponível nesta visualização.");
+    capsReady = true;
+    if (dict && STANDALONE) { $("#wakeRow").hidden = false; if (settings.wake) armWake(1500); }
+  }
+
+  /* ---------- interface: plugins ---------- */
+  function renderPlugins() {
+    const box = $("#pluginList"); box.textContent = "";
+    for (const p of allPlugins()) {
+      const sw = h("input", { type: "checkbox", id: "pl-" + p.id, "aria-label": "Ativar " + p.name });
+      sw.checked = isOn(p) && !p.broken; sw.disabled = !!p.broken;
+      sw.addEventListener("change", () => { enabled[p.id] = sw.checked; store.set("enabled", enabled); });
+      const title = h("h3", {}, p.name, h("span", { class: "tag", text: p.custom ? "seu" : "padrão" }));
+      const head = h("div", { class: "row" }, title, h("label", { class: "sw" }, sw, "Ativo"));
+      const card = h("div", { class: "card" }, head);
+      if (p.broken) card.append(h("p", { class: "msgline err", text: "Erro no código: " + p.broken }));
+      else card.append(h("p", { text: p.description || "Sem descrição." }));
+      if (p.examples && p.examples.length) card.append(h("div", { class: "ex" }, p.examples.map((x) => h("button", { class: "sug", type: "button", text: x, onclick: () => { show("chat"); send(x); } }))));
+      if (p.custom) card.append(h("div", { class: "buttons", style: "margin-top:10px" }, h("button", { class: "btn ghost small danger", type: "button", text: "Remover", onclick: () => {
+        customs = customs.filter((c) => c.id !== p.id); store.set("customs", customs); customCache = customPlugins(); renderPlugins();
+      } })));
+      box.append(card);
+    }
+  }
+  $("#code").value = TEMPLATE;
+  $("#tplPlugin").addEventListener("click", () => { $("#code").value = TEMPLATE; });
+  $("#addPlugin").addEventListener("click", () => {
+    const msg = $("#editorMsg");
+    try {
+      const p = compile($("#code").value);
+      customs.push({ id: "c" + Date.now().toString(36), code: $("#code").value });
+      store.set("customs", customs); customCache = customPlugins(); renderPlugins();
+      msg.className = "msgline ok"; msg.textContent = 'Plugin "' + p.name + '" adicionado e ativo.';
+    } catch (e) { msg.className = "msgline err"; msg.textContent = "Erro: " + e.message; }
+  });
+
+  /* ---------- interface: ajustes ---------- */
+  function bindSettings() {
+    $("#setName").value = settings.name; $("#setPersona").value = settings.persona;
+    $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
+    $("#setRate").value = settings.rate; $("#rateOut").textContent = Number(settings.rate).toFixed(1);
+    const save = () => store.set("settings", settings);
+    $("#setName").addEventListener("input", (e) => { settings.name = e.target.value.trim(); save(); });
+    $("#setPersona").addEventListener("input", (e) => { settings.persona = e.target.value || DEFAULT_PERSONA; save(); });
+    $("#setSpeak").addEventListener("change", (e) => { settings.speak = e.target.checked; save(); if (!settings.speak) try { speechSynthesis.cancel(); } catch (x) {} });
+    $("#setHands").addEventListener("change", (e) => { settings.handsfree = e.target.checked; save(); });
+    $("#setWake").checked = !!settings.wake;
+    $("#setWake").addEventListener("change", (e) => { settings.wake = e.target.checked; save(); wakeFails = 0; if (settings.wake) armWake(300); else { clearTimeout(wakeTimer); if (wakeMode && dict) dict.stop().catch(() => {}); wakeMode = false; } });
+    $("#setVoice").addEventListener("change", (e) => { settings.voice = e.target.value; save(); });
+    $("#setRate").addEventListener("input", (e) => { settings.rate = Number(e.target.value); $("#rateOut").textContent = settings.rate.toFixed(1); save(); });
+    $("#testVoice").addEventListener("click", () => speak("Olá" + (settings.name ? ", " + settings.name : "") + ". Sou o DG, e minha voz está funcionando.", true));
+    $("#clearHist").addEventListener("click", () => { history = []; persist(); logEl.textContent = ""; greet(); updateSuggestions(); $("#dataMsg").className = "msgline ok"; $("#dataMsg").textContent = "Conversa limpa."; });
+    let armed = false;
+    $("#resetAll").addEventListener("click", (e) => {
+      if (!armed) { armed = true; e.target.textContent = "Toque de novo para confirmar"; setTimeout(() => { armed = false; e.target.textContent = "Apagar tudo"; }, 4000); return; }
+      ["settings", "history", "enabled", "customs", "notes"].forEach((k) => store.del(k));
+      $("#dataMsg").className = "msgline ok"; $("#dataMsg").textContent = "Tudo apagado. Recarregue a página para começar do zero."; armed = false; e.target.textContent = "Apagar tudo";
+    });
+  }
+
+  /* ---------- abas ---------- */
+  const tabs = ["chat", "plugins", "settings"];
+  function show(name) {
+    for (const t of tabs) {
+      $("#panel-" + t).hidden = t !== name;
+      $("#tab-" + t).setAttribute("aria-selected", String(t === name));
+    }
+  }
+  for (const t of tabs) $("#tab-" + t).addEventListener("click", () => show(t));
+
+  /* ---------- início ---------- */
+  function greet() {
+    push("assistant", "Olá" + (settings.name ? ", " + settings.name : "") + ". Sou o DG. Toque no círculo para falar ou digite um comando. Diga “o que você faz?” para ver tudo o que sei fazer.");
+  }
+  const SUG = ["Que horas são?", "Quanto é 15 vezes 8?", "Timer de 1 minuto", "Anota comprar café", "Abrir YouTube", "Me explique o que é uma API"];
+  $("#suggestions").append(...SUG.map((s) => h("button", { class: "sug", type: "button", text: s, onclick: () => send(s) })));
+
+  bindSettings(); renderPlugins(); setStatus("idle");
+  if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", loadVoices); }
+  if (history.length) history.forEach(renderMsg); else greet();
+  updateSuggestions();
+  window.scrollTo(0, 0);
+  initCaps();
+})();
+</script>
+</body></html>
