@@ -70,6 +70,15 @@ Consulte [Plataformas e integrações](docs/PLATAFORMAS-E-INTEGRACOES.md) para r
 
 A lista de fornecedores é um catálogo de integrações possíveis. Cada fornecedor exige um adaptador real, permissões e, em alguns casos, conta ou credenciais. Nenhum plugin é considerado conectado apenas por estar documentado.
 
+## Recomendações dos usuários
+
+Compartilhe uma **recomendação positiva** depois de instalar e testar o DG IA. Este formulário aceita somente as opções de 4,5 ou 5 estrelas e pede a versão testada e um comentário de até 1.500 caracteres.
+
+- [Enviar uma recomendação positiva](https://github.com/Deimisfd/dg-assistente2/issues/new?template=recomendacao-positiva.yml)
+- [Ver recomendações enviadas](https://github.com/Deimisfd/dg-assistente2/issues?q=label%3Arecomendacao)
+
+**Transparência:** esta é uma área de recomendações positivas, não uma média geral de satisfação nem uma avaliação representativa de todos os usuários. Relatos de problemas e opiniões críticas devem continuar podendo ser enviados separadamente. O limite de 1.500 caracteres é solicitado no formulário, mas o formulário nativo de Issues do GitHub não aplica esse limite automaticamente.
+
 ## Cronograma de atualizações
 
 O cronograma de manutenção do projeto está publicado em [docs/CRONOGRAMA-DE-ATUALIZACOES.md](docs/CRONOGRAMA-DE-ATUALIZACOES.md). A contagem começa em 25/01/2027 e segue ciclos contínuos de 25 dias úteis, com exclusão de feriados nacionais e datas bloqueadas. O período de aperfeiçoamentos termina em 31/12/2036; a liberação final está prevista para 25/01/2037, somente com pacotes compilados e verificados.
