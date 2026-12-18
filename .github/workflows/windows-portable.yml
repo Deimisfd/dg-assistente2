@@ -33,6 +33,17 @@ jobs:
             if (!(Test-Path $file)) { throw "Arquivo obrigatório ausente: $file" }
           }
 
+      - name: Configurar endpoint da IA sem chave no aplicativo
+        env:
+          DG_AI_ENDPOINT: ${{ vars.DG_AI_ENDPOINT }}
+        run: |
+          python - <<'PY'
+          import json, os
+          config = {"aiEndpoint": os.environ.get("DG_AI_ENDPOINT", "")}
+          with open("www/config.js", "w", encoding="utf-8") as f:
+              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\\n")
+          PY
+
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
 
