@@ -89,3 +89,18 @@ Se o microfone não iniciar:
 - [ ] Confirmar que a lista de vozes carrega, permite selecionar uma voz manualmente e mantém a escolha após reiniciar o aplicativo.
 
 **Estado documentado:** há implementações de reconhecimento nativo, Web Speech API e fallback Whisper no código cliente. A documentação não afirma que todos os caminhos estejam funcionando em todas as plataformas. Marque cada item da matriz somente após executar e registrar o teste correspondente.
+
+
+## Atualização: fallback do microfone e vozes de provedores
+
+O reconhecimento Web Speech agora é envolvido pelo fallback Whisper: se a inicialização falhar, o app tenta capturar o microfone com `getUserMedia` e `MediaRecorder` e transcrever localmente com Transformers.js/Whisper. O caminho nativo solicita permissões quando o plugin oferece `requestPermissions()`. A sensibilidade de detecção de fala foi reduzida e o idioma pode ser pt-BR ou en-US. Isso ainda exige origem segura (HTTPS ou app nativo com permissões), navegador que exponha `getUserMedia`/MediaRecorder e memória/conexão para baixar o modelo. Não há como corrigir uma permissão negada pelo usuário ou uma configuração nativa ausente apenas com JavaScript.
+
+## Vozes na nuvem selecionáveis
+
+Em Ajustes > Voz, escolha Cloudflare/Grok, OpenAI TTS ou Gemini TTS e, em seguida, uma voz do provedor. O Worker usa os secrets já previstos `OPENAI_API_KEY` e `GEMINI_API_KEY`; o Cloudflare usa o binding `AI`. Nenhuma chave deve ser colocada no app ou no Git. A voz gerada é áudio sintético do serviço/API, não é a voz interna exata do aplicativo ChatGPT nem uma cópia de uma pessoa.
+
+- Cloudflare: `xai/grok-tts`, vozes Ara, Eve, Rex, Sal e Leo.
+- OpenAI: Speech API com vozes oficiais listadas pela documentação. Atenção: a documentação consultada informa que `gpt-4o-mini-tts` está depreciado e tem encerramento programado para 6 de janeiro de 2027; a integração é temporária e precisa migrar antes dessa data.
+- Gemini: `gemini-3.8-flash-tts`, com vozes prebuilt incluídas no seletor. Exige chave Gemini habilitada para esse modelo.
+
+A disponibilidade, cota e cobrança dependem das contas e dos provedores. Nenhuma chamada real de geração foi executada nesta atualização.
