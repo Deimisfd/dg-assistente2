@@ -1,11 +1,11 @@
 # Plataformas e integrações — DG IA
 
-## Compatibilidade prevista
+## Compatibilidade prevista — revisão 18/12/2026
 
 | Plataforma | Alvo do projeto | Observações |
 |---|---|---|
-| Android | Android 9 (API 28) ou superior | O APK precisa ser compilado com `minSdkVersion 28`; recursos de voz dependem do aparelho e dos serviços instalados. |
-| Windows | Windows 10 ou superior | O empacotamento Electron atual não promete suporte ao Windows 8/8.1. |
+| Android | Android 8.0 (API 26) ou superior | O workflow define `minSdkVersion 26`; recursos específicos ainda dependem do fabricante e das permissões; recursos de voz dependem do aparelho e dos serviços instalados. |
+| Windows | Windows 10 ou superior (Electron 33) | Windows 8/8.1 não são suportados pelo Electron 33 usado atualmente; suporte legado exigiria uma versão separada e testes próprios. |
 | macOS | macOS compatível com a versão do Electron empacotada | Build `.dmg` e `.zip` em runner macOS; validar em hardware Apple antes de distribuir. |
 | iMac / MacBook | macOS | São computadores Apple; não são alvos separados do macOS. |
 | Linux / Ubuntu | x64 | Pacotes AppImage e Debian, quando a compilação correspondente concluir com sucesso. |
@@ -22,7 +22,7 @@ O DG IA deve tratar integrações como adaptadores opcionais. Exemplos de catego
 - Conteúdo: serviços de vídeo, música e redes sociais, respeitando APIs oficiais e termos de uso.
 - Ferramentas locais: terminal, editor, arquivos e aplicativos instalados, com confirmação antes de ações destrutivas.
 
-A lista acima é um catálogo de possibilidades de integração, não uma declaração de que todos os conectores já estejam implementados ou conectados.
+A lista acima é um catálogo de possibilidades de integração, não uma declaração de que todos os conectores já estejam implementados ou conectados. O objetivo de desempenho é manter o uso de memória abaixo de 1 GB em condições leves, mas isso não é uma garantia: o consumo varia conforme sistema, modelo de IA, voz, plugins e tamanho das conversas.
 
 ### Regras para cada adaptador
 
