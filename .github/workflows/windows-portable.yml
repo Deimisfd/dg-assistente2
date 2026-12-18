@@ -53,11 +53,17 @@ jobs:
           $file = 'dist/DG-Portatil.exe'
           if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'DG-Portatil.exe não foi gerado.' }
 
+      - name: Separar saída Windows portátil
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path 'build-output/windows/portable' | Out-Null
+          Copy-Item 'dist/DG-Portatil.exe' 'build-output/windows/portable/DG-Portatil.exe' -Force
+
       - uses: actions/upload-artifact@v4
         name: Guardar EXE portátil
         with:
           name: DG-Windows-Portatil
-          path: dist/DG-Portatil.exe
+          path: build-output/windows/portable/DG-Portatil.exe
           if-no-files-found: error
           retention-days: 14
 
@@ -70,4 +76,4 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             gh release create ultima --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'DG Assistente - última versão' --notes 'Downloads oficiais do DG Assistente.'
           }
-          gh release upload ultima 'dist/DG-Portatil.exe#DG-Portatil.exe' --repo $env:GITHUB_REPOSITORY --clobber
+          gh release upload ultima 'build-output/windows/portable/DG-Portatil.exe#DG-Portatil.exe' --repo $env:GITHUB_REPOSITORY --clobber
