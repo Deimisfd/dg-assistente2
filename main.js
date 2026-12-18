@@ -56,8 +56,8 @@ async function askDefault() {
     defaultId: 0,
     cancelId: 1,
     title: "DG Assistente",
-    message: "Deseja usar o DG Assistente como seu assistente principal neste computador?",
-    detail: "O Windows não oferece uma opção nativa para trocar o assistente padrão por um app de terceiros. Se você confirmar, o DG configura o que o sistema permite: abrir sozinho quando o Windows liga, abrir de qualquer programa com Ctrl + Alt + D e ficar pronto para ouvir. Você pode mudar ou remover isso a qualquer momento em Ajustes."
+    message: "Deseja configurar a DG IA para iniciar com este computador?",
+    detail: process.platform === "win32" ? "No Windows, a DG IA pode iniciar com o sistema e abrir com Ctrl + Alt + D. Isso não substitui o assistente padrão do Windows. Você pode mudar ou remover essa escolha em Ajustes." : "A DG IA pode configurar a inicialização automática quando o sistema permitir. Você pode mudar ou remover essa escolha em Ajustes."
   });
   const on = r.response === 0;
   writePrefs(Object.assign(readPrefs(), { asked: true, autostart: on, choice: on ? "yes" : "no" }));
