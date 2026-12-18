@@ -22,7 +22,7 @@
 
   /* ---------- estado ---------- */
   const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
-  const settings = Object.assign({ provider: "claude", name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceRegion: "pt-BR", voice: "", rate: 1, wake: false }, store.get("settings", {}));
+  const settings = Object.assign({ provider: "claude", name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voice: "ara", wake: false }, store.get("settings", {}));
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
   store.set("history", history);
@@ -73,95 +73,56 @@
   }
   function updateSuggestions() { $("#suggestions").hidden = history.filter((m) => m.role === "user").length > 0; }
 
-  /* ---------- fala ---------- */
-  let voices = [];
-  function detectLanguage(text) {
-    if (settings.language === "pt-BR" || settings.language === "en-US") return settings.language;
-    const s = " " + String(text || "").toLowerCase().replace(/[^a-záàâãéêíóôõúç ]/gi, " ") + " ";
-    const en = (s.match(/\b(the|and|what|how|when|where|why|hello|please|thanks|you|your|is|are|can|could|would|do|does|i|we|they|this|that)\b/g) || []).length;
-    const pt = (s.match(/\b(o|a|os|as|e|que|como|quando|onde|por|porque|olá|obrigado|você|vocês|é|são|pode|poderia|eu|nós|isso|essa|este|uma|um)\b/g) || []).length;
-    return en > pt ? "en-US" : "pt-BR";
-  }
-  function normalizeLocale(lang) { return String(lang || "").toLowerCase().replace(/_/g, "-"); }
+  /* ---------- fala gerada na nuvem ---------- */
+  const CLOUD_VOICES = [
+    { id: "ara", label: "Ara — acolhedora" },
+    { id: "eve", label: "Eve — expressiva" },
+    { id: "rex", label: "Rex — confiante" },
+    { id: "sal", label: "Sal — equilibrada" },
+    { id: "leo", label: "Leo — firme" }
+  ];
+  let cloudAudio = null;
   function loadVoices() {
     const sel = $("#setVoice");
     if (!sel) return;
-    const previous = settings.voice;
     sel.textContent = "";
-    sel.append(h("option", { value: "", text: "Automática (melhor voz disponível)" }));
-    if (!("speechSynthesis" in window)) {
-      sel.append(h("option", { value: "", text: "Vozes do sistema indisponíveis" }));
-      return;
-    }
-    voices = speechSynthesis.getVoices().slice().sort((a, b) => a.name.localeCompare(b.name));
-    const isBrazilian = (v) => normalizeLocale(v.lang) === "pt-br";
-    const matching = settings.voiceRegion === "all"
-      ? voices
-      : settings.voiceRegion === "other"
-        ? voices.filter((v) => !isBrazilian(v))
-        : voices.filter(isBrazilian);
-    for (const v of matching) {
-      const value = v.name + "|" + v.lang;
-      sel.append(h("option", { value, text: v.name + " (" + v.lang + ")" }));
-    }
-    const selected = matching.find((v) => v.name + "|" + v.lang === previous || v.name === previous);
-    settings.voice = selected ? selected.name + "|" + selected.lang : "";
+    for (const voice of CLOUD_VOICES) sel.append(h("option", { value: voice.id, text: voice.label + " (nuvem)" }));
+    if (!CLOUD_VOICES.some((v) => v.id === settings.voice)) settings.voice = "ara";
     sel.value = settings.voice;
     const help = $("#voiceHelp");
-    if (help) help.textContent = matching.length
-      ? matching.length + " voz(es) encontrada(s) neste aparelho. No modo automático, a DG IA escolhe a melhor voz disponível neste dispositivo."
-      : voices.length
-        ? "Não há voz nessa região de idioma. Escolha “Todas as vozes instaladas” para ver as demais opções ou use o modo automático."
-        : "Nenhuma voz foi listada pelo sistema. A DG IA tentará a voz padrão do navegador/sistema; se não houver mecanismo de fala instalado, será necessário ativar uma voz nas configurações do aparelho.";
+    if (help) help.textContent = "Vozes geradas na nuvem pelo Cloudflare. Não depende de vozes instaladas neste aparelho.";
     store.set("settings", settings);
   }
-  function pickVoice(locale) {
-    const wanted = normalizeLocale(locale);
-    const allowed = settings.voiceRegion === "all"
-      ? voices
-      : settings.voiceRegion === "other"
-        ? voices.filter((v) => normalizeLocale(v.lang) !== "pt-br")
-        : voices.filter((v) => normalizeLocale(v.lang) === "pt-br");
-    if (settings.voice) {
-      const chosen = voices.find((v) => v.name + "|" + v.lang === settings.voice || v.name === settings.voice);
-      if (chosen) return chosen;
-    }
-    const exact = voices.find((v) => normalizeLocale(v.lang) === wanted);
-    if (exact) return exact;
-    const base = wanted.split("-")[0];
-    const sameLanguage = voices.find((v) => normalizeLocale(v.lang).split("-")[0] === base);
-    if (sameLanguage) return sameLanguage;
-    const preferred = allowed[0];
-    if (preferred) return preferred;
-    return voices[0] || null;
-  }
-  function speak(text, force) {
-    if ((!settings.speak && !force) || !("speechSynthesis" in window)) return;
+  async function speak(text, force) {
+    if (!settings.speak && !force) return;
+    const clean = String(text).replace(/https?:\\/\\/\\S+/g, "").replace(/[*_`#>]/g, "").trim().slice(0, 12000);
+    if (!clean) return;
+    const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
+    if (!endpoint) { logErr("Voz na nuvem: configure DG_AI_ENDPOINT no servidor."); return; }
     try {
-      speechSynthesis.cancel();
-      const clean = String(text).replace(/https?:\/\/\S+/g, "").replace(/[*_`#>]/g, "").trim();
-      if (!clean) return;
-      const locale = detectLanguage(clean);
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = locale; u.rate = Number(settings.rate) || 1;
-      const v = pickVoice(locale);
-      if (v) { u.voice = v; u.lang = v.lang; }
-      if (!settings.voice) u.pitch = 0.95;
+      if (cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; }
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "generate-speech", text: clean, language: detectLanguage(clean) === "en-US" ? "en" : "pt-BR", voice: settings.voice || "ara" }),
+        signal: AbortSignal.timeout(45000)
+      });
+      let data = null;
+      try { data = await response.json(); } catch (e) {}
+      if (!response.ok || !data || typeof data.audioUrl !== "string" || !/^https:\\/\\//i.test(data.audioUrl)) {
+        throw new Error((data && data.error) || "O serviço de voz na nuvem não retornou áudio válido.");
+      }
       speaking = true; setStatus("speaking");
-      const done = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); armWake(800); };
-      u.onend = done; u.onerror = done;
-      speechSynthesis.speak(u);
-    } catch (e) { speaking = false; logErr("Fala: " + e.message); }
+      cloudAudio = new Audio(data.audioUrl);
+      cloudAudio.onended = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); armWake(800); };
+      cloudAudio.onerror = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); logErr("Voz na nuvem: falha ao reproduzir o áudio."); };
+      await cloudAudio.play();
+    } catch (e) {
+      speaking = false;
+      if (!busy && status === "speaking") setStatus("idle");
+      logErr("Voz na nuvem: " + (e && e.message || e));
+    }
   }
-  function beep() {
-    try {
-      const a = new (window.AudioContext || window.webkitAudioContext)();
-      const o = a.createOscillator(), g = a.createGain();
-      o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(a.destination); o.start();
-      setTimeout(() => { o.stop(); a.close(); }, 450);
-    } catch (e) {}
-  }
-
   /* ---------- IA ---------- */
   function persona() { return settings.persona + (settings.activePrompt ? "\nInstruções adicionais do prompt ativo: " + settings.activePrompt : "") + (settings.name ? " O usuário se chama " + settings.name + "." : ""); }
   function buildMessages() {
@@ -675,21 +636,17 @@
   function bindSettings() {
     $("#setName").value = settings.name; $("#setPersona").value = settings.persona;
     $("#setLanguage").value = settings.language || "auto";
-    $("#setVoiceRegion").value = settings.voiceRegion || "pt-BR";
     $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
-    $("#setRate").value = settings.rate; $("#rateOut").textContent = Number(settings.rate).toFixed(1);
     const save = () => store.set("settings", settings);
     if ($("#setProvider")) { $("#setProvider").value = settings.provider || "claude"; window.DG_PROVIDER = settings.provider || "claude"; $("#setProvider").addEventListener("change", (e) => { settings.provider = e.target.value; window.DG_PROVIDER = settings.provider; save(); }); }
     $("#setName").addEventListener("input", (e) => { settings.name = e.target.value.trim(); save(); });
     $("#setPersona").addEventListener("input", (e) => { settings.persona = e.target.value || DEFAULT_PERSONA; save(); });
-    $("#setSpeak").addEventListener("change", (e) => { settings.speak = e.target.checked; save(); if (!settings.speak) try { speechSynthesis.cancel(); } catch (x) {} });
+    $("#setSpeak").addEventListener("change", (e) => { settings.speak = e.target.checked; save(); if (!settings.speak && cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; speaking = false; if (!busy) setStatus("idle"); } });
     $("#setHands").addEventListener("change", (e) => { settings.handsfree = e.target.checked; save(); });
     $("#setWake").checked = !!settings.wake;
     $("#setWake").addEventListener("change", (e) => { settings.wake = e.target.checked; save(); wakeFails = 0; if (settings.wake) armWake(300); else { clearTimeout(wakeTimer); if (wakeMode && dict) dict.stop().catch(() => {}); wakeMode = false; } });
-    $("#setLanguage").addEventListener("change", (e) => { settings.language = e.target.value; settings.voice = ""; save(); loadVoices(); if (dict && dict.setLanguage) dict.setLanguage(settings.language === "auto" ? "pt-BR" : settings.language); });
-    $("#setVoiceRegion").addEventListener("change", (e) => { settings.voiceRegion = e.target.value; settings.voice = ""; save(); loadVoices(); });
+    $("#setLanguage").addEventListener("change", (e) => { settings.language = e.target.value; save(); if (dict && dict.setLanguage) dict.setLanguage(settings.language === "auto" ? "pt-BR" : settings.language); });
     $("#setVoice").addEventListener("change", (e) => { settings.voice = e.target.value; save(); });
-    $("#setRate").addEventListener("input", (e) => { settings.rate = Number(e.target.value); $("#rateOut").textContent = settings.rate.toFixed(1); save(); });
     $("#testVoice").addEventListener("click", () => speak("Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA, e minha voz está funcionando.", true));
     $("#clearHist").addEventListener("click", () => { history = []; persist(); logEl.textContent = ""; greet(); updateSuggestions(); $("#dataMsg").className = "msgline ok"; $("#dataMsg").textContent = "Conversa limpa."; });
     let armed = false;
