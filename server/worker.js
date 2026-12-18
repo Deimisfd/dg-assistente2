@@ -122,11 +122,38 @@ export default {
       } catch (e) { return json({ error: "Não foi possível gerar áudio pelo Gemini." }, 502); }
     }
 
-    if (body && body.action === "generate-image") {
+    if (body && (body.action === "generate-image" || body.action === "edit-image")) {
+      const editing = body.action === "edit-image";
       const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
-      if (!prompt || prompt.length > 2048) return json({ error: "Descreva a imagem em até 2048 caracteres." }, 400);
+      const imageData = editing && typeof body.imageData === "string" ? body.imageData : "";
+      if (!prompt || prompt.length > 2048) return json({ error: "Descreva a imagem ou a edição em até 2048 caracteres." }, 400);
       if (isDisallowedImagePrompt(prompt)) return json({ error: "Pedido recusado pelas regras de segurança de imagens da DG IA." }, 400);
-      if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Workers AI ainda não está habilitado neste Worker." }, 503);
+      let imagePart = null;
+      if (editing) {
+        const match = imageData.match(/^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/);
+        if (!match || match[2].length > 7000000) return json({ error: "Envie PNG, JPEG ou WebP de até aproximadamente 5 MB." }, 400);
+        imagePart = { inlineData: { mimeType: match[1], data: match[2] } };
+      }
+      if (env.GEMINI_API_KEY) {
+        try {
+          const parts = editing
+            ? [imagePart, { text: "Edite a imagem fornecida conforme estas instruções. Preserve os elementos que não foram solicitados para alterar. Instruções: " + prompt }]
+            : [{ text: "Crie uma imagem original com esta descrição: " + prompt }];
+          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent", {
+            method: "POST",
+            headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+            body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseModalities: ["TEXT", "IMAGE"] } })
+          });
+          const data = await res.json();
+          if (!res.ok) return json({ error: "Gemini Image retornou HTTP " + res.status + ". Confira chave, cota e acesso ao modelo." }, 502);
+          const partsOut = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+          const imageOut = partsOut.find(p => p.inlineData && p.inlineData.data && /^image\//.test(p.inlineData.mimeType || ""));
+          if (!imageOut) return json({ error: "Gemini não retornou uma imagem. Tente reformular o pedido." }, 502);
+          return json({ dataURI: "data:" + imageOut.inlineData.mimeType + ";base64," + imageOut.inlineData.data, provider: "gemini" });
+        } catch (e) { return json({ error: "Não foi possível gerar ou editar a imagem com Gemini." }, 502); }
+      }
+      if (editing) return json({ error: "Edição de imagem indisponível: configure GEMINI_API_KEY nos secrets do Worker." }, 503);
+      if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Configure GEMINI_API_KEY ou habilite Workers AI neste Worker." }, 503);
       try {
         const moderation = await env.AI.run("@cf/meta/llama-guard-3-8b", {
           messages: [
@@ -136,9 +163,7 @@ export default {
         });
         const moderationText = String(moderation && (moderation.response || moderation.output || moderation) || "").trim().toLowerCase();
         if (!(moderationText === "safe" || moderationText.startsWith("safe\n"))) return json({ error: "Pedido recusado pela moderação de segurança da DG IA." }, 400);
-      } catch (e) {
-        return json({ error: "A moderação de segurança está indisponível. A geração foi bloqueada por precaução." }, 503);
-      }
+      } catch (e) { return json({ error: "A moderação de segurança está indisponível. A geração foi bloqueada por precaução." }, 503); }
       try {
         const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt, steps: 4 });
         if (!generated || typeof generated.image !== "string") return json({ error: "O modelo não retornou uma imagem válida." }, 502);
@@ -151,11 +176,9 @@ export default {
           max_tokens: 20
         });
         const visualText = String(visualCheck && (visualCheck.response || visualCheck.output || "") || "").trim().toLowerCase();
-        if (!(visualText === "safe" || visualText.startsWith("safe\\n"))) return json({ error: "A imagem foi bloqueada pela verificação visual de segurança." }, 400);
-        return json({ dataURI: "data:image/jpeg;base64," + generated.image });
-      } catch (e) {
-        return json({ error: "Falha ao gerar imagem no Workers AI." }, 502);
-      }
+        if (!(visualText === "safe" || visualText.startsWith("safe\n"))) return json({ error: "A imagem foi bloqueada pela verificação visual de segurança." }, 400);
+        return json({ dataURI: "data:image/jpeg;base64," + generated.image, provider: "cloudflare" });
+      } catch (e) { return json({ error: "Falha ao gerar imagem no Workers AI." }, 502); }
     }
 
     const provider = ["openai", "gemini", "claude"].includes(body && body.provider) ? body.provider : "claude";
