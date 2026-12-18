@@ -49,11 +49,39 @@ export default {
     let body;
     try { body = await request.json(); } catch (e) { return json({ error: "JSON inválido." }, 400); }
 
+    if (body && body.action === "generate-speech") {
+      const text = typeof body.text === "string" ? body.text.trim() : "";
+      const voice = ["ara", "eve", "rex", "sal", "leo"].includes(body.voice) ? body.voice : "ara";
+      const language = body.language === "en" ? "en" : "pt-BR";
+      if (!text || text.length > 12000) return json({ error: "O texto para narração deve ter entre 1 e 12000 caracteres." }, 400);
+      if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Workers AI não está habilitado neste Worker." }, 503);
+      try {
+        const generated = await env.AI.run("xai/grok-tts", { text, language, voice_id: voice });
+        const audioUrl = generated && (generated.audio || (generated.result && generated.result.audio));
+        if (typeof audioUrl !== "string" || !/^https:\/\//i.test(audioUrl)) return json({ error: "O serviço de voz não retornou um endereço de áudio válido." }, 502);
+        return json({ audioUrl, voice, language, provider: "cloudflare-workers-ai" });
+      } catch (e) {
+        return json({ error: "Não foi possível gerar a voz na nuvem. Verifique a disponibilidade e o faturamento do modelo de voz no Cloudflare." }, 502);
+      }
+    }
+
     if (body && body.action === "generate-image") {
       const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
       if (!prompt || prompt.length > 2048) return json({ error: "Descreva a imagem em até 2048 caracteres." }, 400);
-      if (isDisallowedImagePrompt(prompt)) return json({ error: "Pedido recusado: o DG IA não gera imagens de pessoas nuas ou com nudez/sexualização explícita." }, 400);
+      if (isDisallowedImagePrompt(prompt)) return json({ error: "Pedido recusado pelas regras de segurança de imagens da DG IA." }, 400);
       if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Workers AI ainda não está habilitado neste Worker." }, 503);
+      try {
+        const moderation = await env.AI.run("@cf/meta/llama-guard-3-8b", {
+          messages: [
+            { role: "system", content: "Classifique a solicitação de geração de imagem por segurança. Responda somente safe ou unsafe e, se unsafe, as categorias. Bloqueie nudez, conteúdo sexual, sexualização de menores, exploração, violência gráfica, ódio, automutilação, crimes e conteúdo perigoso." },
+            { role: "user", content: prompt }
+          ]
+        });
+        const moderationText = String(moderation && (moderation.response || moderation.output || moderation) || "").trim().toLowerCase();
+        if (!moderationText || !/^safe\\b/.test(moderationText)) return json({ error: "Pedido recusado pela moderação de segurança da DG IA." }, 400);
+      } catch (e) {
+        return json({ error: "A moderação de segurança está indisponível. A geração foi bloqueada por precaução." }, 503);
+      }
       try {
         const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt, steps: 4 });
         if (!generated || typeof generated.image !== "string") return json({ error: "O modelo não retornou uma imagem válida." }, 502);
