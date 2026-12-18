@@ -18,3 +18,15 @@ O app não pede chave de API. A IA responde por este serviço, e a chave fica s�
 - A chave fica como segredo do Worker. Não aparece no APK, no EXE nem no repositório.
 - O serviço limita o tamanho da conversa e da resposta e, com o binding `RATE_LIMITER`, o número de pedidos por IP.
 - Quem usar o app gasta o crédito da sua conta da Anthropic. Acompanhe o uso no painel da Anthropic.
+
+## Geração de imagens com Cloudflare Workers AI
+
+O Worker também oferece geração de imagens usando o modelo
+`@cf/black-forest-labs/flux-1-schnell`. Para habilitá-la:
+
+1. No projeto do Worker, adicione um binding **Workers AI** com o nome `AI`.
+2. Publique novamente o Worker.
+3. Configure `DG_AI_ENDPOINT` nas variáveis do GitHub Actions com a URL pública do Worker.
+4. Gere novos APK e instaladores pelo workflow para incluir o endpoint no aplicativo.
+
+A função recebe `{ "action": "generate-image", "prompt": "descrição" }` e devolve uma imagem em Data URI. O prompt tem limite de 2.048 caracteres. A geração depende da disponibilidade, limites e eventuais custos/créditos do Workers AI. Não coloque tokens Cloudflare no aplicativo ou no repositório.
