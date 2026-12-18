@@ -724,7 +724,7 @@
   $("#suggestions").append(...SUG.map((s) => h("button", { class: "sug", type: "button", text: s, onclick: () => send(s) })));
 
   bindSettings(); renderPlugins(); bindPrompts(); renderPrompts(); setStatus("idle");
-  if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", loadVoices); setTimeout(loadVoices, 500); setTimeout(loadVoices, 1500); }
+  loadVoices();
   if (history.length) history.forEach(renderMsg); else greet();
   updateSuggestions();
   window.scrollTo(0, 0);
