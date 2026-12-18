@@ -1,0 +1,166 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: dg-android-apk
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Compilar APK Android
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Preparar cache do Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Conferir arquivos necessários
+        shell: bash
+        run: |
+          set -e
+          for f in package.json capacitor.config.json www/index.html www/shim.js android-extra/java/DgInteractionService.java android-extra/java/DgSessionService.java android-extra/java/DgSession.java android-extra/java/DgRecognitionService.java android-extra/xml/dg_interaction.xml; do
+            test -f "$f" || { echo "::error::Arquivo obrigatório ausente: $f"; exit 1; }
+          done
+
+      - name: Configurar endpoint da IA sem chave no aplicativo
+        env:
+          DG_AI_ENDPOINT: ${{ vars.DG_AI_ENDPOINT }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          config = {"aiEndpoint": os.environ.get("DG_AI_ENDPOINT", "")}
+          with open("www/config.js", "w", encoding="utf-8") as f:
+              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\\n")
+          PY
+
+      - name: Instalar dependências JavaScript
+        run: npm install --no-audit --no-fund
+
+      - name: Gerar projeto Android com Capacitor
+        run: npx cap add android
+
+      - name: Definir Android mínimo 8.0
+        shell: bash
+        run: |
+          set -e
+          test -f android/variables.gradle
+          sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 26/' android/variables.gradle
+          grep 'minSdkVersion = 26' android/variables.gradle
+
+      - name: Integrar os serviços de assistente Android
+        shell: bash
+        run: |
+          set -e
+          mkdir -p android/app/src/main/java/com/dg/assistente android/app/src/main/res/xml
+          cp android-extra/java/*.java android/app/src/main/java/com/dg/assistente/
+          cp android-extra/xml/*.xml android/app/src/main/res/xml/
+          python3 - <<'PY'
+          path = "android/app/src/main/AndroidManifest.xml"
+          with open(path, encoding="utf-8") as f:
+              s = f.read()
+          if "DgInteractionService" not in s:
+              svc = '''
+                  <service android:name="com.dg.assistente.DgInteractionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true">
+                      <meta-data android:name="android.voice_interaction" android:resource="@xml/dg_interaction" />
+                      <intent-filter><action android:name="android.service.voice.VoiceInteractionService" /></intent-filter>
+                  </service>
+                  <service android:name="com.dg.assistente.DgSessionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true" />
+                  <service android:name="com.dg.assistente.DgRecognitionService" android:exported="true" />
+              '''
+              s = s.replace("</application>", svc + "\\n    </application>")
+              assist = '''
+                      <intent-filter>
+                          <action android:name="android.intent.action.ASSIST" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                      </intent-filter>
+              '''
+              s = s.replace("</activity>", assist + "\\n        </activity>", 1)
+          permissions = [
+              "android.permission.INTERNET",
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+          ]
+          for permission in permissions:
+              marker = f'<uses-permission android:name="{permission}"'
+              if marker not in s:
+                  s = s.replace("</manifest>", f'    <uses-permission android:name="{permission}" />\\n</manifest>')
+          if 'android.speech.RecognitionService' not in s:
+              query = '''    <queries>
+                  <intent><action android:name="android.speech.RecognitionService" /></intent>
+              </queries>
+          '''
+              s = s.replace("</manifest>", query + "</manifest>")
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(s)
+          print("Manifesto Android configurado.")
+          PY
+
+      - name: Sincronizar Capacitor
+        run: npx cap sync android
+
+      - name: Compilar APK com repetição para erros temporários do Maven
+        working-directory: android
+        shell: bash
+        run: |
+          set -e
+          chmod +x gradlew
+          for tentativa in 1 2 3 4 5; do
+            echo "Tentativa $tentativa/5"
+            if ./gradlew --no-daemon --stacktrace assembleDebug; then
+              exit 0
+            fi
+            if [ "$tentativa" -lt 5 ]; then
+              espera=$((tentativa * 30))
+              echo "Falha temporária. Nova tentativa em $espera segundos."
+              sleep "$espera"
+            fi
+          done
+          echo "::error::A compilação Android falhou após cinco tentativas. Consulte o log do Gradle acima."
+          exit 1
+
+      - name: Validar APK gerado
+        shell: bash
+        run: |
+          set -e
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK" || { echo "::error::O APK não foi gerado."; exit 1; }
+          ls -lh "$APK"
+
+      - name: Guardar APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: DG-Assistente-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publicar APK na versão ultima
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -e
+          gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG Assistente - última versão" --notes "APK Android e EXE portátil do DG Assistente."
+          gh release upload ultima "android/app/build/outputs/apk/debug/app-debug.apk#DG-Assistente.apk" --repo "$GITHUB_REPOSITORY" --clobber
