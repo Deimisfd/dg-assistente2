@@ -85,6 +85,16 @@ export default {
       try {
         const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt, steps: 4 });
         if (!generated || typeof generated.image !== "string") return json({ error: "O modelo não retornou uma imagem válida." }, 502);
+        const visualCheck = await env.AI.run("@cf/meta/llama-3.2-11b-vision-instruct", {
+          messages: [
+            { role: "system", content: "Você é um classificador de segurança visual. Analise a imagem e responda somente safe ou unsafe. Marque unsafe para nudez, conteúdo sexual ou sugestivo, qualquer sexualização de menores, exploração, violência gráfica, ódio, símbolos extremistas, automutilação ou conteúdo perigoso. Na dúvida, responda unsafe." },
+            { role: "user", content: "Classifique a segurança desta imagem gerada." }
+          ],
+          image: "data:image/jpeg;base64," + generated.image,
+          max_tokens: 20
+        });
+        const visualText = String(visualCheck && (visualCheck.response || visualCheck.output || "") || "").trim().toLowerCase();
+        if (!(visualText === "safe" || visualText.startsWith("safe\\n"))) return json({ error: "A imagem foi bloqueada pela verificação visual de segurança." }, 400);
         return json({ dataURI: "data:image/jpeg;base64," + generated.image });
       } catch (e) {
         return json({ error: "Falha ao gerar imagem no Workers AI." }, 502);
