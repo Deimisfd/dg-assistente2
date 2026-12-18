@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    name: Compilar DG IA para macOS
+    name: Compilar DG IA para iMac e MacBook
     runs-on: macos-latest
     steps:
       - name: Baixar código
@@ -33,10 +33,21 @@ jobs:
           test -f preload.js
           test -f www/index.html
 
+      - name: Configurar endpoint da IA sem chave no aplicativo
+        env:
+          DG_AI_ENDPOINT: ${{ vars.DG_AI_ENDPOINT }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          config = {"aiEndpoint": os.environ.get("DG_AI_ENDPOINT", "")}
+          with open("www/config.js", "w", encoding="utf-8") as f:
+              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\\n")
+          PY
+
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
 
-      - name: Compilar DMG e ZIP para macOS
+      - name: Compilar DMG e ZIP para Intel e Apple Silicon
         run: npm run build:mac
 
       - name: Validar artefatos
