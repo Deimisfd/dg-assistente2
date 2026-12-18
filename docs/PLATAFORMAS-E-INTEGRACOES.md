@@ -199,9 +199,9 @@ A saída de voz deixa de depender de `speechSynthesis` e de vozes instaladas no 
 
 O modelo e as vozes são documentados no catálogo Cloudflare: https://developers.cloudflare.com/ai/models/xai/grok-tts/. O uso pode gerar cobrança; o administrador da conta deve conferir disponibilidade, termos e preços antes de ativar o Worker. O código versionado não instala nem ativa a conta Cloudflare, não cria créditos e não confirma implantação.
 
-### Moderação de prompts de imagem
+### Moderação de prompts e imagens
 
-Antes de gerar uma imagem, o Worker consulta `@cf/meta/llama-guard-3-8b` para classificar o prompt e bloqueia a geração se o resultado for inseguro ou se a moderação falhar. A lista local de termos também permanece como barreira adicional. Isso é moderação de texto do prompt, não inspeção completa dos pixels da imagem gerada; não há garantia de detecção de todo conteúdo inadequado. Para moderação de imagens em si, será necessário adicionar um classificador visual compatível e validar cada imagem antes de entregá-la. O Llama Guard classifica conteúdo de texto, e o Cloudflare AI Gateway informa que Guardrails não recupera nem analisa a imagem referenciada: https://developers.cloudflare.com/workers-ai/models/llama-guard-3-8b/ e https://developers.cloudflare.com/ai-gateway/features/guardrails/usage-considerations/.
+Antes da geração, o Worker consulta `@cf/meta/llama-guard-3-8b` para classificar o prompt; depois, submete a imagem gerada a `@cf/meta/llama-3.2-11b-vision-instruct` para uma segunda classificação visual. Se qualquer etapa falhar ou não retornar explicitamente `safe`, a geração é bloqueada. O classificador visual requer que o administrador da conta Cloudflare aceite previamente a licença e a política de uso da Meta, conforme a documentação oficial. A verificação automática reduz riscos, mas não é infalível e não garante detecção de todo conteúdo inadequado. Referências: https://developers.cloudflare.com/workers-ai/models/llama-guard-3-8b/, https://developers.cloudflare.com/workers-ai/models/llama-3.2-11b-vision-instruct/ e https://developers.cloudflare.com/ai-gateway/features/guardrails/usage-considerations/.
 
 ### Arquivos e áudio
 
