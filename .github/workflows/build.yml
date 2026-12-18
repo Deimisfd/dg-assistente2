@@ -64,6 +64,8 @@ jobs:
         run: npm install
       - name: Criar o projeto Android
         run: npx cap add android
+      - name: Exigir Android 8 ou mais novo
+        run: sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 26/' android/variables.gradle && grep minSdkVersion android/variables.gradle
       - name: Ajustar permissões
         run: |
           python3 - <<'PY'

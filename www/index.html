@@ -530,7 +530,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
     if (!dict) {
       hint.classList.add("warn");
       hint.textContent = capsReady
-        ? "O microfone do site não funciona neste aparelho. Toque no campo e use o ícone de microfone do teclado."
+        ? "O microfone não iniciou" + (window.__dgDictErr ? " (" + window.__dgDictErr + ")" : "") + ". Toque no campo e use o ícone de microfone do teclado."
         : "Ainda preparando a voz. Toque de novo em um segundo.";
       if (capsReady) input.focus();
       return;
@@ -581,7 +581,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
         hint.classList.add("warn");
         hint.textContent = "Microfone do site indisponível aqui. Toque no campo e use o microfone do teclado; as respostas continuam em voz alta.";
       }
-    } catch (e) { logErr("dictation: " + e.message); }
+    } catch (e) { window.__dgDictErr = String((e && e.message) || e); logErr("dictation: " + window.__dgDictErr); }
     if (!sample) logErr("IA indisponível nesta visualização.");
     capsReady = true;
     if (dict && STANDALONE) { $("#wakeRow").hidden = false; if (settings.wake) armWake(1500); }

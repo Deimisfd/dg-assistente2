@@ -133,7 +133,7 @@
         loading = (async function () {
           var mod = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2");
           mod.env.allowLocalModels = false;
-          var pouca = navigator.deviceMemory && navigator.deviceMemory <= 4; // computador com pouca memória usa o modelo menor
+          var pouca = /Android/i.test(navigator.userAgent) || (navigator.deviceMemory && navigator.deviceMemory <= 4); // computador com pouca memória usa o modelo menor
           asr = await mod.pipeline("automatic-speech-recognition", pouca ? "Xenova/whisper-tiny" : "Xenova/whisper-base", { device: "wasm" });
           return asr;
         })();
@@ -233,10 +233,17 @@
 
   function makeDictation() {
     var cap = window.Capacitor;
-    if (cap && cap.isNativePlatform && cap.isNativePlatform()) return withFallback(nativeDictation(cap.registerPlugin("SpeechRecognition")), whisperDictation);
+    if (cap && cap.isNativePlatform && cap.isNativePlatform()) {
+      var primary = null;
+      try { primary = nativeDictation(cap.registerPlugin("SpeechRecognition")); } catch (e) { primary = null; }
+      return primary ? withFallback(primary, whisperDictation) : whisperDictation();
+    }
     if (/Electron/i.test(navigator.userAgent)) return whisperDictation();
     var W = window.SpeechRecognition || window.webkitSpeechRecognition;
-    return W ? webDictation(W) : null;
+    if (W) return webDictation(W);
+    /* Último recurso: gravar o áudio e transcrever com o Whisper (funciona em qualquer navegador moderno) */
+    if (navigator.mediaDevices && window.MediaRecorder) return whisperDictation();
+    return null;
   }
 
   var dictInstance;
