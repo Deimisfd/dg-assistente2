@@ -19,7 +19,7 @@
   async function nativeCall(method,...args) {
     if(window.dgNative&&typeof window.dgNative[method]==="function") return window.dgNative[method](...args);
     const cap=window.Capacitor;
-    if(cap&&cap.isNativePlatform&&cap.isNativePlatform()) return cap.registerPlugin("DgDevice")[method](...args);
+    if(cap&&cap.isNativePlatform&&cap.isNativePlatform()) { const plugin=cap.registerPlugin("DgDevice"); return method==="openApp" ? plugin.openApp({name:args[0]}) : plugin.playMusic({query:args[0],provider:args[1]}); }
     return null;
   }
   window.DG_DEVICE={
