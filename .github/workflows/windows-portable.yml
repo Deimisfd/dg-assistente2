@@ -63,3 +63,13 @@ jobs:
             gh release create ultima --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'DG Assistente - última versão' --notes 'Downloads oficiais do DG Assistente.'
           }
           gh release upload ultima 'dist/DG-Portatil.exe#DG-Portatil.exe' --repo $env:GITHUB_REPOSITORY --clobber
+      - name: Remover arquivos antigos e duplicados da publicação
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $obsolete = @('app-debug.apk','build.yml','DG.arquivos.corrigidos.zip','index.html','main.js','shim.js','DG-Instalador.exe')
+          foreach ($asset in $obsolete) {
+            gh release delete-asset ultima $asset --repo $env:GITHUB_REPOSITORY --yes 2>$null
+            if ($LASTEXITCODE -ne 0) { Write-Host "Arquivo antigo já ausente: $asset" }
+          }
