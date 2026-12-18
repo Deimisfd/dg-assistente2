@@ -1,0 +1,34 @@
+name: "Recomendação positiva do DG IA"
+description: "Compartilhe uma recomendação positiva sobre sua experiência com o DG IA."
+title: "[Recomendação] "
+labels: ["recomendacao"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este formulário registra **recomendações positivas**, não uma pesquisa geral de satisfação. Se sua experiência não foi positiva, não use este formulário; relate problemas em uma issue separada.
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Avaliação
+      description: Selecione a nota da recomendação.
+      options:
+        - "5 estrelas"
+        - "4,5 estrelas"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão testada
+      placeholder: "Ex.: 1.3.0"
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: Comentário
+      description: "Máximo de 1.500 caracteres."
+      placeholder: "Conte o que funcionou bem na sua experiência."
+    validations:
+      required: true
