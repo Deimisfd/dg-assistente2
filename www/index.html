@@ -145,13 +145,13 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
           <path class="mic" d="M50 38a6 6 0 0 1 6 6v7a6 6 0 0 1-12 0v-7a6 6 0 0 1 6-6zM42 51a8 8 0 0 0 16 0M50 59v6"/>
         </svg>
       </button>
-      <p class="hint" id="hint">Toque no círculo para falar ou digite abaixo.</p>
+      <p class="hint" id="hint">Toque no círculo para falar. Permita o microfone quando solicitado; também é possível digitar abaixo.</p>
     </div>
     <div class="chips" id="suggestions"></div>
     <main><div id="log" aria-live="polite"></div></main>
     <div class="dock">
       <form id="form" autocomplete="off">
-        <input id="cmd" type="text" lang="pt-BR" enterkeyhint="send" autocapitalize="sentences" placeholder="Digite ou dite um comando" aria-label="Comando">
+        <input id="cmd" type="text" lang="pt-BR" enterkeyhint="send" autocapitalize="sentences" placeholder="Fale ou digite um comando" aria-label="Comando">
         <button class="btn" type="submit" style="min-height:44px">Enviar</button>
       </form>
     </div>
@@ -205,7 +205,8 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
       <h3>Voz</h3>
       <div class="row" style="margin:10px 0"><label class="sw"><input type="checkbox" id="setSpeak"> Falar respostas e resultados</label><label class="sw"><input type="checkbox" id="setHands"> Enviar sozinho ao terminar de falar</label><label class="sw" id="wakeRow" hidden><input type="checkbox" id="setWake"> Ficar ouvindo e acordar quando eu disser “DG” (só com o app aberto na tela)</label></div>
       <div class="field"><span>Idioma das respostas e da voz</span><select id="setLanguage"><option value="auto">Automático (português BR ou inglês dos EUA)</option><option value="pt-BR">Português do Brasil (pt-BR)</option><option value="en-US">Inglês dos Estados Unidos (en-US)</option></select></div>
-      <div class="field"><span>Escolha a voz gerada pelo Cloudflare</span><select id="setVoice"></select></div>
+      <div class="field"><span>Provedor de voz</span><select id="setVoiceProvider"><option value="cloudflare">Cloudflare / Grok</option><option value="openai">OpenAI (voz TTS)</option><option value="gemini">Google Gemini TTS</option></select></div>
+      <div class="field"><span>Escolha a voz</span><select id="setVoice"></select></div>
       <p class="muted" id="voiceHelp">Carregando vozes da nuvem…</p>
       <div class="buttons"><button class="btn ghost small" id="testVoice" type="button">Testar voz</button></div>
     </div>
