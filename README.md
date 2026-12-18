@@ -1,101 +1,90 @@
 # DG IA
 
-**DG IA** é um sistema pessoal de inteligência artificial para Android, Windows e Linux/Ubuntu. Inclui conversa por voz e texto, comandos locais, biblioteca de prompts e plugins.
+**DG IA** é um assistente pessoal multiplataforma para conversa, voz local, comandos permitidos, prompts e plugins. Também oferece suporte à criação assistida de scripts para jogos e aplicativos.
 
-**Versão do projeto:** 1.2.0  
-**Última revisão da documentação:** 18 de dezembro de 2026.
+**Versão da documentação:** 18 de dezembro de 2026.
 
-## Downloads
+## Downloads e builds
 
-A release `ultima` mantém os pacotes mais recentes. Consulte também as versões anteriores na página de Releases.
+Os pacotes só devem ser considerados disponíveis quando a compilação terminar com sucesso e o arquivo estiver publicado em Releases.
 
-| Plataforma | Pacote | Download |
+| Plataforma | Pacote / destino | Observação |
 |---|---|---|
-| Android | APK | [DG-IA-1.2.0.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.2.0.apk) |
-| Windows | Instalador Setup | [DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) |
-| Windows | Portátil | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
-| Linux/Ubuntu | Debian 64-bit | [DG-IA-1.2.0-linux-x64.deb](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.2.0-linux-x64.deb) |
-| Linux | AppImage 64-bit | [DG-IA-1.2.0-linux-x64.AppImage](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.2.0-linux-x64.AppImage) |
+| Android | APK, Android 9+ (API 28+) | A compilação define API mínima 28. |
+| Windows | Instalador e portátil, Windows 10+ | O Electron atual não promete suporte ao Windows 8/8.1. |
+| macOS | DMG e ZIP | Workflow para iMac e MacBook; validar em dispositivo Apple antes de distribuir. |
+| Linux / Ubuntu | AppImage e Debian x64 | Verifique os artefatos publicados na release. |
 
-Os pacotes Linux serão disponibilizados após a primeira compilação Linux bem-sucedida. Confirme a presença dos arquivos na página de Releases antes de instalar.
+**Repositório:** https://github.com/Deimisfd/dg-assistente2
 
 ## Instalação
 
 ### Android
-1. Baixe o APK.
-2. Abra o arquivo e autorize a instalação para essa origem, se solicitado.
-3. Conceda acesso ao microfone somente se desejar usar comandos por voz.
+1. Baixe o APK da página [Releases](https://github.com/Deimisfd/dg-assistente2/releases).
+2. Abra o arquivo e permita a instalação para essa origem, se o Android solicitar.
+3. Conceda acesso ao microfone apenas se quiser usar voz.
 
 ### Windows
-- **Instalável:** baixe e execute `DG-Instalador-Setup.exe`.
-- **Portátil:** baixe e execute `DG-Portatil.exe`.
+- Instalável: execute `DG-Instalador-Setup.exe`.
+- Portátil: execute `DG-Portatil.exe`.
 
-### Ubuntu e distribuições baseadas em Debian
+### macOS (iMac e MacBook)
+Baixe o DMG ou ZIP produzido pelo workflow macOS. A assinatura e a notarização para distribuição pública precisam ser configuradas antes de oferecer um pacote assinado. O primeiro build deve ser validado em um Mac real.
 
-Baixe o pacote `.deb` e, no terminal, execute na pasta onde ele foi salvo:
-
+### Ubuntu / Debian
+Para pacote Debian:
 ```bash
 sudo apt install ./DG-IA-1.2.0-linux-x64.deb
 ```
 
-Para abrir pelo terminal:
-
-```bash
-dg-ia
-```
-
-Também existe um script auxiliar no repositório:
-
-```bash
-bash scripts/install-ubuntu.sh ./DG-IA-1.2.0-linux-x64.deb
-```
-
 Para AppImage:
-
 ```bash
 chmod +x DG-IA-1.2.0-linux-x64.AppImage
 ./DG-IA-1.2.0-linux-x64.AppImage
 ```
 
-O pacote `.deb` é a opção recomendada no Ubuntu. O AppImage pode exigir suporte FUSE instalado no sistema.
+## Recursos existentes
 
-Para remover o pacote instalado via APT, use `sudo apt remove dg-ia` ou execute `bash scripts/uninstall-ubuntu.sh` e confirme a operação.
+- Conversa por texto e voz usando recursos disponíveis no aparelho.
+- Vozes e reconhecimento locais; o texto de fala não deve ser enviado a uma API externa de voz.
+- Prompts locais que podem ser criados, salvos e reutilizados.
+- Plugins personalizados e integrações externas opcionais.
+- Abertura de alguns aplicativos e pesquisas em serviços compatíveis.
+- Integração com serviço de IA somente quando o endpoint estiver configurado e testado.
 
-## Recursos do DG IA
+## Jogos e aplicativos
 
-- Conversa por texto e voz, conforme o serviço de reconhecimento e as vozes instaladas no sistema.
-- Abertura de aplicativos compatíveis por integrações específicas de cada sistema. No Linux, calculadora GNOME, editor de texto, gerenciador de arquivos e terminal dependem de estarem instalados.
-- Pesquisa de músicas em Spotify, YouTube Music, YouTube, Apple Music e Deezer. A busca abre o serviço; a escolha da faixa e a reprodução permanecem sob controle do usuário.
-- Biblioteca de prompts: criar, salvar, editar, aplicar e reutilizar instruções personalizadas localmente.
-- Plugins locais: ativar e desativar funções, criar plugins personalizados e usar exemplos.
-- Criação de roteiros para YouTube, Shorts, Reels e TikTok quando o serviço de IA estiver conectado.
-- Ajustes de personalidade, idioma, voz e velocidade.
+A DG IA pode auxiliar na criação de jogos e aplicativos, gerando scripts, estruturas, explicações e correções. Consulte:
+- [Criação de jogos e aplicativos](docs/CRIACAO-DE-JOGOS.md)
+- [Exemplo Roblox Studio / Luau](examples/roblox/Checkpoint.server.lua)
+- [Catálogo e contrato de plugins](plugins/README.md)
 
-### Prompts e plugins
+Roblox usa Luau no Roblox Studio. Godot, Unity, Unreal, jogos web e projetos Python exigem ferramentas próprias. Gerar um script não significa que o jogo esteja compilado, publicado ou testado.
 
-A biblioteca de prompts fica na aba **Prompts**. Os itens salvos ficam no armazenamento local do aplicativo e não são sincronizados automaticamente entre aparelhos.
+## Plataformas e integrações
 
-A aba **Plugins** inclui funções internas e permite adicionar código personalizado. Instale somente plugins de fontes confiáveis: scripts personalizados executam código no contexto do aplicativo e podem acessar recursos disponíveis à página. Ações locais do sistema devem passar pelas integrações explícitas e permitidas da DG IA.
+Consulte [Plataformas e integrações](docs/PLATAFORMAS-E-INTEGRACOES.md) para requisitos, provedores de IA, GitHub, integrações de produtividade, segurança e configuração.
 
-## Serviço de inteligência artificial
+A lista de fornecedores é um catálogo de integrações possíveis. Cada fornecedor exige um adaptador real, permissões e, em alguns casos, conta ou credenciais. Nenhum plugin é considerado conectado apenas por estar documentado.
 
-O aplicativo só oferece respostas generativas quando um endpoint real está configurado. O serviço Cloudflare Worker fica em `server/worker.js`; instruções em `server/LEIA-ME.md`. A chave do provedor deve ficar somente como segredo do serviço, nunca no código, APK, EXE ou repositório.
-
-Sem endpoint ativo, comandos locais, prompts salvos e plugins locais continuam disponíveis, mas a geração de respostas e roteiros por IA não funciona. Não declare a IA conectada sem teste de ponta a ponta.
-
-## Compilações
+## Workflows de compilação
 
 - `.github/workflows/android-apk.yml`: APK Android.
 - `.github/workflows/windows-installer.yml`: instalador Windows.
 - `.github/workflows/windows-portable.yml`: Windows portátil.
-- `.github/workflows/linux-packages.yml`: AppImage e pacote Debian.
+- `.github/workflows/linux-packages.yml`: Linux / Ubuntu.
+- `.github/workflows/macos-build.yml`: macOS para iMac e MacBook.
 
-Os workflows usam um grupo de publicação compartilhado para evitar que diferentes plataformas sobrescrevam a release ao mesmo tempo. Uma compilação só é considerada concluída quando o workflow termina com sucesso e os assets aparecem na release.
+Consulte a aba **Actions** para ver o resultado de cada build. Um workflow configurado não garante que a compilação já tenha passado.
 
-## Manutenção e histórico
+## Segurança
 
-As versões anteriores e os commits permanecem no histórico do Git. A release `ultima` contém os pacotes atuais; releases versionadas preservam o histórico. Arquivos duplicados ou obsoletos do código ativo podem ser removidos, mas o histórico de commits não deve ser apagado.
+- Nunca publique tokens, senhas ou chaves de API em arquivos do projeto.
+- Use GitHub Actions Secrets, variáveis de ambiente ou o cofre seguro do serviço.
+- Peça confirmação antes de excluir arquivos, desinstalar aplicativos, publicar conteúdo ou alterar repositórios.
+- Não execute plugins desconhecidos: código de terceiros pode acessar dados e recursos do aparelho.
+- Não declare uma integração funcional sem teste real.
 
-## Nome do repositório
+## Histórico e limpeza
 
-O nome de exibição do produto é **DG IA**. O endereço do repositório ainda usa o nome antigo: [Deimisfd/dg-assistente2](https://github.com/Deimisfd/dg-assistente2). O nome de repositório recomendado é `DG-IA`, pois o GitHub não aceita espaços em nomes de repositório.
+O histórico Git e os arquivos atuais são coisas diferentes. Remover arquivos obsoletos da versão atual não apaga os commits anteriores. O histórico de commits será preservado; builds antigos e duplicados devem ser limpos das publicações sem remover código necessário ao aplicativo.
