@@ -86,4 +86,4 @@ jobs:
         run: |
           set -euo pipefail
           gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG IA - última versão" --notes "Pacotes oficiais atuais do DG IA."
-          gh release upload ultima dist/DG-IA-1.2.0-linux-x64.deb dist/DG-IA-1.2.0-linux-x64.AppImage --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload ultima "$DEB_TARGET" "$APPIMAGE_TARGET" --repo "$GITHUB_REPOSITORY" --clobber
