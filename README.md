@@ -53,6 +53,8 @@ chmod +x DG-IA-1.3.0-linux-x64.AppImage
 - Abertura de alguns aplicativos e pesquisas em serviços compatíveis.
 - Integração com serviço de IA somente quando o endpoint estiver configurado e testado.
 
+- Pesquisa de locais e abertura de rotas pelo Google Maps; a localização do dispositivo só é solicitada quando necessária e após permissão do usuário. Esta primeira etapa abre pesquisas/rotas no Maps e ainda não é uma integração Google Places com resultados estruturados dentro do chat.
+
 ## Jogos e aplicativos
 
 A DG IA pode auxiliar na criação de jogos e aplicativos, gerando scripts, estruturas, explicações e correções. Consulte:
