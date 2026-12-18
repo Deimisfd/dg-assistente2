@@ -52,7 +52,7 @@ jobs:
           import json, os
           config = {"aiEndpoint": os.environ.get("DG_AI_ENDPOINT", "")}
           with open("www/config.js", "w", encoding="utf-8") as f:
-              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\\n")
+              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\n")
           PY
 
       - name: Instalar dependências JavaScript
@@ -89,14 +89,14 @@ jobs:
                   <service android:name="com.dg.assistente.DgSessionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true" />
                   <service android:name="com.dg.assistente.DgRecognitionService" android:exported="true" />
               '''
-              s = s.replace("</application>", svc + "\\n    </application>")
+              s = s.replace("</application>", svc + "\n    </application>")
               assist = '''
                       <intent-filter>
                           <action android:name="android.intent.action.ASSIST" />
                           <category android:name="android.intent.category.DEFAULT" />
                       </intent-filter>
               '''
-              s = s.replace("</activity>", assist + "\\n        </activity>", 1)
+              s = s.replace("</activity>", assist + "\n        </activity>", 1)
           permissions = [
               "android.permission.INTERNET",
               "android.permission.RECORD_AUDIO",
@@ -105,7 +105,7 @@ jobs:
           for permission in permissions:
               marker = f'<uses-permission android:name="{permission}"'
               if marker not in s:
-                  s = s.replace("</manifest>", f'    <uses-permission android:name="{permission}" />\\n</manifest>')
+                  s = s.replace("</manifest>", f'    <uses-permission android:name="{permission}" />\n</manifest>')
           if 'android.speech.RecognitionService' not in s:
               query = '''    <queries>
                   <intent><action android:name="android.speech.RecognitionService" /></intent>
