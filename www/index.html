@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DG</title>
+<title>DG IA</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap">
 <style>
 /* Layout: coluna única de painel de controle. Círculo de estado no topo, conversa no meio, barra de comando fixa embaixo. Abas para Plugins e Ajustes. */
@@ -122,7 +122,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 
 <div class="wrap">
   <header>
-    <h1>DG</h1>
+    <h1>DG IA</h1>
     <span class="chip" id="status" data-state="idle">Pronto</span>
   </header>
 
@@ -244,7 +244,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   /* ---------- estado ---------- */
-  const DEFAULT_PERSONA = "Você é o DG, um assistente pessoal educado, eficiente e claro. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
+  const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
   const settings = Object.assign({ name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voice: "", rate: 1, wake: false }, store.get("settings", {}));
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
@@ -727,7 +727,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 
   /* ---------- início ---------- */
   function greet() {
-    push("assistant", "Olá" + (settings.name ? ", " + settings.name : "") + ". Sou o DG. Toque no círculo para falar ou digite um comando. Diga “o que você faz?” para ver tudo o que sei fazer.");
+    push("assistant", "Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA. Posso conversar e executar comandos compatíveis no seu dispositivo. Toque no círculo para falar ou digite um comando.");
   }
   const SUG = ["Que horas são?", "Quanto é 15 vezes 8?", "Timer de 1 minuto", "Anota comprar café", "Abrir Spotify", "Tocar música de Ana Castela no Spotify"];
   $("#suggestions").append(...SUG.map((s) => h("button", { class: "sug", type: "button", text: s, onclick: () => send(s) })));
