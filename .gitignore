@@ -1,3 +1,54 @@
+# Dependências e builds
 node_modules/
 dist/
-android/
+build/
+release/
+coverage/
+
+# Android: ignorar somente artefatos gerados, mantendo o código-fonte
+android/.gradle/
+android/**/build/
+android/local.properties
+android/.cxx/
+android/.externalNativeBuild/
+
+# Electron / empacotamento
+*.asar
+*.app/
+*.dmg
+*.exe
+*.msi
+*.AppImage
+*.deb
+*.rpm
+
+# Variáveis de ambiente e credenciais locais
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+secrets/
+credentials/
+
+# Logs e arquivos temporários
+*.log
+logs/
+tmp/
+temp/
+.cache/
+.parcel-cache/
+.vite/
+.eslintcache
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testes e relatórios locais
+playwright-report/
+test-results/
