@@ -6,7 +6,7 @@
 
 ## Downloads e builds
 
-Os pacotes de cada plataforma são publicados na mesma página de Releases somente depois que a compilação terminar com sucesso.
+Os pacotes de cada plataforma são publicados na mesma página de Releases somente depois que a compilação terminar com sucesso. Durante cada workflow, os arquivos ficam separados em `build-output/`, com uma pasta própria por plataforma e, no Windows, subpastas distintas para portátil e instalador.
 
 | Plataforma | Pacote / destino | Download direto |
 |---|---|---|
@@ -108,6 +108,8 @@ O cronograma de manutenção do projeto está publicado em [docs/CRONOGRAMA-DE-A
 - `.github/workflows/windows-portable.yml`: Windows portátil.
 - `.github/workflows/linux-packages.yml`: Linux / Ubuntu.
 - `.github/workflows/macos-build.yml`: macOS para iMac e MacBook.
+
+A organização temporária das saídas de compilação é: `build-output/android/`, `build-output/windows/portable/`, `build-output/windows/installer/`, `build-output/linux/` e `build-output/macos/`. Os artefatos são enviados separadamente no GitHub Actions; a página Releases continua reunindo os downloads publicados.
 
 Consulte a aba **Actions** para ver o resultado de cada build. Um workflow configurado não garante que a compilação já tenha passado.
 
