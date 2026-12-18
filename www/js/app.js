@@ -53,6 +53,9 @@
   /* ---------- mensagens ---------- */
   function renderMsg(m) {
     const body = h("div", { class: "body", text: m.text });
+    if (typeof m.image === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(m.image)) {
+      body.append(h("div", { class: "generated-image-wrap" }, h("img", { class: "generated-image", src: m.image, alt: "Imagem criada pela DG IA", loading: "lazy" })));
+    }
     const wrap = h("div", { class: "msg " + m.role }, h("div", { class: "who", text: m.role === "user" ? (settings.name || "Você") : "DG IA" }), body);
     for (const l of m.links || []) {
       if (typeof l.url === "string" && /^https:\/\//.test(l.url)) wrap.append(h("a", { class: "lnk", href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.label || l.url }));
@@ -61,9 +64,10 @@
     wrap.scrollIntoView({ block: "end" });
     return { wrap, body };
   }
-  function persist() { store.set("history", history.slice(-60)); }
-  function push(role, text, links) {
+  function persist() { store.set("history", history.slice(-60).map(({ image, ...m }) => m)); }
+  function push(role, text, links, image) {
     const m = { role, text, links: links || [] };
+    if (typeof image === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(image)) m.image = image;
     history.push(m); persist();
     return Object.assign({ m }, renderMsg(m));
   }
@@ -172,6 +176,20 @@
     const r = await sample([{ role: "user", content: "Instruções da DG IA: " + persona() + "\n\nTarefa: " + prompt }], { cache: false });
     return (r && r.text || "").trim();
   }
+  async function generateImage(prompt) {
+    const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
+    if (!endpoint) throw new Error("O serviço Cloudflare ainda não foi configurado no aplicativo.");
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "generate-image", prompt: String(prompt || "").trim() })
+    });
+    let data = null;
+    try { data = await response.json(); } catch (e) {}
+    if (!response.ok) throw new Error((data && data.error) || "Não foi possível gerar a imagem.");
+    if (!data || typeof data.dataURI !== "string" || !/^data:image\/(jpeg|png);base64,/.test(data.dataURI)) throw new Error("O serviço retornou uma imagem em formato inválido.");
+    return data.dataURI;
+  }
 
   /* ---------- plugins ---------- */
   const store2 = (id) => ({ get: (k, d) => store.get("p:" + id + ":" + k, d), set: (k, v) => store.set("p:" + id + ":" + k, v) });
@@ -274,6 +292,14 @@
         if (isOpen && SITES[key]) return { text: "Pronto. Toque no link para abrir " + rest + ".", links: [{ label: "Abrir " + rest, url: SITES[key] }] };
         if (!rest) return "O que devo abrir ou pesquisar?";
         return { text: "Pesquisa pronta. Toque no link para ver os resultados.", links: [{ label: "Pesquisar: " + rest, url: "https://www.google.com/search?q=" + encodeURIComponent(rest) }] };
+      } },
+    { id: "imagens-ia", name: "Criar imagens com IA", description: "Gera imagens a partir de uma descrição usando Cloudflare Workers AI.", examples: ["Criar imagem de uma cidade futurista azul", "Gerar uma ilustração de um robô amigável"],
+      match: (t) => /\b(criar|crie|gerar|gere|desenhar|desenhe|fazer|faça)\b.*\b(imagem|imagens|ilustração|ilustrações|desenho|desenhos|foto|fotografia)\b/i.test(t),
+      run: async (t, ctx) => {
+        const prompt = t.replace(/^\s*(?:por favor[, ]*)?(?:criar|crie|gerar|gere|desenhar|desenhe|fazer|faça)\s+(?:uma?\s+)?(?:imagem|imagens|ilustração|ilustrações|desenho|desenhos|foto|fotografia)\s*(?:de|do|da|dos|das|sobre|com)?\s*/i, "").trim();
+        if (!prompt) return "Descreva a imagem que você quer criar. Exemplo: criar imagem de uma cidade futurista azul.";
+        const image = await ctx.generateImage(prompt);
+        return { text: "Imagem gerada a partir da sua descrição.", image };
       } }
   ];
 
@@ -310,7 +336,7 @@
   const allPlugins = () => customCache.concat(BUILTINS);
   const activePlugins = () => allPlugins().filter((p) => isOn(p) && !p.broken);
 
-  const ctx = () => ({ nome: settings.name, ask, speak: (t) => speak(t, true), norm });
+  const ctx = () => ({ nome: settings.name, ask, generateImage, speak: (t) => speak(t, true), norm });
 
   async function route(text) {
     for (const p of activePlugins()) {
@@ -332,7 +358,7 @@
   }
   function reply(r) {
     const text = typeof r === "string" ? r : String(r.text || "");
-    push("assistant", text, typeof r === "object" ? r.links : []);
+    push("assistant", text, typeof r === "object" ? r.links : [], typeof r === "object" ? r.image : null);
     speak(text);
   }
   async function send(text) {
@@ -559,7 +585,7 @@
   function greet() {
     push("assistant", "Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA. Posso conversar e executar comandos compatíveis no seu dispositivo. Toque no círculo para falar ou digite um comando.");
   }
-  const SUG = ["Que horas são?", "Quanto é 15 vezes 8?", "Timer de 1 minuto", "Anota comprar café", "Abrir Spotify", "Tocar música de Ana Castela no Spotify"];
+  const SUG = ["Que horas são?", "Quanto é 15 vezes 8?", "Timer de 1 minuto", "Criar imagem de uma cidade futurista", "Anota comprar café", "Abrir Spotify", "Tocar música de Ana Castela no Spotify"];
   $("#suggestions").append(...SUG.map((s) => h("button", { class: "sug", type: "button", text: s, onclick: () => send(s) })));
 
   bindSettings(); renderPlugins(); bindPrompts(); renderPrompts(); setStatus("idle");
