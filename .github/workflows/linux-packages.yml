@@ -50,8 +50,8 @@ jobs:
           APPIMAGE=$(find dist -maxdepth 1 -type f -name '*.AppImage' -print -quit)
           test -n "$DEB" && test -s "$DEB"
           test -n "$APPIMAGE" && test -s "$APPIMAGE"
-          mv -f "$DEB" dist/DG-IA-1.2.0-linux-x64.deb
-          mv -f "$APPIMAGE" dist/DG-IA-1.2.0-linux-x64.AppImage
+          if [ "$DEB" != "dist/DG-IA-1.2.0-linux-x64.deb" ]; then mv -f "$DEB" dist/DG-IA-1.2.0-linux-x64.deb; fi
+          if [ "$APPIMAGE" != "dist/DG-IA-1.2.0-linux-x64.AppImage" ]; then mv -f "$APPIMAGE" dist/DG-IA-1.2.0-linux-x64.AppImage; fi
           file dist/DG-IA-1.2.0-linux-x64.deb dist/DG-IA-1.2.0-linux-x64.AppImage
           ls -lh dist/DG-IA-1.2.0-linux-x64.deb dist/DG-IA-1.2.0-linux-x64.AppImage
 
