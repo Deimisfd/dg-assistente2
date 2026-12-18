@@ -588,6 +588,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
     try {
       if (window.claude && claude.use) dict = await claude.use("dictation");
       if (dict) {
+        if (dict.setLanguage) dict.setLanguage(settings.language === "en-US" ? "en-US" : "pt-BR");
         dict.onPartial(({ text }) => { input.value = text; });
         dict.onFinal(({ text }) => {
           if (!text || !text.trim()) return;
