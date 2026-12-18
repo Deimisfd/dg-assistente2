@@ -13,7 +13,7 @@ Os pacotes de cada plataforma são publicados na mesma página de Releases somen
 | Windows | Instalável e portátil | [Instalador EXE](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) · [Portátil EXE](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
 | macOS Intel | DMG e ZIP | [DMG](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.dmg) · [ZIP](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.zip) |
 | macOS Apple Silicon | DMG e ZIP | [DMG](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-arm64.dmg) · [ZIP](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-arm64.zip) |
-| Android | APK, Android 8.0+ (API 26+) | [Baixar APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-8-mais.apk) |
+| Android | APK, Android 8.0+ (API 26+) | [Baixar APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DGA.apk) |
 | Linux / Ubuntu | AppImage e Debian x64 | [AppImage](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-linux-x64.AppImage) · [DEB](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-linux-x64.deb) |
 
 **Repositório:** https://github.com/Deimisfd/dg-assistente2
