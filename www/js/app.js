@@ -661,7 +661,7 @@
     $("#setLanguage").addEventListener("change", (e) => { settings.language = e.target.value; input.lang = settings.language === "en-US" ? "en-US" : "pt-BR"; save(); if (dict && dict.setLanguage) dict.setLanguage(settings.language === "auto" ? (navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en-US" : "pt-BR") : settings.language); });
     $("#setVoiceProvider").addEventListener("change", (e) => { settings.voiceProvider = e.target.value; settings.voice = ""; loadVoices(); save(); });
     $("#setVoice").addEventListener("change", (e) => { settings.voice = e.target.value; save(); });
-    $("#testVoice").addEventListener("click", () => speak("Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA, e minha voz está funcionando.", true));
+    $("#testVoice").addEventListener("click", () => speak(settings.language === "en-US" ? "Hello" + (settings.name ? ", " + settings.name : "") + ". I am DG AI, and my voice is working." : "Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA, e minha voz está funcionando.", true));
     $("#clearHist").addEventListener("click", () => { history = []; persist(); logEl.textContent = ""; greet(); updateSuggestions(); $("#dataMsg").className = "msgline ok"; $("#dataMsg").textContent = "Conversa limpa."; });
     let armed = false;
     $("#resetAll").addEventListener("click", (e) => {
