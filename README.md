@@ -114,3 +114,8 @@ Consulte a aba **Actions** para ver o resultado de cada build. Um workflow confi
 ## Histórico e limpeza
 
 O histórico Git e os arquivos atuais são coisas diferentes. Remover arquivos obsoletos da versão atual não apaga os commits anteriores. O histórico de commits será preservado para recuperação. A limpeza da versão atual remove apenas arquivos obsoletos identificados, sem apagar o histórico. O objetivo de memória é ficar abaixo de 1 GB em uso leve, sujeito a validação prática e sem garantia universal.
+
+
+## Voz gerada na nuvem
+
+A narração das respostas usa Cloudflare Workers AI (`xai/grok-tts`) quando o Worker e o binding `AI` estiverem configurados. A seleção de voz oferece Ara, Eve, Rex, Sal e Leo; não depende das vozes instaladas no aparelho. O recurso depende da disponibilidade e do faturamento do modelo na conta Cloudflare. Consulte [a documentação da voz](https://developers.cloudflare.com/ai/models/xai/grok-tts/) e [a documentação de microfone e voz](docs/VOZ-E-MICROFONE.md).
