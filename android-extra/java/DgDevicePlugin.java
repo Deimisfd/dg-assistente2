@@ -2,6 +2,10 @@ package com.dg.assistente;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
 import android.net.Uri;
 import java.util.HashMap;
 import java.util.Locale;
@@ -63,21 +67,54 @@ public class DgDevicePlugin extends Plugin {
         MUSIC.put("apple_music", "https://music.apple.com/search?term=");
         MUSIC.put("deezer", "https://www.deezer.com/search/");
     }
+    private String normalizeAppName(String value) {
+        return Normalizer.normalize(String.valueOf(value), Normalizer.Form.NFD)
+            .replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT).trim();
+    }
+
     @PluginMethod
     public void openApp(PluginCall call) {
-        String key=call.getString("name","").toLowerCase(Locale.ROOT);
-        String[] candidates=PACKAGES.get(key);
-        if(candidates==null){call.reject("Aplicativo não compatível.");return;}
+        String key=call.getString("name","").trim();
+        if(key.isEmpty() || key.length()>80){call.reject("Informe o nome do aplicativo.");return;}
         PackageManager pm=getContext().getPackageManager();
-        for(String pkg:candidates) try {
-            Intent launch=pm.getLaunchIntentForPackage(pkg);
-            if(launch!=null){
+        String[] candidates=PACKAGES.get(key.toLowerCase(Locale.ROOT).replace(' ', '_'));
+        if(candidates!=null) {
+            for(String pkg:candidates) try {
+                Intent launch=pm.getLaunchIntentForPackage(pkg);
+                if(launch!=null){
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    getContext().startActivity(launch);
+                    JSObject out=new JSObject();out.put("ok",true);out.put("app",key);call.resolve(out);return;
+                }
+            } catch(Exception ignored) {}
+        }
+
+        // Descobre somente apps que aparecem no lançador do Android; não solicita QUERY_ALL_PACKAGES.
+        Intent launcherQuery=new Intent(Intent.ACTION_MAIN);
+        launcherQuery.addCategory(Intent.CATEGORY_LAUNCHER);
+        List<ResolveInfo> visible=pm.queryIntentActivities(launcherQuery,0);
+        String wanted=normalizeAppName(key);
+        List<ResolveInfo> exact=new ArrayList<>(), partial=new ArrayList<>();
+        for(ResolveInfo info:visible) {
+            if(info.activityInfo==null) continue;
+            String label=normalizeAppName(info.loadLabel(pm).toString());
+            if(label.equals(wanted)) exact.add(info);
+            else if(label.startsWith(wanted) || wanted.startsWith(label)) partial.add(info);
+        }
+        List<ResolveInfo> matches=!exact.isEmpty()?exact:partial;
+        if(matches.size()==1) {
+            ResolveInfo info=matches.get(0);
+            try {
+                Intent launch=new Intent(Intent.ACTION_MAIN);
+                launch.addCategory(Intent.CATEGORY_LAUNCHER);
+                launch.setClassName(info.activityInfo.packageName,info.activityInfo.name);
                 launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 getContext().startActivity(launch);
-                JSObject out=new JSObject();out.put("ok",true);out.put("app",key);call.resolve(out);return;
-            }
-        } catch(Exception ignored) {}
-        call.reject("Não encontrei esse aplicativo instalado neste Android.");
+                JSObject out=new JSObject();out.put("ok",true);out.put("app",info.loadLabel(pm).toString());call.resolve(out);return;
+            } catch(Exception ignored) {}
+        }
+        if(matches.size()>1){call.reject("Encontrei mais de um aplicativo parecido com esse nome. Diga o nome completo.");return;}
+        call.reject("Não encontrei um aplicativo com esse nome na lista de apps que o Android permite consultar.");
     }
     @PluginMethod
     public void playMusic(PluginCall call) {
