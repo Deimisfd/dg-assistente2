@@ -24,7 +24,6 @@ jobs:
         name: Preparar Node.js
         with:
           node-version: 20
-          cache: npm
 
       - name: Validar arquivos do projeto
         shell: pwsh
@@ -35,7 +34,7 @@ jobs:
           }
 
       - name: Instalar dependências
-        run: npm ci --no-audit --no-fund
+        run: npm install --no-audit --no-fund
 
       - name: Compilar Windows portátil
         run: npm run build:win:portable
