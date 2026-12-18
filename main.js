@@ -105,8 +105,8 @@ ipcMain.handle("dg:prefs:reset", () => { writePrefs({ asked: true, autostart: fa
 
 // A chamada à IA sai pelo processo principal (evita bloqueios de CORS). Não há chave no app:
 // o endereço é do serviço próprio do projeto e a chave fica só no servidor.
-const WINDOWS_APP_COMMANDS = { calculator: "calc.exe", notepad: "notepad.exe", explorer: "explorer.exe", edge: "msedge.exe", chrome: "chrome.exe" };
-const APP_PROTOCOLS = { spotify: "spotify:", whatsapp: "whatsapp:", discord: "discord:", steam: "steam:", instagram: "instagram:", tiktok: "snssdk1233:" };
+const WINDOWS_APP_COMMANDS = { calculator: "calc.exe", notepad: "notepad.exe", explorer: "explorer.exe" };
+const APP_PROTOCOLS = { spotify: "spotify:", whatsapp: "whatsapp:", discord: "discord:", steam: "steam:", instagram: "instagram:", tiktok: "snssdk1233:", chrome: "googlechrome:", edge: "microsoft-edge:", youtube: "https://www.youtube.com", youtube_music: "https://music.youtube.com", gmail: "https://mail.google.com", maps: "https://maps.google.com", netflix: "https://www.netflix.com" };
 const MUSIC_SEARCH_URLS = {
   spotify: q => "https://open.spotify.com/search/" + encodeURIComponent(q),
   youtube_music: q => "https://music.youtube.com/search?q=" + encodeURIComponent(q),
