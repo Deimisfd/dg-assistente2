@@ -493,9 +493,9 @@
           "roblox":"roblox","apple music":"apple_music","deezer":"deezer","tidal":"tidal","soundcloud":"soundcloud","amazon music":"amazon_music"
         };
         const key = aliases[target];
-        if (!key) return "Ainda não tenho integração direta com “" + target + "”. Posso abrir os aplicativos conhecidos que aparecem na minha lista de compatibilidade; nem todos os apps instalados no Android podem ser descobertos automaticamente.";
-        const r = await window.DG_DEVICE.openApp(key);
-        return r && r.ok ? "Abri " + target + "." : ((r && r.error) || "Não consegui abrir esse aplicativo. Confira se está instalado.");
+        const appName = key || target;
+        const r = await window.DG_DEVICE.openApp(appName);
+        return r && r.ok ? "Abri " + (r.app || target) + "." : ((r && r.error) || "Não consegui abrir esse aplicativo. Confira se está instalado.");
       } },
     { id: "web", name: "Abrir sites e buscar", description: "Gera um link para abrir um site ou pesquisar.", examples: ["Abrir YouTube", "Pesquise receita de pão"],
       match: (t) => /^(abr(a|ir|e)|acesse|ir para|va para|buscar|busque|pesquise|pesquisar|procure|procurar)\b/.test(norm(t)),
@@ -940,7 +940,7 @@
   function greet() {
     push("assistant", "Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA. Posso conversar e executar comandos compatíveis no seu dispositivo. Toque no círculo para falar ou digite um comando.");
   }
-  const SUG = ["Que horas são?", "Quanto é 15 vezes 8?", "Timer de 1 minuto", "Criar imagem de uma cidade futurista", "Anota comprar café", "Abrir Spotify", "Tocar música de Ana Castela no Spotify"];
+  const SUG = ["Que horas são?", "Quanto é 15 vezes 8?", "Timer de 1 minuto", "Criar imagem de uma cidade futurista", "Anota comprar café", "Abrir Spotify", "Tocar Spotify", "Abrir YouTube", "Tocar música de Ana Castela no Spotify"];
   $("#suggestions").append(...SUG.map((s) => h("button", { class: "sug", type: "button", text: s, onclick: () => send(s) })));
 
   bindSettings(); bindTools(); renderPlugins(); bindPrompts(); renderPrompts(); setStatus("idle");
