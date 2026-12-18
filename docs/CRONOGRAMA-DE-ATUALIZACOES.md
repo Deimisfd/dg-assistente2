@@ -30,6 +30,20 @@
 
 Foi iniciada uma primeira etapa da integração com o Google Maps: pesquisa de locais por link, busca de lugares próximos usando a localização do dispositivo após solicitação explícita de permissão e abertura de rotas com origem atual quando autorizada. A localização é usada para montar o link e não é gravada pelo recurso no histórico do DG. Esta etapa abre o Google Maps; não equivale a uma integração Google Places/API, não fornece resultados estruturados dentro do chat e ainda precisa de testes em Android, Windows, Linux e macOS. O aperfeiçoamento continuará dentro do cronograma até 25/01/2037.
 
+## Aperfeiçoamento contínuo de localização e Google Maps — até 25/01/2037
+
+A primeira etapa foi antecipada para 18/12/2026. Nos ciclos de manutenção até 25/01/2037, revisar e melhorar progressivamente:
+
+- Pesquisa de locais e abertura de resultados/rotas no Google Maps.
+- Solicitação de permissão de localização no momento em que o recurso for usado; oferecer pesquisa manual se a permissão for negada ou indisponível.
+- Exibição clara da origem da localização e opção para interromper o uso; não coletar nem armazenar localização em segundo plano.
+- Integração estruturada com Google Places/Maps Platform somente se houver credenciais e configuração válidas, com chaves restritas e mantidas no servidor quando aplicável; nunca embutir segredos no aplicativo ou no repositório.
+- Tratamento de erros, limites de uso, custos e indisponibilidade dos serviços do Google, com alternativa por links públicos do Maps.
+- Testes de permissão, precisão, privacidade e abertura de rotas em cada plataforma suportada. Não afirmar que há resultados internos do Google Places sem integração e testes reais.
+- Documentar quais funções estão implementadas, quais dependem de configuração externa e quais foram verificadas em Android, Windows, Linux e macOS.
+
+A data de 25/01/2037 é o limite solicitado para esse aperfeiçoamento contínuo; a liberação final nessa data continua condicionada à compilação e verificação dos pacotes.
+
 ## Escopo das manutenções
 
 Em cada marco, revisar e aperfeiçoar, conforme viabilidade e testes:
