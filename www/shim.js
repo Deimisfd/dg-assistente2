@@ -43,7 +43,7 @@
   }
 
   function nativeDictation(SR) {
-    var ev = emitter(), last = "", isOn = false, timer = null;
+    var ev = emitter(), last = "", isOn = false, timer = null, recognitionLanguage = "pt-BR";
     function setTimer(ms) { if (timer) clearTimeout(timer); timer = setTimeout(function () { try { SR.stop(); } catch (e) {} finishNative(); }, ms); }
     function finishNative() {
       if (timer) { clearTimeout(timer); timer = null; }
@@ -63,6 +63,9 @@
     });
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
+      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
+      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
+      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
       start: async function () {
         var a = await SR.available();
         if (!a || !a.available) throw { code: "unavailable", message: "Reconhecimento de voz indisponível neste aparelho." };
@@ -73,7 +76,7 @@
           if (!p || p.speechRecognition !== "granted") throw { code: "not_granted", message: "Microfone negado." };
         }
         last = "";
-        await SR.start({ language: "pt-BR", maxResults: 1, prompt: "Fale agora", partialResults: true, popup: false });
+        await SR.start({ language: recognitionLanguage, maxResults: 1, prompt: "Fale agora", partialResults: true, popup: false });
         isOn = true;
         ev.emit("state", { state: "listening" });
         setTimer(12000);
@@ -83,13 +86,13 @@
   }
 
   function webDictation(W) {
-    var ev = emitter(), rec = null, finalText = "";
+    var ev = emitter(), rec = null, finalText = "", recognitionLanguage = "pt-BR";
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
       start: function () {
         return new Promise(function (resolve, reject) {
           try {
-            rec = new W(); rec.lang = "pt-BR"; rec.interimResults = true; rec.continuous = false;
+            rec = new W(); rec.lang = recognitionLanguage; rec.interimResults = true; rec.continuous = false;
             finalText = "";
             rec.onstart = function () { ev.emit("state", { state: "listening" }); resolve(); };
             rec.onresult = function (e) {
@@ -122,7 +125,7 @@
      Na primeira vez ele baixa o modelo (40 a 75 MB). Depois fica salvo no app. */
   function whisperDictation() {
     var ev = emitter(), rec = null, stream = null, actx = null, timer = null;
-    var recording = false, spoken = false, chunks = [], asr = null, loading = null;
+    var recording = false, spoken = false, chunks = [], asr = null, loading = null, recognitionLanguage = "pt-BR";
 
     async function getAsr(quiet) {
       if (asr) return asr;
@@ -163,7 +166,7 @@
           var dec = await dc.decodeAudioData(buf);
           var audio = dec.getChannelData(0);
           try { dc.close(); } catch (e) {}
-          var out = await a(audio, { language: "portuguese", task: "transcribe", chunk_length_s: 30 });
+          var out = await a(audio, { language: recognitionLanguage === "en-US" ? "english" : "portuguese", task: "transcribe", chunk_length_s: 30 });
           text = ((out && out.text) || "").trim();
         } catch (e) { failed = true; errMsg = String((e && e.message) || e); }
       }
