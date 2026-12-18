@@ -122,5 +122,5 @@ jobs:
         run: |
           mv arquivos/app-debug.apk arquivos/DG-Assistente.apk
           ls -la arquivos
-          gh release delete ultima --cleanup-tag --yes -R "${{ github.repository }}" || true
-          gh release create ultima arquivos/* -R "${{ github.repository }}" --target "${{ github.sha }}" --title "DG - última versão" --notes "Baixe direto: DG-Assistente.apk (Android), DG-Portatil.exe (Windows portátil) ou DG-Instalador.exe (Windows instalável)."
+          gh release view ultima -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create ultima -R "${{ github.repository }}" --target "${{ github.sha }}" --title "DG - última versão" --notes "Baixe direto: DG-Assistente.apk (Android), DG-Portatil.exe (Windows portátil) ou DG-Instalador.exe (Windows instalável)."
+          gh release upload ultima arquivos/* -R "${{ github.repository }}" --clobber
