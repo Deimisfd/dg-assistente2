@@ -220,3 +220,7 @@ A interface possui uma aba **Criar**. A leitura no navegador usa PDF.js para PDF
 O detector de escrita por IA é somente uma análise probabilística de sinais linguísticos e deve sempre comunicar incerteza; não é prova de autoria. A função de humanização é revisão de clareza, naturalidade e preservação do sentido, não uma promessa de contornar detectores. O gerador Roblox entrega código Luau para revisão no Roblox Studio; o gerador Android entrega código inicial Kotlin para abrir no Android Studio. Nenhum deles compila, testa ou publica automaticamente.
 
 Não é correto prometer suporte universal a todos os formatos. Arquivos .doc antigos, documentos protegidos por senha, PDFs de imagem sem OCR, formatos de editoração especializados, planilhas complexas e mídia binária ainda precisam de conversores/integrações específicos.
+
+## Navegação da interface
+
+A interface web usa uma barra lateral responsiva com atalhos para **New chat**, **Biblioteca de prompts**, **Criações**, **Chat atual** e **Configurações**. Em telas estreitas, a navegação abre como painel lateral pelo botão no cabeçalho e pode ser fechada pelo fundo de navegação. O menu de três pontos permanece no lado direito do cabeçalho e oferece acesso rápido às configurações e a uma conversa nova. A biblioteca atual organiza prompts salvos no dispositivo; não é um armazenamento em nuvem nem um histórico de múltiplas conversas.
