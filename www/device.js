@@ -38,12 +38,16 @@
     return null;
   }
   window.DG_DEVICE={
+    recordNavigation(action, target, detail) { record(String(action || "link"), String(target || ""), detail); },
     async openApp(name) {
       const key=String(name||"").toLowerCase();
       if(!apps[key]) return {ok:false,error:"Aplicativo não compatível."};
-      const result=await nativeCall("openApp",key);
+      let result = null;
+      try { result = await nativeCall("openApp",key); } catch (e) {
+        if (!apps[key].url) return {ok:false,error:(e && e.message) || "O aplicativo não está instalado ou não pôde ser aberto."};
+      }
       if(result && result.ok) { record("app", key, "Aplicativo aberto"); return result; }
-      if(result && !result.ok) return result;
+      if(result && !result.ok && !apps[key].url) return result;
       if(apps[key].url) { window.open(apps[key].url,"_blank","noopener"); record("site", key, "Atalho web aberto"); return {ok:true,app:key,mode:"web"}; }
       return {ok:false,error:"Este aplicativo não está disponível nesta plataforma."};
     },
