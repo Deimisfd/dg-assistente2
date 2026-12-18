@@ -224,7 +224,7 @@
 
   /* ---------- plugins ---------- */
   const store2 = (id) => ({ get: (k, d) => store.get("p:" + id + ":" + k, d), set: (k, v) => store.set("p:" + id + ":" + k, v) });
-  const SITES = { youtube: "https://www.youtube.com", google: "https://www.google.com", gmail: "https://mail.google.com", maps: "https://maps.google.com", mapas: "https://maps.google.com", wikipedia: "https://pt.wikipedia.org", github: "https://github.com", whatsapp: "https://web.whatsapp.com", spotify: "https://open.spotify.com", netflix: "https://www.netflix.com", "prime video": "https://www.primevideo.com", "disney+": "https://www.disneyplus.com", max: "https://www.max.com", crunchyroll: "https://www.crunchyroll.com", twitch: "https://www.twitch.tv", "youtube music": "https://music.youtube.com", instagram: "https://www.instagram.com", twitter: "https://x.com", x: "https://x.com", linkedin: "https://www.linkedin.com" };
+  const SITES = { youtube: "https://www.youtube.com", google: "https://www.google.com", gmail: "https://mail.google.com", maps: "https://maps.google.com", mapas: "https://maps.google.com", wikipedia: "https://pt.wikipedia.org", github: "https://github.com", whatsapp: "https://web.whatsapp.com", spotify: "https://open.spotify.com", netflix: "https://www.netflix.com", "prime video": "https://www.primevideo.com", "disney+": "https://www.disneyplus.com", max: "https://www.max.com", crunchyroll: "https://www.crunchyroll.com", twitch: "https://www.twitch.tv", "youtube music": "https://music.youtube.com", "apple music": "https://music.apple.com", deezer: "https://www.deezer.com", tidal: "https://tidal.com", soundcloud: "https://soundcloud.com", "amazon music": "https://music.amazon.com", paramount: "https://www.paramountplus.com", "globoplay": "https://globoplay.globo.com", "mubi": "https://mubi.com", "pluto tv": "https://pluto.tv", "discovery+": "https://www.discoveryplus.com", "telecine": "https://www.telecine.com.br", "crackle": "https://www.crackle.com", instagram: "https://www.instagram.com", twitter: "https://x.com", x: "https://x.com", linkedin: "https://www.linkedin.com" };
   const WORDS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, quinze: 15, vinte: 20, trinta: 30 };
 
   function toExpr(t) {
@@ -263,6 +263,47 @@
   }
 
   const BUILTINS = [
+    { id: "streaming-catalogo", name: "Música, filmes e séries (atalhos)", description: "Abre plataformas oficiais e pesquisa conteúdo quando o serviço oferece uma URL de busca. Não acessa contas nem reproduz conteúdo dentro da DG IA.", examples: ["Pesquisar música no Spotify", "Pesquisar artista no Apple Music", "Buscar música no Deezer", "Abrir TIDAL", "Pesquisar no SoundCloud", "Buscar filme na Netflix", "Abrir Globoplay", "Pesquisar na Paramount+"],
+      match: (t) => /^(abrir|abra|acesse|pesquise|pesquisar|buscar|busque|procure|encontre|ouvir|assistir)\b.*\b(spotify|apple music|deezer|tidal|soundcloud|amazon music|youtube music|netflix|prime video|disney\+?|max|hbo|globoplay|paramount\+?|mubi|pluto tv|discovery\+?|telecine|crunchyroll|twitch)\b/i.test(String(t || "")),
+      run: (t) => {
+        const raw = String(t || "").trim();
+        const n = norm(raw);
+        const catalog = [
+          ["apple music","Apple Music","https://music.apple.com","https://music.apple.com/us/search?term="],
+          ["amazon music","Amazon Music","https://music.amazon.com","https://music.amazon.com/search/"],
+          ["youtube music","YouTube Music","https://music.youtube.com","https://music.youtube.com/search?q="],
+          ["soundcloud","SoundCloud","https://soundcloud.com","https://soundcloud.com/search?q="],
+          ["spotify","Spotify","https://open.spotify.com","https://open.spotify.com/search/"],
+          ["deezer","Deezer","https://www.deezer.com","https://www.deezer.com/search/"],
+          ["tidal","TIDAL","https://tidal.com","https://tidal.com/search?q="],
+          ["prime video","Prime Video","https://www.primevideo.com","https://www.primevideo.com/search/ref=atv_nb_sr?phrase="],
+          ["disney+","Disney+","https://www.disneyplus.com","https://www.disneyplus.com/search"],
+          ["disney","Disney+","https://www.disneyplus.com","https://www.disneyplus.com/search"],
+          ["netflix","Netflix","https://www.netflix.com","https://www.netflix.com/search?q="],
+          ["globoplay","Globoplay","https://globoplay.globo.com","https://globoplay.globo.com/busca/"],
+          ["paramount+","Paramount+","https://www.paramountplus.com","https://www.paramountplus.com/search/"],
+          ["max","Max","https://www.max.com","https://www.max.com/search?query="],
+          ["mubi","MUBI","https://mubi.com","https://mubi.com/search?query="],
+          ["pluto tv","Pluto TV","https://pluto.tv","https://pluto.tv"],
+          ["discovery+","Discovery+","https://www.discoveryplus.com","https://www.discoveryplus.com"],
+          ["telecine","Telecine","https://www.telecine.com.br","https://www.telecine.com.br"],
+          ["crunchyroll","Crunchyroll","https://www.crunchyroll.com","https://www.crunchyroll.com/search?q="],
+          ["twitch","Twitch","https://www.twitch.tv","https://www.twitch.tv/search?term="]
+        ];
+        const item = catalog.find(([key]) => n.includes(norm(key)));
+        if (!item) return "Não reconheci essa plataforma.";
+        const [key,label,home,searchBase] = item;
+        let query = raw.replace(/^(abrir|abra|acesse|pesquise|pesquisar|buscar|busque|procure|encontre|ouvir|assistir)\s*/i,"");
+        const pos = norm(query).indexOf(norm(key));
+        if (pos >= 0) query = (query.slice(0,pos) + query.slice(pos+key.length)).trim();
+        query = query.replace(/^(no|na|em|do|da|pelo|pela)\s*/i,"").trim();
+        const searching = query.length > 0;
+        const url = !searching ? home :
+          key === "deezer" ? searchBase + encodeURIComponent(query) :
+          key === "disney" || key === "disney+" || key === "pluto tv" || key === "discovery+" || key === "telecine" ? home :
+          searchBase + encodeURIComponent(query);
+        return { text: searching ? "Pesquisa preparada para " + label + ". Continue no site oficial." : "Abrindo a página oficial de " + label + ".", links: [{ label: searching ? "Pesquisar em " + label : "Abrir " + label, url }] };
+      } },
     { id: "servicos-digitais", name: "GitHub, Spotify e plataformas de streaming", description: "Abre serviços oficiais e prepara pesquisas de repositórios, músicas, filmes, séries, canais e transmissões. São atalhos de navegação; não acessam contas nem reproduzem conteúdo dentro do DG.", examples: ["Pesquisar projetos JavaScript no GitHub", "Buscar música no Spotify", "Procurar uma série na Netflix", "Abrir Prime Video", "Abrir Disney+", "Buscar canais na Twitch"],
       match: (t) => /^(abrir|abra|acesse|pesquise|pesquisar|buscar|busque|procure|encontre|tocar|ouvir|assistir)\b.*\b(github|spotify|netflix|prime video|disney ?\+|max|crunchyroll|twitch|youtube music)\b/i.test(String(t || "")),
       run: (t) => {
