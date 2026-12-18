@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: dg-release-publish
-  cancel-in-progress: true
+  group: dg-windows-installer
+  cancel-in-progress: false
 
 permissions:
   contents: write
