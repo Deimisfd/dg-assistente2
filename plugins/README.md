@@ -1,43 +1,31 @@
-# Catálogo de plugins da DG IA
+# Plugins e serviços compatíveis com a DG IA
 
-**Importante:** os 15 serviços abaixo são opções para integração. A presença nesta lista não significa que o plugin esteja implementado, conectado, autenticado ou testado.
+A DG IA oferece atalhos de navegação e pesquisa para serviços de música, vídeo e desenvolvimento. Um atalho abre o site oficial; não significa acesso autenticado à conta, reprodução embutida ou integração completa por API.
 
-| Nº | Serviço | Uso possível | Situação |
-|---:|---|---|---|
-| 1 | OpenAI | Modelos de IA por API | Endpoint/adaptador e credenciais necessários |
-| 2 | Anthropic Claude | Modelos de IA por API | Adaptador e credenciais necessários |
-| 3 | Google Gemini | Modelos de IA por API | Adaptador e credenciais necessários |
-| 4 | Microsoft Copilot | Recursos Microsoft disponíveis por APIs oficiais | Não conectado por padrão |
-| 5 | Mistral AI | Modelos de IA por API | Adaptador e credenciais necessários |
-| 6 | DeepSeek | Modelos de IA por API | Adaptador e credenciais necessários |
-| 7 | Groq | Inferência por API | Adaptador e credenciais necessários |
-| 8 | OpenRouter | Roteamento entre modelos | Adaptador e credenciais necessários |
-| 9 | Hugging Face | Modelos e inferência hospedada | Adaptador e permissões necessários |
-| 10 | GitHub | Repositórios, issues, PRs e Actions | API/OAuth e permissões necessárias |
-| 11 | GitLab | Repositórios e pipelines | Adaptador e permissões necessários |
-| 12 | Google Workspace | Gmail, Drive e Calendar | OAuth e APIs necessárias |
-| 13 | Microsoft 365 | Outlook, OneDrive e Calendar | OAuth e APIs necessárias |
-| 14 | Discord | Bots e comunidades | Bot/API e permissões necessárias |
-| 15 | Slack | Mensagens e espaços de trabalho | OAuth e permissões necessárias |
+## Música e áudio
+- Spotify — abrir e pesquisar músicas/artistas.
+- Apple Music — abrir e pesquisar catálogo.
+- Deezer — abrir e pesquisar catálogo.
+- TIDAL — abrir serviço.
+- SoundCloud — abrir e pesquisar.
+- Amazon Music — abrir serviço.
+- YouTube Music — abrir e pesquisar.
 
-## Criação de jogos e aplicativos
+## Filmes, séries e streaming ao vivo
+- Netflix, Prime Video, Disney+, Max, Paramount+, Globoplay, MUBI, Pluto TV, Discovery+, Telecine e Crunchyroll.
+- Twitch e YouTube para canais e transmissões.
 
-A DG IA também pode auxiliar na criação de scripts e projetos para Roblox Studio (Luau), Godot, Unity, Unreal Engine, jogos web e aplicativos Android, Windows, macOS e Linux. Geração de código não equivale a compilar, testar ou publicar automaticamente.
+## Desenvolvimento
+- GitHub — abrir e pesquisar repositórios públicos. Operações autenticadas (issues, pull requests, commits, Actions) exigem OAuth/API, permissões mínimas e confirmação antes de alterações.
 
-## Contrato mínimo de um plugin
+## Voz
+A opção **Ajustes → Voz → Falar respostas e resultados** está ativada por padrão em instalações novas. A DG IA usa a síntese de voz disponível no Android, Windows ou navegador para ler respostas e confirmações de resultados gerados. A voz e o idioma dependem do dispositivo. Não é geração neural remota nem narração automática dos arquivos multimídia.
 
-Cada plugin deve documentar:
-- nome, versão e fornecedor;
-- permissões solicitadas;
-- configuração sem segredos no repositório;
-- comandos aceitos e formato de resposta;
-- tratamento de erros, limites e timeout;
-- como desativar e remover o plugin.
+## Integrações completas ainda dependem de autorização
+- Spotify Web API oferece pesquisa de catálogo, gestão de playlists e controle de reprodução com autorização e escopos adequados. Consulte a documentação oficial: https://developer.spotify.com/documentation/web-api
+- Apple Music API/MusicKit permite consultar catálogo e, com autorização, trabalhar com biblioteca e playlists: https://developer.apple.com/documentation/AppleMusicAPI
+- TIDAL disponibiliza API/SDK com capacidades e condições específicas: https://developer.tidal.com/documentation/api-sdk/api-sdk-overview
+- Netflix e outros serviços de vídeo não devem ser tratados como APIs abertas de reprodução. Só integrar operações oficialmente documentadas e autorizadas.
 
-## Ações sensíveis
-
-Exigir confirmação explícita antes de excluir arquivos, apagar aplicativos, publicar conteúdo, enviar mensagens, fazer commits, alterar permissões ou modificar configurações do sistema.
-
-## Segredos
-
-Nunca inclua tokens, chaves de API, senhas ou arquivos de credenciais nos commits. Utilize GitHub Actions Secrets, variáveis de ambiente ou o cofre seguro do sistema operacional.
+## Segurança
+Não colocar tokens, senhas ou chaves no código, no navegador ou em commits. Usar OAuth e armazenamento seguro no backend. Não executar ações que alterem contas ou publiquem conteúdo sem confirmação explícita.
