@@ -15,7 +15,7 @@
     "build:win:installer": "electron-builder --win nsis --x64 --publish never",
     "build:linux": "electron-builder --linux AppImage deb --x64 --publish never",
     "build:mac": "electron-builder --mac dmg zip --x64 --arm64 --publish never",
-    "mcp:roblox": "node integrations/roblox-mcp/server.mjs"
+    "mpc:roblox": "node integrations/roblox-mpc/server.mjs"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^6.0.0",
