@@ -238,3 +238,16 @@ O arquivo `.github/workflows/deploy-worker.yml` disponibiliza publicação manua
 Após a publicação, copie a URL HTTPS gerada pela Cloudflare para a variável de repositório `DG_AI_ENDPOINT`. O workflow de build Android usa essa variável para preencher `www/config.js` no APK. Para uma publicação web, a configuração equivalente também precisa ser definida no processo de hospedagem. O endpoint de diagnóstico `/health` informa se o Worker responde e quais provedores/bindings estão configurados, sem revelar credenciais.
 
 **Estado real:** adicionar o workflow e o código não publica o Worker automaticamente. Sem os secrets de uma conta Cloudflare autorizada, a variável `DG_AI_ENDPOINT` e uma execução bem-sucedida do workflow, o serviço remoto continua desativado. O botão de teste na tela de ajustes ajuda a verificar a ativação depois da configuração.
+
+
+## Conta Google, Google Drive e edição de imagens
+
+A interface de imagens aceita uma imagem local ou uma imagem selecionada no Google Drive. Para habilitar o Drive, configurar no Google Cloud Console o OAuth Client ID, a Google Picker API, a chave de API e o App ID; solicitar o escopo limitado `https://www.googleapis.com/auth/drive.file` e os escopos básicos de perfil/e-mail. O escopo `drive.file` limita o acesso aos arquivos que o usuário seleciona ou compartilha com o aplicativo; não solicitar acesso irrestrito ao Drive. A tela de consentimento deve explicar a finalidade, e a verificação Google pode ser necessária para distribuição pública.
+
+A autenticação Google serve para identificar a conta e autorizar a seleção de arquivos; ela não concede automaticamente acesso ao modelo de imagens. A geração e edição usam a API Gemini Image no Worker, por meio do secret `GEMINI_API_KEY`. A chave fica somente no servidor. A rota `edit-image` aceita PNG, JPEG e WebP de até aproximadamente 5 MB e retorna a imagem editada. O fluxo depende de OAuth, Picker, endpoint do Worker e secret válidos; ainda precisa de testes reais após a configuração.
+
+Referências oficiais:
+- OAuth 2.0: https://developers.google.com/identity/protocols/oauth2/
+- Escopos do Drive: https://developers.google.com/workspace/drive/api/guides/api-specific-auth
+- Google Picker: https://developers.google.com/workspace/drive/picker/guides/overview
+- Edição de imagens com Gemini: https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-edit-images
