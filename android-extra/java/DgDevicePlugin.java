@@ -66,6 +66,9 @@ public class DgDevicePlugin extends Plugin {
         MUSIC.put("youtube", "https://www.youtube.com/results?search_query=");
         MUSIC.put("apple_music", "https://music.apple.com/search?term=");
         MUSIC.put("deezer", "https://www.deezer.com/search/");
+        MUSIC.put("tidal", "https://tidal.com/search?q=");
+        MUSIC.put("soundcloud", "https://soundcloud.com/search?q=");
+        MUSIC.put("amazon_music", "https://music.amazon.com/search/");
     }
     private String normalizeAppName(String value) {
         return Normalizer.normalize(String.valueOf(value), Normalizer.Form.NFD)
