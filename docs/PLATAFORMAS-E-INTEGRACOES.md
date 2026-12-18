@@ -191,3 +191,18 @@ Integrações oficiais documentadas:
 - TIDAL API/SDK: recursos sujeitos à documentação e condições do serviço. https://developer.tidal.com/documentation/api-sdk/api-sdk-overview
 
 Não presumir que Netflix ou outros streamers disponibilizem API pública para controlar reprodução ou acessar contas. Integrações completas exigem implementação OAuth/API, proteção de tokens e testes; ainda não estão ativas apenas por constarem neste catálogo.
+
+
+## Voz neural gerada na nuvem — Cloudflare Workers AI
+
+A saída de voz deixa de depender de `speechSynthesis` e de vozes instaladas no telefone ou computador. O Worker recebe `action: "generate-speech"` e usa o modelo `xai/grok-tts` via binding `AI`, com idioma `pt-BR` ou `en` e vozes `ara`, `eve`, `rex`, `sal` e `leo`. O aplicativo reproduz a URL HTTPS retornada pelo serviço. Se a chamada falhar, o app registra o erro e não troca silenciosamente para uma voz local.
+
+O modelo e as vozes são documentados no catálogo Cloudflare: https://developers.cloudflare.com/ai/models/xai/grok-tts/. O uso pode gerar cobrança; o administrador da conta deve conferir disponibilidade, termos e preços antes de ativar o Worker. O código versionado não instala nem ativa a conta Cloudflare, não cria créditos e não confirma implantação.
+
+### Moderação de prompts de imagem
+
+Antes de gerar uma imagem, o Worker consulta `@cf/meta/llama-guard-3-8b` para classificar o prompt e bloqueia a geração se o resultado for inseguro ou se a moderação falhar. A lista local de termos também permanece como barreira adicional. Isso é moderação de texto do prompt, não inspeção completa dos pixels da imagem gerada; não há garantia de detecção de todo conteúdo inadequado. Para moderação de imagens em si, será necessário adicionar um classificador visual compatível e validar cada imagem antes de entregá-la. O Llama Guard classifica conteúdo de texto, e o Cloudflare AI Gateway informa que Guardrails não recupera nem analisa a imagem referenciada: https://developers.cloudflare.com/workers-ai/models/llama-guard-3-8b/ e https://developers.cloudflare.com/ai-gateway/features/guardrails/usage-considerations/.
+
+### Arquivos e áudio
+
+Esta atualização implementa a narração de texto para áudio. Não significa que o aplicativo já aceite e processe automaticamente todos os formatos de arquivo, nem que gere música, efeitos sonoros ou faça edição/transcrição de qualquer áudio. Cada modalidade exige uma rota, formatos permitidos, limites de tamanho/duração, validação de conteúdo, armazenamento temporário e testes próprios.
