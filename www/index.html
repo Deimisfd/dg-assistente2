@@ -202,6 +202,7 @@ nav[role=tablist]{display:none}
 
   
 <section role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+<div class="card" id="imageEditCard"><h3>Criar e editar imagens</h3><p>Anexe uma imagem do aparelho ou escolha uma imagem no Google Drive e descreva a edição desejada.</p><div class="field"><span>Imagem de referência</span><input id="imageEditFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="buttons"><button class="btn ghost small" id="imageDrivePick" type="button">Escolher do Google Drive</button></div><div id="imageEditPreview" class="tool-preview">Nenhuma imagem selecionada.</div><div class="field"><span>O que deseja criar ou mudar?</span><textarea id="imageEditPrompt" rows="3" maxlength="2048" placeholder="Descreva a edição desejada..."></textarea></div><div class="buttons"><button class="btn small" id="runImageEdit" type="button">Gerar / editar imagem</button></div><p class="msgline" id="imageEditStatus" role="status"></p><div id="imageEditResult" class="tool-preview"></div><p class="muted">A edição usa Gemini no servidor e requer GEMINI_API_KEY. Entrar com Google não substitui a chave da API.</p></div>
 <div class="card"><h3>Documentos com IA</h3><p>Importe PDF, Word DOCX, TXT ou Markdown (até 10 MB) para resumir, revisar, traduzir ou criar documentos.</p>
 <div class="field"><span>Arquivo</span><input id="docFile" type="file" accept=".pdf,.docx,.txt,.md,.rtf"></div><p class="msgline" id="docFileStatus">Nenhum arquivo selecionado.</p>
 <div class="field"><span>Tarefa</span><select id="docTask"><option value="create">Criar documento</option><option value="summarize">Resumir</option><option value="revise">Revisar escrita</option><option value="translate">Traduzir</option><option value="humanize">Humanizar: clareza e fluidez</option><option value="detect">Detector estimativo de sinais de IA</option></select></div>
@@ -271,6 +272,13 @@ nav[role=tablist]{display:none}
       <p class="muted" id="voiceHelp">Carregando vozes da nuvem…</p>
       <div class="buttons"><button class="btn ghost small" id="testVoice" type="button">Testar voz</button></div>
     </div>
+    <div class="card" id="googleAccountCard">
+      <h3>Conta Google e imagens</h3>
+      <p>Conecte sua conta Google para escolher imagens do Drive. O acesso fica limitado aos arquivos que você selecionar.</p>
+      <div class="buttons"><button class="btn ghost small" id="googleConnect" type="button">Conectar conta Google</button><button class="btn ghost small" id="googleDisconnect" type="button">Desconectar</button></div>
+      <p class="msgline" id="googleAccountStatus" role="status">Conta Google não conectada.</p>
+      <p class="muted">Requer OAuth Client ID, chave da API Google Picker e App ID em www/config.js. Usa o escopo limitado drive.file.</p>
+    </div>
     <div class="card">
       <h3>Inteligência artificial</h3>
       <div class="field"><span>Provedor de IA</span><select id="setProvider"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select></div>
@@ -310,5 +318,6 @@ nav[role=tablist]{display:none}
 <script src="shim.js"></script>
 <script src="device.js"></script>
 <script src="js/app.js"></script>
+<script src="js/google-images.js"></script>
 <script src="padrao.js"></script>
 </body></html>
