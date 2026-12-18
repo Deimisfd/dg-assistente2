@@ -128,3 +128,15 @@ Em **Ajustes > Voz**, selecione Cloudflare/Grok, OpenAI TTS ou Gemini TTS e esco
 **Configuração do Worker:** Cloudflare requer binding `AI`; OpenAI requer o secret `OPENAI_API_KEY`; Gemini requer `GEMINI_API_KEY`. Não coloque chaves no código do app nem no repositório. A rota OpenAI TTS usa atualmente `gpt-4o-mini-tts`, cuja descontinuação está programada para 6 de janeiro de 2027; migre antes dessa data. A voz da API OpenAI não é a voz interna idêntica ao modo de voz do aplicativo ChatGPT.
 
 Veja [Microfone e vozes](docs/VOZ-E-MICROFONE.md) e [Integrações](docs/PLATAFORMAS-E-INTEGRACOES.md).
+
+
+## Ferramentas de criação com IA
+
+A aba **Criar** reúne:
+- Leitura de PDF com texto selecionável, DOCX, TXT, Markdown e RTF (limite de 10 MB por arquivo; PDFs limitados às primeiras 30 páginas e a 30 mil caracteres extraídos).
+- Resumo, revisão, tradução, criação e reescrita com foco em clareza. Exportação de documentos em DOCX e impressão para PDF.
+- Detector estimativo de sinais de texto possivelmente gerado por IA. O resultado não comprova autoria nem distingue com certeza texto humano e texto gerado por IA.
+- Roteiro de slides e exportação PowerPoint (.pptx).
+- Código inicial para Roblox Studio (Luau) e jogos Android (Kotlin).
+
+Arquivos protegidos por senha, PDFs digitalizados sem camada de texto, DOC antigo (.doc), formatos proprietários e todos os formatos existentes não são suportados automaticamente. Bibliotecas de leitura/exportação são carregadas de CDNs e precisam de conexão. O gerador de jogos produz código-fonte inicial, não um APK publicado nem um jogo publicado no Roblox.
