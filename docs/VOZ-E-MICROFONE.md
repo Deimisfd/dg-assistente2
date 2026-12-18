@@ -1,6 +1,6 @@
 # Microfone e pedidos por voz — DG IA
 
-**Escopo:** documentação do fluxo de entrada por voz. Esta alteração não modifica o código do aplicativo nem comprova, por si só, que o microfone esteja funcionando em todos os dispositivos.
+**Escopo:** documentação do fluxo de entrada por voz e da seleção de vozes de resposta. As alterações de código corrigem o módulo de integração, melhoram o diagnóstico de acesso ao microfone e ampliam a lista de vozes selecionáveis. Isso não comprova funcionamento em todos os dispositivos.
 
 ## Objetivo
 
@@ -8,11 +8,17 @@ Permitir que a pessoa faça pedidos falando com a DG IA, sem precisar digitar ca
 
 A transcrição é uma etapa técnica interna: o usuário fala, a DG IA reconhece as palavras e envia o pedido à IA configurada. Isso não significa que o modelo conversacional esteja recebendo áudio bruto ou entendendo áudio diretamente.
 
-## Voz de resposta automática em cada aparelho
+## Seleção manual e voz automática em cada aparelho
+
+Em Ajustes > Voz, a lista pode mostrar vozes brasileiras, todas as vozes instaladas ou somente vozes de outros idiomas. A escolha manual é salva localmente e aplicada às respostas faladas enquanto aquela voz continuar disponível no dispositivo. A opção automática continua disponível.
 
 O código cliente usa a API de síntese de fala do navegador/sistema (`speechSynthesis`). No modo automático, ele procura primeiro uma voz no idioma da resposta, depois uma voz do mesmo idioma-base e, se necessário, qualquer voz instalada; se a lista estiver vazia, solicita a voz padrão do próprio sistema. Assim, cada instalação pode usar a voz que aquele aparelho disponibiliza, sem depender do nome de uma voz específica.
 
 **Limite importante:** não existe uma voz instalada universalmente por esta alteração. As vozes disponíveis variam por Android, Windows, macOS, Linux e navegador. Se o dispositivo não tiver mecanismo de síntese de fala ou voz habilitada, a resposta falada pode não funcionar até que uma voz seja instalada/ativada nas configurações do sistema. A alteração não baixa nem instala pacotes de voz, e precisa ser validada em cada dispositivo.
+
+## Correção e diagnóstico do microfone
+
+Foi corrigida uma sequência de quebras de linha escapadas incorretamente no início de `www/shim.js`, que tornava o arquivo JavaScript sintaticamente inválido e podia impedir o carregamento dos recursos de ditado. O fallback de gravação agora também distingue ausência de microfone, dispositivo ocupado, contexto inseguro e permissão negada; se a preparação da captura falhar, as faixas de áudio são liberadas.
 
 ## Caminhos de reconhecimento previstos no código atual
 
@@ -80,5 +86,6 @@ Se o microfone não iniciar:
 - [ ] Português brasileiro e inglês: validar ambos os idiomas.
 - [ ] Negação de permissão, ausência de microfone, falha de rede e cancelamento.
 - [ ] Confirmar que o pedido transcrito chega à conversa e que a resposta falada respeita a configuração de voz.
+- [ ] Confirmar que a lista de vozes carrega, permite selecionar uma voz manualmente e mantém a escolha após reiniciar o aplicativo.
 
 **Estado documentado:** há implementações de reconhecimento nativo, Web Speech API e fallback Whisper no código cliente. A documentação não afirma que todos os caminhos estejam funcionando em todas as plataformas. Marque cada item da matriz somente após executar e registrar o teste correspondente.
