@@ -10,15 +10,14 @@ Os arquivos são baixados direto, sem zip:
 |---|---|
 | Android | [DG-Assistente.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Assistente.apk) |
 | Windows (portátil, sem instalar) | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
-| Windows (instalável) | [DG-Instalador.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador.exe) |
 
-Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). Os arquivos são atualizados automaticamente a cada 20 dias.
+Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). O workflow verifica diariamente se a versão publicada tem pelo menos 25 dias; também é possível iniciar uma compilação manual em Actions.
 
 ## Como usar
 
-1. Instale o app.
-   - **Android 8 ou mais novo:** abra o APK e permita instalar apps de fontes desconhecidas.
-   - **Windows 10 ou mais novo:** abra o EXE. Se aparecer o aviso do SmartScreen, clique em "Mais informações" e depois em "Executar assim mesmo". O app não é assinado.
+1. Abra o aplicativo.
+   - **Android 8 ou mais novo:** abra o APK e permita instalar apps de fontes desconhecidas, se solicitado.
+   - **Windows 10 ou mais novo:** execute o EXE portátil. Não é necessário instalar. Se aparecer o aviso do SmartScreen, confira a origem do arquivo antes de decidir executá-lo; o app não é assinado.
 2. Na primeira abertura, o DG pergunta se você quer usá-lo como assistente padrão. Você decide, e pode mudar depois em **Ajustes → Assistente padrão**.
 3. Toque no círculo e fale, ou digite o comando.
 
@@ -43,6 +42,6 @@ A IA responde por um serviço próprio do projeto (`server/worker.js`, um Cloudf
 
 ## Compilar sozinho
 
-O workflow `.github/workflows/build.yml` compila o APK e os EXE no GitHub Actions e publica em Releases. Para compilar na hora, abra **Actions → Compilar DG → Run workflow**.
+O workflow `.github/workflows/build.yml` compila o APK Android e o EXE portátil para Windows no GitHub Actions e publica somente esses dois arquivos em Releases. Para compilar na hora, abra **Actions → Compilar DG → Run workflow**.
 
 Tecnologias: Capacitor (Android), Electron (Windows) e Whisper (transformers.js).
