@@ -46,7 +46,11 @@ chmod +x DG-IA-1.3.0-linux-x64.AppImage
 
 Precisa de ajuda com a instalação no Linux? [Entre em contato pelo WhatsApp Business do DG IA](https://wa.me/5541995040923).
 
-## Inteligência artificial multimodelo\n\nEm Ajustes, o aplicativo permite selecionar OpenAI, Google Gemini ou Anthropic Claude. O servidor encaminha as conversas ao provedor escolhido sem expor chaves no dispositivo. Para habilitar cada opção, o administrador precisa configurar os secrets correspondentes no Cloudflare Worker. A seleção, por si só, não significa que os três provedores estejam ativos. Consulte [a documentação da arquitetura multimodelo](docs/PLATAFORMAS-E-INTEGRACOES.md). A implementação inicial cobre conversas por texto; ferramentas, visão, anexos e execução avançada continuam em desenvolvimento.\n\n## Recursos existentes
+## Inteligência artificial multimodelo\n\nEm Ajustes, o aplicativo permite selecionar OpenAI, Google Gemini ou Anthropic Claude. O servidor encaminha as conversas ao provedor escolhido sem expor chaves no dispositivo. Para habilitar cada opção, o administrador precisa configurar os secrets correspondentes no Cloudflare Worker. A seleção, por si só, não significa que os três provedores estejam ativos. Consulte [a documentação da arquitetura multimodelo](docs/PLATAFORMAS-E-INTEGRACOES.md). A implementação inicial cobre conversas por texto; ferramentas, visão, anexos e execução avançada continuam em desenvolvimento.\n\n## Microfone e pedidos por voz
+
+A DG IA possui caminhos de reconhecimento de fala para permitir pedidos falados, sem precisar digitar cada solicitação. O funcionamento varia por plataforma e depende de permissões, navegador, plugin nativo ou mecanismo Whisper. Consulte [Microfone e pedidos por voz](docs/VOZ-E-MICROFONE.md) para instruções, privacidade, diagnóstico e a matriz de testes. A documentação não substitui a validação real de cada sistema.
+
+## Recursos existentes
 
 - Conversa por texto e voz usando recursos disponíveis no aparelho.
 - Vozes e reconhecimento locais; o texto de fala não deve ser enviado a uma API externa de voz.
