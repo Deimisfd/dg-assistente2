@@ -47,7 +47,18 @@ export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (request.method === "GET" && new URL(request.url).pathname.endsWith("/health")) {
-      return json({ ok: true, service: "DG IA", provider: "anthropic", configured: !!env.ANTHROPIC_API_KEY });
+      return json({
+        ok: true,
+        service: "DG IA",
+        providers: {
+          openai: !!env.OPENAI_API_KEY,
+          gemini: !!env.GEMINI_API_KEY,
+          claude: !!env.ANTHROPIC_API_KEY
+        },
+        workersAI: !!(env.AI && typeof env.AI.run === "function"),
+        rateLimit: !!env.RATE_LIMITER,
+        capabilities: ["chat-text", "local-app-actions", "local-navigation-history", "tts-cloudflare-openai-gemini", "image-cloudflare"]
+      });
     }
     if (request.method !== "POST") return json({ error: "Use POST." }, 405);
     if (env.RATE_LIMITER) {
