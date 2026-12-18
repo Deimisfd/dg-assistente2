@@ -46,12 +46,14 @@ jobs:
       - name: Validar pacotes Linux
         run: |
           set -euo pipefail
-          DEB=$(find dist -maxdepth 1 -type f -name 'DG-IA-1.2.0-linux-x64.deb' -print -quit)
-          APPIMAGE=$(find dist -maxdepth 1 -type f -name 'DG-IA-1.2.0-linux-x64.AppImage' -print -quit)
+          DEB=$(find dist -maxdepth 1 -type f -name '*.deb' -print -quit)
+          APPIMAGE=$(find dist -maxdepth 1 -type f -name '*.AppImage' -print -quit)
           test -n "$DEB" && test -s "$DEB"
           test -n "$APPIMAGE" && test -s "$APPIMAGE"
-          file "$DEB" "$APPIMAGE"
-          ls -lh "$DEB" "$APPIMAGE"
+          mv -f "$DEB" dist/DG-IA-1.2.0-linux-x64.deb
+          mv -f "$APPIMAGE" dist/DG-IA-1.2.0-linux-x64.AppImage
+          file dist/DG-IA-1.2.0-linux-x64.deb dist/DG-IA-1.2.0-linux-x64.AppImage
+          ls -lh dist/DG-IA-1.2.0-linux-x64.deb dist/DG-IA-1.2.0-linux-x64.AppImage
 
       - uses: actions/upload-artifact@v4
         name: Guardar pacotes Linux
