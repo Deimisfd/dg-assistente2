@@ -450,36 +450,48 @@
         }
         return notes.length ? "Suas notas:\n" + notes.map((x, i) => (i + 1) + ". " + x).join("\n") : "Você ainda não tem notas.";
       } },
-    { id: "musica", name: "Música em streaming", description: "Abre a busca da música em um streaming compatível; a reprodução é controlada pelo próprio serviço.", examples: ["Tocar música de Ana Castela no Spotify", "Buscar música no YouTube Music"],
-      match: (t) => /\b(tocar|toque|toca|reproduzir|reproduza|colocar|coloque|poe)\b.*\b(musica|playlist|som)\b/.test(norm(t)),
+    { id: "musica", name: "Música em streaming", description: "Abre o aplicativo de música ou encaminha uma pesquisa para o streaming escolhido. A reprodução é controlada pelo próprio serviço.", examples: ["Tocar Spotify", "Tocar música de Ana Castela no Spotify", "Abrir YouTube Music"],
+      match: (t) => (/\b(tocar|toque|toca|reproduzir|reproduza|colocar|coloque|poe)\b.*\b(musica|playlist|som)\b/.test(norm(t))) || (/\b(tocar|toque|toca|reproduzir|reproduza)\b.*\b(spotify|youtube music|youtube|apple music|deezer|tidal|soundcloud|amazon music)\b/.test(norm(t))),
       run: async (t) => {
         const n = norm(t);
-        const provider = /youtube music/.test(n) ? "youtube_music" : /apple music/.test(n) ? "apple_music" : /deezer/.test(n) ? "deezer" : /youtube/.test(n) ? "youtube" : "spotify";
-        let query = t.replace(/^.*?\b(?:musica|playlist|som)\b\s*(?:de|do|da|dos|das)?\s*/i, "");
-        query = query.replace(/\s+(?:no|na|pelo|pela)\s+(?:spotify|youtube music|youtube|apple music|deezer)\s*$/i, "").trim();
-        if (!query) return "Qual música ou artista você quer procurar?";
+        const provider = /youtube music/.test(n) ? "youtube_music" : /apple music/.test(n) ? "apple_music" : /deezer/.test(n) ? "deezer" : /tidal/.test(n) ? "tidal" : /soundcloud/.test(n) ? "soundcloud" : /amazon music/.test(n) ? "amazon_music" : /youtube/.test(n) ? "youtube" : "spotify";
+        let query = /\b(musica|playlist|som)\b/.test(n)
+          ? t.replace(/^.*?\b(?:musica|playlist|som)\b\s*(?:de|do|da|dos|das)?\s*/i, "")
+          : t.replace(/^\s*(?:tocar|toque|toca|reproduzir|reproduza|colocar|coloque|poe)\s+/i, "");
+        query = query.replace(/\s+(?:no|na|pelo|pela|em)\s+(?:spotify|youtube music|youtube|apple music|deezer|tidal|soundcloud|amazon music)\s*$/i, "").trim();
+        if (["spotify","youtube","youtube music","apple music","deezer","tidal","soundcloud","amazon music"].includes(norm(query))) query = "";
+        if (!query) {
+          const r = await window.DG_DEVICE.openApp(provider);
+          if (!r || !r.ok) return (r && r.error) || "Não consegui abrir o aplicativo de música.";
+          return "Abri " + provider.replace("_"," ") + ".";
+        }
         const r = await window.DG_DEVICE.playMusic(query, provider);
         if (!r || !r.ok) return (r && r.error) || "Não consegui abrir o streaming.";
-        return "Abri a busca de “" + query + "” no streaming escolhido. A reprodução é controlada pelo próprio serviço.";
+        return "Abri a pesquisa de “" + query + "” em " + provider.replace("_"," ") + ". Escolha a faixa no aplicativo para iniciar a reprodução.";
       } },
     { id: "roteiros", name: "Criar roteiros", description: "Cria roteiros estruturados para vídeos, Shorts, Reels, TikTok e apresentações usando o serviço de IA configurado.", examples: ["Criar roteiro de 5 minutos para YouTube", "Criar roteiro curto para TikTok"],
       match: (t) => /\b(criar|escrever|montar|fazer|produzir)\b.*\b(roteiro|script|shorts|reels|video|videos|apresentacao)\b/.test(norm(t)),
       run: async (t, ctx) => await ctx.ask("Atue como roteirista profissional. Crie um roteiro original com título, objetivo, público, duração estimada, cenas numeradas, descrição visual, narração natural em português brasileiro, textos na tela, transições e encerramento. Adapte o formato e a duração pedidos. Não invente fatos; marque informações que precisam de verificação. Pedido: " + t) },
-    { id: "apps", name: "Abrir aplicativos", description: "Abre aplicativos compatíveis instalados no dispositivo.", examples: ["Abrir Spotify", "Abrir calculadora", "Abrir WhatsApp"],
-      match: (t) => /^(abrir|abre|abra|iniciar|inicie|executar|execute)\b/.test(norm(t)),
+    { id: "apps", name: "Abrir aplicativos", description: "Abre aplicativos conhecidos instalados no aparelho ou o site oficial quando disponível.", examples: ["Abrir Spotify", "Abrir YouTube", "Abrir WhatsApp", "Abrir Telegram", "Abrir calculadora"],
+      match: (t) => /^(abrir|abre|abra|iniciar|inicie|executar|execute|acessar|acesse)\b/.test(norm(t)),
       run: async (t) => {
-        const target = norm(t).replace(/^(abrir|abre|abra|iniciar|inicie|executar|execute)\s+(?:o\s+|a\s+|app\s+|aplicativo\s+|do\s+|da\s+)?/, "").trim();
+        const target = norm(t).replace(/^(abrir|abre|abra|iniciar|inicie|executar|execute|acessar|acesse)\s+(?:(?:o|a)\s+)?(?:(?:app|aplicativo)\s+(?:(?:do|da|de)\s+)?)?/, "").trim();
         const aliases = {
           "calculadora":"calculator","calculadora do windows":"calculator","calculator":"calculator","terminal":"terminal","terminal do linux":"terminal",
-          "bloco de notas":"notepad","notepad":"notepad","explorador de arquivos":"explorer","arquivos":"explorer","explorer":"explorer",
+          "bloco de notas":"notepad","notepad":"notepad","explorador de arquivos":"explorer","arquivos":"files","meus arquivos":"files","explorer":"explorer","arquivos do google":"files",
           "microsoft edge":"edge","edge":"edge","chrome":"chrome","google chrome":"chrome",
-          "spotify":"spotify","whatsapp":"whatsapp","discord":"discord","steam":"steam","instagram":"instagram","tiktok":"tiktok",
-          "youtube":"youtube","youtube music":"youtube_music","gmail":"gmail","google maps":"maps","maps":"maps","netflix":"netflix"
+          "spotify":"spotify","whatsapp":"whatsapp","whatsapp business":"whatsapp","discord":"discord","steam":"steam","instagram":"instagram","tiktok":"tiktok",
+          "youtube":"youtube","youtube music":"youtube_music","gmail":"gmail","google maps":"maps","maps":"maps","netflix":"netflix",
+          "facebook":"facebook","messenger":"messenger","telegram":"telegram","x":"x","twitter":"x","pinterest":"pinterest","reddit":"reddit",
+          "google fotos":"photos","fotos":"photos","google photos":"photos","google drive":"drive","drive":"drive","google calendar":"calendar","calendario":"calendar",
+          "google keep":"keep","keep":"keep","play store":"play_store","google play":"play_store","relogio":"clock","camera":"camera","câmera":"camera",
+          "telefone":"phone","telefone do celular":"phone","mensagens":"messages","sms":"messages","configuracoes":"settings","configurações":"settings",
+          "roblox":"roblox","apple music":"apple_music","deezer":"deezer","tidal":"tidal","soundcloud":"soundcloud","amazon music":"amazon_music"
         };
         const key = aliases[target];
-        if (!key) return "Ainda não tenho abertura direta integrada para “" + target + "”.";
+        if (!key) return "Ainda não tenho integração direta com “" + target + "”. Posso abrir os aplicativos conhecidos que aparecem na minha lista de compatibilidade; nem todos os apps instalados no Android podem ser descobertos automaticamente.";
         const r = await window.DG_DEVICE.openApp(key);
-        return r && r.ok ? "Comando enviado para abrir " + target + "." : ((r && r.error) || "Não consegui abrir esse aplicativo.");
+        return r && r.ok ? "Abri " + target + "." : ((r && r.error) || "Não consegui abrir esse aplicativo. Confira se está instalado.");
       } },
     { id: "web", name: "Abrir sites e buscar", description: "Gera um link para abrir um site ou pesquisar.", examples: ["Abrir YouTube", "Pesquise receita de pão"],
       match: (t) => /^(abr(a|ir|e)|acesse|ir para|va para|buscar|busque|pesquise|pesquisar|procure|procurar)\b/.test(norm(t)),
@@ -871,9 +883,38 @@
   $("#sideNewChat").addEventListener("click", () => { newChat(); closeSidebar(); });
   $("#sideLibrary").addEventListener("click", () => { show("prompts"); closeSidebar(); });
   $("#sideCreate").addEventListener("click", () => { show("tools"); closeSidebar(); });
+  $("#sideHistory").addEventListener("click", () => {
+    show("prompts");
+    document.querySelectorAll(".sidebar .side-link").forEach(el => el.classList.remove("active"));
+    $("#sideHistory").classList.add("active");
+    renderNavigationHistory();
+    $("#navHistoryCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    closeSidebar();
+  });
   $("#sideSettings").addEventListener("click", () => { show("settings"); closeSidebar(); });
   document.addEventListener("click", e => { if (!e.target.closest(".menu-wrap")) menuPop.hidden = true; });
 
+
+  /* ---------- memória local: histórico de navegação e ações ---------- */
+  function renderNavigationHistory() {
+    const box = $("#navHistoryList");
+    if (!box) return;
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem("dg:navigation-history") || "[]"); } catch (e) {}
+    box.textContent = "";
+    if (!Array.isArray(items) || !items.length) { box.textContent = "Nenhuma ação registrada ainda."; return; }
+    items.slice(0,100).forEach(item => {
+      const when = new Date(item.at || Date.now()).toLocaleString("pt-BR");
+      const label = item.action === "app" ? "Aplicativo aberto" : item.action === "site" ? "Atalho web" : "Pesquisa de música";
+      box.append(h("div", { text: when + " — " + label + ": " + (item.target || "") + (item.detail ? " — " + item.detail : "") }));
+    });
+  }
+  window.addEventListener("dg:navigation", renderNavigationHistory);
+  $("#clearNavHistory").addEventListener("click", () => {
+    try { localStorage.removeItem("dg:navigation-history"); } catch (e) {}
+    renderNavigationHistory();
+  });
+  renderNavigationHistory();
 
   /* ---------- início ---------- */
   function greet() {
