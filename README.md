@@ -186,3 +186,6 @@ O repositório agora inclui um servidor MCP inicial em `integrations/roblox-mpc/
 O servidor usa transporte MCP por entrada/saída padrão (stdio). Ele não acessa nem controla automaticamente uma sessão aberta do Roblox Studio: gera código Luau que deve ser revisado e executado no Studio. Não publique nem execute scripts desconhecidos em experiências de produção. Faça cópia do projeto e teste primeiro em uma experiência privada.
 
 **Estado:** servidor MCP e ferramentas iniciais adicionados ao repositório. A conexão direta dentro da interface da DG IA ainda não está implementada; é necessário adicionar um cliente MCP ao aplicativo para que a própria DG IA descubra e invoque essas ferramentas.
+
+
+<!-- android-apk-build-trigger -->
