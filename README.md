@@ -151,7 +151,7 @@ Arquivos protegidos por senha, PDFs digitalizados sem camada de texto, DOC antig
 
 ## Comandos de aplicativos e histórico local
 
-A DG IA reconhece comandos como **“Abrir YouTube”**, **“Abrir Spotify”** e **“Tocar Spotify”**. Para pedidos com nome de música, ela encaminha uma pesquisa ao streaming escolhido; iniciar a faixa depende do próprio aplicativo e da autorização da conta. O Android inclui uma lista ampliada de aplicativos conhecidos, mas não existe garantia de abrir qualquer aplicativo instalado: nomes de pacotes variam e a visibilidade é limitada pelo Android. A DG IA também registra localmente até 100 ações de abertura e pesquisa, com opção de limpar o histórico. Ela não lê o histórico privado do navegador ou de outros aplicativos.
+A DG IA reconhece comandos como **“Abrir YouTube”**, **“Abrir Spotify”** e **“Tocar Spotify”**. Para pedidos com nome de música, ela encaminha uma pesquisa ao streaming escolhido; iniciar a faixa depende do próprio aplicativo e da autorização da conta. No Android, a DG IA tenta localizar o nome falado entre os aplicativos que aparecem no lançador do sistema, além de usar atalhos conhecidos. A visibilidade de pacotes é controlada pelo Android e alguns aplicativos do fabricante podem não aparecer. A DG IA também registra localmente até 100 ações de abertura e pesquisa, com opção de limpar o histórico. Ela não lê o histórico privado do navegador ou de outros aplicativos.
 
 ## Ativação do serviço remoto de IA
 
