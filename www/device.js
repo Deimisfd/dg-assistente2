@@ -40,8 +40,8 @@
   window.DG_DEVICE={
     recordNavigation(action, target, detail) { record(String(action || "link"), String(target || ""), detail); },
     async openApp(name) {
-      const key=String(name||"").toLowerCase();
-      if(!apps[key]) return {ok:false,error:"Aplicativo não compatível."};
+      const key=String(name||"").trim().toLowerCase();
+      if(!key || key.length>80 || (!apps[key] && !/^[\\p{L}\\p{N} ._-]+$/u.test(key))) return {ok:false,error:"Nome de aplicativo inválido."};
       let result = null;
       try { result = await nativeCall("openApp",key); } catch (e) {
         if (!apps[key].url) return {ok:false,error:(e && e.message) || "O aplicativo não está instalado ou não pôde ser aberto."};
