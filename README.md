@@ -9,7 +9,7 @@ Os arquivos são baixados direto, sem zip:
 | Sistema | Arquivo |
 |---|---|
 | Android | [DG-Assistente.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Assistente.apk) |
-| Windows (portátil, sem instalar) | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
+| Windows (instalável) | [DG-Instalavel.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalavel.exe) |\n| Windows (portátil, sem instalar) | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
 
 Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). As compilações Android e Windows agora são independentes: uma falha no APK não bloqueia o EXE, e vice-versa. Cada workflow também guarda seu artefato no GitHub Actions.
 
@@ -17,7 +17,7 @@ Todas as versões ficam na página de [Releases](https://github.com/Deimisfd/dg-
 
 1. Abra o aplicativo.
    - **Android 8 ou mais novo:** abra o APK e permita instalar apps de fontes desconhecidas, se solicitado.
-   - **Windows 10 ou mais novo:** execute o EXE portátil. Não é necessário instalar. Se aparecer o aviso do SmartScreen, confira a origem do arquivo antes de decidir executá-lo; o app não é assinado.
+   - **Windows 10 ou mais novo:** execute o instalador para instalar o DG ou use a versão portátil sem instalação. Se aparecer o aviso do SmartScreen, confira a origem do arquivo antes de decidir executá-lo; o app não é assinado.
 2. Na primeira abertura, o DG pergunta se você quer usá-lo como assistente padrão. Você decide, e pode mudar depois em **Ajustes → Assistente padrão**.
 3. Toque no círculo e fale, ou digite o comando.
 
@@ -44,11 +44,12 @@ A IA responde por um serviço próprio do projeto (`server/worker.js`, um Cloudf
 
 ## Compilar sozinho
 
-Os workflows ficam em `.github/workflows/`:
+As compilações são independentes e cada workflow gera somente seu pacote:
 
-- `android-apk.yml`: compila e publica o APK Android, com cache do Gradle e novas tentativas para falhas temporárias de download.
-- `windows-portable.yml`: compila e publica o EXE portátil do Windows de forma independente.
+- `.github/workflows/android-apk.yml` — APK Android.
+- `.github/workflows/windows-installer.yml` — instalador tradicional Windows (`.exe`).
+- `.github/workflows/windows-portable.yml` — Windows portátil (`.exe`).
 
-Para iniciar uma compilação manual, abra **Actions** e execute **Android APK** ou **Windows portátil**.
+Execute cada fluxo separadamente em **GitHub → Actions**. Uma falha em uma plataforma não cancela as outras.
 
-Tecnologias: Capacitor (Android), Electron (Windows), síntese de fala nativa do sistema (TTS) e Whisper local (transformers.js) para reconhecimento no Windows.
+Tecnologias: Capacitor (Android), Electron (Windows), NSIS (instalador Windows), síntese de fala nativa do sistema (TTS) e Whisper local (reconhecimento no Windows).
