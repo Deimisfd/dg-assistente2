@@ -10,7 +10,9 @@
     var url = endpoint();
     if (!/^https:\/\//i.test(url)) throw { code: "not_configured", message: "O serviço de IA do DG ainda não foi configurado." };
     var messages = typeof input === "string" ? [{ role: "user", content: input }] : input;
-    var cfg = window.DG_CONFIG || {};\n    var chosen = (window.DG_PROVIDER || "claude");\n    var body = { messages: messages, provider: chosen };
+    var cfg = window.DG_CONFIG || {};
+    var chosen = (window.DG_PROVIDER || "claude");
+    var body = { messages: messages, provider: chosen };
     var status, data;
     if (window.dgNative && window.dgNative.ai) {
       var r = await window.dgNative.ai(url, body);
@@ -182,16 +184,29 @@
         if (recording) return;
         if (!navigator.mediaDevices || !window.MediaRecorder) throw { code: "unavailable", message: "Gravação de áudio indisponível." };
         try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-        catch (e) { throw { code: "not_granted", message: "Microfone negado." }; }
-        getAsr(true).catch(function () {});
-        recording = true; spoken = false; chunks = [];
-        rec = new MediaRecorder(stream);
-        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-        rec.onstop = finish;
-        rec.start();
-        actx = new AudioContext();
-        var an = actx.createAnalyser(); an.fftSize = 1024;
-        actx.createMediaStreamSource(stream).connect(an);
+        catch (e) {
+          var name = e && e.name;
+          if (name === "NotFoundError" || name === "DevicesNotFoundError") throw { code: "no_microphone", message: "Nenhum microfone foi encontrado." };
+          if (name === "NotReadableError" || name === "AbortError") throw { code: "microphone_busy", message: "O microfone está ocupado ou não pôde ser acessado." };
+          if (name === "SecurityError") throw { code: "insecure_context", message: "O acesso ao microfone exige HTTPS ou uma origem local segura." };
+          throw { code: "not_granted", message: "Permissão de microfone negada." };
+        }
+        try {
+          var AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) throw new Error("Análise de áudio indisponível neste aparelho.");
+          getAsr(true).catch(function () {});
+          recording = true; spoken = false; chunks = [];
+          rec = new MediaRecorder(stream);
+          rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+          rec.onstop = finish;
+          actx = new AudioCtor();
+          var an = actx.createAnalyser(); an.fftSize = 1024;
+          actx.createMediaStreamSource(stream).connect(an);
+          rec.start();
+        } catch (e) {
+          releaseAudio(); recording = false; chunks = [];
+          throw { code: "capture_setup", message: String(e && e.message || e) };
+        }
         var buf = new Uint8Array(an.fftSize), t0 = Date.now(), lastVoice = t0;
         timer = setInterval(function () {
           an.getByteTimeDomainData(buf);
