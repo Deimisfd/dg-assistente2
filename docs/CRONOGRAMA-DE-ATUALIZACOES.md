@@ -1,0 +1,70 @@
+# Cronograma de atualizações do DG IA — 2027 a 2037
+
+**Repositório:** [Deimisfd/dg-assistente2](https://github.com/Deimisfd/dg-assistente2)  
+**Fuso horário:** America/Sao_Paulo (Brasília)  
+**Cadência:** conferência em dias úteis; manutenção completa a cada 25 dias úteis.
+
+## Período e datas principais
+
+| Data/período | Atividade |
+|---|---|
+| 25/01/2027 | Início do cronograma e âncora da contagem (dia útil 1). |
+| 25/01/2027 a 31/12/2036 | Ciclos contínuos de 25 dias úteis, sem reiniciar a contagem na virada do ano. |
+| 31/12/2036 | Data bloqueada: não fazer manutenção de lançamento, publicação ou liberação. |
+| 01/01/2037 a 24/01/2037 | Não antecipar a liberação final. |
+| **25/01/2037** | **Data prevista para a liberação final dos pacotes verificados.** |
+
+## Como a contagem funciona
+
+1. A contagem começa em 25/01/2027, considerado dia útil 1.
+2. Contar segunda a sexta, excluindo feriados nacionais brasileiros e datas bloqueadas pelo usuário.
+3. A cada 25 dias úteis, executar uma manutenção completa. Após a manutenção, iniciar o próximo ciclo no dia útil permitido seguinte.
+4. A contagem é contínua entre anos; não reiniciar em janeiro.
+5. Se um marco cair em feriado ou data bloqueada, transferir a manutenção para o próximo dia útil permitido.
+6. Os dias de conferência fora dos marcos servem apenas para verificar a contagem; não autorizam alterações, builds ou publicações.
+7. Não executar manutenção em 31 de dezembro nem em 1º de janeiro.
+
+**Importante:** este documento registra a regra de recorrência. As datas exatas de cada marco podem ser deslocadas por feriados nacionais e bloqueios; portanto, não devem ser interpretadas como uma lista fixa de datas de publicação.
+
+## Escopo das manutenções
+
+Em cada marco, revisar e aperfeiçoar, conforme viabilidade e testes:
+
+- Conversação com IA, contexto e indicação clara quando o serviço estiver desconectado.
+- Reconhecimento de voz e síntese de fala (TTS), incluindo pt-BR e en-US quando disponíveis.
+- Conversa por voz, controles de microfone e fala, acessibilidade e estabilidade.
+- Compartilhamento de tela iniciado somente com consentimento explícito, indicador visível e controle para encerrar.
+- Análise visual apenas quando o modelo/endpoint realmente aceitar imagens e o fluxo completo for testado.
+- Geração de imagens por IA com validação de entrada, limites e salvaguardas no servidor.
+- Plugins, prompts, criação de jogos/aplicativos e comandos locais permitidos.
+- Segurança, privacidade, desempenho, consumo de memória/bateria, compatibilidade e documentação.
+- Testes automatizados e testes por plataforma, registrando o que foi realmente testado e o que permanece pendente.
+
+Não remover funcionalidades existentes sem justificativa e revisão. Ações destrutivas ou sensíveis exigem confirmação explícita. Não incluir tokens, senhas ou chaves no repositório, nos pacotes ou nos logs.
+
+## Pacotes a verificar
+
+1. Android — APK.
+2. Windows — instalador Setup EXE.
+3. Windows — portátil EXE.
+4. Linux/Ubuntu — DEB.
+5. Linux/Ubuntu — AppImage.
+6. macOS — pacotes compatíveis com Intel e Apple Silicon, quando os workflows e testes estiverem disponíveis.
+
+Publicar somente artefatos compilados com sucesso e verificados. Um workflow iniciado ou um link de Release existente não comprova que o pacote atual está funcional. Se um build falhar ou não puder ser testado, informar a pendência e não apresentar o pacote como concluído.
+
+## Limite de desenvolvimento e liberação final
+
+- O período de aperfeiçoamentos termina em **31/12/2036**. Não planejar novas funcionalidades após essa data.
+- **Não lançar, publicar nem liberar a versão final em 31/12/2036.**
+- A liberação final está prevista para **25/01/2037**, conforme a data confirmada pelo proprietário do projeto.
+- Em 25/01/2037, liberar somente os pacotes efetivamente compilados e verificados. Se algum pacote não estiver pronto, informar a pendência em vez de publicar um arquivo incompleto.
+- A data de liberação foi mantida em 25/01/2037 mesmo sendo domingo, conforme solicitação explícita do proprietário.
+
+## Acompanhamento
+
+- [Workflows e resultados de compilação (GitHub Actions)](https://github.com/Deimisfd/dg-assistente2/actions)
+- [Releases e downloads](https://github.com/Deimisfd/dg-assistente2/releases)
+- [Código-fonte](https://github.com/Deimisfd/dg-assistente2)
+
+Este cronograma descreve o planejamento. Ele não comprova, por si só, que builds futuros serão executados automaticamente, que a Cloudflare estará implantada ou que integrações externas estarão conectadas. Cada resultado deverá ser confirmado no respectivo ambiente.
