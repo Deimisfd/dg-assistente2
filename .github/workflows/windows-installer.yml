@@ -53,11 +53,17 @@ jobs:
           $file = 'dist/DG-Instalador-Setup.exe'
           if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'DG-Instalador-Setup.exe não foi gerado.' }
 
+      - name: Separar saída do instalador Windows
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path 'build-output/windows/installer' | Out-Null
+          Copy-Item 'dist/DG-Instalador-Setup.exe' 'build-output/windows/installer/DG-Instalador-Setup.exe' -Force
+
       - uses: actions/upload-artifact@v4
         name: Guardar instalador Windows
         with:
           name: DG-Windows-Instalavel
-          path: dist/DG-Instalador-Setup.exe
+          path: build-output/windows/installer/DG-Instalador-Setup.exe
           if-no-files-found: error
           retention-days: 14
 
@@ -70,4 +76,4 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             gh release create ultima --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'DG Assistente - última versão' --notes 'Downloads oficiais do DG Assistente.'
           }
-          gh release upload ultima 'dist/DG-Instalador-Setup.exe#DG-Instalador-Setup.exe' --repo $env:GITHUB_REPOSITORY --clobber
+          gh release upload ultima 'build-output/windows/installer/DG-Instalador-Setup.exe#DG-Instalador-Setup.exe' --repo $env:GITHUB_REPOSITORY --clobber
