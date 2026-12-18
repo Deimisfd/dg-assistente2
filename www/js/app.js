@@ -219,7 +219,7 @@
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify({ messages, provider: settings.provider || "claude" }),
       signal: AbortSignal.timeout(60000)
     });
     let data = null;
