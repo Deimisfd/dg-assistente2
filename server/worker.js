@@ -6,10 +6,10 @@
  * Limites de segurança: tamanho da conversa, tamanho da resposta e, se o binding
  * RATE_LIMITER existir, limite de pedidos por IP.
  */
-const MODEL = "claude-sonnet-5-5";
-const MAX_TOKENS = 1024;
-const MAX_MESSAGES = 20;
-const MAX_CHARS = 12000;
+const MODEL = "claude-sonnet-5-5"; // Modelo configurado no servidor; confirme acesso no painel do provedor.
+const MAX_TOKENS = 4096;
+const MAX_MESSAGES = 30;
+const MAX_CHARS = 24000;
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -36,6 +36,9 @@ function isDisallowedImagePrompt(value) {
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+    if (request.method === "GET" && new URL(request.url).pathname.endsWith("/health")) {
+      return json({ ok: true, service: "DG IA", provider: "anthropic", configured: !!env.ANTHROPIC_API_KEY });
+    }
     if (request.method !== "POST") return json({ error: "Use POST." }, 405);
     if (env.RATE_LIMITER) {
       const ip = request.headers.get("cf-connecting-ip") || "anon";
@@ -60,7 +63,7 @@ export default {
       }
     }
 
-    if (!env.ANTHROPIC_API_KEY) return json({ error: "Serviço sem chave configurada." }, 503);
+    if (!env.ANTHROPIC_API_KEY) return json({ error: "Serviço sem chave configurada. Configure ANTHROPIC_API_KEY como segredo do Worker." }, 503);
     const msgs = Array.isArray(body && body.messages) ? body.messages.slice(-MAX_MESSAGES) : null;
     if (!msgs || !msgs.length) return json({ error: "Sem mensagens." }, 400);
     const clean = [];
@@ -72,11 +75,18 @@ export default {
     }
     if (total > MAX_CHARS) return json({ error: "Conversa grande demais." }, 413);
 
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    const system = typeof body.system === "string" ? body.system.slice(0, 4000) : "Você é a DG IA, uma assistente útil, honesta e segura. Responda em português brasileiro quando o usuário escrever em português. Admita incertezas e não invente fatos.";
+    let res;
+    try {
+      res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODEL, max_tokens: MAX_TOKENS, messages: clean })
-    });
+      headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2026-10-21" },
+      body: JSON.stringify({ model: env.ANTHROPIC_MODEL || MODEL, max_tokens: MAX_TOKENS, system, messages: clean }),
+      signal: AbortSignal.timeout(55000)
+      });
+    } catch (e) {
+      return json({ error: "Não foi possível conectar ao provedor de IA. Tente novamente." }, 502);
+    }
     let data = null;
     try { data = await res.json(); } catch (e) {}
     if (!res.ok) return json({ error: (data && data.error && data.error.message) || "Erro no serviço de IA." }, res.status === 429 ? 429 : 502);
