@@ -8,3 +8,6 @@ name = "RATE_LIMITER"
 type = "ratelimit"
 namespace_id = "1001"
 simple = { limit = 30, period = 60 }
+
+[ai]
+binding = "AI"
