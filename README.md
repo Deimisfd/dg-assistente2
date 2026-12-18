@@ -6,13 +6,13 @@
 
 ## Downloads e builds
 
-Os pacotes só devem ser considerados disponíveis quando a compilação terminar com sucesso e o arquivo estiver publicado em Releases.
+Os pacotes de cada plataforma são publicados na mesma página de Releases somente depois que a compilação terminar com sucesso.
 
 | Plataforma | Pacote / destino | Observação |
 |---|---|---|
-| Android | APK, Android 8.0+ (API 26+) | A compilação define API mínima 28. |
-| Windows | Instalador e portátil, Windows 10+ (Electron 33; Windows 8/8.1 não suportados) | O Electron atual não promete suporte ao Windows 8/8.1. |
-| macOS | DMG e ZIP | Workflow para iMac e MacBook; validar em dispositivo Apple antes de distribuir. |
+| Android | APK, Android 8.0+ (API 26+) | APK publicado na página de Releases. |
+| Windows | Instalador e portátil (EXE) | Baixe os dois arquivos na página de Releases. |
+| macOS | DMG e ZIP para iMac e MacBook | Pacotes publicados na página de Releases após compilação bem-sucedida. |
 | Linux / Ubuntu | AppImage e Debian x64 | Verifique os artefatos publicados na release. |
 
 **Repositório:** https://github.com/Deimisfd/dg-assistente2
@@ -29,7 +29,7 @@ Os pacotes só devem ser considerados disponíveis quando a compilação termina
 - Portátil: execute `DG-Portatil.exe`.
 
 ### macOS (iMac e MacBook)
-Baixe o DMG ou ZIP produzido pelo workflow macOS. O workflow gera pacotes para Intel e Apple Silicon; assinatura e notarização precisam ser configuradas antes da distribuição pública. O primeiro build deve ser validado em um Mac real.
+Baixe o DMG ou ZIP diretamente na página de Releases. O workflow gera pacotes para Intel e Apple Silicon; assinatura e notarização precisam ser configuradas antes da distribuição pública. O primeiro build deve ser validado em um Mac real.
 
 ### Ubuntu / Debian
 Para pacote Debian:
