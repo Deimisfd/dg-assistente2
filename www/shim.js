@@ -10,7 +10,7 @@
     var url = endpoint();
     if (!/^https:\/\//i.test(url)) throw { code: "not_configured", message: "O serviço de IA do DG ainda não foi configurado." };
     var messages = typeof input === "string" ? [{ role: "user", content: input }] : input;
-    var body = { messages: messages };
+    var cfg = window.DG_CONFIG || {};\n    var chosen = (window.DG_PROVIDER || "claude");\n    var body = { messages: messages, provider: chosen };
     var status, data;
     if (window.dgNative && window.dgNative.ai) {
       var r = await window.dgNative.ai(url, body);
