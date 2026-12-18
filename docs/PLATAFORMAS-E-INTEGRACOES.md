@@ -224,3 +224,17 @@ Não é correto prometer suporte universal a todos os formatos. Arquivos .doc an
 ## Navegação da interface
 
 A interface web usa uma barra lateral responsiva com atalhos para **New chat**, **Biblioteca de prompts**, **Criações**, **Chat atual** e **Configurações**. Em telas estreitas, a navegação abre como painel lateral pelo botão no cabeçalho e pode ser fechada pelo fundo de navegação. O menu de três pontos permanece no lado direito do cabeçalho e oferece acesso rápido às configurações e a uma conversa nova. A biblioteca organiza prompts salvos no dispositivo. A lista de chats mantém até 30 conversas recentes localmente; os dados não são sincronizados em nuvem entre aparelhos.
+
+## Abertura de aplicativos, comandos de voz e memória local
+
+Os comandos locais são executados antes de enviar uma pergunta ao modelo. Exemplos: **“Abrir YouTube”**, **“Abrir Spotify”**, **“Tocar Spotify”** e **“Tocar música de [artista] no Spotify”**. No último caso, a DG IA abre a pesquisa correspondente; a reprodução é iniciada pelo usuário no serviço, salvo se uma integração oficial autenticada e compatível for implementada. O plugin Android mantém uma lista explícita de nomes de pacotes conhecidos e o workflow adiciona visibilidade apenas para esses aplicativos. Isso não permite enumerar ou abrir automaticamente todos os apps instalados. O catálogo varia por fabricante, região, versão Android e versão do app.
+
+A interface registra até 100 ações locais de abertura de aplicativo, atalhos web e pesquisas de streaming. Esse registro fica no armazenamento local do aparelho e pode ser apagado pela tela **Histórico de ações**. Não é uma leitura do histórico privado do Chrome, Android ou de outros aplicativos. O histórico de chats é separado e também permanece local.
+
+## Publicação e ativação do Worker
+
+O arquivo `.github/workflows/deploy-worker.yml` disponibiliza publicação manual do Worker. É necessário que um administrador autorizado configure os secrets do GitHub `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`. Para habilitar provedores de texto, também configure um ou mais secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`. O workflow publica `server/worker.js` e aplica os secrets opcionais presentes.
+
+Após a publicação, copie a URL HTTPS gerada pela Cloudflare para a variável de repositório `DG_AI_ENDPOINT`. O workflow de build Android usa essa variável para preencher `www/config.js` no APK. Para uma publicação web, a configuração equivalente também precisa ser definida no processo de hospedagem. O endpoint de diagnóstico `/health` informa se o Worker responde e quais provedores/bindings estão configurados, sem revelar credenciais.
+
+**Estado real:** adicionar o workflow e o código não publica o Worker automaticamente. Sem os secrets de uma conta Cloudflare autorizada, a variável `DG_AI_ENDPOINT` e uma execução bem-sucedida do workflow, o serviço remoto continua desativado. O botão de teste na tela de ajustes ajuda a verificar a ativação depois da configuração.
