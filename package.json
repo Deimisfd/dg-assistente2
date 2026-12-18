@@ -9,7 +9,7 @@
     "start": "electron .",
     "build:win": "electron-builder --win portable --publish never",
     "build:win:portable": "electron-builder --win portable --publish never",
-    "build:win:installer": "electron-builder --win nsis --publish never"
+    "build:win:installer": "electron-builder --win nsis --x64 --publish never"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^6.0.0",
@@ -44,10 +44,11 @@
     },
     "nsis": {
       "oneClick": false,
+      "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "artifactName": "DG-Instalavel.${ext}"
+      "artifactName": "DG-Instalador-Setup.${ext}"
     }
   }
 }
