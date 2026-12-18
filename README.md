@@ -46,9 +46,13 @@ chmod +x DG-IA-1.3.0-linux-x64.AppImage
 
 Precisa de ajuda com a instalação no Linux? [Entre em contato pelo WhatsApp Business do DG IA](https://wa.me/5541995040923).
 
+## Conta Google e criação/edição de imagens
+
+A DG IA inclui uma área para conectar uma conta Google e selecionar imagens do Drive, além de anexar imagens locais para edição. O acesso ao Drive usa o escopo limitado `drive.file`, destinado aos arquivos que o usuário escolhe ou compartilha com o aplicativo. Configure `googleClientId`, `googleApiKey` e `googleAppId` em `www/config.js` no Google Cloud Console. Para geração e edição por Gemini, configure o secret `GEMINI_API_KEY` no Cloudflare Worker. Entrar com Google não substitui a chave da API Gemini. O token OAuth permanece em memória durante a sessão; não é gravado no armazenamento local. A publicação pública pode exigir configuração e verificação da tela de consentimento do Google.
+
 ## Inteligência artificial multimodelo
 
-Em Ajustes, o aplicativo permite selecionar OpenAI, Google Gemini ou Anthropic Claude. O servidor encaminha as conversas ao provedor escolhido sem expor chaves no dispositivo. Para habilitar cada opção, o administrador precisa configurar os secrets correspondentes no Cloudflare Worker. A seleção, por si só, não significa que os três provedores estejam ativos. Consulte [a documentação da arquitetura multimodelo](docs/PLATAFORMAS-E-INTEGRACOES.md). A implementação inicial cobre conversas por texto; ferramentas, visão, anexos e execução avançada continuam em desenvolvimento.
+Em Ajustes, o aplicativo permite selecionar OpenAI, Google Gemini ou Anthropic Claude. O servidor encaminha as conversas ao provedor escolhido sem expor chaves no dispositivo. Para habilitar cada opção, o administrador precisa configurar os secrets correspondentes no Cloudflare Worker. A seleção, por si só, não significa que os três provedores estejam ativos. Consulte [a documentação da arquitetura multimodelo](docs/PLATAFORMAS-E-INTEGRACOES.md). A implementação inicial cobre conversas por texto; há uma interface de anexos de imagem para edição pelo Gemini quando a chave estiver configurada. Visão conversacional e execução avançada continuam em desenvolvimento.
 
 ## Microfone e pedidos por voz
 
