@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    name: Compilar APK Android 8+
+    name: Compilar APK Android
     runs-on: ubuntu-latest
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
@@ -179,4 +179,4 @@ jobs:
           set -e
           gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG IA - última versão" --notes "APK Android 8.0+ (API 26)."
           cp "android/app/build/outputs/apk/debug/app-debug.apk" "DG-IA-Android-8-mais.apk"
-          gh release upload ultima "DG-IA-Android-9-mais.apk" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload ultima "DG-IA-Android-8-mais.apk" --repo "$GITHUB_REPOSITORY" --clobber
