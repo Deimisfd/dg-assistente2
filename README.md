@@ -41,7 +41,7 @@ sudo apt install ./DG-IA-1.3.0-linux-x64.deb
 Para AppImage:
 ```bash
 chmod +x DG-IA-1.3.0-linux-x64.AppImage
-./DG-IA-1.2.0-linux-x64.AppImage
+./DG-IA-1.3.0-linux-x64.AppImage
 ```
 
 Precisa de ajuda com a instalação no Linux? [Entre em contato pelo WhatsApp Business do DG IA](https://wa.me/5541995040923).
