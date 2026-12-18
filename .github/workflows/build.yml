@@ -129,9 +129,22 @@ jobs:
           PY
       - name: Copiar o site para o app
         run: npx cap sync android
-      - name: Compilar APK
+      - name: Compilar APK (com nova tentativa se o Maven limitar downloads)
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        shell: bash
+        run: |
+          chmod +x gradlew
+          for tentativa in 1 2 3 4; do
+            echo "Compilação Android: tentativa $tentativa de 4"
+            if ./gradlew assembleDebug --no-daemon; then exit 0; fi
+            if [ "$tentativa" -lt 4 ]; then
+              espera=$((tentativa * 30))
+              echo "A compilação falhou; aguardando ${espera}s antes de tentar novamente."
+              sleep "$espera"
+            fi
+          done
+          echo "Não foi possível compilar o APK após quatro tentativas."
+          exit 1
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
