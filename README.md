@@ -6,17 +6,18 @@
 
 ## Downloads e builds
 
-Os pacotes de cada plataforma são publicados na mesma página de Releases somente depois que a compilação terminar com sucesso. Durante cada workflow, os arquivos ficam separados em `build-output/`, com uma pasta própria por plataforma e, no Windows, subpastas distintas para portátil e instalador.
+Os downloads oficiais ficam reunidos na página de [Releases — versão ultima](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). Use essa página para escolher o arquivo que realmente aparece publicado. Não use links diretos antigos: um arquivo que ainda não foi publicado pode retornar **404**.
 
-| Plataforma | Pacote / destino | Download direto |
-|---|---|---|
-| Windows | Instalável e portátil | [Instalador EXE](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) · [Portátil EXE](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
-| macOS Intel | DMG e ZIP | [DMG](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.dmg) · [ZIP](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.zip) |
-| macOS Apple Silicon | DMG e ZIP | [DMG](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-arm64.dmg) · [ZIP](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-arm64.zip) |
-| Android | APK, Android 8.0+ (API 26+) | [Baixar APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DGA.apk) |
-| Linux / Ubuntu | AppImage e Debian x64 | [AppImage](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-linux-x64.AppImage) · [DEB](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-linux-x64.deb) |
+| Plataforma | Arquivos esperados |
+|---|---|
+| Windows | `DG-Instalador-Setup.exe` (instalável) e `DG-Portatil.exe` (portátil) |
+| macOS Intel | DMG e ZIP para `x64` |
+| macOS Apple Silicon | DMG e ZIP para `arm64` |
+| Android | APK DGA, Android 8.0+ (API 26+) |
+| Linux / Ubuntu | AppImage e pacote Debian `.deb`, x64 |
 
-**Repositório:** https://github.com/Deimisfd/dg-assistente2
+**Repositório:** https://github.com/Deimisfd/dg-assistente2  
+**Compilações:** https://github.com/Deimisfd/dg-assistente2/actions
 
 ## Instalação
 
