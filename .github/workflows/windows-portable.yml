@@ -34,15 +34,12 @@ jobs:
           }
 
       - name: Configurar endpoint da IA sem chave no aplicativo
+        shell: pwsh
         env:
           DG_AI_ENDPOINT: ${{ vars.DG_AI_ENDPOINT }}
         run: |
-          python - <<'PY'
-          import json, os
-          config = {"aiEndpoint": os.environ.get("DG_AI_ENDPOINT", "")}
-          with open("www/config.js", "w", encoding="utf-8") as f:
-              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\n")
-          PY
+          $config = @{ aiEndpoint = $env:DG_AI_ENDPOINT } | ConvertTo-Json -Compress
+          Set-Content -Path 'www/config.js' -Value "window.DG_CONFIG = $config;" -Encoding utf8
 
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
