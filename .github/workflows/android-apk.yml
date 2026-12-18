@@ -87,7 +87,6 @@ jobs:
                       <intent-filter><action android:name="android.service.voice.VoiceInteractionService" /></intent-filter>
                   </service>
                   <service android:name="com.dg.assistente.DgSessionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true" />
-                  <service android:name="com.dg.assistente.DgRecognitionService" android:exported="true" />
               '''
               s = s.replace("</application>", svc + "\n    </application>")
               assist = '''
@@ -109,6 +108,22 @@ jobs:
           if 'android.speech.RecognitionService' not in s:
               query = '''    <queries>
                   <intent><action android:name="android.speech.RecognitionService" /></intent>
+                  <package android:name="com.spotify.music" />
+                  <package android:name="com.google.android.youtube" />
+                  <package android:name="com.google.android.apps.youtube.music" />
+                  <package android:name="com.whatsapp" />
+                  <package android:name="com.instagram.android" />
+                  <package android:name="com.zhiliaoapp.musically" />
+                  <package android:name="com.android.chrome" />
+                  <package android:name="com.microsoft.emmx" />
+                  <package android:name="com.discord" />
+                  <package android:name="com.valvesoftware.android.steam.community" />
+                  <package android:name="com.google.android.gm" />
+                  <package android:name="com.google.android.apps.maps" />
+                  <package android:name="com.netflix.mediaclient" />
+                  <package android:name="com.google.android.calculator" />
+                  <package android:name="com.android.calculator2" />
+                  <package android:name="com.google.android.documentsui" />
               </queries>
           '''
               s = s.replace("</manifest>", query + "</manifest>")
