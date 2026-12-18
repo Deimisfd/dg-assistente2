@@ -54,7 +54,8 @@ export default {
         providers: {
           openai: !!env.OPENAI_API_KEY,
           gemini: !!env.GEMINI_API_KEY,
-          claude: !!env.ANTHROPIC_API_KEY
+          claude: !!env.ANTHROPIC_API_KEY,
+          cloudflare: !!(env.AI && typeof env.AI.run === "function")
         },
         workersAI: !!(env.AI && typeof env.AI.run === "function"),
         rateLimit: !!env.RATE_LIMITER,
@@ -182,7 +183,7 @@ export default {
       } catch (e) { return json({ error: "Falha ao gerar imagem no Workers AI." }, 502); }
     }
 
-    const provider = ["openai", "gemini", "claude"].includes(body && body.provider) ? body.provider : "claude";
+    const provider = ["openai", "gemini", "claude", "cloudflare"].includes(body && body.provider) ? body.provider : "claude";
     const msgs = Array.isArray(body && body.messages) ? body.messages.slice(-MAX_MESSAGES) : null;
     if (!msgs || !msgs.length) return json({ error: "Sem mensagens." }, 400);
     const clean = [];
@@ -193,6 +194,19 @@ export default {
       clean.push({ role: m.role, content: m.content });
     }
     if (total > MAX_CHARS) return json({ error: "Conversa grande demais." }, 413);
+
+    if (provider === "cloudflare") {
+      if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Cloudflare Workers AI não está habilitado neste Worker." }, 503);
+      const model = env.CLOUDFLARE_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it";
+      try {
+        const generated = await env.AI.run(model, { messages: clean, max_tokens: MAX_TOKENS });
+        const answer = generated && (generated.response || generated.output || generated.text);
+        if (typeof answer !== "string" || !answer.trim()) return json({ error: "Cloudflare Workers AI não retornou texto." }, 502);
+        return json({ text: answer.trim(), provider, model, truncated: false });
+      } catch (e) {
+        return json({ error: "Falha no Cloudflare Workers AI. Confira o binding, o modelo e os limites da conta." }, 502);
+      }
+    }
 
     let url, headers, payload;
     if (provider === "openai") {
