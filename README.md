@@ -50,7 +50,7 @@ Precisa de ajuda com a instalação no Linux? [Entre em contato pelo WhatsApp Bu
 
 A DG IA possui caminhos de reconhecimento de fala para permitir pedidos falados, sem precisar digitar cada solicitação. O funcionamento varia por plataforma e depende de permissões, navegador, plugin nativo ou mecanismo Whisper. Consulte [Microfone e pedidos por voz](docs/VOZ-E-MICROFONE.md) para instruções, privacidade, diagnóstico e a matriz de testes. A documentação não substitui a validação real de cada sistema.
 
-## Interface de navegação\n\nA interface organiza a navegação em uma barra lateral: **New chat** inicia uma conversa limpa; **Biblioteca de prompts** abre os prompts salvos; **Criações** reúne documentos, apresentações e geradores de jogos; e **Configurações** abre os ajustes. Em telas menores, a barra lateral abre pelo botão de navegação no cabeçalho. O menu de três pontos permanece à direita.\n\n## Recursos existentes
+## Interface de navegação\n\nA interface organiza a navegação em uma barra lateral: **New chat** inicia uma conversa; **Biblioteca de prompts** abre os prompts salvos; **Criações** reúne documentos, apresentações e geradores de jogos; e **Configurações** abre os ajustes. A lista lateral mantém até 30 conversas recentes localmente neste aparelho. Em telas menores, a barra lateral abre pelo botão de navegação no cabeçalho. O menu de três pontos permanece à direita.\n\n## Recursos existentes
 
 - Conversa por texto e voz usando recursos disponíveis no aparelho.
 - Vozes e reconhecimento locais; o texto de fala não deve ser enviado a uma API externa de voz.
