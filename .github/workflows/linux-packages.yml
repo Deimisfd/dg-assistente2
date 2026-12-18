@@ -1,0 +1,72 @@
+name: Linux e Ubuntu
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: dg-release-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Gerar AppImage e pacote Debian
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        name: Baixar código
+
+      - uses: actions/setup-node@v4
+        name: Preparar Node.js
+        with:
+          node-version: 20
+
+      - name: Instalar dependências do empacotamento Linux
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libnss3 libxss1 libasound2t64 fakeroot rpm
+
+      - name: Validar arquivos
+        run: |
+          test -s package.json
+          test -s main.js
+          test -s preload.js
+          test -s www/index.html
+
+      - name: Instalar dependências Node
+        run: npm install --no-audit --no-fund
+
+      - name: Compilar AppImage e DEB
+        run: npm run build:linux
+
+      - name: Validar pacotes Linux
+        run: |
+          set -euo pipefail
+          DEB=$(find dist -maxdepth 1 -type f -name 'DG-IA-1.2.0-linux-x64.deb' -print -quit)
+          APPIMAGE=$(find dist -maxdepth 1 -type f -name 'DG-IA-1.2.0-linux-x64.AppImage' -print -quit)
+          test -n "$DEB" && test -s "$DEB"
+          test -n "$APPIMAGE" && test -s "$APPIMAGE"
+          file "$DEB" "$APPIMAGE"
+          ls -lh "$DEB" "$APPIMAGE"
+
+      - uses: actions/upload-artifact@v4
+        name: Guardar pacotes Linux
+        with:
+          name: DG-IA-Linux-1.2.0
+          path: |
+            dist/DG-IA-1.2.0-linux-x64.deb
+            dist/DG-IA-1.2.0-linux-x64.AppImage
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publicar pacotes Linux
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG IA - última versão" --notes "Pacotes oficiais atuais do DG IA."
+          gh release upload ultima dist/DG-IA-1.2.0-linux-x64.deb dist/DG-IA-1.2.0-linux-x64.AppImage --repo "$GITHUB_REPOSITORY" --clobber
