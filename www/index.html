@@ -205,10 +205,8 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
       <h3>Voz</h3>
       <div class="row" style="margin:10px 0"><label class="sw"><input type="checkbox" id="setSpeak"> Falar respostas e resultados</label><label class="sw"><input type="checkbox" id="setHands"> Enviar sozinho ao terminar de falar</label><label class="sw" id="wakeRow" hidden><input type="checkbox" id="setWake"> Ficar ouvindo e acordar quando eu disser “DG” (só com o app aberto na tela)</label></div>
       <div class="field"><span>Idioma das respostas e da voz</span><select id="setLanguage"><option value="auto">Automático (português BR ou inglês dos EUA)</option><option value="pt-BR">Português do Brasil (pt-BR)</option><option value="en-US">Inglês dos Estados Unidos (en-US)</option></select></div>
-      <div class="field"><span>Você prefere uma voz brasileira?</span><select id="setVoiceRegion"><option value="pt-BR">Vozes brasileiras (pt-BR)</option><option value="all">Todas as vozes instaladas</option><option value="other">Somente outros idiomas</option></select></div>
-      <div class="field"><span>Escolha uma voz disponível neste aparelho</span><select id="setVoice"></select></div>
-      <p class="muted" id="voiceHelp">Carregando as vozes instaladas no aparelho…</p>
-      <div class="field"><span>Velocidade: <b id="rateOut">1.0</b>×</span><input type="range" id="setRate" min="0.6" max="1.6" step="0.1"></div>
+      <div class="field"><span>Escolha a voz gerada pelo Cloudflare</span><select id="setVoice"></select></div>
+      <p class="muted" id="voiceHelp">Carregando vozes da nuvem…</p>
       <div class="buttons"><button class="btn ghost small" id="testVoice" type="button">Testar voz</button></div>
     </div>
     <div class="card">
