@@ -7,7 +7,13 @@
     chrome:{url:"https://www.google.com/chrome"}, edge:{url:"https://www.microsoft.com/edge"},
     discord:{url:"https://discord.com/app"}, steam:{url:"https://store.steampowered.com"},
     gmail:{url:"https://mail.google.com"}, maps:{url:"https://maps.google.com"},
-    netflix:{url:"https://www.netflix.com"}, calculator:{url:null}, notepad:{url:null}, explorer:{url:null}, terminal:{url:null}
+    netflix:{url:"https://www.netflix.com"}, calculator:{url:null}, notepad:{url:null}, explorer:{url:null}, terminal:{url:null},
+    facebook:{url:"https://www.facebook.com"}, messenger:{url:"https://www.messenger.com"}, telegram:{url:"https://web.telegram.org"},
+    x:{url:"https://x.com"}, pinterest:{url:"https://www.pinterest.com"}, reddit:{url:"https://www.reddit.com"},
+    photos:{url:"https://photos.google.com"}, drive:{url:"https://drive.google.com"}, calendar:{url:"https://calendar.google.com"},
+    keep:{url:"https://keep.google.com"}, play_store:{url:"https://play.google.com/store"}, clock:{url:null},
+    camera:{url:null}, phone:{url:null}, messages:{url:"https://messages.google.com/web"}, files:{url:null}, settings:{url:null},
+    roblox:{url:"https://www.roblox.com"}
   };
   const musicUrls = {
     spotify:q=>"https://open.spotify.com/search/"+encodeURIComponent(q),
@@ -16,6 +22,15 @@
     apple_music:q=>"https://music.apple.com/search?term="+encodeURIComponent(q),
     deezer:q=>"https://www.deezer.com/search/"+encodeURIComponent(q)
   };
+  function record(action, target, detail) {
+    const item = { action, target, detail: String(detail || "").slice(0, 160), at: Date.now() };
+    try {
+      const old = JSON.parse(localStorage.getItem("dg:navigation-history") || "[]");
+      const next = [item].concat(Array.isArray(old) ? old : []).slice(0, 100);
+      localStorage.setItem("dg:navigation-history", JSON.stringify(next));
+    } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent("dg:navigation", { detail: item })); } catch (e) {}
+  }
   async function nativeCall(method,...args) {
     if(window.dgNative&&typeof window.dgNative[method]==="function") return window.dgNative[method](...args);
     const cap=window.Capacitor;
@@ -27,16 +42,19 @@
       const key=String(name||"").toLowerCase();
       if(!apps[key]) return {ok:false,error:"Aplicativo não compatível."};
       const result=await nativeCall("openApp",key);
-      if(result) return result;
-      if(apps[key].url) { window.open(apps[key].url,"_blank","noopener"); return {ok:true,app:key,mode:"web"}; }
+      if(result && result.ok) { record("app", key, "Aplicativo aberto"); return result; }
+      if(result && !result.ok) return result;
+      if(apps[key].url) { window.open(apps[key].url,"_blank","noopener"); record("site", key, "Atalho web aberto"); return {ok:true,app:key,mode:"web"}; }
       return {ok:false,error:"Este aplicativo não está disponível nesta plataforma."};
     },
     async playMusic(query,provider) {
       const q=String(query||"").trim().slice(0,180), p=musicUrls[provider]?provider:"spotify";
       if(!q) return {ok:false,error:"Informe o nome da música ou artista."};
       const result=await nativeCall("playMusic",q,p);
-      if(result) return result;
+      if(result && result.ok) { record("music-search", p, q); return result; }
+      if(result && !result.ok) return result;
       window.open(musicUrls[p](q),"_blank","noopener");
+      record("music-search", p, q);
       return {ok:true,provider:p,query:q,mode:"search"};
     }
   };
