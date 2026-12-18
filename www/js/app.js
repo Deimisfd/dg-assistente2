@@ -583,6 +583,7 @@
     $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
     $("#setRate").value = settings.rate; $("#rateOut").textContent = Number(settings.rate).toFixed(1);
     const save = () => store.set("settings", settings);
+    if ($("#setProvider")) { $("#setProvider").value = settings.provider || "claude"; window.DG_PROVIDER = settings.provider || "claude"; $("#setProvider").addEventListener("change", (e) => { settings.provider = e.target.value; window.DG_PROVIDER = settings.provider; save(); }); }
     $("#setName").addEventListener("input", (e) => { settings.name = e.target.value.trim(); save(); });
     $("#setPersona").addEventListener("input", (e) => { settings.persona = e.target.value || DEFAULT_PERSONA; save(); });
     $("#setSpeak").addEventListener("change", (e) => { settings.speak = e.target.checked; save(); if (!settings.speak) try { speechSynthesis.cancel(); } catch (x) {} });
