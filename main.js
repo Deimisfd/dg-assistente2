@@ -106,6 +106,7 @@ ipcMain.handle("dg:prefs:reset", () => { writePrefs({ asked: true, autostart: fa
 // A chamada à IA sai pelo processo principal (evita bloqueios de CORS). Não há chave no app:
 // o endereço é do serviço próprio do projeto e a chave fica só no servidor.
 const WINDOWS_APP_COMMANDS = { calculator: "calc.exe", notepad: "notepad.exe", explorer: "explorer.exe" };
+const LINUX_APP_COMMANDS = { calculator: "gnome-calculator", notepad: "gedit", explorer: "nautilus", terminal: "x-terminal-emulator" };
 const APP_PROTOCOLS = { spotify: "spotify:", whatsapp: "whatsapp:", discord: "discord:", steam: "steam:", instagram: "instagram:", tiktok: "snssdk1233:", chrome: "googlechrome:", edge: "microsoft-edge:", youtube: "https://www.youtube.com", youtube_music: "https://music.youtube.com", gmail: "https://mail.google.com", maps: "https://maps.google.com", netflix: "https://www.netflix.com" };
 const MUSIC_SEARCH_URLS = {
   spotify: q => "https://open.spotify.com/search/" + encodeURIComponent(q),
@@ -117,11 +118,12 @@ const MUSIC_SEARCH_URLS = {
 ipcMain.handle("dg:open-app", async (_event, name) => {
   const key = String(name || "").toLowerCase().replace(/[^a-z0-9_]/g, "");
   try {
-    if (WINDOWS_APP_COMMANDS[key]) {
+    const command = process.platform === "win32" ? WINDOWS_APP_COMMANDS[key] : process.platform === "linux" ? LINUX_APP_COMMANDS[key] : null;
+    if (command) {
       return await new Promise(resolve => {
-        const child = spawn(WINDOWS_APP_COMMANDS[key], [], { detached: true, stdio: "ignore", windowsHide: true });
+        const child = spawn(command, [], { detached: true, stdio: "ignore", windowsHide: true });
         child.once("spawn", () => { child.unref(); resolve({ ok: true, app: key }); });
-        child.once("error", () => resolve({ ok: false, error: "Não encontrei esse aplicativo no Windows." }));
+        child.once("error", () => resolve({ ok: false, error: "O aplicativo não está instalado ou não está disponível nesta distribuição." }));
       });
     }
     if (APP_PROTOCOLS[key]) { await shell.openExternal(APP_PROTOCOLS[key]); return { ok: true, app: key }; }
