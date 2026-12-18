@@ -6,15 +6,27 @@
 
 ## Downloads e builds
 
-Os downloads oficiais ficam reunidos na página de [Releases — versão ultima](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). Use essa página para escolher o arquivo que realmente aparece publicado. Não use links diretos antigos: um arquivo que ainda não foi publicado pode retornar **404**.
+Selecione o arquivo pelo nome. Os links abaixo apontam diretamente para os arquivos publicados na [Release ultima](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). No GitHub, abrir esses links inicia o download do arquivo; arquivos ainda não publicados não terão link disponível.
 
-| Plataforma | Arquivos esperados |
-|---|---|
-| Windows | `DG-Instalador-Setup.exe` (instalável) e `DG-Portatil.exe` (portátil) |
-| macOS Intel | DMG e ZIP para `x64` |
-| macOS Apple Silicon | DMG e ZIP para `arm64` |
-| Android | APK DGA, Android 8.0+ (API 26+) |
-| Linux / Ubuntu | AppImage e pacote Debian `.deb`, x64 |
+### Android
+- [DG-IA-Android-8-mais.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-8-mais.apk)
+- [DG-IA-Android-9-mais.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-9-mais.apk)
+
+### Windows
+- [DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
+- [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
+
+### macOS — Intel (x64)
+- [DG-IA-1.3.0-mac-x64.dmg](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.dmg)
+- [DG-IA-1.3.0-mac-x64.zip](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.zip)
+
+### macOS — Apple Silicon (arm64)
+- [DG-IA-1.3.0-mac-arm64.dmg](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-arm64.dmg)
+- [DG-IA-1.3.0-mac-arm64.zip](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-arm64.zip)
+
+### Linux / Ubuntu — x64
+- [DG-IA-1.3.0-linux-x64.AppImage](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-linux-x64.AppImage)
+- [DG-IA-1.3.0-linux-x64.deb](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-linux-x64.deb)
 
 **Repositório:** https://github.com/Deimisfd/dg-assistente2  
 **Compilações:** https://github.com/Deimisfd/dg-assistente2/actions
@@ -22,7 +34,7 @@ Os downloads oficiais ficam reunidos na página de [Releases — versão ultima]
 ## Instalação
 
 ### Android
-1. Baixe o APK da página [Releases](https://github.com/Deimisfd/dg-assistente2/releases).
+1. Abra um dos links de APK acima para iniciar o download.
 2. Abra o arquivo e permita a instalação para essa origem, se o Android solicitar.
 3. Conceda acesso ao microfone apenas se quiser usar voz.
 
