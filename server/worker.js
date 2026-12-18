@@ -1,7 +1,8 @@
 /**
  * Serviço de IA do DG Assistente (Cloudflare Worker).
- * A chave da Anthropic fica SÓ aqui, como segredo do Worker (ANTHROPIC_API_KEY).
- * O app chama este endereço e nunca vê a chave.
+ * As credenciais dos provedores ficam SOMENTE nos secrets do Worker:
+ * OPENAI_API_KEY, GEMINI_API_KEY e ANTHROPIC_API_KEY.
+ * Todos os clientes usam este backend; nenhuma chave é enviada ao app.
  *
  * Limites de segurança: tamanho da conversa, tamanho da resposta e, se o binding
  * RATE_LIMITER existir, limite de pedidos por IP.
