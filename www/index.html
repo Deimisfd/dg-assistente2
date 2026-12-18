@@ -565,12 +565,12 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
           if (settings.handsfree) { pending = (pending + " " + text).trim(); input.value = pending; dict.stop().catch(() => {}); }
           else { input.value = (input.value + " " + text).trim(); }
         });
-        dict.onState(({ state, reason }) => {
+        dict.onState(({ state, reason, message }) => {
           if (state === "listening") { setStatus("listening"); hint.textContent = wakeMode ? "Diga “DG” para me chamar." : "Estou ouvindo. Fale o comando."; }
           else {
             if (status === "listening") setStatus("idle");
             hint.classList.remove("warn"); hint.textContent = "Toque no círculo para falar ou digite abaixo.";
-            if (reason === "error") { hint.classList.add("warn"); hint.textContent = "Não consegui entender o áudio. Na primeira vez, confira a internet: o modelo de voz precisa ser baixado."; }
+            if (reason === "error") { hint.classList.add("warn"); hint.textContent = "Não consegui entender o áudio" + (message ? " (" + message + ")" : "") + ". Na primeira vez, confira a internet: o modelo de voz precisa ser baixado."; }
             if (!hint.classList.contains("warn") && settings.wake) hint.textContent = "Diga “DG” ou toque no círculo.";
             if (pending) send(pending);
             else if (wakeAck) { wakeAck = false; hint.textContent = "Pois não? Estou ouvindo."; startMic(); }

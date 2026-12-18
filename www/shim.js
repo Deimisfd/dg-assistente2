@@ -57,15 +57,23 @@
   }
 
   function nativeDictation(SR) {
-    var ev = emitter(), last = "";
+    var ev = emitter(), last = "", isOn = false, timer = null;
+    function setTimer(ms) { if (timer) clearTimeout(timer); timer = setTimeout(function () { try { SR.stop(); } catch (e) {} finishNative(); }, ms); }
+    function finishNative() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (!isOn) return;
+      isOn = false;
+      if (last) { var t = last; last = ""; ev.emit("final", { text: t }); }
+      ev.emit("state", { state: "idle", reason: "stopped" });
+    }
     SR.addListener("partialResults", function (d) {
       last = (d && d.matches && d.matches[0]) || "";
       if (last) ev.emit("partial", { text: last });
     });
     SR.addListener("listeningState", function (d) {
-      if (d && d.status === "started") { ev.emit("state", { state: "listening" }); return; }
-      if (last) { var t = last; last = ""; ev.emit("final", { text: t }); }
-      ev.emit("state", { state: "idle", reason: "stopped" });
+      if (d && d.status === "started") { if (isOn) setTimer(20000); return; }
+      /* "stopped": os resultados finais chegam logo depois, então espera um instante */
+      setTimeout(finishNative, 500);
     });
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
@@ -80,8 +88,11 @@
         }
         last = "";
         await SR.start({ language: "pt-BR", maxResults: 1, prompt: "Fale agora", partialResults: true, popup: false });
+        isOn = true;
+        ev.emit("state", { state: "listening" });
+        setTimer(12000);
       },
-      stop: async function () { try { await SR.stop(); } catch (e) {} }
+      stop: async function () { try { await SR.stop(); } catch (e) {} setTimeout(finishNative, 700); }
     };
   }
 
@@ -156,7 +167,7 @@
     async function finish() {
       releaseAudio();
       recording = false;
-      var text = "", failed = false;
+      var text = "", failed = false, errMsg = "";
       if (spoken && chunks.length) {
         ev.emit("partial", { text: "Transcrevendo…" });
         try {
@@ -168,12 +179,12 @@
           try { dc.close(); } catch (e) {}
           var out = await a(audio, { language: "portuguese", task: "transcribe", chunk_length_s: 30 });
           text = ((out && out.text) || "").trim();
-        } catch (e) { failed = true; }
+        } catch (e) { failed = true; errMsg = String((e && e.message) || e); }
       }
       chunks = [];
       ev.emit("partial", { text: "" });
       if (text) ev.emit("final", { text: text });
-      ev.emit("state", { state: "idle", reason: failed ? "error" : "stopped" });
+      ev.emit("state", { state: "idle", reason: failed ? "error" : "stopped", message: errMsg });
     }
 
     return {
@@ -209,21 +220,28 @@
 
   /* Se o reconhecimento nativo do aparelho falhar, usa o plano B: gravar o áudio e transcrever com o Whisper. */
   function withFallback(primary, makeFallback) {
-    var ev = emitter(), fb = null, active = primary;
-    function wire(d) {
+    var ev = emitter(), fb = null, active = primary, got = false, empty = 0;
+    function wire(d, isPrimary) {
       d.onPartial(function (v) { ev.emit("partial", v); });
-      d.onFinal(function (v) { ev.emit("final", v); });
-      d.onState(function (v) { ev.emit("state", v); });
+      d.onFinal(function (v) { if (isPrimary) { got = true; empty = 0; } ev.emit("final", v); });
+      d.onState(function (v) {
+        if (isPrimary && v && v.state === "idle" && active === primary) {
+          if (!got) empty++;
+          if (empty >= 2) { fb = fb || makeFallback(); wire(fb, false); active = fb; ev.emit("partial", { text: "" }); }
+        }
+        ev.emit("state", v);
+      });
     }
-    wire(primary);
+    wire(primary, true);
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
       start: async function () {
+        got = false;
         try { await active.start(); }
         catch (e) {
           if (e && e.code === "not_granted") throw e;
           if (active !== primary) throw e;
-          fb = makeFallback(); wire(fb); active = fb;
+          fb = fb || makeFallback(); wire(fb, false); active = fb;
           await active.start();
         }
       },
