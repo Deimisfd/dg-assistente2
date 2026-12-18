@@ -20,6 +20,21 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Conferir arquivos
+        run: |
+          for f in package.json www/index.html www/shim.js scripts/patch-android.sh; do
+            test -f "$f" || { echo "Arquivo faltando no repositório: $f"; exit 1; }
+          done
+      - name: Garantir capacitor.config.json
+        run: |
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.dg.assistente",
+            "appName": "DG",
+            "webDir": "www",
+            "server": { "androidScheme": "https" }
+          }
+          JSON
       - name: Instalar dependências
         run: npm install
       - name: Criar o projeto Android
@@ -30,7 +45,7 @@ jobs:
         run: npx cap sync android
       - name: Compilar APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: chmod +x gradlew && ./gradlew assembleDebug
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
@@ -38,13 +53,19 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
   windows:
-    name: EXE portátil para Windows
+    name: EXE portátil e instalador para Windows
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Conferir arquivos
+        shell: bash
+        run: |
+          for f in package.json main.js preload.js www/index.html www/shim.js; do
+            test -f "$f" || { echo "Arquivo faltando no repositório: $f"; exit 1; }
+          done
       - name: Instalar dependências
         run: npm install
       - name: Compilar EXE portátil e instalador
