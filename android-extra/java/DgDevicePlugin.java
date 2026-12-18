@@ -31,6 +31,29 @@ public class DgDevicePlugin extends Plugin {
         PACKAGES.put("netflix", new String[]{"com.netflix.mediaclient"});
         PACKAGES.put("calculator", new String[]{"com.google.android.calculator", "com.android.calculator2"});
         PACKAGES.put("explorer", new String[]{"com.google.android.documentsui"});
+        PACKAGES.put("files", new String[]{"com.google.android.documentsui"});
+        PACKAGES.put("facebook", new String[]{"com.facebook.katana"});
+        PACKAGES.put("messenger", new String[]{"com.facebook.orca"});
+        PACKAGES.put("telegram", new String[]{"org.telegram.messenger"});
+        PACKAGES.put("x", new String[]{"com.twitter.android"});
+        PACKAGES.put("pinterest", new String[]{"com.pinterest"});
+        PACKAGES.put("reddit", new String[]{"com.reddit.frontpage"});
+        PACKAGES.put("photos", new String[]{"com.google.android.apps.photos"});
+        PACKAGES.put("drive", new String[]{"com.google.android.apps.docs"});
+        PACKAGES.put("calendar", new String[]{"com.google.android.calendar"});
+        PACKAGES.put("keep", new String[]{"com.google.android.keep"});
+        PACKAGES.put("play_store", new String[]{"com.android.vending"});
+        PACKAGES.put("clock", new String[]{"com.google.android.deskclock"});
+        PACKAGES.put("camera", new String[]{"com.android.camera2"});
+        PACKAGES.put("phone", new String[]{"com.google.android.dialer"});
+        PACKAGES.put("messages", new String[]{"com.google.android.apps.messaging"});
+        PACKAGES.put("settings", new String[]{"com.android.settings"});
+        PACKAGES.put("roblox", new String[]{"com.roblox.client"});
+        PACKAGES.put("apple_music", new String[]{"com.apple.android.music"});
+        PACKAGES.put("deezer", new String[]{"deezer.android.app"});
+        PACKAGES.put("tidal", new String[]{"com.aspiro.tidal"});
+        PACKAGES.put("soundcloud", new String[]{"com.soundcloud.android"});
+        PACKAGES.put("amazon_music", new String[]{"com.amazon.mp3"});
     }
     private static final Map<String, String> MUSIC = new HashMap<>();
     static {
