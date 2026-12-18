@@ -3,7 +3,10 @@
   "version": "1.2.0",
   "description": "DG IA — sistema pessoal de inteligência artificial multiplataforma",
   "main": "main.js",
-  "author": "DG",
+  "author": {
+    "name": "DG IA",
+    "email": "207899361+Deimisfd@users.noreply.github.com"
+  },
   "license": "MIT",
   "scripts": {
     "start": "electron .",
