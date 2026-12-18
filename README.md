@@ -79,6 +79,10 @@ Compartilhe uma **recomendação positiva** depois de instalar e testar o DG IA.
 
 **Transparência:** esta é uma área de recomendações positivas, não uma média geral de satisfação nem uma avaliação representativa de todos os usuários. Relatos de problemas e opiniões críticas devem continuar podendo ser enviados separadamente. O limite de 1.500 caracteres é solicitado no formulário, mas o formulário nativo de Issues do GitHub não aplica esse limite automaticamente.
 
+## Suporte e relato de erros
+
+Encontrou um problema? Abra um relato pelo [formulário de erros do DG IA](https://github.com/Deimisfd/dg-assistente2/issues/new?template=relatar-erro.yml). Informe a versão, a plataforma e os passos para reproduzir a falha. Não publique senhas, tokens nem dados pessoais.
+
 ## Cronograma de atualizações
 
 O cronograma de manutenção do projeto está publicado em [docs/CRONOGRAMA-DE-ATUALIZACOES.md](docs/CRONOGRAMA-DE-ATUALIZACOES.md). A contagem começa em 25/01/2027 e segue ciclos contínuos de 25 dias úteis, com exclusão de feriados nacionais e datas bloqueadas. O período de aperfeiçoamentos termina em 31/12/2036; a liberação final está prevista para 25/01/2037, somente com pacotes compilados e verificados.
