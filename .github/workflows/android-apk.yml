@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: dg-release-publish
-  cancel-in-progress: true
+  group: dg-android-apk
+  cancel-in-progress: false
 
 permissions:
   contents: write
