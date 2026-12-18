@@ -1,88 +1,73 @@
-# Cronograma de atualizações do DG IA — 2027 a 2037
+# Novo cronograma de atualizações da DG IA — 2027 a 2037
 
 **Repositório:** [Deimisfd/dg-assistente2](https://github.com/Deimisfd/dg-assistente2)  
-**Fuso horário:** America/Sao_Paulo (Brasília)  
-**Cadência:** conferência em dias úteis; manutenção completa a cada 25 dias úteis.
+**Fuso horário de referência:** America/Sao_Paulo (Brasília)  
+**Início do novo plano:** 25/01/2027  
+**Encerramento do período de aperfeiçoamento:** 31/12/2036  
+**Marco de liberação final planejada:** 25/01/2037
 
-## Período e datas principais
+Este documento substitui o planejamento antigo de funcionalidades. As propostas abaixo são um roteiro de desenvolvimento, não uma promessa de que cada recurso já esteja implementado ou será lançado automaticamente.
 
-| Data/período | Atividade |
+## Regras gerais do calendário
+
+- Manter ciclos contínuos de manutenção a cada 25 dias úteis, contando a partir de 25/01/2027; não reiniciar a contagem na virada do ano.
+- Considerar dias úteis de segunda a sexta, excluindo feriados nacionais brasileiros e datas bloqueadas.
+- Se uma manutenção coincidir com feriado ou bloqueio, transferi-la para o próximo dia útil permitido.
+- Não programar lançamento, publicação ou manutenção especial em 31 de dezembro ou 1º de janeiro. Quando a virada do ano exigir remanejamento, retomar a partir de 5 de janeiro ou do próximo dia útil permitido.
+- Não publicar versões automaticamente apenas porque uma data chegou. Cada alteração precisa de revisão, compilação e testes compatíveis com o recurso.
+- Preservar o histórico Git. Atualizações de arquivos não significam apagar commits antigos.
+- Não publicar chaves, tokens, senhas ou credenciais. Integrações externas dependem de configuração segura e permissões adequadas.
+
+## Novo roteiro anual
+
+| Ano | Atualizações planejadas |
 |---|---|
-| 25/01/2027 | Início do cronograma e âncora da contagem (dia útil 1). |
-| 25/01/2027 a 31/12/2036 | Ciclos contínuos de 25 dias úteis, sem reiniciar a contagem na virada do ano. |
-| 31/12/2036 | Data bloqueada: não fazer manutenção de lançamento, publicação ou liberação. |
-| 01/01/2037 a 24/01/2037 | Não antecipar a liberação final. |
-| **25/01/2037** | **Data prevista para a liberação final dos pacotes verificados.** |
+| **2027 — Base estável e voz** | Revisar arquitetura e segurança do servidor; aprimorar seleção de vozes pt-BR e internacionais; melhorar carregamento e diagnóstico de vozes; adicionar fila de fala, botão parar/repetir e controles de velocidade; melhorar acessibilidade e funcionamento em telas pequenas; criar testes de regressão para conversa e voz. |
+| **2028 — Multimodal** | Criar adaptadores separados para geração de imagem, análise de imagem, áudio e transcrição; padronizar estados de tarefas longas; mostrar progresso, falhas e limites; permitir histórico de resultados com controles de privacidade; validar arquivos e formatos antes do envio. |
+| **2029 — Vídeo e criação** | Desenvolver fluxo de geração e edição de vídeo por provedores compatíveis; adicionar painel de tarefas, pré-visualização e exportação quando o provedor permitir; organizar projetos de vídeo, áudio e imagem; documentar custos, limites e formatos suportados. |
+| **2030 — Plugins e integrações** | Reformular catálogo e permissões de plugins; criar fluxo de conexão OAuth quando oficialmente suportado; adicionar controles para revogar conexões; ampliar integrações oficiais com GitHub e serviços de produtividade; manter serviços de streaming como atalhos quando não houver API pública autorizada para a função pretendida. |
+| **2031 — Aplicativos e jogos** | Melhorar geração assistida de projetos para web, Android, desktop e engines de jogos; criar modelos de projeto e verificações de dependências; adicionar validação de scripts e instruções de execução; separar claramente código gerado de builds realmente compilados e testados. |
+| **2032 — Pesquisa e conhecimento** | Desenvolver pesquisa com fontes e referências verificáveis; adicionar organização de documentos e notas; melhorar resumo e comparação de arquivos; incluir indicação de incerteza, data da fonte e rastreabilidade das respostas. |
+| **2033 — Privacidade e segurança** | Revisar permissões por recurso; fortalecer autenticação, limites de uso, proteção contra abuso e armazenamento seguro; criar painel de dados locais e exportação/exclusão com confirmação; auditar plugins e dependências; reduzir dados enviados a serviços externos. |
+| **2034 — Desempenho e compatibilidade** | Otimizar inicialização, memória, bateria e uso de rede; reduzir tarefas em segundo plano; ampliar testes em diferentes versões de Android, Windows, Linux e macOS; publicar uma matriz real de compatibilidade baseada em dispositivos testados. |
+| **2035 — Acessibilidade e personalização** | Aprimorar navegação por teclado e leitor de tela; adicionar tamanhos de texto, contraste e preferências de interface; ampliar perfis de voz e idioma conforme disponibilidade; permitir configurações exportáveis e importáveis com segurança. |
+| **2036 — Estabilização e auditoria** | Congelar novas funcionalidades gradualmente; corrigir falhas prioritárias; revisar licenças, dependências, segurança e documentação; executar testes completos de instalação, atualização e remoção; preparar notas de versão e pacotes candidatos; encerrar o ciclo de aperfeiçoamento até 31/12/2036, sem lançamento nessa data. |
+| **2037 — Verificação e liberação final** | Até 24/01, concluir a conferência dos artefatos e das pendências. Em **25/01/2037**, realizar o marco planejado de liberação somente para pacotes compilados, verificados e compatíveis. Se algum pacote falhar nos testes, manter esse pacote pendente e informar claramente; não publicar arquivo incompleto. |
 
-## Como a contagem funciona
+## Marcos de revisão durante cada ano
 
-1. A contagem começa em 25/01/2027, considerado dia útil 1.
-2. Contar segunda a sexta, excluindo feriados nacionais brasileiros e datas bloqueadas pelo usuário.
-3. A cada 25 dias úteis, executar uma manutenção completa. Após a manutenção, iniciar o próximo ciclo no dia útil permitido seguinte.
-4. A contagem é contínua entre anos; não reiniciar em janeiro.
-5. Se um marco cair em feriado ou data bloqueada, transferir a manutenção para o próximo dia útil permitido.
-6. Os dias de conferência fora dos marcos servem apenas para verificar a contagem; não autorizam alterações, builds ou publicações.
-7. Não executar manutenção em 31 de dezembro nem em 1º de janeiro.
+Os temas anuais serão trabalhados ao longo dos ciclos de 25 dias úteis. Em cada ciclo:
 
-**Importante:** este documento registra a regra de recorrência. As datas exatas de cada marco podem ser deslocadas por feriados nacionais e bloqueios; portanto, não devem ser interpretadas como uma lista fixa de datas de publicação.
+1. Escolher uma melhoria compatível com o tema anual e com a capacidade real do projeto.
+2. Registrar escopo, dependências, riscos e critérios de aceitação antes de alterar o código.
+3. Implementar em alterações pequenas, preservando recursos existentes e o histórico Git.
+4. Executar verificações automatizadas e testes manuais pertinentes.
+5. Atualizar documentação e informar o que foi concluído, o que depende de configuração e o que ainda não foi testado.
 
-## Aperfeiçoamento antecipado — 18/12/2026
+As datas específicas dos ciclos devem ser calculadas no calendário de cada ano, considerando feriados nacionais e bloqueios. Esta tabela anual substitui a antiga lista de funcionalidades de 2027; ela não inventa datas diárias de publicação.
 
-Foi iniciada uma primeira etapa da integração com o Google Maps: pesquisa de locais por link, busca de lugares próximos usando a localização do dispositivo após solicitação explícita de permissão e abertura de rotas com origem atual quando autorizada. A localização é usada para montar o link e não é gravada pelo recurso no histórico do DG. Esta etapa abre o Google Maps; não equivale a uma integração Google Places/API, não fornece resultados estruturados dentro do chat e ainda precisa de testes em Android, Windows, Linux e macOS. O aperfeiçoamento continuará dentro do cronograma até 25/01/2037.
+## Plataformas e pacotes que entram na matriz de validação
 
-## Aperfeiçoamento contínuo de localização e Google Maps — até 25/01/2037
+- Android — APK; validar versão mínima e permissões no dispositivo real.
+- Windows — instalador e versão portátil.
+- Linux — AppImage e pacote DEB, conforme distribuição suportada.
+- macOS — Intel e Apple Silicon, quando os respectivos ambientes de compilação e testes estiverem disponíveis.
 
-A primeira etapa foi antecipada para 18/12/2026. Nos ciclos de manutenção até 25/01/2037, revisar e melhorar progressivamente:
+Um workflow configurado não comprova que o pacote foi compilado com sucesso. Uma integração documentada ou um atalho para um site também não comprova conexão de conta, reprodução de mídia ou acesso a dados. Só marcar um recurso como disponível depois de testar o fluxo real e registrar os requisitos externos.
 
-- Pesquisa de locais e abertura de resultados/rotas no Google Maps.
-- Solicitação de permissão de localização no momento em que o recurso for usado; oferecer pesquisa manual se a permissão for negada ou indisponível.
-- Exibição clara da origem da localização e opção para interromper o uso; não coletar nem armazenar localização em segundo plano.
-- Integração estruturada com Google Places/Maps Platform somente se houver credenciais e configuração válidas, com chaves restritas e mantidas no servidor quando aplicável; nunca embutir segredos no aplicativo ou no repositório.
-- Tratamento de erros, limites de uso, custos e indisponibilidade dos serviços do Google, com alternativa por links públicos do Maps.
-- Testes de permissão, precisão, privacidade e abertura de rotas em cada plataforma suportada. Não afirmar que há resultados internos do Google Places sem integração e testes reais.
-- Documentar quais funções estão implementadas, quais dependem de configuração externa e quais foram verificadas em Android, Windows, Linux e macOS.
+## Critérios para a liberação final
 
-A data de 25/01/2037 é o limite solicitado para esse aperfeiçoamento contínuo; a liberação final nessa data continua condicionada à compilação e verificação dos pacotes.
-
-## Escopo das manutenções
-
-Em cada marco, revisar e aperfeiçoar, conforme viabilidade e testes:
-
-- Conversação com IA, contexto e indicação clara quando o serviço estiver desconectado.
-- Reconhecimento de voz e síntese de fala (TTS), incluindo pt-BR e en-US quando disponíveis.
-- Conversa por voz, controles de microfone e fala, acessibilidade e estabilidade.
-- Compartilhamento de tela iniciado somente com consentimento explícito, indicador visível e controle para encerrar.
-- Análise visual apenas quando o modelo/endpoint realmente aceitar imagens e o fluxo completo for testado.
-- Geração de imagens por IA com validação de entrada, limites e salvaguardas no servidor.
-- Plugins, prompts, criação de jogos/aplicativos e comandos locais permitidos.
-- Segurança, privacidade, desempenho, consumo de memória/bateria, compatibilidade e documentação.
-- Testes automatizados e testes por plataforma, registrando o que foi realmente testado e o que permanece pendente.
-
-Não remover funcionalidades existentes sem justificativa e revisão. Ações destrutivas ou sensíveis exigem confirmação explícita. Não incluir tokens, senhas ou chaves no repositório, nos pacotes ou nos logs.
-
-## Pacotes a verificar
-
-1. Android — APK.
-2. Windows — instalador Setup EXE.
-3. Windows — portátil EXE.
-4. Linux/Ubuntu — DEB.
-5. Linux/Ubuntu — AppImage.
-6. macOS — pacotes compatíveis com Intel e Apple Silicon, quando os workflows e testes estiverem disponíveis.
-
-Publicar somente artefatos compilados com sucesso e verificados. Um workflow iniciado ou um link de Release existente não comprova que o pacote atual está funcional. Se um build falhar ou não puder ser testado, informar a pendência e não apresentar o pacote como concluído.
-
-## Limite de desenvolvimento e liberação final
-
-- O período de aperfeiçoamentos termina em **31/12/2036**. Não planejar novas funcionalidades após essa data.
-- **Não lançar, publicar nem liberar a versão final em 31/12/2036.**
-- A liberação final está prevista para **25/01/2037**, conforme a data confirmada pelo proprietário do projeto.
-- Em 25/01/2037, liberar somente os pacotes efetivamente compilados e verificados. Se algum pacote não estiver pronto, informar a pendência em vez de publicar um arquivo incompleto.
-- A data de liberação foi mantida em 25/01/2037 mesmo sendo domingo, conforme solicitação explícita do proprietário.
+- Instalação, inicialização, atualização e remoção verificadas por plataforma.
+- Recursos principais testados e limitações conhecidas documentadas.
+- Nenhum segredo incluído no repositório ou nos pacotes.
+- Dependências e licenças revisadas.
+- Artefatos com versão, origem e notas de versão identificáveis.
+- Falhas impeditivas corrigidas; itens não verificados permanecem explicitamente pendentes.
 
 ## Acompanhamento
 
-- [Workflows e resultados de compilação (GitHub Actions)](https://github.com/Deimisfd/dg-assistente2/actions)
-- [Releases e downloads](https://github.com/Deimisfd/dg-assistente2/releases)
+- [GitHub Actions — compilações e testes](https://github.com/Deimisfd/dg-assistente2/actions)
+- [Releases — pacotes publicados](https://github.com/Deimisfd/dg-assistente2/releases)
 - [Código-fonte](https://github.com/Deimisfd/dg-assistente2)
 
-Este cronograma descreve o planejamento. Ele não comprova, por si só, que builds futuros serão executados automaticamente, que a Cloudflare estará implantada ou que integrações externas estarão conectadas. Cada resultado deverá ser confirmado no respectivo ambiente.
+**Observação:** este cronograma é planejamento editorial e técnico. Ele não executa atualizações sozinho, não garante disponibilidade futura de provedores e não confirma que qualquer recurso esteja pronto antes da implementação e dos testes correspondentes.
