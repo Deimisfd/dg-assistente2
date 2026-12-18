@@ -120,16 +120,13 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 @media (max-width: 520px) { h1 { font-size: 1.5rem; } .msg { max-width: 94%; } }
   .generated-image-wrap { margin-top: 10px; max-width: min(100%, 720px); }
   .generated-image { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
-</style><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body>
+.app-header{display:flex;align-items:center}.header-actions{display:flex;align-items:center;gap:8px}.menu-wrap{position:relative}.menu-trigger{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--fg);font-size:1.5rem}.menu-pop{position:absolute;right:0;top:46px;z-index:50;min-width:185px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0005}.menu-pop button{display:block;width:100%;text-align:left;padding:11px;border:0;border-radius:8px;background:transparent;color:var(--fg)}.menu-sep{height:1px;background:var(--line);margin:5px}.tool-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.muted{font-size:.78rem;color:var(--muted)}</style><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body>
 
 <div class="wrap">
-  <header>
-    <h1>DG IA</h1>
-    <span class="chip" id="status" data-state="idle">Pronto</span>
-  </header>
+  <header class="app-header"><h1>DG IA</h1><div class="header-actions"><span class="chip" id="status" data-state="idle">Pronto</span><div class="menu-wrap"><button class="menu-trigger" id="menuTrigger" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu-pop" id="menuPop" hidden><button type="button" id="menuSettings">⚙ Configurações</button><div class="menu-sep"></div><button type="button" id="menuNewChat">＋ New chat</button></div></div></div></header>
 
   <nav role="tablist" aria-label="Seções">
-    <button role="tab" id="tab-chat" aria-selected="true" aria-controls="panel-chat">Conversa</button>
+    <button role="tab" id="tab-chat" aria-selected="true" aria-controls="panel-chat">Conversa</button><button role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools">Criar</button>
     <button role="tab" id="tab-plugins" aria-selected="false" aria-controls="panel-plugins">Plugins</button>
     <button role="tab" id="tab-prompts" aria-selected="false" aria-controls="panel-prompts">Prompts</button>
     <button role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings">Ajustes</button>
@@ -157,7 +154,18 @@ details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
     </div>
   </section>
 
-  <section role="tabpanel" id="panel-plugins" aria-labelledby="tab-plugins" hidden>
+  
+<section role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+<div class="card"><h3>Documentos com IA</h3><p>Importe PDF, Word DOCX, TXT ou Markdown (até 10 MB) para resumir, revisar, traduzir ou criar documentos.</p>
+<div class="field"><span>Arquivo</span><input id="docFile" type="file" accept=".pdf,.docx,.txt,.md,.rtf"></div><p class="msgline" id="docFileStatus">Nenhum arquivo selecionado.</p>
+<div class="field"><span>Tarefa</span><select id="docTask"><option value="create">Criar documento</option><option value="summarize">Resumir</option><option value="revise">Revisar escrita</option><option value="translate">Traduzir</option><option value="humanize">Humanizar: clareza e fluidez</option><option value="detect">Detector estimativo de sinais de IA</option></select></div>
+<div class="field"><span>Instruções ou texto</span><textarea id="docPrompt" rows="4" placeholder="Tema, público, tamanho e instruções..."></textarea></div>
+<div class="buttons"><button class="btn small" id="runDoc" type="button">Gerar com IA</button><button class="btn ghost small" id="downloadDocx" type="button" disabled>Baixar Word (.docx)</button><button class="btn ghost small" id="printPdf" type="button" disabled>Salvar PDF</button></div><p class="msgline" id="docStatus" role="status"></p><div id="docPreview" class="tool-preview"></div>
+<p class="muted">Detectores de IA não comprovam autoria. A análise é estimativa e pode errar. A reescrita melhora clareza e voz autoral; não garante contornar detectores.</p></div>
+<div class="card"><h3>Gerador de PowerPoint</h3><div class="field"><span>Tema</span><input id="pptTopic" type="text" placeholder="Tema da apresentação"></div><div class="field"><span>Quantidade de slides</span><select id="pptCount"><option>5</option><option selected>8</option><option>10</option><option>12</option><option>15</option></select></div><div class="field"><span>Estilo / público</span><input id="pptStyle" type="text" placeholder="Ex.: escolar, 1ª série do Ensino Médio"></div><div class="buttons"><button class="btn small" id="runPpt" type="button">Criar apresentação</button><button class="btn ghost small" id="downloadPpt" type="button" disabled>Baixar .pptx</button></div><p class="msgline" id="pptStatus"></p></div>
+<div class="card"><h3>Gerador de jogos</h3><div class="field"><span>Plataforma</span><select id="gamePlatform"><option value="roblox">Roblox Studio (Luau)</option><option value="android">Android / Google Play (Kotlin)</option></select></div><div class="field"><span>Ideia do jogo</span><textarea id="gamePrompt" rows="4" placeholder="Descreva o jogo, objetivo, fases e mecânicas..."></textarea></div><div class="buttons"><button class="btn small" id="runGame" type="button">Gerar código inicial</button><button class="btn ghost small" id="downloadGame" type="button" disabled>Baixar código</button></div><p class="msgline" id="gameStatus"></p><p class="muted">Gera código-fonte inicial. Compilar, testar, configurar contas e publicar no Roblox ou Google Play são etapas separadas.</p></div>
+</section>
+<section role="tabpanel" id="panel-plugins" aria-labelledby="tab-plugins" hidden>
     <div id="pluginList"></div>
     <div class="card">
       <details id="editor">
