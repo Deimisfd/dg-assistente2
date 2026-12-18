@@ -10,7 +10,7 @@ O projeto oferece três pacotes separados: um para Android e **duas versões par
 
 | Plataforma | Tipo | Download |
 |---|---|---|
-| Android | APK | [DG-Assistente.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Assistente.apk) |
+| Android | APK | [DG-IA-1.1.0.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.1.0.apk) |
 | Windows | **Instalável (instalador Setup)** | [DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) |
 | Windows | **Portátil (sem instalação)** | [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe) |
 
