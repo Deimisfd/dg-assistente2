@@ -14,62 +14,53 @@ permissions:
 
 jobs:
   build:
-    name: Compilar EXE portátil
+    name: Gerar DG-Portatil.exe
     runs-on: windows-latest
     steps:
-      - name: Baixar código
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        name: Baixar código
 
-      - name: Preparar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
+        name: Preparar Node.js
         with:
           node-version: 20
+          cache: npm
 
-      - name: Conferir arquivos necessários
-        shell: bash
+      - name: Validar arquivos do projeto
+        shell: pwsh
         run: |
-          set -e
-          for f in package.json main.js preload.js www/index.html www/shim.js; do
-            test -f "$f" || { echo "::error::Arquivo obrigatório ausente: $f"; exit 1; }
-          done
-
-      - name: Configurar endpoint da IA sem chave no aplicativo
-        shell: bash
-        env:
-          DG_AI_ENDPOINT: ${{ vars.DG_AI_ENDPOINT }}
-        run: |
-          python - <<'PY'
-          import json, os
-          config = {"aiEndpoint": os.environ.get("DG_AI_ENDPOINT", "")}
-          with open("www/config.js", "w", encoding="utf-8") as f:
-              f.write("window.DG_CONFIG = " + json.dumps(config) + ";\n")
-          PY
+          $files = @('package.json','main.js','preload.js','www/index.html','www/shim.js','www/config.js')
+          foreach ($file in $files) {
+            if (!(Test-Path $file)) { throw "Arquivo obrigatório ausente: $file" }
+          }
 
       - name: Instalar dependências
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
-      - name: Compilar EXE portátil
-        run: npm run build:win
+      - name: Compilar Windows portátil
+        run: npm run build:win:portable
 
-      - name: Validar EXE gerado
-        shell: bash
+      - name: Validar executável portátil
+        shell: pwsh
         run: |
-          test -s dist/DG-Portatil.exe || { echo "::error::O EXE portátil não foi gerado."; exit 1; }
-          ls -lh dist/DG-Portatil.exe
+          $file = 'dist/DG-Portatil.exe'
+          if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'DG-Portatil.exe não foi gerado.' }
 
-      - name: Guardar EXE como artefato
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
+        name: Guardar EXE portátil
         with:
-          name: DG-Assistente-Windows-Portatil
+          name: DG-Windows-Portatil
           path: dist/DG-Portatil.exe
           if-no-files-found: error
           retention-days: 14
 
-      - name: Publicar EXE na versão ultima
+      - name: Publicar EXE portátil
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
+        shell: pwsh
         run: |
-          set -e
-          gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG Assistente - última versão" --notes "APK Android e EXE portátil do DG Assistente."
-          gh release upload ultima "dist/DG-Portatil.exe#DG-Portatil.exe" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view ultima --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create ultima --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'DG Assistente - última versão' --notes 'Downloads oficiais do DG Assistente.'
+          }
+          gh release upload ultima 'dist/DG-Portatil.exe#DG-Portatil.exe' --repo $env:GITHUB_REPOSITORY --clobber
