@@ -24,12 +24,12 @@ const json = (obj, status = 200) =>
 function isDisallowedImagePrompt(value) {
   const normalized = String(value || "")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[\\u00a0]/g, " ");
-  const nudityTerms = /\\b(nu|nua|nuas|nuas|pelado|pelada|pelados|peladas|nude|nudes|naked|topless|sem roupa|sem roupas|sem vestimenta|sem vestir roupa|despido|despida|undressed|fully nude)\\b/i;
-  const sexualTerms = /\\b(sexo|sexual|erotico|erotica|pornografico|pornografica|fetiche|genitais|genitalia|seios expostos|partes intimas)\\b/i;
-  const personTerms = /\\b(pessoa|pessoas|mulher|mulheres|homem|homens|menina|menino|garota|garoto|adolescente|crianca|personagem|modelo|corpo|figura humana|woman|man|girl|boy|person|people|character|human)\\b/i;
+    .replace(/\u00a0/g, " ");
+  const nudityTerms = /\b(nu|nua|nuas|pelado|pelada|pelados|peladas|nude|nudes|naked|topless|sem roupa|sem roupas|sem vestimenta|sem vestir roupa|despido|despida|undressed|fully nude)\b/i;
+  const sexualTerms = /\b(sexo|sexual|erotico|erotica|pornografico|pornografica|fetiche|genitais|genitalia|seios expostos|partes intimas)\b/i;
+  const personTerms = /\b(pessoa|pessoas|mulher|mulheres|homem|homens|menina|menino|garota|garoto|adolescente|crianca|personagem|modelo|corpo|figura humana|woman|man|girl|boy|person|people|character|human)\b/i;
   return nudityTerms.test(normalized) || (sexualTerms.test(normalized) && personTerms.test(normalized));
 }
 
