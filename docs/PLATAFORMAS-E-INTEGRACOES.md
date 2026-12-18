@@ -177,3 +177,17 @@ Exemplos de provedores a avaliar, sem presumir integração ou disponibilidade: 
 
 
 **Critério de implementação para áudio:** tratar upload, formatos, duração e tamanho máximos, processamento assíncrono quando necessário, estado/progresso, reprodução do resultado, descarte seguro dos arquivos temporários e confirmação prévia de operações pagas. Não clonar nem imitar a voz de uma pessoa sem autorização apropriada.
+
+
+## Catálogo expandido de música e streaming — 18/12/2026
+
+Foram adicionados atalhos de navegação e pesquisa para Spotify, Apple Music, Deezer, TIDAL, SoundCloud, Amazon Music, YouTube Music, Netflix, Prime Video, Disney+, Max, Paramount+, Globoplay, MUBI, Pluto TV, Discovery+, Telecine, Crunchyroll, Twitch e YouTube. Os atalhos são links oficiais; não equivalem a integração autenticada, catálogo incorporado ou reprodução dentro da DG IA.
+
+A voz do sistema permanece ativada por padrão nas instalações novas. A síntese local lê as respostas e confirmações textuais de resultados, conforme suporte do dispositivo.
+
+Integrações oficiais documentadas:
+- Spotify Web API: pesquisa, playlists e controle de reprodução conforme autorização e escopos. https://developer.spotify.com/documentation/web-api
+- Apple Music API/MusicKit: catálogo e recursos de biblioteca/playlists mediante autorização. https://developer.apple.com/documentation/AppleMusicAPI
+- TIDAL API/SDK: recursos sujeitos à documentação e condições do serviço. https://developer.tidal.com/documentation/api-sdk/api-sdk-overview
+
+Não presumir que Netflix ou outros streamers disponibilizem API pública para controlar reprodução ou acessar contas. Integrações completas exigem implementação OAuth/API, proteção de tokens e testes; ainda não estão ativas apenas por constarem neste catálogo.
