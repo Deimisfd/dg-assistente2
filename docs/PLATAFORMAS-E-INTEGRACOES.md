@@ -206,3 +206,8 @@ Antes da geração, o Worker consulta `@cf/meta/llama-guard-3-8b` para classific
 ### Arquivos e áudio
 
 Esta atualização implementa a narração de texto para áudio. Não significa que o aplicativo já aceite e processe automaticamente todos os formatos de arquivo, nem que gere música, efeitos sonoros ou faça edição/transcrição de qualquer áudio. Cada modalidade exige uma rota, formatos permitidos, limites de tamanho/duração, validação de conteúdo, armazenamento temporário e testes próprios.
+
+
+## Seleção de voz OpenAI, Gemini e Cloudflare
+
+O endpoint `generate-speech` aceita `provider: cloudflare|openai|gemini`. Cloudflare usa Workers AI `xai/grok-tts`; OpenAI usa `/v1/audio/speech` com `OPENAI_API_KEY`; Gemini usa `gemini-3.8-flash-tts:generateContent` com `GEMINI_API_KEY`. O cliente reproduz áudio retornado em URL ou data URI. OpenAI `gpt-4o-mini-tts` é uma integração transitória: a documentação oficial atual informa desligamento em 6 de janeiro de 2027. A integração não oferece a voz interna exata do app ChatGPT. Fontes: https://developers.openai.com/api/docs/guides/text-to-speech/ e https://docs.cloud.google.com/gemini/platform/models/text-to-speech.
