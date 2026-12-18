@@ -211,7 +211,56 @@
   }
   const fmtDur = (s) => s >= 3600 ? (s / 3600).toLocaleString("pt-BR") + " hora(s)" : s >= 60 ? (s / 60).toLocaleString("pt-BR") + " minuto(s)" : s + " segundo(s)";
 
+  function currentPosition() {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) { reject(new Error("Este aparelho ou navegador não oferece localização neste ambiente.")); return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+        (err) => reject(new Error(err && err.code === 1 ? "Permissão de localização negada. Você pode permitir o acesso nas configurações do aparelho." : "Não consegui obter sua localização. Confira o GPS, a conexão e tente novamente.")),
+        { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 }
+      );
+    });
+  }
+  function mapsSearchUrl(query, position) {
+    const q = position ? String(query || "lugares") + " perto de " + position.latitude + "," + position.longitude : query;
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q || "Google Maps");
+  }
+  function mapsDirectionsUrl(destination, position) {
+    let url = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination);
+    if (position) url += "&origin=" + encodeURIComponent(position.latitude + "," + position.longitude);
+    return url;
+  }
+
   const BUILTINS = [
+    { id: "google-maps", name: "Google Maps e localização", description: "Pesquisa lugares, encontra opções próximas e abre rotas no Google Maps. A localização só é solicitada quando você pede algo baseado em sua posição.", examples: ["Restaurantes perto de mim", "Como chegar ao centro de Curitiba", "Abrir Google Maps"],
+      match: (t) => /\\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor|minha localizacao|onde estou|como chegar|rota para|tracar rota|trajeto para|google maps|google mapas|abrir mapas)\\b/.test(norm(t)) || /\\b(pesquise|encontre|procure|mostre)\\b.*\\b(perto|proximo|proximos)\\b/.test(norm(t)),
+      run: async (t) => {
+        const raw = String(t || "").trim();
+        const n = norm(raw);
+        const isRoute = /\\b(como chegar|rota para|tracar rota|trajeto para)\\b/.test(n);
+        const isCurrent = /\\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor|minha localizacao|onde estou)\\b/.test(n);
+        const destination = raw
+          .replace(/^(por favor[, ]*)?(como chegar|rota para|tracar rota|trajeto para|me leve para|navegue para)\\s*/i, "")
+          .replace(/\\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor)\\b/ig, "")
+          .replace(/\\b(pesquise|encontre|procure|mostre|lugares|locais)\\b/ig, "")
+          .replace(/\\b(google maps|google mapas|abrir mapas|no mapa|no google maps)\\b/ig, "")
+          .trim();
+        if (/^(abrir )?(google maps|google mapas|mapas)?$/i.test(norm(raw).trim()) || !destination) {
+          return { text: "Abrindo o Google Maps. Para pesquisar, diga por exemplo: “farmácias perto de mim” ou “como chegar ao centro”.", links: [{ label: "Abrir Google Maps", url: "https://www.google.com/maps" }] };
+        }
+        if (!isCurrent && !isRoute) {
+          return { text: "Encontrei a pesquisa para abrir no Google Maps. O aplicativo mostrará os resultados disponíveis.", links: [{ label: "Pesquisar no Google Maps: " + destination, url: mapsSearchUrl(destination) }] };
+        }
+        try {
+          const position = await currentPosition();
+          if (isRoute) return { text: "Localização obtida com sua autorização. Abra o Google Maps para ver a rota até " + destination + ".", links: [{ label: "Ver rota no Google Maps", url: mapsDirectionsUrl(destination, position) }] };
+          const search = destination || "lugares";
+          return { text: "Usei sua localização apenas para montar esta pesquisa. Ela não é salva no histórico do DG. Veja os resultados próximos no Google Maps.", links: [{ label: "Ver " + search + " perto de mim", url: mapsSearchUrl(search, position) }] };
+        } catch (e) {
+          if (isRoute) return { text: e.message + " Vou abrir a rota sem definir sua origem; você poderá escolher o ponto de partida no Google Maps.", links: [{ label: "Definir rota no Google Maps", url: mapsDirectionsUrl(destination, null) }] };
+          return { text: e.message + " Você ainda pode pesquisar no Google Maps sem compartilhar sua localização.", links: [{ label: "Pesquisar no Google Maps", url: mapsSearchUrl(destination || "lugares") }] };
+        }
+      } },
     { id: "ajuda", name: "Ajuda", description: "Lista o que o DG sabe fazer.", examples: ["O que você faz?"],
       match: (t) => /\b(ajuda|comandos)\b|o que voce (faz|sabe)/.test(norm(t)),
       run: () => "Posso fazer isto:\n" + activePlugins().map((p) => "• " + p.name + (p.description ? ": " + p.description : "")).join("\n") + "\n• Conversar sobre qualquer assunto, usando a IA." },
