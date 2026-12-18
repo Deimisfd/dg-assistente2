@@ -1,7 +1,7 @@
 {
-  "name": "dg-assistente",
-  "version": "1.1.0",
-  "description": "DG IA, sistema pessoal de inteligência artificial com voz e ações locais",
+  "name": "dg-ia",
+  "version": "1.2.0",
+  "description": "DG IA — sistema pessoal de inteligência artificial multiplataforma",
   "main": "main.js",
   "author": "DG",
   "license": "MIT",
@@ -9,7 +9,8 @@
     "start": "electron .",
     "build:win": "electron-builder --win portable --publish never",
     "build:win:portable": "electron-builder --win portable --publish never",
-    "build:win:installer": "electron-builder --win nsis --x64 --publish never"
+    "build:win:installer": "electron-builder --win nsis --x64 --publish never",
+    "build:linux": "electron-builder --linux AppImage deb --x64 --publish never"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^6.0.0",
@@ -49,6 +50,24 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "artifactName": "DG-Instalador-Setup.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "artifactName": "DG-IA-${version}-linux-${arch}.${ext}",
+      "synopsis": "DG IA — sistema pessoal de inteligência artificial",
+      "description": "Sistema pessoal de IA com voz, prompts e plugins locais."
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnss3",
+        "libxss1",
+        "libasound2"
+      ]
     }
   }
-}
+}\n
