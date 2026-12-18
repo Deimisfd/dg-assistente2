@@ -107,6 +107,7 @@ ipcMain.handle("dg:prefs:reset", () => { writePrefs({ asked: true, autostart: fa
 // o endereço é do serviço próprio do projeto e a chave fica só no servidor.
 const WINDOWS_APP_COMMANDS = { calculator: "calc.exe", notepad: "notepad.exe", explorer: "explorer.exe" };
 const LINUX_APP_COMMANDS = { calculator: "gnome-calculator", notepad: "gedit", explorer: "nautilus", terminal: "x-terminal-emulator" };
+const MAC_APP_COMMANDS = { calculator: "Calculator", notepad: "TextEdit", explorer: "Finder", terminal: "Terminal", roblox_studio: "Roblox Studio" };
 const APP_PROTOCOLS = { spotify: "spotify:", whatsapp: "whatsapp:", discord: "discord:", steam: "steam:", instagram: "instagram:", tiktok: "snssdk1233:", chrome: "googlechrome:", edge: "microsoft-edge:", youtube: "https://www.youtube.com", youtube_music: "https://music.youtube.com", gmail: "https://mail.google.com", maps: "https://maps.google.com", netflix: "https://www.netflix.com" };
 const MUSIC_SEARCH_URLS = {
   spotify: q => "https://open.spotify.com/search/" + encodeURIComponent(q),
@@ -119,6 +120,14 @@ ipcMain.handle("dg:open-app", async (_event, name) => {
   const key = String(name || "").toLowerCase().replace(/[^a-z0-9_]/g, "");
   try {
     const command = process.platform === "win32" ? WINDOWS_APP_COMMANDS[key] : process.platform === "linux" ? LINUX_APP_COMMANDS[key] : null;
+    const macApp = process.platform === "darwin" ? MAC_APP_COMMANDS[key] : null;
+    if (macApp) {
+      return await new Promise(resolve => {
+        const child = spawn("open", ["-a", macApp], { detached: true, stdio: "ignore" });
+        child.once("spawn", () => { child.unref(); resolve({ ok: true, app: key }); });
+        child.once("error", () => resolve({ ok: false, error: "O aplicativo não está instalado ou não está disponível neste Mac." }));
+      });
+    }
     if (command) {
       return await new Promise(resolve => {
         const child = spawn(command, [], { detached: true, stdio: "ignore", windowsHide: true });
@@ -127,7 +136,7 @@ ipcMain.handle("dg:open-app", async (_event, name) => {
       });
     }
     if (APP_PROTOCOLS[key]) { await shell.openExternal(APP_PROTOCOLS[key]); return { ok: true, app: key }; }
-    return { ok: false, error: "Este aplicativo ainda não tem abertura direta integrada no Windows." };
+    return { ok: false, error: "Este aplicativo ainda não tem abertura direta integrada neste sistema." };
   } catch (e) { return { ok: false, error: "Não consegui abrir o aplicativo. Verifique se está instalado." }; }
 });
 ipcMain.handle("dg:play-music", async (_event, { query, provider }) => {
