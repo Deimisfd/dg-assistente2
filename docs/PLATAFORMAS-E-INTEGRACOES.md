@@ -139,6 +139,19 @@ Documentação:
 
 A API documenta operações distintas para gerar imagens e vídeos, incluindo tarefas assíncronas. Portanto, a DG IA precisará iniciar a tarefa, acompanhar seu estado, tratar falhas e entregar o resultado ao usuário; não basta enviar uma pergunta ao endpoint de conversa.
 
+### Recursos de áudio previstos
+
+A modalidade de áudio inclui fluxos independentes, pois gerar fala, criar música e transcrever gravações são tarefas diferentes:
+
+- **Texto para fala (TTS):** transformar respostas e textos em narração, com seleção de voz e idioma quando suportado.
+- **Fala para texto (STT):** transcrever gravações e áudio enviado pelo usuário.
+- **Áudio para áudio:** compreender uma gravação e produzir uma resposta falada, quando o modelo oferecer esse fluxo.
+- **Geração de música:** criar músicas originais, instrumentais e trilhas a partir de descrições ou letras autorizadas.
+- **Efeitos sonoros:** gerar sons ambientes e efeitos a partir de texto.
+- **Análise e edição:** resumir, classificar, limpar ou transformar áudio, conforme as ferramentas e modelos disponíveis.
+
+Exemplos de provedores a avaliar, sem presumir integração ou disponibilidade: ElevenLabs (voz e áudio), OpenAI (voz, áudio e transcrição), Google (áudio e fala), Suno (criação musical) e outros serviços com API oficial. Cada adaptador deverá respeitar licenças, consentimento de voz, direitos autorais, limites de uso e preços do fornecedor.
+
 ### Arquitetura planejada
 
 1. Manter o Worker Cloudflare como backend intermediário.
@@ -161,3 +174,6 @@ A API documenta operações distintas para gerar imagens e vídeos, incluindo ta
 | Catálogo dinâmico de modelos e preços | Ainda não implementado na interface |
 
 **Atenção:** não existe uma API que reúna literalmente todos os modelos de IA do mundo. Uma plataforma agregadora pode disponibilizar muitos modelos de vários laboratórios, mas cada modelo tem modalidades, restrições, preços, disponibilidade regional e termos próprios. O uso de APIs pagas e a administração das contas devem ficar a cargo de um responsável adulto; não envie chaves de API por conversa ou commit.
+
+
+**Critério de implementação para áudio:** tratar upload, formatos, duração e tamanho máximos, processamento assíncrono quando necessário, estado/progresso, reprodução do resultado, descarte seguro dos arquivos temporários e confirmação prévia de operações pagas. Não clonar nem imitar a voz de uma pessoa sem autorização apropriada.
