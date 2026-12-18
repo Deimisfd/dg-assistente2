@@ -107,8 +107,10 @@
     sel.value = settings.voice;
     const help = $("#voiceHelp");
     if (help) help.textContent = matching.length
-      ? matching.length + " voz(es) encontrada(s) neste aparelho. A lista vem do Android, Windows ou navegador; a DG IA usa a voz escolhida para falar."
-      : "Nenhuma voz " + (settings.voiceRegion === "other" ? "de outro idioma" : "brasileira (pt-BR)") + " foi encontrada. Instale/ative vozes nas configurações de texto para fala do aparelho e reabra a DG IA.";
+      ? matching.length + " voz(es) encontrada(s) neste aparelho. No modo automático, a DG IA escolhe a melhor voz disponível neste dispositivo."
+      : voices.length
+        ? "Não há voz nessa região de idioma. No modo automático, a DG IA usará outra voz instalada neste dispositivo."
+        : "Nenhuma voz foi listada pelo sistema. A DG IA tentará a voz padrão do navegador/sistema; se não houver mecanismo de fala instalado, será necessário ativar uma voz nas configurações do aparelho.";
     store.set("settings", settings);
   }
   function pickVoice(locale) {
@@ -117,11 +119,17 @@
       ? voices.filter((v) => normalizeLocale(v.lang) !== "pt-br")
       : voices.filter((v) => normalizeLocale(v.lang) === "pt-br");
     if (settings.voice) {
-      const chosen = allowed.find((v) => v.name + "|" + v.lang === settings.voice || v.name === settings.voice);
+      const chosen = voices.find((v) => v.name + "|" + v.lang === settings.voice || v.name === settings.voice);
       if (chosen) return chosen;
     }
-    const matching = allowed.filter((v) => normalizeLocale(v.lang) === wanted);
-    return matching[0] || allowed[0] || null;
+    const exact = voices.find((v) => normalizeLocale(v.lang) === wanted);
+    if (exact) return exact;
+    const base = wanted.split("-")[0];
+    const sameLanguage = voices.find((v) => normalizeLocale(v.lang).split("-")[0] === base);
+    if (sameLanguage) return sameLanguage;
+    const preferred = allowed[0];
+    if (preferred) return preferred;
+    return voices[0] || null;
   }
   function speak(text, force) {
     if ((!settings.speak && !force) || !("speechSynthesis" in window)) return;
