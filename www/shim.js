@@ -64,8 +64,6 @@
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
       setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
-      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
-      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
       start: async function () {
         var a = await SR.available();
         if (!a || !a.available) throw { code: "unavailable", message: "Reconhecimento de voz indisponível neste aparelho." };
@@ -89,6 +87,7 @@
     var ev = emitter(), rec = null, finalText = "", recognitionLanguage = "pt-BR";
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
+      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
       start: function () {
         return new Promise(function (resolve, reject) {
           try {
@@ -178,6 +177,7 @@
 
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
+      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
       start: async function () {
         if (recording) return;
         if (!navigator.mediaDevices || !window.MediaRecorder) throw { code: "unavailable", message: "Gravação de áudio indisponível." };
