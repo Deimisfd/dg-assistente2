@@ -162,3 +162,12 @@ A DG IA reconhece comandos como **“Abrir YouTube”** e **“Abrir Spotify”*
 ## Ativação do serviço remoto de IA
 
 O Worker está versionado em `server/worker.js`, mas o repositório não consegue ativar uma conta Cloudflare ou criar credenciais por conta própria. Para publicar, um administrador autorizado configura os secrets de repositório `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`; os secrets opcionais dos provedores são `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` e `GEMINI_API_KEY`. Depois, executa manualmente o workflow **Deploy DG IA Worker** na aba Actions. Após a primeira publicação, configura a variável de repositório `DG_AI_ENDPOINT` com a URL HTTPS do Worker e executa novamente o build Android para incorporar o endpoint no aplicativo. Nunca coloque chaves no código ou envie-as por chat. Em Ajustes, o botão **Testar conexão com a IA** consulta `/health` e informa quais provedores estão configurados.
+
+
+## Uso compartilhado das APIs por todos os usuários
+
+A arquitetura usa uma credencial administrativa por provedor, guardada no Cloudflare Worker: uma `ANTHROPIC_API_KEY` para Claude, uma `GEMINI_API_KEY` para Gemini e uma `OPENAI_API_KEY` para OpenAI. Os usuários do aplicativo enviam solicitações ao endpoint da DG IA e escolhem o provedor disponível; não precisam entrar nos sites dos fornecedores nem cadastrar suas próprias chaves. Isso não significa uma única chave universal: cada fornecedor emite e cobra sua própria credencial.
+
+O app não recebe as chaves. Configure-as como **Worker Secrets** no Cloudflare, nunca em `www/config.js`, no navegador, APK, EXE, GitHub ou mensagens. O identificador `gen-lang-client-0421620063` anteriormente informado não foi validado como chave Gemini e não deve ser usado como `GEMINI_API_KEY`; da mesma forma, IDs de projeto não substituem chaves secretas de API.
+
+**Custos e proteção:** as chamadas de todos os usuários serão faturadas nas contas dos respectivos provedores administradas pelo responsável do serviço. Antes de liberar publicamente, configure limites de uso e faturamento, um binding de rate limiting obrigatório ou mecanismo equivalente, monitoramento e proteção contra abuso. O rate limiter atual do Worker só atua quando o binding `RATE_LIMITER` está configurado. A existência do código e dos secrets não comprova que o Worker foi publicado ou testado.
