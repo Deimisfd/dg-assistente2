@@ -3,6 +3,7 @@ const { app, BrowserWindow, globalShortcut, ipcMain, session, Menu, shell, proto
 const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
+const { spawn } = require("child_process");
 
 const WWW = path.join(__dirname, "www");
 let win = null;
@@ -23,7 +24,7 @@ function createWindow() {
     height: 780,
     minWidth: 360,
     minHeight: 520,
-    title: "DG",
+    title: "DG IA",
     backgroundColor: "#0a1017",
     autoHideMenuBar: true,
     webPreferences: {
@@ -104,6 +105,35 @@ ipcMain.handle("dg:prefs:reset", () => { writePrefs({ asked: true, autostart: fa
 
 // A chamada à IA sai pelo processo principal (evita bloqueios de CORS). Não há chave no app:
 // o endereço é do serviço próprio do projeto e a chave fica só no servidor.
+const WINDOWS_APP_COMMANDS = { calculator: "calc.exe", notepad: "notepad.exe", explorer: "explorer.exe", edge: "msedge.exe", chrome: "chrome.exe" };
+const APP_PROTOCOLS = { spotify: "spotify:", whatsapp: "whatsapp:", discord: "discord:", steam: "steam:", instagram: "instagram:", tiktok: "snssdk1233:" };
+const MUSIC_SEARCH_URLS = {
+  spotify: q => "https://open.spotify.com/search/" + encodeURIComponent(q),
+  youtube_music: q => "https://music.youtube.com/search?q=" + encodeURIComponent(q),
+  youtube: q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q),
+  apple_music: q => "https://music.apple.com/search?term=" + encodeURIComponent(q),
+  deezer: q => "https://www.deezer.com/search/" + encodeURIComponent(q)
+};
+ipcMain.handle("dg:open-app", async (_event, name) => {
+  const key = String(name || "").toLowerCase().replace(/[^a-z0-9_]/g, "");
+  try {
+    if (WINDOWS_APP_COMMANDS[key]) {
+      const child = spawn(WINDOWS_APP_COMMANDS[key], [], { detached: true, stdio: "ignore", windowsHide: true });
+      child.once("error", () => {});
+      child.unref();
+      return { ok: true, app: key };
+    }
+    if (APP_PROTOCOLS[key]) { await shell.openExternal(APP_PROTOCOLS[key]); return { ok: true, app: key }; }
+    return { ok: false, error: "Este aplicativo ainda não tem abertura direta integrada no Windows." };
+  } catch (e) { return { ok: false, error: "Não consegui abrir o aplicativo. Verifique se está instalado." }; }
+});
+ipcMain.handle("dg:play-music", async (_event, { query, provider }) => {
+  const q = String(query || "").trim().slice(0, 180), p = String(provider || "spotify");
+  if (!q || !MUSIC_SEARCH_URLS[p]) return { ok: false, error: "Informe a música e um streaming compatível." };
+  try { await shell.openExternal(MUSIC_SEARCH_URLS[p](q)); return { ok: true, provider: p, query: q, mode: "search" }; }
+  catch (e) { return { ok: false, error: "Não consegui abrir o streaming escolhido." }; }
+});
+
 ipcMain.handle("dg:ai", async (_event, { endpoint, body }) => {
   try {
     if (!/^https:\/\//i.test(String(endpoint || ""))) return { status: 0, data: null, error: "Serviço de IA não configurado." };
