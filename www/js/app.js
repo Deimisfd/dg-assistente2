@@ -233,17 +233,17 @@
 
   const BUILTINS = [
     { id: "google-maps", name: "Google Maps e localização", description: "Pesquisa lugares, encontra opções próximas e abre rotas no Google Maps. A localização só é solicitada quando você pede algo baseado em sua posição.", examples: ["Restaurantes perto de mim", "Como chegar ao centro de Curitiba", "Abrir Google Maps"],
-      match: (t) => /\\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor|minha localizacao|onde estou|como chegar|rota para|tracar rota|trajeto para|google maps|google mapas|abrir mapas)\\b/.test(norm(t)) || /\\b(pesquise|encontre|procure|mostre)\\b.*\\b(perto|proximo|proximos)\\b/.test(norm(t)),
+      match: (t) => /\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor|minha localizacao|onde estou|como chegar|rota para|tracar rota|trajeto para|google maps|google mapas|abrir mapas)\b/.test(norm(t)) || /\b(pesquise|encontre|procure|mostre)\b.*\b(perto|proximo|proximos)\b/.test(norm(t)),
       run: async (t) => {
         const raw = String(t || "").trim();
         const n = norm(raw);
-        const isRoute = /\\b(como chegar|rota para|tracar rota|trajeto para)\\b/.test(n);
-        const isCurrent = /\\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor|minha localizacao|onde estou)\\b/.test(n);
+        const isRoute = /\b(como chegar|rota para|tracar rota|trajeto para)\b/.test(n);
+        const isCurrent = /\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor|minha localizacao|onde estou)\b/.test(n);
         const destination = raw
           .replace(/^(por favor[, ]*)?(como chegar|rota para|tracar rota|trajeto para|me leve para|navegue para)\\s*/i, "")
-          .replace(/\\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor)\\b/ig, "")
-          .replace(/\\b(pesquise|encontre|procure|mostre|lugares|locais)\\b/ig, "")
-          .replace(/\\b(google maps|google mapas|abrir mapas|no mapa|no google maps)\\b/ig, "")
+          .replace(/\b(perto de mim|proximo de mim|proximos de mim|nas proximidades|ao meu redor)\b/ig, "")
+          .replace(/\b(pesquise|encontre|procure|mostre|lugares|locais)\b/ig, "")
+          .replace(/\b(google maps|google mapas|abrir mapas|no mapa|no google maps)\b/ig, "")
           .trim();
         if (/^(abrir )?(google maps|google mapas|mapas)?$/i.test(norm(raw).trim()) || !destination) {
           return { text: "Abrindo o Google Maps. Para pesquisar, diga por exemplo: “farmácias perto de mim” ou “como chegar ao centro”.", links: [{ label: "Abrir Google Maps", url: "https://www.google.com/maps" }] };
