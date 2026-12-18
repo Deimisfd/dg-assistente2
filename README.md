@@ -46,11 +46,19 @@ chmod +x DG-IA-1.3.0-linux-x64.AppImage
 
 Precisa de ajuda com a instalação no Linux? [Entre em contato pelo WhatsApp Business do DG IA](https://wa.me/5541995040923).
 
-## Inteligência artificial multimodelo\n\nEm Ajustes, o aplicativo permite selecionar OpenAI, Google Gemini ou Anthropic Claude. O servidor encaminha as conversas ao provedor escolhido sem expor chaves no dispositivo. Para habilitar cada opção, o administrador precisa configurar os secrets correspondentes no Cloudflare Worker. A seleção, por si só, não significa que os três provedores estejam ativos. Consulte [a documentação da arquitetura multimodelo](docs/PLATAFORMAS-E-INTEGRACOES.md). A implementação inicial cobre conversas por texto; ferramentas, visão, anexos e execução avançada continuam em desenvolvimento.\n\n## Microfone e pedidos por voz
+## Inteligência artificial multimodelo
+
+Em Ajustes, o aplicativo permite selecionar OpenAI, Google Gemini ou Anthropic Claude. O servidor encaminha as conversas ao provedor escolhido sem expor chaves no dispositivo. Para habilitar cada opção, o administrador precisa configurar os secrets correspondentes no Cloudflare Worker. A seleção, por si só, não significa que os três provedores estejam ativos. Consulte [a documentação da arquitetura multimodelo](docs/PLATAFORMAS-E-INTEGRACOES.md). A implementação inicial cobre conversas por texto; ferramentas, visão, anexos e execução avançada continuam em desenvolvimento.
+
+## Microfone e pedidos por voz
 
 A DG IA possui caminhos de reconhecimento de fala para permitir pedidos falados, sem precisar digitar cada solicitação. O funcionamento varia por plataforma e depende de permissões, navegador, plugin nativo ou mecanismo Whisper. Consulte [Microfone e pedidos por voz](docs/VOZ-E-MICROFONE.md) para instruções, privacidade, diagnóstico e a matriz de testes. A documentação não substitui a validação real de cada sistema.
 
-## Interface de navegação\n\nA interface organiza a navegação em uma barra lateral: **New chat** inicia uma conversa; **Biblioteca de prompts** abre os prompts salvos; **Criações** reúne documentos, apresentações e geradores de jogos; e **Configurações** abre os ajustes. A lista lateral mantém até 30 conversas recentes localmente neste aparelho. Em telas menores, a barra lateral abre pelo botão de navegação no cabeçalho. O menu de três pontos permanece à direita.\n\n## Recursos existentes
+## Interface de navegação
+
+A interface organiza a navegação em uma barra lateral: **New chat** inicia uma conversa; **Biblioteca de prompts** abre os prompts salvos; **Criações** reúne documentos, apresentações e geradores de jogos; e **Configurações** abre os ajustes. A lista lateral mantém até 30 conversas recentes localmente neste aparelho. Em telas menores, a barra lateral abre pelo botão de navegação no cabeçalho. O menu de três pontos permanece à direita.
+
+## Recursos existentes
 
 - Conversa por texto e voz usando recursos disponíveis no aparelho.
 - Vozes e reconhecimento locais; o texto de fala não deve ser enviado a uma API externa de voz.
@@ -140,3 +148,11 @@ A aba **Criar** reúne:
 - Código inicial para Roblox Studio (Luau) e jogos Android (Kotlin).
 
 Arquivos protegidos por senha, PDFs digitalizados sem camada de texto, DOC antigo (.doc), formatos proprietários e todos os formatos existentes não são suportados automaticamente. Bibliotecas de leitura/exportação são carregadas de CDNs e precisam de conexão. O gerador de jogos produz código-fonte inicial, não um APK publicado nem um jogo publicado no Roblox.
+
+## Comandos de aplicativos e histórico local
+
+A DG IA reconhece comandos como **“Abrir YouTube”**, **“Abrir Spotify”** e **“Tocar Spotify”**. Para pedidos com nome de música, ela encaminha uma pesquisa ao streaming escolhido; iniciar a faixa depende do próprio aplicativo e da autorização da conta. O Android inclui uma lista ampliada de aplicativos conhecidos, mas não existe garantia de abrir qualquer aplicativo instalado: nomes de pacotes variam e a visibilidade é limitada pelo Android. A DG IA também registra localmente até 100 ações de abertura e pesquisa, com opção de limpar o histórico. Ela não lê o histórico privado do navegador ou de outros aplicativos.
+
+## Ativação do serviço remoto de IA
+
+O Worker está versionado em `server/worker.js`, mas o repositório não consegue ativar uma conta Cloudflare ou criar credenciais por conta própria. Para publicar, um administrador autorizado configura os secrets de repositório `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`; os secrets opcionais dos provedores são `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` e `GEMINI_API_KEY`. Depois, executa manualmente o workflow **Deploy DG IA Worker** na aba Actions. Após a primeira publicação, configura a variável de repositório `DG_AI_ENDPOINT` com a URL HTTPS do Worker e executa novamente o build Android para incorporar o endpoint no aplicativo. Nunca coloque chaves no código ou envie-as por chat. Em Ajustes, o botão **Testar conexão com a IA** consulta `/health` e informa quais provedores estão configurados.
