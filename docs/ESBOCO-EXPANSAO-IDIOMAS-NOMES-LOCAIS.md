@@ -108,3 +108,16 @@ Este documento é apenas um plano. Não altera automaticamente o código-fonte, 
 - Encyclopaedia Britannica — dissolução da União Soviética (contexto histórico): https://www.britannica.com/event/the-collapse-of-the-Soviet-Union
 
 **Aprovação pendente:** os nomes locais são rascunhos para discussão e não devem ser tratados como definitivos.
+
+
+## 8. Regra de nomes por estado, província e região administrativa
+
+Esta regra foi acrescentada após confirmação do responsável pelo projeto:
+
+- **Brasil:** usar exclusivamente **DG IA** em todos os estados, municípios e regiões brasileiras. Não criar nomes regionais diferentes dentro do Brasil.
+- **Demais países abrangidos:** cada estado, província, território, região autônoma ou outra divisão administrativa de primeiro nível deverá receber um nome próprio e exclusivo da IA. O nome será diferente dos nomes atribuídos às demais divisões do mesmo país e dos outros países.
+- Quando a divisão administrativa não tiver uma estrutura equivalente (por exemplo, país organizado em regiões, cantões, departamentos ou oblasts), usar a divisão oficial de primeiro nível aplicável.
+- Não atribuir nomes a subdivisões com base em listas incompletas ou inventadas. Antes da implementação, obter e validar a lista atual de divisões administrativas de cada país.
+- Nomes regionais são propostas de marca e precisam de revisão linguística, cultural e jurídica antes de aparecerem no aplicativo.
+
+**Estado de implementação:** esta regra está documentada, mas o catálogo completo de nomes por subdivisão e a lógica no aplicativo ainda não foram implementados. A publicação deste documento não deve ser anunciada como lançamento funcional.
