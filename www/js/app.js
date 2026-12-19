@@ -62,6 +62,11 @@
   }
 
   /* ---------- mensagens ---------- */
+  // Limita os elementos mantidos na tela para reduzir o uso de memória do DOM.
+  // Em dispositivos que reportam até 2 GB, mantém uma janela visual menor.
+  const reportedMemory = typeof navigator !== "undefined" ? Number(navigator.deviceMemory) : 0;
+  const MAX_RENDERED_MESSAGES = reportedMemory > 0 && reportedMemory <= 2 ? 12 : 24;
+
   function renderMsg(m) {
     const body = h("div", { class: "body", text: m.text });
     if (typeof m.image === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(m.image)) {
@@ -76,6 +81,7 @@
     }
     }
     logEl.append(wrap);
+    while (logEl.children.length > MAX_RENDERED_MESSAGES) logEl.firstElementChild.remove();
     wrap.scrollIntoView({ block: "end" });
     return { wrap, body };
   }
