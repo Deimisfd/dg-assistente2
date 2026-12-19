@@ -36,16 +36,24 @@
   }
   async function nativeCall(method,...args) {
     if(window.dgNative&&typeof window.dgNative[method]==="function") return window.dgNative[method](...args);
-    const cap=window.Capacitor;
-    if(cap&&typeof cap.isNativePlatform==="function"&&cap.isNativePlatform()) {
-      // Capacitor expõe plugins nativos registrados em Plugins; registerPlugin
-      // é uma função do pacote @capacitor/core e não existe em todo WebView global.
-      const plugin=(cap.Plugins&&cap.Plugins.DgDevice)||(window.CapacitorPlugins&&window.CapacitorPlugins.DgDevice);
-      if(!plugin) return null;
-      if(method==="openApp"&&typeof plugin.openApp==="function") return plugin.openApp({name:args[0]});
-      if(method==="playMusic"&&typeof plugin.playMusic==="function") return plugin.playMusic({query:args[0],provider:args[1]});
-      if(method==="spotifyControl"&&typeof plugin.spotifyControl==="function") return plugin.spotifyControl({action:args[0]});
-      if(method==="requestSpotifyAccess"&&typeof plugin.requestSpotifyAccess==="function") return plugin.requestSpotifyAccess();
+    const cap = window.Capacitor;
+    if (cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) {
+      const plugins = cap.Plugins || {};
+      const plugin = plugins.DgDevice;
+      if (!plugin) return null;
+
+      if (method === "openApp" && typeof plugin.openApp === "function") {
+        return plugin.openApp({ name: args[0] });
+      }
+      if (method === "playMusic" && typeof plugin.playMusic === "function") {
+        return plugin.playMusic({ query: args[0], provider: args[1] });
+      }
+      if (method === "spotifyControl" && typeof plugin.spotifyControl === "function") {
+        return plugin.spotifyControl({ action: args[0] });
+      }
+      if (method === "requestSpotifyAccess" && typeof plugin.requestSpotifyAccess === "function") {
+        return plugin.requestSpotifyAccess();
+      }
     }
     return null;
   }
