@@ -68,30 +68,28 @@ Os arquivos abaixo foram conferidos na Release principal `ultima` em 19/12/2026.
 ## Instalação
 
 ### Android
-1. Baixe [DG-IA-Android-APK (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794030/artifacts/17295696635).
-2. Extraia o ZIP para obter `DG-IA.apk`.
-3. O Android pode solicitar confirmação e autorização para instalar aplicativos dessa origem. Não desative as proteções do aparelho.
+1. Escolha o APK compatível com a versão do Android e baixe o arquivo diretamente na seção de downloads acima.
+2. Abra o APK no aparelho.
+3. O Android pode solicitar que você autorize a instalação dessa origem nas configurações de segurança. Essa confirmação é controlada pelo Android e não deve ser contornada.
 
 ### Windows
-- **Instalável:** baixe [DG-Windows-Instalavel (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794024/artifacts/17295661535) e extraia o instalador.
-- **Portátil:** baixe [DG-Windows-Portatil (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794045/artifacts/17295304232) e extraia o executável.
+- **Instalável:** baixe `DG-Instalador-Setup.exe) pelo link direto acima e execute-o. O Windows pode solicitar confirmação pelo UAC ou exibir o SmartScreen. Não há suporte para ignorar essas proteções.
+- **Portátil:** baixe `DG-Portatil.exe` pelo link direto acima e execute-o. Essa opção não realiza a instalação tradicional, mas o Windows ainda pode exibir alertas de segurança.
 
 ### macOS (iMac e MacBook)
-Baixe o DMG ou ZIP diretamente na página de Releases. O workflow gera pacotes para Intel e Apple Silicon; assinatura e notarização precisam ser configuradas antes da distribuição pública. O primeiro build deve ser validado em um Mac real.
+Baixe o DMG ou ZIP correspondente ao processador (Intel ou Apple Silicon) pelos links diretos acima. O macOS pode exigir confirmação nas configurações de segurança. Assinatura e notarização precisam ser verificadas antes da distribuição pública.
 
 ### Ubuntu / Debian
-Para pacote Debian:
+Baixe o pacote `.deb` ou AppImage x64 pelos links diretos acima. Para Debian/Ubuntu, instale o pacote com o gerenciador de aplicativos do sistema ou, se preferir o terminal:
 ```bash
-sudo apt install ./DG-IA-1.3.0-linux-x64.deb
+sudo apt install ./DG-IA-1.3.1-linux-x64.deb
 ```
 
 Para AppImage:
 ```bash
-chmod +x DG-IA-1.3.0-linux-x64.AppImage
-./DG-IA-1.3.0-linux-x64.AppImage
+chmod +x DG-IA-1.3.1-linux-x64.AppImage
+./DG-IA-1.3.1-linux-x64.AppImage
 ```
-
-Precisa de ajuda com a instalação no Linux? [Entre em contato pelo WhatsApp Business do DG IA](https://wa.me/5541995040923).
 
 ## Conta Google e criação/edição de imagens
 
