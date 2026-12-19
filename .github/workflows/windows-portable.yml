@@ -84,6 +84,16 @@ jobs:
           if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'DG-Portatil.exe ARM64 não foi gerado.' }
           Copy-Item $file 'build-output/windows/portable/DG-Portatil-arm64.exe' -Force
 
+      - name: Compilar versão Windows x86 32 bits
+        run: npm run build:win:portable:ia32
+
+      - name: Validar e guardar versão Windows x86 32 bits
+        shell: pwsh
+        run: |
+          $file = 'dist/DG-Portatil.exe'
+          if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'Build Windows x86 32 bits não foi gerado.' }
+          Copy-Item $file 'build-output/windows/portable/DG-Portatil-x86-32bits.exe' -Force
+
       - name: Validar executável portátil
         shell: pwsh
         run: |
@@ -95,6 +105,7 @@ jobs:
         run: |
           if (!(Test-Path 'build-output/windows/portable/DG-Portatil.exe')) { throw 'Build x64 ausente.' }
           if (!(Test-Path 'build-output/windows/portable/DG-Portatil-arm64.exe')) { throw 'Build ARM64 ausente.' }
+          if (!(Test-Path 'build-output/windows/portable/DG-Portatil-x86-32bits.exe')) { throw 'Build x86 32 bits ausente.' }
 
       - uses: actions/upload-artifact@v4
         name: Guardar EXE portátil
