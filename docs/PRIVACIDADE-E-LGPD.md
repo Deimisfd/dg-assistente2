@@ -51,6 +51,11 @@ Preferências e conversas podem ser armazenadas no dispositivo. Se a sincroniza�
 
 O projeto prevê HTTPS, autenticação, verificação em duas etapas e armazenamento de credenciais administrativas em secrets do servidor. A presença dessas funcionalidades no código não garante, isoladamente, segurança ou implantação correta. O responsável deve manter controles de acesso, atualizar dependências, revisar permissões, proteger backups e tratar incidentes conforme a lei.
 
+**Limitação de tentativas de autenticação:** o Worker passou a prever dois limitadores Cloudflare para as rotas de login Google e verificação em duas etapas: um por IP e outro por identificador estável da conta Google validada. Cada um está configurado para 10 tentativas por janela de 60 segundos e responde temporariamente com HTTP 429 quando o limite é excedido. O limite por IP pode afetar temporariamente pessoas que compartilham a mesma rede; ele não deve ser tratado como prova de abuso nem como motivo automático para banimento. O limitador por conta protege tentativas repetidas na mesma conta, mas não identifica se contas Google distintas pertencem à mesma pessoa. A ativação efetiva depende do deploy e da confirmação dos bindings no endpoint de saúde.
+
+
+O projeto prevê HTTPS, autenticação, verificação em duas etapas e armazenamento de credenciais administrativas em secrets do servidor. A presença dessas funcionalidades no código não garante, isoladamente, segurança ou implantação correta. O responsável deve manter controles de acesso, atualizar dependências, revisar permissões, proteger backups e tratar incidentes conforme a lei.
+
 ## 8. Direitos dos titulares
 
 Nos termos do art. 18 da LGPD, podem ser solicitados, conforme aplicável: confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação de dados desnecessários ou tratados irregularmente, portabilidade, informação sobre compartilhamentos e revogação do consentimento. Os pedidos devem ser encaminhados ao contato da seção 1.
