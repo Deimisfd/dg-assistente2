@@ -124,3 +124,37 @@ Esta regra foi confirmada pelo responsável pelo projeto:
 ### Estado de implementação
 
 A regra está documentada. **O catálogo completo de nomes únicos para cada divisão administrativa ainda não foi criado e a lógica correspondente não foi implementada no aplicativo.** Este commit atualiza a especificação, mas não deve ser anunciado como lançamento funcional nem como cobertura concluída para hoje.
+
+
+## 9. Expansão gradual das regiões até 2047
+
+A cobertura dos países e das respetivas divisões administrativas será planejada em lotes graduais até 2047. O planejamento não significa que todos os nomes, idiomas ou recursos já estejam implementados.
+
+- **19/12/2026 — preparação inicial:** registrar os idiomas solicitados para a primeira etapa (português brasileiro, português de Portugal, francês, inglês, espanhol e russo), além do levantamento de idiomas oficiais da União Europeia e dos países sucessores da antiga União Soviética.
+- **2027–2037 — expansão progressiva:** organizar os países e suas divisões administrativas em lotes, validar idiomas e nomes locais e publicar apenas o que tiver sido implementado e testado.
+- **2038–2040 — revisão e aperfeiçoamento:** revisar cobertura linguística, nomes, acessibilidade, consistência regional e qualidade das traduções.
+- **2041–2047 — continuidade da expansão:** concluir lotes restantes, atualizar divisões administrativas que tenham mudado e manter revisão linguística e jurídica.
+
+A ordem e a quantidade de países por lote deverão ser definidas em cronogramas de execução futuros, com fontes atuais para países e subdivisões. Nenhuma data futura é garantia de lançamento.
+
+## 10. Exemplos ilustrativos de nomes regionais exclusivos
+
+Os nomes abaixo são **propostas fictícias de demonstração**, não nomes finais aprovados, nem prova de que a região já esteja disponível no aplicativo. Foram escolhidas regiões reais apenas para ilustrar a regra de exclusividade:
+
+| País | Divisão administrativa de exemplo | Nome local proposto para a IA |
+|---|---|---|
+| Alemanha | Baviera | Bavoryn |
+| Alemanha | Berlim (cidade-estado) | Berluma |
+| Espanha | Catalunha | Cateluz |
+| Espanha | Andaluzia | Andalira |
+| França | Bretanha | Brévalis |
+| França | Normandia | Norméa |
+| Portugal | Norte | Lusonorte |
+| Portugal | Algarve | Algariva |
+| Rússia | Tartaristão | Tatarion |
+| Rússia | Oblast de Moscou | Moskovia Nova |
+| Ucrânia | Oblast de Lviv | Lvivora |
+| Ucrânia | Oblast de Odesa | Odesyn |
+
+Cada nome da tabela é único dentro desta amostra. O catálogo integral deverá incluir todas as divisões administrativas de primeiro nível dos países abrangidos, sem reutilização de nomes entre quaisquer regiões ou países. A grafia final deve passar por revisão de falantes nativos, pesquisa de marca e validação jurídica.
+
