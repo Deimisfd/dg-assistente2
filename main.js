@@ -86,8 +86,36 @@ app.whenReady().then(() => {
   });
 
   const ses = session.defaultSession;
-  ses.setPermissionRequestHandler((wc, permission, cb) => cb(permission === "media" || permission === "audioCapture"));
-  ses.setPermissionCheckHandler((wc, permission) => permission === "media" || permission === "audioCapture");
+  // Microfone só é liberado após uma decisão explícita da pessoa usuária.
+  // A autorização vale apenas durante esta execução do aplicativo.
+  let microphonePermissionGranted = false;
+  ses.setPermissionRequestHandler(async (wc, permission, callback, details) => {
+    const requestsAudio = permission === "audioCapture" ||
+      (permission === "media" && (!details || !Array.isArray(details.mediaTypes) ||
+        (details.mediaTypes.includes("audio") && !details.mediaTypes.includes("video"))));
+    if (!requestsAudio) { callback(false); return; }
+    try {
+      const choice = await dialog.showMessageBox(wc, {
+        type: "question",
+        buttons: ["Permitir microfone", "Não permitir"],
+        defaultId: 1,
+        cancelId: 1,
+        title: "Permissão de microfone — DG IA",
+        message: "A DG IA quer acessar o microfone.",
+        detail: "O acesso é usado quando você ativa recursos de voz. Você pode negar a solicitação; sem permissão, use a digitação."
+      });
+      microphonePermissionGranted = choice.response === 0;
+      callback(microphonePermissionGranted);
+    } catch (_) {
+      callback(false);
+    }
+  });
+  ses.setPermissionCheckHandler((_wc, permission, _origin, details) => {
+    const requestsAudio = permission === "audioCapture" ||
+      (permission === "media" && (!details || !Array.isArray(details.mediaTypes) ||
+        (details.mediaTypes.includes("audio") && !details.mediaTypes.includes("video"))));
+    return requestsAudio && microphonePermissionGranted;
+  });
 
   createWindow();
   // Atalho global: Ctrl + Alt + D abre ou esconde o DG de qualquer programa.
