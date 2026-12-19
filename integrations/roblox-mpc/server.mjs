@@ -144,5 +144,60 @@ print(${JSON.stringify(name)} .. " — estrutura inicial criada. Personalize e t
   }
 );
 
+server.tool(
+  "roblox_generate_game_plan",
+  "Cria um plano técnico de jogo Roblox com estrutura de pastas, sistemas, responsabilidades cliente/servidor, persistência, segurança e testes. Não publica nem executa o jogo.",
+  {
+    gameName: z.string().min(1).max(40).default("DG_Game"),
+    genre: z.enum(["obby","aventura","simulador","rpg","sobrevivencia","corrida","coleta","terror_leve"]).default("aventura"),
+    multiplayer: z.boolean().default(true),
+    persistence: z.boolean().default(true),
+    target: z.enum(["mobile","desktop","cross-platform"]).default("cross-platform")
+  },
+  async ({ gameName, genre, multiplayer, persistence, target }) => {
+    const name = safeName(gameName);
+    const plan = [
+      "# Plano de desenvolvimento: " + name,
+      "",
+      "- Gênero: " + genre,
+      "- Público/plataforma: " + target,
+      "- Multijogador: " + (multiplayer ? "sim" : "não"),
+      "- Persistência de progresso: " + (persistence ? "planejada" : "não solicitada"),
+      "",
+      "## Estrutura sugerida no Roblox Studio",
+      "- ReplicatedStorage/Shared: configurações e módulos compartilhados sem segredos.",
+      "- ReplicatedStorage/Remotes: RemoteEvents e RemoteFunctions com validação no servidor.",
+      "- ServerScriptService/Services: regras de jogo, pontuação, inventário e validação.",
+      "- ServerStorage/Assets: modelos e recursos que não devem ser replicados ao cliente.",
+      "- StarterPlayer/StarterPlayerScripts: controles e interface local.",
+      "- StarterGui: telas, menus, HUD e acessibilidade.",
+      "",
+      "## Sistemas e regras",
+      "1. Defina o ciclo principal de jogo e a condição de vitória/objetivo.",
+      "2. Separe interface e efeitos locais das regras autoritativas no servidor.",
+      "3. Valide no servidor toda recompensa, moeda, dano, compra e teleporte.",
+      "4. Limite frequência e tamanho dos pedidos enviados por RemoteEvents.",
+      "5. Trate entrada e saída de jogadores, respawn, desconexão e falhas de rede.",
+      persistence
+        ? "6. Para progresso salvo, use DataStoreService somente no servidor, com pcall, tentativas limitadas, UpdateAsync e tratamento de limite de requisições."
+        : "6. O progresso será temporário; não grave dados persistentes sem solicitar.",
+      "",
+      "## Desempenho e qualidade",
+      "- Prefira streaming e carregamento por área em mapas grandes.",
+      "- Evite loops por frame no servidor quando eventos forem suficientes.",
+      "- Use CollectionService para agrupar objetos com o mesmo comportamento.",
+      "- Teste em servidor local com múltiplos clientes e dispositivos móveis.",
+      "",
+      "## Critérios de aceite",
+      "- Nenhum cliente consegue conceder a si próprio itens ou pontuação.",
+      "- Respawn e reconexão não quebram o estado da partida.",
+      "- Interface funciona em resoluções pequenas e grandes.",
+      "- Erros e falhas de salvamento são registrados sem expor dados privados.",
+      "- Faça cópia de segurança antes de executar scripts gerados."
+    ].join("\n");
+    return { content: [{ type: "text", text: plan }] };
+  }
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);
