@@ -14,6 +14,12 @@
 
 O Worker contém limitadores adicionais para tentativas de login Google e verificação em duas etapas: por IP e por identificador da conta Google, com limite configurado de 10 tentativas por janela de 60 segundos e resposta temporária HTTP 429. Isso não equivale à detecção de múltiplas contas de uma mesma pessoa, não aplica banimento automático e não prova que os percentuais planejados de proteção contra abuso e privacidade foram concluídos. **Estado do deploy em 19/12/2026:** o workflow Cloudflare falhou na validação porque `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GOOGLE_CLIENT_ID` e `SESSION_SIGNING_SECRET` não estavam disponíveis nos GitHub Secrets. Assim, o patch está versionado, mas não está ativo no servidor. O responsável deve configurar os secrets diretamente nas configurações do repositório, sem compartilhá-los por chat. Consulte [Política de Privacidade](docs/PRIVACIDADE-E-LGPD.md) e [cronograma](docs/CRONOGRAMA-DE-ATUALIZACOES.md).
 
+## Localização geográfica aproximada e fuso horário
+
+Depois da autenticação Google, o aplicativo pode apresentar a cidade, a região e o país aproximados inferidos pela conexão de rede no Cloudflare Worker. Essa identificação é aproximada e pode apontar uma cidade próxima ou diferente; não é localização GPS, não fornece coordenadas nem endereço residencial, e o aplicativo não grava o resultado no histórico da conta. A disponibilidade depende dos metadados geográficos fornecidos pela rede.
+
+O fuso horário é detectado pelo próprio dispositivo/navegador usando a configuração local do sistema. O usuário pode escolher outro fuso manualmente e voltar à detecção automática nas configurações. A localização geográfica aproximada e o fuso horário são informações distintas: uma não é usada como substituta da outra.
+
 ## Cronograma vigente de segurança e privacidade
 
 A programação vigente foi revisada em 19/12/2026. As versões anteriores dos cronogramas estão **arquivadas no histórico Git** e foram substituídas pelo documento atual. A meta é implementar, testar e, se aprovados, publicar hoje os escopos prioritários de **80%** para privacidade/segurança e **90%** para prevenção de criação abusiva de múltiplas contas. Os aperfeiçoamentos restantes (20% e 10%, respectivamente) estão planejados para **08/01/2027**, quinto dia útil de janeiro, das 03h00 às 04h00 (horário de Brasília).
