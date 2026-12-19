@@ -61,7 +61,7 @@
     SR.addListener("listeningState", function (d) {
       if (d && d.status === "started") { if (isOn) setTimer(20000); return; }
       /* "stopped": os resultados finais chegam logo depois, então espera um instante */
-      setTimeout(finishNative, 500);
+      setTimeout(finishNative, 150);
     });
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
@@ -81,7 +81,7 @@
         ev.emit("state", { state: "listening" });
         setTimer(12000);
       },
-      stop: async function () { try { await SR.stop(); } catch (e) {} setTimeout(finishNative, 700); }
+      stop: async function () { try { await SR.stop(); } catch (e) {} setTimeout(finishNative, 150); }
     };
   }
 
@@ -214,7 +214,7 @@
           for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; }
           var now = Date.now();
           if (Math.sqrt(sum / buf.length) > 0.012) { spoken = true; lastVoice = now; }
-          if ((spoken && now - lastVoice > 1800) || (!spoken && now - t0 > 7000) || now - t0 > 30000) stopRec();
+          if ((spoken && now - lastVoice > 900) || (!spoken && now - t0 > 4000) || now - t0 > 30000) stopRec();
         }, 100);
         ev.emit("state", { state: "listening" });
       },
