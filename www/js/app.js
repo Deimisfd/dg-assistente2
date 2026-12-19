@@ -38,7 +38,8 @@
 
   /* ---------- estado ---------- */
   const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
-  const settings = Object.assign({ provider: "claude", name: "", country: "BR", timeZone: "America/Sao_Paulo", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
+  const settings = Object.assign({ provider: "openai", name: "", country: "BR", timeZone: "America/Sao_Paulo", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
+  if (!["openai", "gemini", "cloudflare"].includes(settings.provider)) settings.provider = "openai";
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
   let chats = store.get("chats", []);
@@ -363,7 +364,7 @@
       error.code = "not_configured";
       throw error;
     }
-    const provider = settings.provider || "claude";
+    const provider = settings.provider || "openai";
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -395,7 +396,6 @@
       let data; try { data = JSON.parse(payload); } catch (e) { return; }
       let piece = "";
       if (provider === "openai") piece = data.choices?.[0]?.delta?.content || "";
-      else if (provider === "claude") piece = event === "content_block_delta" ? (data.delta?.text || "") : "";
       else if (provider === "gemini") piece = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
       else if (provider === "cloudflare") piece = data.response || data.output || data.text || "";
       if (piece) { answer += piece; if (onText) onText(answer); }
@@ -974,7 +974,7 @@
     $("#setLanguage").value = settings.language || "auto"; input.lang = settings.language === "en-US" ? "en-US" : "pt-BR";
     $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
     const save = () => store.set("settings", settings);
-    if ($("#setProvider")) { $("#setProvider").value = settings.provider || "claude"; window.DG_PROVIDER = settings.provider || "claude"; $("#setProvider").addEventListener("change", (e) => { settings.provider = e.target.value; window.DG_PROVIDER = settings.provider; save(); }); }
+    if ($("#setProvider")) { $("#setProvider").value = settings.provider || "openai"; window.DG_PROVIDER = settings.provider || "openai"; $("#setProvider").addEventListener("change", (e) => { settings.provider = e.target.value; window.DG_PROVIDER = settings.provider; save(); }); }
     const aiEndpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
     $("#aiStatus").textContent = aiEndpoint ? "Endpoint configurado. Teste a conexão para conferir os provedores ativos." : "Serviço remoto ainda não ativado: falta configurar a variável DG_AI_ENDPOINT no build.";
     $("#testAI").addEventListener("click", async () => {
@@ -988,7 +988,7 @@
         const data = await response.json();
         if (!response.ok || !data || data.ok !== true) throw new Error("O serviço não confirmou disponibilidade.");
         const p = data.providers || {};
-        status.textContent = "Serviço online. Provedores configurados — OpenAI: " + (p.openai ? "sim" : "não") + "; Gemini: " + (p.gemini ? "sim" : "não") + "; Claude: " + (p.claude ? "sim" : "não") + ". Workers AI: " + (data.workersAI ? "sim" : "não") + ".";
+        status.textContent = "Serviço online. Provedores configurados — OpenAI: " + (p.openai ? "sim" : "não") + "; Gemini: " + (p.gemini ? "sim" : "não") + ". Workers AI: " + (data.workersAI ? "sim" : "não") + ".";
       } catch (e) { status.textContent = "Não consegui confirmar a conexão: " + (e.message || "verifique o endpoint e a publicação."); }
     });
     $("#setName").addEventListener("input", (e) => { settings.name = e.target.value.trim(); save(); });
