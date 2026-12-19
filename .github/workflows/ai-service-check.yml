@@ -41,4 +41,6 @@ jobs:
           grep -q 'streamGenerateContent?alt=sse' server/worker.js
           grep -q 'text/event-stream' server/worker.js
           grep -q 'callConfiguredAI(msgs, (partial)' www/js/app.js
-          echo "Streaming e atualização progressiva da resposta encontrados."
+          grep -q 'setTimeout(finishNative, 150)' www/shim.js
+          grep -q 'now - lastVoice > 900' www/shim.js
+          echo "Streaming e temporizadores reduzidos do ditado encontrados."
