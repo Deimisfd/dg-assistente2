@@ -258,8 +258,8 @@ jobs:
         run: |
           set -euo pipefail
           TAG="v1.3.1"
-          APK="build-output/android/DGA.apk"
+          APK="build-output/android/DG-IA.apk"
           test -s "$APK"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
           gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name == "DGA.apk") | .name' | grep -Fx "DGA.apk"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name == "DG-IA.apk") | .name' | grep -Fx "DG-IA.apk"
