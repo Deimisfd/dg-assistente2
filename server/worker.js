@@ -11,11 +11,15 @@ const MODEL = "claude-sonnet-5-5"; // Modelo configurado no servidor; confirme a
 const MAX_TOKENS = 4096;
 const MAX_MESSAGES = 30;
 const MAX_CHARS = 24000;
+const MAX_BODY_BYTES = 2 * 1024 * 1024;
 
 const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "POST, OPTIONS",
-  "access-control-allow-headers": "content-type, authorization"
+  "access-control-allow-headers": "content-type, authorization",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "cache-control": "no-store"
 };
 function bytesToBase64(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -258,8 +262,18 @@ export default {
       if (!success) return json({ error: "Muitas perguntas seguidas." }, 429);
     }
 
+    const contentType = request.headers.get("content-type") || "";
+    if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) return json({ error: "Envie o conteúdo como application/json." }, 415);
+    const declaredLength = Number(request.headers.get("content-length") || 0);
+    if (declaredLength > MAX_BODY_BYTES) return json({ error: "Solicitação muito grande." }, 413);
+    let rawBody;
+    try {
+      rawBody = await request.text();
+      if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) return json({ error: "Solicitação muito grande." }, 413);
+    } catch (_) { return json({ error: "Não foi possível ler a solicitação." }, 400); }
     let body;
-    try { body = await request.json(); } catch (e) { return json({ error: "JSON inválido." }, 400); }
+    try { body = JSON.parse(rawBody); } catch (_) { return json({ error: "JSON inválido." }, 400); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "O corpo da solicitação deve ser um objeto JSON." }, 400);
 
     if (body && body.action === "google-login") {
       try {
