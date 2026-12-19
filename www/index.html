@@ -188,6 +188,7 @@ body.sidebar-collapsed .side-brand{font-size:0;padding:14px 0}
 body.sidebar-collapsed .side-brand:before{margin:0}
 @media(max-width:760px){.wrap{display:block}body.sidebar-collapsed .wrap{display:block}.sidebar{align-items:stretch}body.sidebar-collapsed .sidebar{align-items:stretch}body.sidebar-collapsed .side-new{width:100%;justify-content:flex-start;font-size:.92rem}body.sidebar-collapsed .side-new span{font-size:1.25rem}body.sidebar-collapsed .side-search-wrap{width:100%;justify-content:flex-start;padding:0 12px;font-size:inherit}body.sidebar-collapsed .side-search-wrap input,body.sidebar-collapsed .side-search-wrap>span{display:block}body.sidebar-collapsed .side-label,body.sidebar-collapsed .side-brand small{display:block}body.sidebar-collapsed .side-link{width:100%;justify-content:flex-start;font-size:.88rem}body.sidebar-collapsed .side-link span{font-size:1rem}body.sidebar-collapsed .side-chat-list .side-link{display:flex}body.sidebar-collapsed .side-brand{font-size:.88rem;padding:14px 10px}body.sidebar-collapsed .side-brand:before{margin-right:9px}}
 @media(prefers-reduced-motion:reduce){.wrap,.side-new,.side-link{transition:none}}
+.side-more{position:relative}.side-more summary{list-style:none}.side-more summary::-webkit-details-marker{display:none}.side-more-menu{padding:4px 0 4px 12px}.side-more-menu .side-link{font-size:.82rem}.connector-card .tag{margin-left:6px}body.sidebar-left .wrap{grid-template-columns:var(--sidebar-width,272px) minmax(0,1fr)}body.sidebar-left .sidebar{grid-column:1;grid-row:1;border-left:0;border-right:1px solid var(--line)}body.sidebar-left .app-main{grid-column:2;grid-row:1}@media(max-width:760px){body.sidebar-left .sidebar{left:0;right:auto;transform:translateX(-105%);border-right:1px solid var(--line);border-left:0;box-shadow:12px 0 36px #0006}body.sidebar-left.sidebar-open .sidebar{transform:translateX(0)}}
 /* Barra lateral à direita, mantendo o painel principal à esquerda */
 .wrap{grid-template-columns:minmax(0,1fr) var(--sidebar-width,272px)}
 .app-main{grid-column:1;grid-row:1}
@@ -212,6 +213,7 @@ body.sidebar-collapsed .wrap{grid-template-columns:minmax(0,1fr) 76px}
   <button class="side-link" id="sideMusic" type="button"><span>♫</span> Música IA</button>
   <button class="side-link" id="sideHistory" type="button"><span>◷</span> Histórico de ações</button>
   <button class="side-link" id="sidePlugins" type="button"><span>▦</span> Plugins</button>
+  <button class="side-link" id="sideConnectors" type="button"><span>⇄</span> Conectores</button>
   <div class="side-label">Spotify</div>
   <button class="side-link" id="sideSpotifyPlay" type="button"><span>▶</span> Tocar / continuar</button>
   <button class="side-link" id="sideSpotifyNext" type="button"><span>⏭</span> Próxima música</button>
@@ -222,6 +224,7 @@ body.sidebar-collapsed .wrap{grid-template-columns:minmax(0,1fr) 76px}
     <a class="side-link" id="sideUpdate" href="https://github.com/Deimisfd/dg-assistente2/releases/latest" target="_blank" rel="noopener noreferrer"><span>↻</span> Atualizar aplicativo</a>
     <button class="side-link" id="sideGoogleLogin" type="button"><span>G</span> Conectar Google</button>
     <button class="side-link" id="sideSettings" type="button"><span>⚙</span> Configurações</button>
+    <details class="side-more"><summary class="side-link" aria-label="Mais opções">⋮ Mais opções</summary><div class="side-more-menu"><button class="side-link" id="sideTogglePosition" type="button">Mover barra para a esquerda</button><button class="side-link" id="sideOpenConnectors" type="button">Abrir conectores</button></div></details>
     <div class="side-brand">DG IA <small>Assistente pessoal</small></div>
   </div>
 </aside>
@@ -269,6 +272,21 @@ body.sidebar-collapsed .wrap{grid-template-columns:minmax(0,1fr) 76px}
 <div class="card" id="musicCreateCard"><h3>Preparar música com IA</h3><p>Crie letra e descrição musical com a DG IA. Para transformar o material em áudio, abra o serviço de geração musical e cole o resultado. A geração de áudio diretamente dentro do DG IA ainda depende de uma API de música compatível.</p><div class="field"><span>Tema ou história</span><textarea id="musicTheme" rows="3" maxlength="1800" placeholder="Ex.: uma música sertaneja romântica sobre saudade e recomeço..."></textarea></div><div class="field"><span>Estilo musical</span><input id="musicStyle" type="text" maxlength="120" placeholder="Ex.: sertanejo romântico, pop, eletrônico"></div><div class="field"><span>Idioma</span><select id="musicLanguage"><option value="português brasileiro">Português brasileiro</option><option value="inglês">Inglês</option><option value="espanhol">Espanhol</option></select></div><div class="buttons"><button class="btn small" id="musicCompose" type="button">Criar letra e prompt</button><button class="btn ghost small" id="musicOpenService" type="button">Abrir Suno</button><button class="btn ghost small" id="musicCopy" type="button" disabled>Copiar resultado</button></div><p class="msgline" id="musicStatus" role="status"></p><pre class="tool-preview" id="musicResult" aria-live="polite">A letra e o prompt aparecerão aqui.</pre><p class="muted">O botão Abrir Suno leva ao serviço externo. Esta versão não envia músicas nem credenciais automaticamente ao Suno e não afirma gerar o arquivo de áudio dentro do aplicativo.</p></div>
 <div class="card"><h3>Gerador de jogos</h3><div class="field"><span>Plataforma</span><select id="gamePlatform"><option value="roblox">Roblox Studio (Luau)</option><option value="android">Android / Google Play (Kotlin)</option></select></div><div class="field"><span>Ideia do jogo</span><textarea id="gamePrompt" rows="4" placeholder="Descreva o jogo, objetivo, fases e mecânicas..."></textarea></div><div class="buttons"><button class="btn small" id="runGame" type="button">Gerar código inicial</button><button class="btn ghost small" id="downloadGame" type="button" disabled>Baixar código</button></div><p class="msgline" id="gameStatus"></p><p class="muted">Gera código-fonte inicial. Compilar, testar, configurar contas e publicar no Roblox ou Google Play são etapas separadas.</p></div>
 </section>
+<section id="panel-connectors" aria-label="Conectores de música" hidden>
+    <div class="card">
+      <h3>Conectores de música</h3>
+      <p>Conecte serviços por seus fluxos oficiais de autorização. A DG IA não solicita sua senha nem armazena segredos de desenvolvedor.</p>
+      <p class="muted">Criado pela DG IA. Cada plataforma controla a autorização e as permissões. A conexão real só fica disponível quando o serviço oferece API de reprodução compatível e a configuração oficial do aplicativo está concluída.</p>
+      <p class="muted">Um Client ID identifica o aplicativo que solicita acesso. Ele não é emitido automaticamente para a DG IA pela plataforma de música. Não existe um ID universal compartilhado entre serviços. Esta tela não finge que os serviços já estão conectados.</p>
+    </div>
+    <div class="card connector-card"><h3>Spotify <span class="tag">Aguardando integração OAuth</span></h3><p>Controle de reprodução, pausa e próxima faixa depende de autorização oficial e permissões disponíveis para o aplicativo DG IA.</p><div class="buttons"><button class="btn ghost small" id="spotifyOfficialConnect" type="button">Verificar conexão oficial</button></div><p class="msgline" id="spotifyConnectorStatus" role="status">Não conectado por OAuth nesta versão.</p></div>
+    <div class="card connector-card"><h3>YouTube Music <span class="tag">A integrar</span></h3><p>O acesso de terceiros ao catálogo e ao controle de reprodução depende das APIs e permissões disponibilizadas pelo Google.</p><p class="muted">Criado pela DG IA</p></div>
+    <div class="card connector-card"><h3>Apple Music <span class="tag">A integrar</span></h3><p>Exige autorização Apple Music e credenciais de desenvolvedor do aplicativo; a disponibilidade varia por plataforma.</p><p class="muted">Criado pela DG IA</p></div>
+    <div class="card connector-card"><h3>Deezer <span class="tag">A integrar</span></h3><p>Depende de acesso vigente à API e das permissões liberadas para o aplicativo.</p><p class="muted">Criado pela DG IA</p></div>
+    <div class="card connector-card"><h3>Amazon Music <span class="tag">A integrar</span></h3><p>Não há integração de controle de reprodução implementada neste projeto.</p><p class="muted">Criado pela DG IA</p></div>
+    <div class="card connector-card"><h3>SoundCloud <span class="tag">A integrar</span></h3><p>Depende de credenciais e permissões de API concedidas pelo serviço.</p><p class="muted">Criado pela DG IA</p></div>
+    <div class="card connector-card"><h3>TIDAL <span class="tag">A integrar</span></h3><p>Depende de acesso oficial à API e autorização do usuário.</p><p class="muted">Criado pela DG IA</p></div>
+  </section>
 <section id="panel-plugins" aria-label="Plugins" hidden>
     <div id="pluginList"></div>
     <div class="card">
