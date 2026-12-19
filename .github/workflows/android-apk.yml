@@ -43,6 +43,13 @@ jobs:
           for f in package.json capacitor.config.json www/index.html www/termos.html www/privacidade.html www/mapa-legal-internacional.html www/i18n/en-us.html www/i18n/es.html www/i18n/fr.html www/i18n/de.html www/js/legal-consent.js www/shim.js android-extra/java/DgInteractionService.java android-extra/java/DgSessionService.java android-extra/java/DgSession.java android-extra/java/DgMediaNotificationListener.java android-extra/xml/dg_interaction.xml; do
             test -f "$f" || { echo "::error::Arquivo obrigatório ausente: $f"; exit 1; }
           done
+          if grep -Eq 'navigator\\.geolocation|getCurrentPosition' www/js/app.js www/*.js; then
+            echo "::error::Foi encontrada chamada de geolocalização no cliente."
+            exit 1
+          fi
+          grep -q 'id="setTimeZone"' www/index.html
+          grep -q 'Intl.supportedValuesOf("timeZone")' www/js/app.js
+          grep -q 'formatAccountTime' www/js/app.js
 
       - name: Configurar endpoint da IA sem chave no aplicativo
         env:
@@ -190,6 +197,16 @@ jobs:
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
+
+      - name: Garantir que Android não solicite localização precisa
+        shell: bash
+        run: |
+          set -euo pipefail
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if grep -Eq 'android.permission.ACCESS_(FINE|COARSE|BACKGROUND)_LOCATION' "$MANIFEST"; then
+            echo "::error::O manifesto Android contém permissão de localização. Remova-a antes de compilar."
+            exit 1
+          fi
 
       - name: Compilar APK com repetição para erros temporários do Maven
         working-directory: android
