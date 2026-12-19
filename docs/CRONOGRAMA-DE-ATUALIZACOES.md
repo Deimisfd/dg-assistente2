@@ -71,3 +71,24 @@ Um workflow configurado não comprova que o pacote foi compilado com sucesso. Um
 - [Código-fonte](https://github.com/Deimisfd/dg-assistente2)
 
 **Observação:** este cronograma é planejamento editorial e técnico. Ele não executa atualizações sozinho, não garante disponibilidade futura de provedores e não confirma que qualquer recurso esteja pronto antes da implementação e dos testes correspondentes.
+
+
+## Registro de atualização — 18/12/2026 (penúltima rodada planejada de hoje)
+
+### Escopo desta rodada
+- Manter a mesma barra lateral da interface compartilhada em Android, Windows, Linux, macOS e navegador; desktop usa coluna à direita e telas estreitas usam painel deslizante à direita.
+- Melhorar a identificação da conta Google no evento de autenticação para separar o cache local por e-mail e sincronizar o histórico remoto por identidade autenticada do Google no Worker.
+- Garantir leitura em voz alta também para respostas de erro quando o pedido foi feito por voz.
+- Adicionar botão e comando de voz/texto para abrir a página oficial de atualizações no GitHub.
+- Fortalecer a ponte de compatibilidade de plugins Capacitor para runtimes com/sem `registerPlugin`.
+- Aprimorar as instruções de geração e edição de imagens para composição, iluminação, consistência e preservação do que não deve ser alterado.
+- Adicionar ferramenta MCP Roblox para gerar plano técnico de jogo, com arquitetura, segurança, persistência e critérios de teste.
+- Corrigir os workflows Android, Windows, Linux e macOS para preservar as configurações OAuth do Google ao inserir o endpoint de IA no build.
+
+### Limites e validação pendente
+- A interface web comum é empacotada pelos workflows das plataformas; cada instalador precisa ser recompilado para receber as mudanças.
+- O histórico na nuvem depende da publicação do Worker e da configuração dos Secrets necessários.
+- A ponte de plugin precisa de teste no app real e no plugin que apresentou o erro; o teste de compatibilidade isolado não comprova funcionamento de todos os plugins.
+- Reconhecimento e síntese de voz dependem de permissões e recursos de cada navegador/sistema; validar Android, Windows, Linux, macOS e navegadores.
+- O projeto ainda não tem um provedor de geração de vídeo final ou de música/áudio não falado conectado. Roteiros e prompts não são arquivos de mídia renderizados.
+- Esta rodada é marcada como penúltima atualização planejada para hoje; correções adicionais ficam para a próxima rodada após os testes.
