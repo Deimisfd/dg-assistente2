@@ -88,6 +88,7 @@ Os documentos legais ficam acessíveis diretamente nesta página do repositório
 - [Termos de Uso](docs/TERMOS-DE-USO.md) · [versão HTML](www/termos.html)
 - [Política de Privacidade](docs/PRIVACIDADE-E-LGPD.md) · [versão HTML](www/privacidade.html)
 - [Mapa internacional de referências legais](docs/MAPA-LEGAL-INTERNACIONAL.md) · [versão HTML](www/mapa-legal-internacional.html)
+- Traduções informativas iniciais: [English (US)](www/i18n/en-us.html) · [Español](www/i18n/es.html) · [Français](www/i18n/fr.html) · [Deutsch](www/i18n/de.html)
 
 Ao iniciar o aplicativo, a tela de ciência solicita que a pessoa leia e aceite os Termos de Uso e confirme que leu a Política de Privacidade. Isso não é uma declaração de que a pessoa usuária concorda com todas as leis de cada país, nem uma certificação de conformidade legal do DG IA.
 
