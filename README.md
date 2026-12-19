@@ -13,6 +13,18 @@
 **For international users:** the project is Brazilian. Before downloading or using it, check the legal notice and privacy policy for the rules that may apply in your country or region. / **Para usuários internacionais:** o projeto é brasileiro. Antes de baixar ou usar, consulte o aviso legal e a política de privacidade sobre as regras que podem se aplicar no seu país ou região.
 
 
+
+## Área exclusiva — versão principal do DG IA
+
+A **área exclusiva** do projeto é a área principal antiga do GitHub: a aba **Code**, na branch **main**. É nela que fica a versão principal e mais unificada do DG IA, com os arquivos-fonte de referência e as alterações centrais do projeto.
+
+- **Abrir a área exclusiva (Code / main):** https://github.com/Deimisfd/dg-assistente2/tree/main
+- **Abrir o repositório:** https://github.com/Deimisfd/dg-assistente2
+
+A página **Releases**, incluindo a release chamada `ultima`, é uma área separada destinada aos pacotes de distribuição e download. Ela não deve ser confundida com a área exclusiva de código-fonte. Os arquivos publicados em Releases podem ser compilados a partir de uma versão do código; a existência de um pacote ali não significa que a tag da release e a branch `main` apontem para o mesmo commit.
+
+Para consultar a versão principal e mais unificada, entre em **Code / main** pelo link acima. Para baixar instaladores, consulte a seção **Downloads e builds** e a página Releases.
+
 ## Downloads e builds
 
 Selecione o arquivo pelo nome. Os links abaixo apontam diretamente para os arquivos publicados na [Release ultima](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). No GitHub, abrir esses links inicia o download do arquivo; arquivos ainda não publicados não terão link disponível.
