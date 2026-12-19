@@ -48,7 +48,7 @@ A legislação federal e as leis provinciais podem dividir a aplicação conform
 ## Chile
 
 1. [Ley 19.628 — Protección de la Vida Privada](https://www.bcn.cl/leychile/navegar?idNorma=141599) — regime de dados pessoais aplicável até a entrada em vigor das reformas pertinentes.
-2. [Ley 21.719 — proteção e tratamento de dados pessoais](https://www.bcn.cl/leychile/) — reforma aprovada; verificar o calendário de vigência e disposições transitórias antes de tratá-la como plenamente vigente.
+2. [Ley 21.719 — proteção e tratamento de dados pessoais](https://www.bcn.cl/leychile/Navegar?idNorma=1209272) — aprovada e publicada, com entrada em vigor em 15 de outubro de 2027; verificar as disposições transitórias.
 3. [Ley 21.459 — delitos informáticos](https://www.bcn.cl/leychile/) — crimes informáticos.
 4. [Ley 19.496 — proteção dos direitos dos consumidores](https://www.bcn.cl/leychile/) — relações de consumo.
 
@@ -156,7 +156,7 @@ As normas europeias podem ter alcance próprio e interagir com leis nacionais do
 
 - Conferir sempre o texto oficial consolidado, as alterações, a data de vigência e os regulamentos de execução.
 - Para os Estados Unidos, Canadá e outros sistemas federativos, avaliar também a legislação estadual ou provincial relevante.
-- Distinguir lei aprovada de lei já em vigor; Chile e Índia, por exemplo, exigem atenção especial às regras transitórias e à implementação.
+- Distinguir lei aprovada de lei já em vigor; Chile e Índia, por exemplo, exigem atenção especial às regras transitórias e à implementação. A Lei chilena 21.719 tem vigência diferida para 15 de outubro de 2027.
 - Não tratar leis setoriais (por exemplo, saúde ou finanças) como obrigações gerais de um assistente de IA.
 - Antes de lançar ou promover o DG IA em um país, documentar a análise de territorialidade, público, fornecedores, transferências internacionais e operações de tratamento.
 - Este documento é informativo e não constitui aconselhamento jurídico, certificação ou declaração de conformidade.

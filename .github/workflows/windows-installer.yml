@@ -28,7 +28,7 @@ jobs:
       - name: Validar arquivos do projeto
         shell: pwsh
         run: |
-          $files = @('package.json','main.js','preload.js','www/index.html','www/shim.js','www/config.js','www/privacidade.html','docs/MAPA-LEGAL-INTERNACIONAL.md')
+          $files = @('package.json','main.js','preload.js','www/index.html','www/shim.js','www/config.js','www/privacidade.html','www/mapa-legal-internacional.html','docs/MAPA-LEGAL-INTERNACIONAL.md')
           foreach ($file in $files) {
             if (!(Test-Path $file)) { throw "Arquivo obrigatório ausente: $file" }
           }
