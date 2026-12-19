@@ -209,28 +209,60 @@
     if (c === "rate_limited") return "Muitas perguntas seguidas. Espere um pouco e tente de novo.";
     return "Não consegui falar com a IA agora. Tente novamente em instantes.";
   }
-  async function callConfiguredAI(messages) {
+  async function callConfiguredAI(messages, onText) {
     const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
     if (!endpoint) {
       const error = new Error("O serviço remoto de IA não foi configurado. Defina DG_AI_ENDPOINT no ambiente de publicação.");
       error.code = "not_configured";
       throw error;
     }
+    const provider = settings.provider || "claude";
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ messages, provider: settings.provider || "claude" }),
+      body: JSON.stringify({ messages, provider, stream: true }),
       signal: AbortSignal.timeout(60000)
     });
-    let data = null;
-    try { data = await response.json(); } catch (e) {}
     if (!response.ok) {
+      let data = null; try { data = await response.json(); } catch (e) {}
       const error = new Error((data && data.error) || "O serviço remoto de IA retornou um erro.");
       error.code = response.status === 429 ? "rate_limited" : "remote_error";
       throw error;
     }
-    if (!data || typeof data.text !== "string") throw new Error("Resposta inválida do serviço de IA.");
-    return data.text.trim();
+    if (!response.body || !(response.headers.get("content-type") || "").includes("text/event-stream")) {
+      const data = await response.json();
+      if (!data || typeof data.text !== "string") throw new Error("Resposta inválida do serviço de IA.");
+      if (onText) onText(data.text);
+      return data.text.trim();
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "", answer = "";
+    const consume = (block) => {
+      let event = "", payload = "";
+      for (const line of block.split(/\r?\n/)) {
+        if (line.startsWith("event:")) event = line.slice(6).trim();
+        else if (line.startsWith("data:")) payload += line.slice(5).trim();
+      }
+      if (!payload || payload === "[DONE]") return;
+      let data; try { data = JSON.parse(payload); } catch (e) { return; }
+      let piece = "";
+      if (provider === "openai") piece = data.choices?.[0]?.delta?.content || "";
+      else if (provider === "claude") piece = event === "content_block_delta" ? (data.delta?.text || "") : "";
+      else if (provider === "gemini") piece = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+      if (piece) { answer += piece; if (onText) onText(answer); }
+    };
+    while (true) {
+      const { value, done } = await reader.read();
+      buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+      const blocks = buffer.split(/\r?\n\r?\n/);
+      buffer = blocks.pop() || "";
+      blocks.forEach(consume);
+      if (done) break;
+    }
+    if (buffer.trim()) consume(buffer);
+    if (!answer.trim()) throw new Error("O provedor não enviou texto em streaming.");
+    return answer.trim();
   }
   async function askLLM() {
     const msgs = buildMessages();
@@ -242,7 +274,7 @@
         const r = await sample(msgs, { cache: false, onText: ({ text }) => { if (text) b.body.textContent = text; } });
         final = (r && r.text || "").trim();
       } else {
-        final = await callConfiguredAI(msgs);
+        final = await callConfiguredAI(msgs, (partial) => { b.body.textContent = partial; });
       }
       final = final || "Não tenho uma resposta para isso.";
       b.m.text = final; b.body.textContent = final; persist(); speak(final);
