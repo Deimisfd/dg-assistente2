@@ -99,5 +99,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG IA - última versão" --notes "Pacotes oficiais atuais do DG IA."
-          gh release upload ultima build-output/linux/*.deb build-output/linux/*.AppImage --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view v1.3.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create v1.3.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG IA - última versão" --notes "Pacotes oficiais atuais do DG IA." || gh release view v1.3.1 --repo "$GITHUB_REPOSITORY" >/dev/null
+          gh release upload v1.3.1 build-output/linux/*.deb build-output/linux/*.AppImage --repo "$GITHUB_REPOSITORY" --clobber
