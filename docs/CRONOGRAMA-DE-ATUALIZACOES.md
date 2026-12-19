@@ -33,6 +33,29 @@ A prioridade é antecipar para 2026 aproximadamente **80% do escopo planejado** 
 
 **Como interpretar a porcentagem:** 80% e 20% são metas aproximadas de distribuição do escopo no cronograma, não medições de funcionalidades prontas, testes aprovados ou conformidade legal. O prazo de 22 de dezembro é uma meta de planejamento; cada item só poderá ser marcado como concluído após implementação, testes e evidências verificáveis. Se não for possível validar até essa data, o item deverá permanecer pendente e ser reprogramado, sem declarar conclusão fictícia.
 
+### Proteção contra criação abusiva de múltiplas contas — início em 19 de dezembro de 2026
+
+Esta frente integra o pacote de segurança e privacidade e terá uma distribuição planejada de **90% do escopo até 22 de dezembro de 2026** e **10% para aperfeiçoamentos em 2027**. As porcentagens representam planejamento, não funcionalidades concluídas.
+
+#### Escopo prioritário — 90% até 22/12/2026
+
+- detectar padrões de criação automatizada ou abusiva por sinais proporcionais, como frequência de cadastros, tentativas repetidas, reputação técnica e sinais de risco da sessão;
+- aplicar limites progressivos de cadastro e desafios adicionais quando houver risco, sem impedir automaticamente famílias, pessoas que compartilham dispositivos ou usuários com mais de um endereço de e-mail;
+- identificar possíveis vínculos entre contas usando somente dados necessários, com finalidade informada, acesso restrito e retenção limitada;
+- não tratar nome diferente, endereço IP compartilhado, dispositivo compartilhado ou semelhança isolada como prova suficiente de que duas contas pertencem à mesma pessoa;
+- permitir revisão humana, aviso claro e contestação antes de medidas duradouras, exceto bloqueios temporários estritamente necessários para conter um ataque em andamento;
+- registrar decisões de moderação com justificativa, prazo de retenção e trilha de auditoria protegida;
+- testar falsos positivos, segurança, privacidade e acessibilidade antes de ativar controles em produção.
+
+#### Aperfeiçoamentos — 10% em 2027
+
+- calibrar detecção e limites com dados agregados e minimizados;
+- ampliar auditorias de falsos positivos, vieses e eficácia;
+- aperfeiçoar ferramentas de recurso, transparência e revisão das medidas;
+- reavaliar prazos de retenção e controles de acesso.
+
+**Regra de aplicação:** não existe banimento automático de todas as contas associadas a uma pessoa apenas por terem e-mails ou nomes diferentes. Ações sobre contas relacionadas exigem evidências suficientes de abuso, proporcionalidade, proteção de dados e possibilidade de contestação. A implementação deve respeitar a legislação aplicável e não deve coletar contatos, ler caixas de e-mail ou tentar descobrir todos os endereços de e-mail de uma pessoa.
+
 ## Regra mensal
 
 - A data-base de cada mês é o **quinto dia útil**, contando segunda a sexta-feira.
