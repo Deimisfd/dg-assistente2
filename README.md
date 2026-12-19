@@ -4,6 +4,10 @@
 
 **Versão da documentação:** 18 de dezembro de 2026.
 
+> **STATUS DO PROJETO — EM DESENVOLVIMENTO / IN DEVELOPMENT**  
+> O DG IA ainda está em desenvolvimento. Algumas funções podem estar incompletas, instáveis, indisponíveis ou apresentar erros; a experiência ainda não corresponde necessariamente ao que as pessoas esperam de uma versão final. Downloads e presença no GitHub não significam que todos os recursos estejam prontos, testados ou garantidos. Use com essa limitação em mente.  
+> **PROJECT STATUS — UNDER DEVELOPMENT:** DG IA is still being developed. Some features may be incomplete, unstable, unavailable, or contain errors; the experience may not yet meet users' expectations for a finished product. A GitHub listing or download does not mean every feature is ready, tested, or guaranteed.
+
 > **Origem / Origin:** DG IA is a Brazilian artificial-intelligence project, developed in Brazil. It is not an official government service. / O DG IA é um projeto brasileiro de inteligência artificial, desenvolvido no Brasil; não é um serviço governamental oficial.
 
 **For international users:** the project is Brazilian. Before downloading or using it, check the legal notice and privacy policy for the rules that may apply in your country or region. / **Para usuários internacionais:** o projeto é brasileiro. Antes de baixar ou usar, consulte o aviso legal e a política de privacidade sobre as regras que podem se aplicar no seu país ou região.
