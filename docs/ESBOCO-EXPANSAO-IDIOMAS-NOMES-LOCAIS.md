@@ -1,0 +1,110 @@
+# Esboço de expansão internacional — idiomas e nomes locais da DG IA
+
+**Status:** proposta documental para revisão. **Não representa publicação de traduções no aplicativo, ativação de recursos ou lançamento comercial.**  
+**Data do esboço:** 19/12/2026  
+**Repositório:** `Deimisfd/dg-assistente2`, branch `main`
+
+## 1. Escopo solicitado para a remessa de hoje
+
+Idiomas explicitamente citados:
+- Português brasileiro (pt-BR) — marca **DG IA** em todas as regiões do Brasil.
+- Português de Portugal (pt-PT).
+- Francês.
+- Inglês.
+- Espanhol.
+- Russo.
+
+Também entram no planejamento:
+- Os 24 idiomas oficiais da União Europeia, com cobertura por país e variantes locais quando aplicável.
+- Os idiomas oficiais dos países que integraram a antiga União Soviética. A União Soviética é uma referência histórica: deixou de existir em 1991. Os países sucessores são tratados individualmente, sem apresentar a antiga União como país atual.
+
+## 2. Proposta de nomes locais por país
+
+Os nomes abaixo são **sugestões criativas provisórias**, não nomes oficiais, marcas registradas ou nomes já implementados. Cada país tem uma proposta distinta. A validação linguística por falantes nativos, pesquisa de marca/domínio e aprovação do responsável pelo projeto são etapas necessárias antes de qualquer lançamento.
+
+### 2.1 Países da União Europeia (27)
+
+| País | Idioma(s) a contemplar | Nome local provisório |
+|---|---|---|
+| Alemanha | Alemão | Klariva |
+| Áustria | Alemão austríaco | Alpena AI |
+| Bélgica | Neerlandês, francês e alemão | Belvia |
+| Bulgária | Búlgaro | Zoralia |
+| Chipre | Grego | Kypria |
+| Croácia | Croata | Iskria |
+| Dinamarca | Dinamarquês | Nordlys AI |
+| Eslováquia | Eslovaco | Svetora |
+| Eslovênia | Esloveno | Bistria |
+| Espanha | Espanhol e línguas cooficiais aplicáveis | Luzera |
+| Estônia | Estoniano | Tark AI |
+| Finlândia | Finlandês e sueco | Valora |
+| França | Francês | Écloria |
+| Grécia | Grego | Noetia |
+| Hungria | Húngaro | Tudora |
+| Irlanda | Irlandês e inglês | Eirnova |
+| Itália | Italiano | Chiariva |
+| Letônia | Letão | Gaisma AI |
+| Lituânia | Lituano | Aitvara |
+| Luxemburgo | Luxemburguês, francês e alemão | Luxora |
+| Malta | Maltês e inglês | Dawl AI |
+| Países Baixos | Neerlandês | Helder AI |
+| Polônia | Polonês | Jasnova |
+| Portugal | Português europeu | Lumeira |
+| República Tcheca | Tcheco | Jasno AI |
+| Romênia | Romeno | Lumirea |
+| Suécia | Sueco | Klarhet AI |
+
+### 2.2 Países independentes que integraram a antiga União Soviética
+
+| País atual | Idioma(s) a contemplar | Nome local provisório |
+|---|---|---|
+| Armênia | Armênio | Lusara |
+| Azerbaijão | Azerbaijano | Aydin AI |
+| Belarus | Bielorrusso e russo, conforme contexto de uso | Zorka |
+| Cazaquistão | Cazaque e russo, conforme contexto de uso | Samgau |
+| Geórgia | Georgiano | Nateli |
+| Quirguistão | Quirguiz e russo, conforme contexto de uso | Nurai |
+| Moldávia | Romeno | Lumina Moldova |
+| Rússia | Russo | Sfera AI |
+| Tajiquistão | Tajique | Ravshan |
+| Turcomenistão | Turcomeno | Aydyn |
+| Ucrânia | Ucraniano | Yasna |
+| Uzbequistão | Uzbeque | Ziyo AI |
+
+**Observação sobre a contagem:** Estônia, Letônia e Lituânia já aparecem na tabela da União Europeia e não são repetidas nesta tabela. A antiga União Soviética teve 15 repúblicas; três delas são hoje membros da União Europeia. Assim, as duas tabelas abrangem 39 países atuais distintos (27 membros da UE + 12 outros países sucessores soviéticos), não 42 países.
+
+## 3. Idiomas da União Europeia
+
+A lista de referência dos 24 idiomas oficiais da UE é: alemão, búlgaro, croata, dinamarquês, eslovaco, esloveno, espanhol, estoniano, finlandês, francês, grego, húngaro, inglês, irlandês, italiano, letão, lituano, maltês, neerlandês, polonês, português, romeno, sueco e tcheco.
+
+A cobertura deve considerar que alguns países têm mais de um idioma oficial, cooficial ou amplamente utilizado. O idioma oficial da UE e a língua oficial nacional não são sempre a mesma coisa. A lista de idiomas efetivamente suportados deverá ser confirmada em testes de interface, acentuação, voz, tradução e acessibilidade.
+
+## 4. Regras de marca e localização
+
+1. No Brasil, manter **DG IA** em todas as regiões, sem variações regionais de nome.
+2. Em Portugal, usar um nome local distinto do nome brasileiro, sujeito a validação.
+3. Cada outro país deve ter um nome de produto próprio e diferente dos demais, após revisão linguística e jurídica.
+4. O idioma selecionado não deve determinar localização física precisa. A escolha de país/idioma pode ser manual.
+5. Não inferir que uma tradução está pronta só porque o país aparece neste documento.
+6. Não usar os nomes provisórios em instaladores, telas ou anúncios antes da aprovação.
+
+## 5. Etapas propostas
+
+- **Etapa A — planejamento:** registrar países, idiomas e nomes provisórios neste documento.
+- **Etapa B — revisão:** validar nomes com falantes nativos e verificar conflitos de marca, domínio e significado indesejado.
+- **Etapa C — localização:** traduzir interface, mensagens, políticas e documentação; revisar formatos regionais.
+- **Etapa D — testes:** validar cada idioma em Android, Windows, macOS e Linux, incluindo voz quando disponível.
+- **Etapa E — publicação:** publicar somente os idiomas e nomes efetivamente implementados e aprovados, em lotes documentados.
+
+## 6. Limites deste esboço
+
+Este documento é apenas um plano. Não altera automaticamente o código-fonte, não adiciona traduções ao aplicativo, não muda o nome exibido pelo programa, não cria instaladores e não publica uma versão de software. A remessa de hoje só poderá ser anunciada como lançada depois que as alterações forem implementadas, testadas e publicadas em uma versão verificável.
+
+## 7. Referências para conferência
+
+- União Europeia — idiomas oficiais: https://european-union.europa.eu/principles-countries-history/languages_en
+- União Europeia — países membros: https://european-union.europa.eu/principles-countries-history/country-profiles_en
+- Nações Unidas — Estados-membros: https://www.un.org/en/about-us/member-states
+- Encyclopaedia Britannica — dissolução da União Soviética (contexto histórico): https://www.britannica.com/event/the-collapse-of-the-Soviet-Union
+
+**Aprovação pendente:** os nomes locais são rascunhos para discussão e não devem ser tratados como definitivos.
