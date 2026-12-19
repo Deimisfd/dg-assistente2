@@ -202,6 +202,11 @@ async function authenticateGoogle(idToken, env) {
   if (!response.ok) return { error: "O Google não validou a conta. Entre novamente." };
   const profile = await response.json();
   if (profile.aud !== env.GOOGLE_CLIENT_ID || !["https://accounts.google.com","accounts.google.com"].includes(profile.iss) || !(profile.email_verified === "true" || profile.email_verified === true) || !profile.sub) return { error: "A conta Google não corresponde ao aplicativo ou não está verificada." };
+  // Limite temporário por identificador do Google; não cria um grafo de identidades.
+  if (env.AUTH_ACCOUNT_LIMITER) {
+    const result = await env.AUTH_ACCOUNT_LIMITER.limit({ key: "google-sub:" + String(profile.sub) });
+    if (!result.success) return { rateLimited: true };
+  }
   const stored = await getStoredTotp(env, profile.sub);
   if (stored) {
     const challengeToken = await signSession({ purpose: "2fa-login", uid: crypto.randomUUID(), sub: profile.sub, email: profile.email || "", exp: Math.floor(Date.now()/1000) + 300 }, env.SESSION_SIGNING_SECRET);
@@ -219,6 +224,10 @@ async function verifyTwoFactor(body, env) {
   if (!env.SESSION_SIGNING_SECRET || !env.TWO_FACTOR) return { error: "Armazenamento 2FA não configurado." };
   const challenge = await verifySignedToken(String(body.challengeToken || ""), env.SESSION_SIGNING_SECRET);
   if (!challenge || !["2fa-setup","2fa-login"].includes(challenge.purpose)) return { error: "Desafio expirado. Entre novamente com Google." };
+  if (env.AUTH_ACCOUNT_LIMITER) {
+    const result = await env.AUTH_ACCOUNT_LIMITER.limit({ key: "google-sub:" + String(challenge.sub) });
+    if (!result.success) return { rateLimited: true };
+  }
   let secret;
   if (challenge.purpose === "2fa-setup") {
     secret = challenge.secret;
@@ -252,6 +261,7 @@ export default {
         },
         workersAI: !!(env.AI && typeof env.AI.run === "function"),
         rateLimit: !!env.RATE_LIMITER,
+        authRateLimit: !!env.AUTH_IP_LIMITER && !!env.AUTH_ACCOUNT_LIMITER,
         capabilities: ["chat-text", "google-account-chat-history", "local-app-actions", "local-navigation-history", "tts-cloudflare-openai-gemini", "image-cloudflare"]
       });
     }
@@ -275,9 +285,17 @@ export default {
     try { body = JSON.parse(rawBody); } catch (_) { return json({ error: "JSON inválido." }, 400); }
     if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "O corpo da solicitação deve ser um objeto JSON." }, 400);
 
+    if (body && (body.action === "google-login" || body.action === "verify-two-factor")) {
+      if (env.AUTH_IP_LIMITER) {
+        const ip = request.headers.get("cf-connecting-ip") || "anon";
+        const result = await env.AUTH_IP_LIMITER.limit({ key: "auth-ip:" + ip });
+        if (!result.success) return json({ error: "Muitas tentativas de autenticação. Aguarde um minuto e tente novamente." }, 429);
+      }
+    }
     if (body && body.action === "google-login") {
       try {
         const auth = await authenticateGoogle(body.credential, env);
+        if (auth.rateLimited) return json({ error: "Muitas tentativas para esta conta. Aguarde um minuto e tente novamente." }, 429);
         if (auth.error) return json({ error: auth.error }, 503);
         return json(auth);
       } catch (_) { return json({ error: "Falha ao validar a conta Google." }, 502); }
@@ -285,6 +303,7 @@ export default {
     if (body && body.action === "verify-two-factor") {
       try {
         const auth = await verifyTwoFactor(body, env);
+        if (auth.rateLimited) return json({ error: "Muitas tentativas para esta conta. Aguarde um minuto e tente novamente." }, 429);
         if (auth.error) return json({ error: auth.error }, 401);
         return json(auth);
       } catch (_) { return json({ error: "Falha ao validar o segundo fator." }, 502); }
