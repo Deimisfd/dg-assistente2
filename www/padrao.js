@@ -12,7 +12,7 @@
   var isAndroid = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
   var win = window.dgNative && window.dgNative.getPrefs ? window.dgNative : null;
   var assist = null;
-  if (isAndroid) { try { assist = cap.registerPlugin("DgAssist"); } catch (e) { assist = null; } }
+  if (isAndroid) { assist = cap.Plugins && cap.Plugins.DgAssist ? cap.Plugins.DgAssist : null; }
 
   function say(t, ok) { var m = $("defMsg"); if (m) { m.className = "msgline " + (ok ? "ok" : "err"); m.textContent = t; } }
 
