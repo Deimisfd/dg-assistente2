@@ -30,7 +30,8 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 Os links abaixo abrem as compilações da branch `main`. Quando uma execução terminar com sucesso, abra a execução mais recente e baixe o arquivo na seção **Artifacts**. Os artefatos têm retenção temporária de 14 dias; depois desse prazo, precisam ser gerados novamente.
 
 ### Android
-- [Abrir compilação do APK DG IA](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
+- [⬇️ Baixar DG IA para Android — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/android-apk-latest/DG-IA.apk)
+- [Ver compilação, logs e erros do APK](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
 
 ### Windows
 - [Baixar instalador — DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
