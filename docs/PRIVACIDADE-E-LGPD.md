@@ -63,47 +63,101 @@ A interface utiliza armazenamento local para preferências e histórico. O site 
 
 Atualizações devem refletir mudanças nos recursos, fornecedores ou obrigações legais. Informar a versão e a data da política e comunicar mudanças relevantes às pessoas afetadas.
 
-## 12. Aplicação internacional: COPPA e CCPA/CPRA
+## 12. Origem brasileira e aplicação internacional
 
-A inclusão destas referências não significa que todas as regras dos Estados Unidos se apliquem automaticamente ao DG IA. A incidência depende do público, das atividades do serviço, dos dados tratados, da localização dos titulares e dos critérios legais de cada norma.
+O DG IA é um projeto brasileiro de inteligência artificial, desenvolvido no Brasil. A origem do projeto não significa que apenas a legislação brasileira seja relevante: normas de outros países ou regiões podem alcançar o serviço conforme a forma de oferta, o público, a atividade do controlador, os dados tratados e os vínculos territoriais previstos em cada lei.
 
-### 12.1 COPPA — proteção de dados de crianças menores de 13 anos
+Esta política apresenta um **mapa inicial, não exaustivo**. Não existe uma lista estática capaz de enumerar com segurança todas as leis nacionais, estaduais, regionais, municipais e setoriais do mundo. A equipe responsável deve manter um inventário atualizado para cada mercado em que decidir oferecer ou promover o serviço. A inclusão de uma referência não significa que ela se aplique automaticamente nem comprova conformidade.
 
-A COPPA (Children's Online Privacy Protection Act, 15 U.S.C. §§ 6501–6506) e a regra da FTC em 16 CFR Part 312 alcançam, em linhas gerais, serviços comerciais direcionados a crianças menores de 13 anos e serviços de público geral que tenham conhecimento real de que coletam informações pessoais de crianças menores de 13 anos. A regra exige, conforme o caso, aviso aos pais, consentimento parental verificável antes da coleta/uso/divulgação, acesso e exclusão pelos pais, minimização e segurança dos dados.
+### 12.1 Brasil
 
-As alterações da regra publicadas em 2025 entraram em vigor em 23 de junho de 2025. O controlador deve avaliar o público efetivamente pretendido, o conhecimento sobre a idade e os fluxos de dados. Não se deve declarar que a COPPA está integralmente atendida apenas por incluir esta referência na política.
+A referência brasileira de proteção de dados pessoais adotada nesta documentação é a **Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais — LGPD)**. A análise de obrigações e regulamentações relacionadas deve considerar o texto vigente e as orientações oficiais da Autoridade Nacional de Proteção de Dados (ANPD). O ECA Digital não integra a lista de referências solicitada para este projeto.
 
-### 12.2 CCPA, conforme alterada pela CPRA
+Fonte oficial: [LGPD — texto compilado no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) · [ANPD](https://www.gov.br/anpd/pt-br).
 
-A California Consumer Privacy Act (CCPA), conforme alterada pela California Privacy Rights Act (CPRA), pode alcançar determinadas empresas com fins lucrativos que fazem negócios na Califórnia, determinam as finalidades e os meios do tratamento e atendem a pelo menos um dos critérios legais de faturamento ou volume/receita de dados. A CPRA é uma alteração da CCPA, não uma lei separada.
+### 12.2 Estados Unidos
 
-Quando aplicável, os direitos podem incluir saber/acessar, excluir, corrigir, optar por não participar da venda ou compartilhamento de informações pessoais, limitar certos usos de informações pessoais sensíveis e não sofrer discriminação por exercer direitos. A empresa também pode ter deveres de aviso, atendimento de solicitações, contratos com prestadores e controles de privacidade.
+Os Estados Unidos não possuem uma única lei federal geral que cubra todo o tratamento de dados pessoais em todos os contextos. Podem ser relevantes leis federais setoriais e de proteção de grupos específicos, regras da Federal Trade Commission e leis estaduais, dependendo do serviço e das atividades realizadas.
 
-A aplicabilidade e os limites financeiros devem ser confirmados conforme a regulamentação vigente e o porte/atividade real do controlador. Não há evidência suficiente neste repositório para afirmar que o controlador do DG IA está sujeito à CCPA/CPRA.
+Referências que devem ser avaliadas quando os critérios legais forem atendidos:
+- **COPPA** — Children's Online Privacy Protection Act e regra da FTC, para serviços direcionados a menores de 13 anos ou que tenham conhecimento real de coleta de informações pessoais dessa faixa etária.
+- **CCPA**, conforme alterada pela **CPRA**, para empresas que atendam aos critérios legais de atividade e porte/volume de dados na Califórnia.
+- **Leis estaduais abrangentes de privacidade**, incluindo as normas de estados que tenham aprovado legislação própria, com vigência, limites e direitos que variam por estado.
+- **Leis federais setoriais**, como a **FTC Act** e, somente se a atividade e a entidade estiverem no âmbito regulado, **COPPA**, **HIPAA**, **GLBA**, **FCRA** e outras normas pertinentes.
+- **Regras estaduais e federais sobre segurança, notificações de incidentes, consumidores, publicidade, menores e inteligência artificial**, conforme o produto, público e localidade.
+
+Fontes oficiais: [FTC — COPPA](https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa) · [California Attorney General — CCPA](https://oag.ca.gov/privacy/ccpa) · [California Privacy Protection Agency](https://cppa.ca.gov/) · [FTC Act](https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act) · [U.S. Department of Health and Human Services — HIPAA](https://www.hhs.gov/hipaa/index.html) · [Consumer Financial Protection Bureau](https://www.consumerfinance.gov/).
+
+### 12.3 União Europeia e Espaço Econômico Europeu
+
+Quando houver incidência territorial, avaliar o **Regulamento Geral sobre a Proteção de Dados — GDPR (Regulamento UE 2016/679)**, as regras nacionais complementares, a legislação de privacidade em comunicações eletrônicas (incluindo a Diretiva ePrivacy e sua implementação nacional), as regras de consumo e segurança digital e o **Regulamento de Inteligência Artificial — AI Act (Regulamento UE 2024/1689)**, conforme o papel e o risco do sistema. O AI Act tem aplicação escalonada; é necessário conferir as datas e obrigações aplicáveis no momento do lançamento.
+
+Fontes oficiais: [Comissão Europeia — quadro jurídico de proteção de dados](https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en) · [EUR-Lex — GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj) · [EUR-Lex — AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj).
+
+### 12.4 Reino Unido
+
+Avaliar o **UK GDPR**, o **Data Protection Act 2018**, as regras de privacidade e comunicações eletrônicas (PECR) e demais normas de consumo, segurança e serviços digitais que possam alcançar o produto.
+
+Fontes oficiais: [legislação britânica — Data Protection Act 2018](https://www.legislation.gov.uk/ukpga/2018/12/contents) · [ICO — guia de proteção de dados](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/).
+
+### 12.5 Outros países e regiões
+
+Conforme a disponibilidade do serviço e os critérios de aplicação, o inventário jurídico deve avaliar, entre outras, as seguintes referências — sem limitar-se a elas:
+
+- **Canadá:** PIPEDA e leis provinciais, como a legislação de privacidade de Quebec.
+- **México:** legislação federal de proteção de dados pessoais aplicável a particulares.
+- **Argentina:** Lei 25.326 de proteção de dados pessoais.
+- **Chile:** Lei 19.628 e alterações, incluindo a Lei 21.719, observadas suas regras de vigência.
+- **Colômbia:** Lei 1581/2012 e regulamentação.
+- **Uruguai:** Lei 18.331 e regulamentação.
+- **Austrália:** Privacy Act 1988 e Australian Privacy Principles.
+- **Nova Zelândia:** Privacy Act 2020.
+- **Japão:** Act on the Protection of Personal Information (APPI).
+- **Coreia do Sul:** Personal Information Protection Act (PIPA).
+- **China:** Personal Information Protection Law (PIPL), Data Security Law e Cybersecurity Law, conforme o tratamento e a presença no mercado.
+- **Índia:** Digital Personal Data Protection Act 2023 e regras aplicáveis, considerando sua entrada em vigor e implementação.
+- **Singapura:** Personal Data Protection Act (PDPA).
+- **África do Sul:** Protection of Personal Information Act (POPIA).
+- **Suíça:** Federal Act on Data Protection (FADP).
+- **Turquia:** Personal Data Protection Law No. 6698 (KVKK).
+- **Israel:** Protection of Privacy Law e regulamentos aplicáveis.
+- **Demais países:** leis locais de dados pessoais, privacidade, cibersegurança, consumidores, publicidade, crianças, transferência internacional e inteligência artificial, quando aplicáveis.
+
+Para ampliar e revisar o inventário por país, consulte também o [DLA Piper — Data Protection Laws of the World](https://www.dlapiperdataprotection.com/), como ferramenta comparativa secundária. Confirme sempre a redação, a vigência e a interpretação em fontes oficiais do país e com assessoria jurídica local.
+
+### 12.6 Critério de aplicabilidade e atualização
+
+Antes de disponibilizar o DG IA em um território, o responsável deve avaliar: (a) quem oferece e controla o serviço; (b) se há estabelecimento, oferta direcionada ou monitoramento de pessoas naquele território; (c) quais dados são tratados e para quais finalidades; (d) se há dados de crianças, dados sensíveis ou setores regulados; (e) quais fornecedores e transferências internacionais estão envolvidos; e (f) quais obrigações de aviso, consentimento, direitos, segurança, retenção, incidentes e representação local são exigidas.
+
+A lista deverá ser revisada antes de cada nova expansão territorial e sempre que houver alteração legal relevante. Não se declara que o DG IA cumpre todas as leis do mundo, que está aprovado por autoridades estrangeiras ou que uma simples menção legal substitui a implementação técnica e a avaliação jurídica.
 
 ## 13. Funcionamento multiplataforma
 
-As obrigações de privacidade decorrem do tratamento de dados e da legislação aplicável, não do nome ou da versão do sistema operacional. A mesma política e os mesmos controles de servidor devem abranger os clientes Android, Windows, Linux, macOS e web. Cada versão, porém, precisa ser testada para permissões, armazenamento local, exclusão de dados, atualizações e comunicação com o backend. Não é possível garantir conformidade em todas as versões futuras ou em sistemas não testados.
+As obrigações decorrem do tratamento de dados e das leis aplicáveis, não do nome ou da versão do sistema operacional. A política e os controles devem abranger Android, Windows, Linux, macOS e web. Cada versão precisa ser testada para permissões, armazenamento local, exclusão de dados, atualizações e comunicação com o backend. Não é possível garantir conformidade em versões futuras ou sistemas não testados.
 
 ## 14. Pontos que ainda exigem decisão e validação do controlador
 
 - Identificar publicamente o controlador e disponibilizar um canal de privacidade funcional.
-- Definir a finalidade e a base legal de cada fluxo, inclusive autenticação Google, histórico sincronizado, áudio, anexos e provedores de IA.
+- Definir finalidade e base legal de cada fluxo, inclusive login Google, histórico sincronizado, áudio, anexos e provedores de IA.
 - Definir prazos de retenção e rotinas reais de eliminação para dados locais, Durable Objects, registros operacionais e cópias de segurança.
-- Confirmar contratos, subprocessadores, localização dos dados e mecanismos de transferência internacional.
-- Decidir se o serviço é direcionado a menores de 13 anos ou se terá conhecimento de coleta de dados dessa faixa etária; se sim, implementar o fluxo COPPA adequado antes da coleta.
-- Verificar os critérios empresariais e territoriais da CCPA/CPRA antes de declarar sua aplicabilidade.
+- Confirmar contratos, subprocessadores, localização dos dados e mecanismos legais de transferência internacional.
+- Avaliar público, faixas etárias e regras de proteção de crianças e adolescentes nos territórios atendidos.
+- Mapear leis federais, estaduais, regionais e setoriais de cada mercado antes de oferecer ou promover o serviço nele.
 - Testar solicitações de acesso, correção e exclusão de ponta a ponta em cada cliente e no servidor.
+- Submeter política, produto, segurança e expansão internacional a revisão jurídica especializada.
 
-## 15. Referências legais — Brasil e Estados Unidos
+## 15. Referência brasileira e fontes internacionais
 
-- **Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD):** [consultar texto compilado no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
-- **Lei nº 15.352/2026 — atualização da estrutura da Agência Nacional de Proteção de Dados (ANPD):** altera a LGPD para dispor sobre a Agência Nacional de Proteção de Dados. [Consultar texto oficial no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15352.htm).
+- **Brasil — Lei nº 13.709/2018 (LGPD):** [texto compilado oficial](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
+- **ANPD:** [portal oficial](https://www.gov.br/anpd/pt-br).
+- **União Europeia — GDPR:** [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
+- **União Europeia — AI Act:** [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj).
+- **Reino Unido — Data Protection Act 2018:** [legislation.gov.uk](https://www.legislation.gov.uk/ukpga/2018/12/contents).
+- **Estados Unidos — COPPA:** [FTC](https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa).
+- **Estados Unidos — Califórnia CCPA/CPRA:** [California Attorney General](https://oag.ca.gov/privacy/ccpa) e [California Privacy Protection Agency](https://cppa.ca.gov/).
+- **Comparação internacional:** [DLA Piper — Data Protection Laws of the World](https://www.dlapiperdataprotection.com/).
 
-As referências brasileiras principais do projeto são as duas normas abaixo. As normas norte-americanas são referências condicionais, aplicáveis somente quando seus critérios legais forem atendidos. A Lei nº 15.352/2026 não é uma “lei da ANPD” isolada: é uma lei que, entre outros assuntos, altera a LGPD e dispõe sobre a Agência Nacional de Proteção de Dados. A inclusão dessas referências não significa que o aplicativo tenha sido aprovado, certificado ou auditado pela ANPD, nem comprova conformidade com a LGPD, COPPA ou CCPA/CPRA.
-
-- **Estados Unidos — COPPA:** [texto oficial da FTC](https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa) · [regra federal 16 CFR Part 312 (edição 2026)](https://www.govinfo.gov/app/details/CFR-2026-title16-vol1/CFR-2026-title16-vol1-part312).
-- **Califórnia — CCPA/CPRA:** [orientação oficial do Attorney General da Califórnia](https://oag.ca.gov/privacy/ccpa) · [perguntas oficiais da California Privacy Protection Agency](https://cppa.ca.gov/faq).
+As fontes comparativas auxiliam a localizar normas, mas não substituem o texto oficial, a análise de vigência ou a avaliação jurídica local. A inclusão destas referências não constitui certificação, aprovação governamental ou garantia de conformidade.
 
 ## Checklist antes do lançamento público
 
@@ -112,6 +166,6 @@ As referências brasileiras principais do projeto são as duas normas abaixo. As
 - [ ] Definir bases legais e prazos de retenção por finalidade.
 - [ ] Implementar e testar solicitações de acesso, correção e exclusão.
 - [ ] Revisar cookies, transferências internacionais, segurança e dados de crianças/adolescentes.
-- [ ] Avaliar COPPA e CCPA/CPRA somente se os respectivos critérios de aplicação forem atendidos.
+- [ ] Avaliar a legislação aplicável em cada país, estado ou região em que o serviço será oferecido.
 - [ ] Testar a exclusão de dados locais e sincronizados em Android, Windows, Linux, macOS e web.
 - [ ] Submeter política e produto a revisão jurídica e de segurança.
