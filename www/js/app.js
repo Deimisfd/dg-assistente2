@@ -98,11 +98,14 @@
     const list = $("#sideChatList");
     if (!list) return;
     list.textContent = "";
-    for (const chat of chats) {
+    const query = ($("#sideSearch")?.value || "").trim().toLocaleLowerCase("pt-BR");
+    const visibleChats = chats.filter(chat => !query || String(chat.title || "Novo chat").toLocaleLowerCase("pt-BR").includes(query));
+    for (const chat of visibleChats) {
       const button = h("button", { class: "side-link" + (chat.id === activeChatId ? " active" : ""), type: "button", title: chat.title || "Conversa", "data-chat-id": chat.id }, h("span", { text: "◌" }), (chat.title || "Novo chat").slice(0, 34));
       button.addEventListener("click", () => switchChat(chat.id));
       list.append(button);
     }
+    if (query && !visibleChats.length) list.append(h("div", { class: "muted", text: "Nenhuma conversa encontrada." }));
   }
   function switchChat(id) {
     const selected = chats.find(c => c.id === id);
@@ -936,7 +939,16 @@
   $("#menuNewChat").addEventListener("click", () => { menuPop.hidden = true; newChat(); closeSidebar(); });
   function closeSidebar() { document.body.classList.remove("sidebar-open"); }
   function openSidebar() { document.body.classList.add("sidebar-open"); }
-  $("#sidebarToggle").addEventListener("click", () => document.body.classList.contains("sidebar-open") ? closeSidebar() : openSidebar());
+  $("#sidebarToggle").addEventListener("click", () => {
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      document.body.classList.contains("sidebar-open") ? closeSidebar() : openSidebar();
+    } else {
+      document.body.classList.toggle("sidebar-collapsed");
+      $("#sidebarToggle").setAttribute("aria-label", document.body.classList.contains("sidebar-collapsed") ? "Expandir barra lateral" : "Recolher barra lateral");
+    }
+  });
+  $("#sideSearch").addEventListener("input", renderSidebarChats);
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeSidebar(); });
   $("#sidebarBackdrop").addEventListener("click", closeSidebar);
   $("#sideNewChat").addEventListener("click", () => { newChat(); closeSidebar(); });
   $("#sideLibrary").addEventListener("click", () => { show("prompts"); closeSidebar(); });
