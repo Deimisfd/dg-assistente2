@@ -19,3 +19,17 @@ class_name = "TwoFactorStore"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["TwoFactorStore"]
+
+# Limites adicionais e temporários para tentativas de autenticação.
+# Não banem contas e não associam identidades diferentes.
+[[unsafe.bindings]]
+name = "AUTH_IP_LIMITER"
+type = "ratelimit"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }
+
+[[unsafe.bindings]]
+name = "AUTH_ACCOUNT_LIMITER"
+type = "ratelimit"
+namespace_id = "1003"
+simple = { limit = 10, period = 60 }
