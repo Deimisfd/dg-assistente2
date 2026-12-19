@@ -55,3 +55,12 @@ A lei aplicável e a jurisdição competente devem ser definidas após identific
 
 - [Política de Privacidade](PRIVACIDADE-E-LGPD.md)
 - [Mapa internacional de referências legais](MAPA-LEGAL-INTERNACIONAL.md)
+
+
+## 13. Identidade, biometria e verificação de idade
+
+O DG IA não exige, como regra geral, reconhecimento facial, impressão digital ou CPF/documento nacional para criar ou manter uma conta. Qualquer verificação adicional dependerá de necessidade demonstrada, análise jurídica do país aplicável, transparência, proteção reforçada e coleta mínima. Sempre que viável, será oferecida alternativa menos invasiva.
+
+## 14. Avisos, suspensão e contestação
+
+O descumprimento destes Termos pode resultar em medidas proporcionais, incluindo aviso, limitação temporária ou suspensão, conforme gravidade, risco e legislação aplicável. Não haverá desativação automática e irreversível sem análise individual. Quando possível e permitido, a pessoa será informada da razão e poderá contestar a medida por canal de suporte. Medidas emergenciais para proteger pessoas, dados ou o serviço poderão ser adotadas temporariamente, com revisão posterior.
