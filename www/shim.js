@@ -2,6 +2,44 @@
    Define window.claude.use("sample") para a IA e window.claude.use("dictation") para a voz. */
 (function () {
   "use strict";
+
+  /* Compatibilidade para plugins personalizados que usam cap.registerPlugin().
+     No Capacitor 6, registerPlugin é exportado pelo pacote @capacitor/core;
+     o objeto global window.Capacitor expõe os plugins nativos em Plugins.
+     Esta ponte preserva os dois formatos sem substituir uma implementação real. */
+  (function installCapacitorPluginCompat() {
+    var cap = window.Capacitor || window.cap || {};
+    if (!window.cap) window.cap = cap;
+    if (window.Capacitor && !cap.Plugins) {
+      try { cap.Plugins = {}; } catch (e) {}
+    }
+    if (typeof cap.registerPlugin !== "function") {
+      try {
+        cap.registerPlugin = function (pluginName) {
+          var name = String(pluginName || "").trim();
+          if (!name) throw new Error("Informe o nome do plugin Capacitor.");
+          function resolvePlugin() {
+            var registry = cap.Plugins || {};
+            return registry[name] || null;
+          }
+          return new Proxy({}, {
+            get: function (_target, method) {
+              if (method === "then") return undefined;
+              if (method === "__esModule") return false;
+              var current = resolvePlugin();
+              if (current && typeof current[method] === "function") return current[method].bind(current);
+              if (typeof method !== "string") return current ? current[method] : undefined;
+              return function (options) {
+                var plugin = resolvePlugin();
+                if (plugin && typeof plugin[method] === "function") return plugin[method](options);
+                return Promise.reject(new Error("Plugin Capacitor \"" + name + "\" ou método \"" + method + "\" indisponível nesta plataforma."));
+              };
+            }
+          });
+        };
+      } catch (e) {}
+    }
+  })();
   function endpoint() { var c = window.DG_CONFIG || {}; return String(c.aiEndpoint || "").trim(); }
 
   /* ---------- IA: serviço próprio do projeto (sem chave de API no app) ---------- */
