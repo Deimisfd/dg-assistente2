@@ -490,16 +490,26 @@
         }
         return notes.length ? "Suas notas:\n" + notes.map((x, i) => (i + 1) + ". " + x).join("\n") : "Você ainda não tem notas.";
       } },
-    { id: "musica", name: "Spotify — reprodução, playlists e controle", description: "Abre buscas de faixas e playlists no Spotify e controla reprodução/próxima faixa quando o dispositivo oferece suporte.", examples: ["Tocar Spotify", "Tocar música X no Spotify", "Escolher playlist no Spotify", "Buscar playlist de rock no Spotify", "Próxima música do Spotify", "Conectar Spotify"],
-      match: (t) => /\bspotify\b/.test(norm(t)) && /\b(tocar|toque|toca|reproduzir|reproduza|iniciar|inicie|mudar|trocar|pular|proxima|seguinte|conectar|autorizar|ativar|permissao|playlist|listas|escolher|selecionar)\b/.test(norm(t)),
+    { id: "musica", name: "Spotify — reprodução, playlists e controle", description: "Comandos exclusivos do Spotify: abrir playlists, pesquisar faixas e controlar a reprodução quando o dispositivo oferece suporte.", examples: ["Tocar Spotify", "Tocar música X no Spotify", "DG IA, somente Spotify: escolher playlist", "Abrir minhas playlists do Spotify", "Buscar playlist de rock no Spotify", "Próxima música do Spotify", "Conectar Spotify"],
+      match: (t) => /\bspotify\b/.test(norm(t)) && /\b(tocar|toque|toca|reproduzir|reproduza|iniciar|inicie|mudar|trocar|pular|proxima|seguinte|conectar|autorizar|ativar|permissao|playlist|listas|escolher|selecionar|abrir)\b/.test(norm(t)),
       run: async (t) => {
         const n = norm(t);
         if (!window.DG_DEVICE) return "O módulo de dispositivo/Spotify não foi carregado. Feche e abra novamente a DG IA.";
-        const playlistIntent = /\b(playlist|playlists|lista[s]? de reproducao|escolher|selecionar)\b/.test(n);
+        const playlistIntent = /\b(playlist|playlists|lista[s]? de reproducao|escolher|selecionar|minhas listas)\b/.test(n);
         if (playlistIntent) {
-          const query = String(t || "").replace(/\b(?:no|na|do|da|em)\s+spotify\b/ig, "").replace(/\b(?:buscar|busque|pesquisar|pesquise|abrir|abra|escolher|selecione|selecionar|playlist|playlists|lista[s]? de reproducao)\b/ig, "").trim();
-          const url = "https://open.spotify.com/search/" + encodeURIComponent(query || " ") + "/playlists";
-          return { text: query ? "Busca de playlists pronta. Escolha a playlist no Spotify; a seleção final é feita no próprio serviço." : "Abra suas playlists do Spotify e escolha uma para reproduzir.", links: [{ label: query ? "Escolher playlist no Spotify" : "Abrir playlists do Spotify", url: query ? url : "https://open.spotify.com/collection/playlists" }] };
+          const query = String(t || "")
+            .replace(/\b(?:somente|apenas|so|no|na|do|da|em)\s+spotify\b/ig, "")
+            .replace(/\b(?:dg\s+ia|buscar|busque|pesquisar|pesquise|abrir|abra|escolher|selecione|selecionar|minhas|minha|playlist|playlists|lista[s]? de reproducao)\b/ig, "")
+            .replace(/[,:]/g, " ").trim();
+          const url = query
+            ? "https://open.spotify.com/search/" + encodeURIComponent(query) + "/playlists"
+            : "https://open.spotify.com/collection/playlists";
+          return {
+            text: query
+              ? "Encontrei o atalho de playlists do Spotify. Toque abaixo para abrir os resultados e escolher a playlist; a reprodução começa no Spotify."
+              : "Modo Spotify exclusivo: abra suas playlists, escolha uma e toque em reproduzir. A seleção da playlist é feita na sua conta Spotify.",
+            links: [{ label: query ? "Escolher playlist no Spotify" : "Abrir minhas playlists", url }]
+          };
         }
         const trackPattern = new RegExp("(?:tocar|toque|toca|reproduzir|reproduza)\\s+(?:a\\s+)?(?:m[uú]sica\\s+)?(.+?)\\s+(?:no|na|em)\\s+spotify", "i");
         const track = String(t || "").match(trackPattern);
