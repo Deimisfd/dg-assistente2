@@ -187,6 +187,15 @@ body.sidebar-collapsed .side-brand{font-size:0;padding:14px 0}
 body.sidebar-collapsed .side-brand:before{margin:0}
 @media(max-width:760px){.wrap{display:block}body.sidebar-collapsed .wrap{display:block}.sidebar{align-items:stretch}body.sidebar-collapsed .sidebar{align-items:stretch}body.sidebar-collapsed .side-new{width:100%;justify-content:flex-start;font-size:.92rem}body.sidebar-collapsed .side-new span{font-size:1.25rem}body.sidebar-collapsed .side-search-wrap{width:100%;justify-content:flex-start;padding:0 12px;font-size:inherit}body.sidebar-collapsed .side-search-wrap input,body.sidebar-collapsed .side-search-wrap>span{display:block}body.sidebar-collapsed .side-label,body.sidebar-collapsed .side-brand small{display:block}body.sidebar-collapsed .side-link{width:100%;justify-content:flex-start;font-size:.88rem}body.sidebar-collapsed .side-link span{font-size:1rem}body.sidebar-collapsed .side-chat-list .side-link{display:flex}body.sidebar-collapsed .side-brand{font-size:.88rem;padding:14px 10px}body.sidebar-collapsed .side-brand:before{margin-right:9px}}
 @media(prefers-reduced-motion:reduce){.wrap,.side-new,.side-link{transition:none}}
+/* Barra lateral à direita, mantendo o painel principal à esquerda */
+.wrap{grid-template-columns:minmax(0,1fr) var(--sidebar-width,272px)}
+.app-main{grid-column:1;grid-row:1}
+.sidebar{grid-column:2;grid-row:1;border-right:0;border-left:1px solid var(--line)}
+body.sidebar-collapsed .wrap{grid-template-columns:minmax(0,1fr) 76px}
+@media(max-width:760px){
+ .sidebar{left:auto;right:0;border-left:1px solid var(--line);border-right:0;transform:translateX(105%);box-shadow:-12px 0 36px #0006}
+ body.sidebar-open .sidebar{transform:translateX(0)}
+}
 </style><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body>
 
 <div class="wrap"><aside class="sidebar" id="sidebar" aria-label="Navegação principal">
@@ -225,6 +234,7 @@ body.sidebar-collapsed .side-brand:before{margin:0}
     </div>
     <div class="chips" id="suggestions"></div>
     <div class="buttons" style="justify-content:center;padding:0 0 12px">
+      <button class="btn ghost small" id="spotifyPlayBtn" type="button" aria-label="Iniciar reprodução no Spotify">▶ Tocar Spotify</button>
       <button class="btn ghost small" id="spotifyNextBtn" type="button" aria-label="Pular para a próxima música no Spotify">⏭ Próxima música</button>
     </div>
     <main><div id="log" aria-live="polite"></div></main>
