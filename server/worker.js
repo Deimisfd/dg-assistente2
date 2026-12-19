@@ -59,7 +59,7 @@ async function signSession(payload, secret) {
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data));
   return data + "." + b64url(sig);
 }
-async function verifySession(token, secret) {
+async function verifySignedToken(token, secret) {
   try {
     const parts = token.split(".");
     if (parts.length !== 3) return null;
@@ -71,6 +71,11 @@ async function verifySession(token, secret) {
     if (!payload.exp || payload.exp <= Math.floor(Date.now() / 1000) || !payload.sub || (!payload.uid && !payload.purpose)) return null;
     return payload;
   } catch (_) { return null; }
+}
+async function verifySession(token, secret) {
+  const payload = await verifySignedToken(token, secret);
+  if (!payload || payload.iss !== "dg-ia" || !payload.uid || payload.purpose) return null;
+  return payload;
 }
 function base32Encode(bytes) {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
@@ -179,7 +184,7 @@ async function authenticateGoogle(idToken, env) {
 }
 async function verifyTwoFactor(body, env) {
   if (!env.SESSION_SIGNING_SECRET || !env.TWO_FACTOR) return { error: "Armazenamento 2FA não configurado." };
-  const challenge = await verifySession(String(body.challengeToken || ""), env.SESSION_SIGNING_SECRET);
+  const challenge = await verifySignedToken(String(body.challengeToken || ""), env.SESSION_SIGNING_SECRET);
   if (!challenge || !["2fa-setup","2fa-login"].includes(challenge.purpose)) return { error: "Desafio expirado. Entre novamente com Google." };
   let secret;
   if (challenge.purpose === "2fa-setup") {
