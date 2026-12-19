@@ -1,0 +1,44 @@
+name: Validar serviço de IA da DG
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'server/worker.js'
+      - 'www/js/app.js'
+      - '.github/workflows/ai-service-check.yml'
+  pull_request:
+    paths:
+      - 'server/worker.js'
+      - 'www/js/app.js'
+      - '.github/workflows/ai-service-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Verificar código e streaming da IA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verificar sintaxe do Worker e do aplicativo
+        run: |
+          node --check server/worker.js
+          node --check www/js/app.js
+
+      - name: Confirmar suporte a respostas em streaming
+        run: |
+          grep -q 'stream: body.stream === true' server/worker.js
+          grep -q 'streamGenerateContent?alt=sse' server/worker.js
+          grep -q 'text/event-stream' server/worker.js
+          grep -q 'callConfiguredAI(msgs, (partial)' www/js/app.js
+          echo "Streaming e atualização progressiva da resposta encontrados."
