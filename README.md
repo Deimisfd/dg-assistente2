@@ -31,14 +31,18 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 Os links abaixo abrem as compilações da branch `main`. Quando uma execução terminar com sucesso, abra a execução mais recente e baixe o arquivo na seção **Artifacts**. Os artefatos têm retenção temporária de 14 dias; depois desse prazo, precisam ser gerados novamente.
 
 ### Android
-- [⬇️ Abrir compilação Android para baixar o APK](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
-- [Ver logs e erros do APK](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
+- [⬇️ Baixar artefato Android — DG-IA-Android-APK (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794030/artifacts/17295696635)
+- [Ver compilação, logs e erros do APK](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794030)
 
-**Como baixar:** abra a execução mais recente com status **Success**, role até **Artifacts** e baixe **DG-IA-Android-APK**. O GitHub entrega o artefato em ZIP; dentro dele está o arquivo `DG-IA.apk`. O link antigo de Releases foi removido desta seção porque a publicação do arquivo nessa página ainda não foi confirmada.
+O ZIP contém o arquivo `DG-IA.apk`. [Abrir o workflow Android](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml).
 
 ### Windows
-- [Baixar instalador — DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
-- [Baixar versão portátil — DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml)
+- [⬇️ Baixar instalador — DG-Windows-Instalavel (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794024/artifacts/17295661535)
+- [Ver compilação, logs e erros do instalador](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794024)
+- [⬇️ Baixar versão portátil — DG-Windows-Portatil (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794045/artifacts/17295304232)
+- [Ver compilação, logs e erros da versão portátil](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794045)
+
+Os artefatos acima foram gerados em 19/12/2026 e têm validade até 02/01/2027. O GitHub entrega cada artefato em ZIP; extraia o conteúdo para acessar o arquivo do aplicativo. Para novas versões, use as compilações mais recentes na aba Actions.
 
 ### macOS — Intel (x64)
 - [DG-IA-1.3.0-mac-x64.dmg](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.dmg)
@@ -58,13 +62,13 @@ Os links abaixo abrem as compilações da branch `main`. Quando uma execução t
 ## Instalação
 
 ### Android
-1. Abra [a compilação Android](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml), selecione a execução mais recente com status **Success** e baixe **DG-IA-Android-APK** em **Artifacts**. Extraia o ZIP para obter `DG-IA.apk`.
-2. Abra o arquivo e permita a instalação para essa origem, se o Android solicitar.
-3. Conceda acesso ao microfone apenas se quiser usar voz.
+1. Baixe [DG-IA-Android-APK (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794030/artifacts/17295696635).
+2. Extraia o ZIP para obter `DG-IA.apk`.
+3. O Android pode solicitar confirmação e autorização para instalar aplicativos dessa origem. Não desative as proteções do aparelho.
 
 ### Windows
-- Instalável: baixe `DG-Instalador-Setup.exe` no artefato da compilação Windows instalável.
-- Portátil: baixe `DG-Portatil.exe` no artefato da compilação Windows portátil.
+- **Instalável:** baixe [DG-Windows-Instalavel (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794024/artifacts/17295661535) e extraia o instalador.
+- **Portátil:** baixe [DG-Windows-Portatil (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794045/artifacts/17295304232) e extraia o executável.
 
 ### macOS (iMac e MacBook)
 Baixe o DMG ou ZIP diretamente na página de Releases. O workflow gera pacotes para Intel e Apple Silicon; assinatura e notarização precisam ser configuradas antes da distribuição pública. O primeiro build deve ser validado em um Mac real.
