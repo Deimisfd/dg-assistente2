@@ -74,6 +74,16 @@ Todos os downloads de versões já publicadas continuam organizados **nesta mesm
   - [macOS — DMG x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.dmg)
   - [macOS — ZIP x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.zip)
 
+### Windows x86 — 32 bits
+
+Também serão geradas versões para computadores Windows antigos de 32 bits:
+
+- **Windows x86 32 bits:** portátil (.exe) e instalador (.exe).
+- **Windows x64 64 bits:** portátil (.exe) e instalador (.exe).
+- **Windows ARM64 64 bits:** portátil (.exe) e instalador (.exe).
+
+Os arquivos terão nomes diferentes para evitar instalar por engano uma arquitetura incompatível. A compilação ainda precisa terminar e ser validada antes de os novos arquivos serem considerados disponíveis na Release principal.
+
 ### Builds ARM64 para computadores
 
 Os workflows foram atualizados para gerar pacotes ARM64, separados dos pacotes x64:
