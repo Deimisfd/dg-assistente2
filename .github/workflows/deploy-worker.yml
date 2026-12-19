@@ -6,9 +6,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: dg-cloudflare-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
-    name: Publicar serviço remoto na Cloudflare
+    name: Publicar e verificar serviço na Cloudflare
     runs-on: ubuntu-latest
     steps:
       - name: Baixar repositório
@@ -19,6 +23,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Validar credenciais sem expor valores
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Configure CLOUDFLARE_API_TOKEN nos GitHub Secrets."; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Configure CLOUDFLARE_ACCOUNT_ID nos GitHub Secrets."; exit 1; }
+
       - name: Instalar Wrangler
         run: npm install --global wrangler@4
 
@@ -26,23 +38,51 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Configure o secret CLOUDFLARE_API_TOKEN."; exit 1; }
-          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Configure o secret CLOUDFLARE_ACCOUNT_ID."; exit 1; }
-          npx wrangler deploy --config server/wrangler.toml
+        run: npx wrangler deploy --config server/wrangler.toml
 
-      - name: Configurar credenciais opcionais dos provedores
+      - name: Configurar credenciais privadas dos provedores
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          set -e
+          set -euo pipefail
           for key in ANTHROPIC_API_KEY OPENAI_API_KEY GEMINI_API_KEY; do
             value="${!key}"
             if [ -n "$value" ]; then
               printf '%s' "$value" | npx wrangler secret put "$key" --config server/wrangler.toml
             fi
           done
+
+      - name: Descobrir endereço workers.dev
+        id: endpoint
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          response=$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain")
+          subdomain=$(printf '%s' "$response" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d.get("success"), d.get("errors"); print(d["result"]["subdomain"])')
+          test -n "$subdomain"
+          url="https://dg-assistente-ia.$subdomain.workers.dev"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "DG_AI_ENDPOINT=$url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Testar endpoint de saúde
+        env:
+          DG_AI_ENDPOINT: ${{ steps.endpoint.outputs.url }}
+        run: |
+          set -euo pipefail
+          echo "Verificando $DG_AI_ENDPOINT/health"
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 \
+            "$DG_AI_ENDPOINT/health" | tee health.json
+          python3 - <<'PY'
+          import json
+          with open("health.json", encoding="utf-8") as f:
+              data = json.load(f)
+          if not data.get("ok"):
+              raise SystemExit("Health check não confirmou o serviço.")
+          print("Health check confirmado. Verifique os provedores habilitados no resultado.")
+          PY
