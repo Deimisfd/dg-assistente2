@@ -16,10 +16,12 @@
 A meta do projeto é que **100% dos fluxos de autenticação** exijam validação de identidade e verificação em duas etapas (2FA), sem liberar funções por uma rota alternativa que ignore esses controles. Isso é uma meta de implementação e teste, não um percentual já comprovado.
 
 ### Como funcionam os provedores de IA
-- A pessoa escolhe o provedor de IA disponível (por exemplo, OpenAI ou Google Gemini) na DG IA.
-- Na arquitetura atualmente documentada, o Worker usa credenciais de API administradas pelo serviço e guardadas como secrets no servidor. Essas chaves não são geradas pela DG IA para cada usuário e não devem ser entregues ao aplicativo.
-- O login Google da conta DG IA é separado da autenticação de API dos provedores. A implementação atual valida a conta Google e usa TOTP para 2FA; ela não implementa login OAuth individual com OpenAI nem com Google para cada chamada de IA.
-- Não confundir um token de sessão da DG IA com uma chave de API OpenAI/Gemini ou com um ID token emitido pelo Google. Cada credencial tem finalidade, emissor e ciclo de vida próprios.
+- **Cloudflare Workers AI é o provedor padrão do aplicativo** após a alteração registrada no commit `976f1fb`. O backend utiliza o binding `AI` definido em `server/wrangler.toml`; o modelo padrão de chat está definido no Worker.
+- OpenAI e Google Gemini continuam como provedores alternativos no código e dependem das respectivas chaves configuradas como secrets no Worker. A disponibilidade efetiva de cada provedor depende da configuração e dos limites da conta.
+- As credenciais dos provedores são administradas no servidor e não devem ser incluídas no aplicativo, no repositório público ou compartilhadas por chat.
+- O login Google da conta DG IA é separado do provedor de IA. Ele valida a identidade Google e usa TOTP para 2FA; não é a chave Gemini nem uma autenticação Google para cada chamada de IA.
+- Não confundir o token de sessão DG IA, o Google OAuth Client ID, o ID token emitido pelo Google e as chaves de API dos provedores. Cada credencial tem finalidade própria.
+- **Atenção ao estado de implantação:** a alteração do provedor padrão no código não comprova que o Worker esteja implantado nem que o login Google esteja operacional. Isso só pode ser confirmado após configurar os secrets necessários e obter sucesso nos testes `/health` e `/auth/config` do Worker.
 
 ### Tokens e prazo de sete dias
 O objetivo solicitado é revalidar/renovar a autorização individual em ciclos de até **sete dias**. Para isso, a arquitetura deverá usar sessões de acesso de curta duração e um mecanismo seguro de renovação, com rotação e revogação no servidor. Não se deve simplesmente prolongar indefinidamente um token de acesso nem compartilhar o mesmo token entre usuários.
