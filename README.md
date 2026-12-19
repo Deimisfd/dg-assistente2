@@ -61,7 +61,7 @@ Precisa de ajuda com a instalação no Linux? [Entre em contato pelo WhatsApp Bu
 
 ## Conta Google e criação/edição de imagens
 
-A DG IA usa login Google no fluxo principal e oferece uma área separada para selecionar imagens do Drive. O acesso ao Drive usa o escopo limitado `drive.file`, destinado aos arquivos que o usuário escolhe ou compartilha com o aplicativo. A sincronização do histórico depende também do Worker publicado, de `GOOGLE_CLIENT_ID`, `SESSION_SIGNING_SECRET` e do armazenamento Durable Objects configurado. Configure `googleClientId`, `googleApiKey` e `googleAppId` em `www/config.js` no Google Cloud Console. Para geração e edição por Gemini, configure o secret `GEMINI_API_KEY` no Cloudflare Worker. Entrar com Google não substitui a chave da API Gemini. O token OAuth permanece em memória durante a sessão; não é gravado no armazenamento local. A publicação pública pode exigir configuração e verificação da tela de consentimento do Google.
+A DG IA usa login Google no fluxo principal e oferece uma área separada para selecionar imagens do Drive. O acesso ao Drive usa o escopo limitado `drive.file`, destinado aos arquivos que o usuário escolhe ou compartilha com o aplicativo. A sincronização do histórico depende também do Worker publicado, de `GOOGLE_CLIENT_ID`, `SESSION_SIGNING_SECRET` e do armazenamento Durable Objects configurado. O login obrigatório usa Google Identity Services e valida o ID token no Worker. **Não é necessário colocar um OAuth Client Secret no aplicativo nem pedir um segredo privado ao cliente**: o `GOOGLE_CLIENT_ID` é o identificador público do aplicativo, enquanto a autenticação da conta e a emissão do ID token são gerenciadas pelo Google. O segredo `SESSION_SIGNING_SECRET` pertence ao backend DG IA e assina as sessões internas; não é uma chave da conta Google do cliente. A chave `googleApiKey`, quando usada pelo Google Picker, é uma chave pública de API e deve ter restrições de origem/API no Google Cloud. O `googleAppId` identifica o projeto/app do Picker. Para geração e edição por Gemini, configure o secret `GEMINI_API_KEY` no Cloudflare Worker. Entrar com Google não substitui a chave da API Gemini. O token OAuth permanece em memória durante a sessão; não é gravado no armazenamento local. A publicação pública pode exigir configuração e verificação da tela de consentimento do Google.
 
 ## Inteligência artificial multimodelo
 
@@ -73,7 +73,7 @@ A DG IA possui caminhos de reconhecimento de fala para permitir pedidos falados,
 
 ## Interface de navegação
 
-A interface organiza a navegação em uma barra lateral: **New chat** inicia uma conversa; **Biblioteca de prompts** abre os prompts salvos; **Criações** reúne documentos, apresentações e geradores de jogos; e **Configurações** abre os ajustes. A barra lateral faz parte da interface web compartilhada por Android, Windows, Linux, macOS e navegadores; em telas grandes fica à direita e em telas estreitas abre como painel lateral. Ela mostra até 30 conversas recentes. Quando a conta Google e o Worker estão configurados, o histórico pode ser sincronizado por conta; sem o endpoint e o login concluído, o histórico permanece local. O botão “Atualizar aplicativo” e comandos como “DG IA, atualizar aplicativo” abrem as versões oficiais no GitHub.
+A interface organiza a navegação em uma barra lateral compartilhada entre Android, Windows, Linux, macOS e navegadores: **Nova conversa**, **Biblioteca de prompts**, **Criações**, **Música IA**, **Histórico**, **Plugins** e **Configurações**. A seção Música IA prepara letras e prompts com o modelo conectado e encaminha o usuário ao Suno para gerar o áudio; geração de áudio dentro do próprio DG IA ainda não está integrada. A barra lateral faz parte da interface web compartilhada por Android, Windows, Linux, macOS e navegadores; em telas grandes fica à direita e em telas estreitas abre como painel lateral. Ela mostra até 30 conversas recentes. Quando a conta Google e o Worker estão configurados, o histórico pode ser sincronizado por conta; sem o endpoint e o login concluído, o histórico permanece local. O botão “Atualizar aplicativo” e comandos como “DG IA, atualizar aplicativo” abrem as versões oficiais no GitHub.
 
 ## Recursos existentes
 
@@ -134,7 +134,8 @@ Consulte a aba **Actions** para ver o resultado de cada build. Um workflow confi
 
 - Nunca publique tokens, senhas ou chaves de API em arquivos do projeto.
 - Use GitHub Actions Secrets, variáveis de ambiente ou o cofre seguro do serviço.
-- Peça confirmação antes de excluir arquivos, desinstalar aplicativos, publicar conteúdo ou alterar repositórios.
+- Peça confirmação antes de excluir arquivos, desinstalar aplicativos, publicar conteúdo ou alterar repositórios. A limpeza multiplataforma de aplicativos não está implementada; o usuário deve revisar e desinstalar nas configurações do sistema.
+- Nunca solicite o OAuth Client Secret do usuário final. No fluxo Google Identity Services, o cliente autoriza a própria conta e o Google emite o ID token; os segredos internos do Worker permanecem no servidor.
 - Não execute plugins desconhecidos: código de terceiros pode acessar dados e recursos do aparelho.
 - Não declare uma integração funcional sem teste real.
 
