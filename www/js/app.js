@@ -19,10 +19,26 @@
     del(k) { try { localStorage.removeItem("jarvis:" + k); } catch (e) {} }
   };
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const COUNTRY_CODES = ["AF","AL","DZ","AD","AO","AG","AR","AM","AU","AT","AZ","BS","BH","BD","BB","BY","BE","BZ","BJ","BT","BO","BA","BW","BR","BN","BG","BF","BI","CV","KH","CM","CA","CF","TD","CL","CN","CO","KM","CG","CD","CR","CI","HR","CU","CY","CZ","DK","DJ","DM","DO","EC","EG","SV","GQ","ER","EE","SZ","ET","FJ","FI","FR","GA","GM","GE","DE","GH","GR","GD","GT","GN","GW","GY","HT","HN","HU","IS","IN","ID","IR","IQ","IE","IL","IT","JM","JP","JO","KZ","KE","KI","KP","KR","KW","KG","LA","LV","LB","LS","LR","LY","LI","LT","LU","MG","MW","MY","MV","ML","MT","MH","MR","MU","MX","FM","MD","MC","MN","ME","MA","MZ","MM","NA","NR","NP","NL","NZ","NI","NE","NG","MK","NO","OM","PK","PW","PA","PG","PY","PE","PH","PL","PT","QA","RO","RU","RW","KN","LC","VC","WS","SM","ST","SA","SN","RS","SC","SL","SG","SK","SI","SB","SO","ZA","SS","ES","LK","SD","SR","SE","CH","SY","TJ","TZ","TH","TL","TG","TO","TT","TN","TR","TM","TV","UG","UA","AE","GB","US","UY","UZ","VU","VA","VE","VN","PS","YE","ZM","ZW"];
+  function assistantName() {
+    const code = String(settings.country || "BR").toUpperCase();
+    if (code === "BR") return "DG IA";
+    const locale = settings.language && settings.language !== "auto" ? settings.language : (navigator.language || "en");
+    try {
+      const names = new Intl.DisplayNames([locale], { type: "region" });
+      return names.of(code) + " AI";
+    } catch (_) { return code + " AI"; }
+  }
+  function refreshAssistantIdentity() {
+    const name = assistantName();
+    const heading = document.getElementById("brandTitle");
+    if (heading) heading.textContent = name;
+    document.title = name;
+  }
 
   /* ---------- estado ---------- */
   const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
-  const settings = Object.assign({ provider: "claude", name: "", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
+  const settings = Object.assign({ provider: "claude", name: "", country: "BR", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
   let chats = store.get("chats", []);
@@ -70,9 +86,9 @@
   function renderMsg(m) {
     const body = h("div", { class: "body", text: m.text });
     if (typeof m.image === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(m.image)) {
-      body.append(h("div", { class: "generated-image-wrap" }, h("img", { class: "generated-image", src: m.image, alt: "Imagem criada pela DG IA", loading: "lazy" })));
+      body.append(h("div", { class: "generated-image-wrap" }, h("img", { class: "generated-image", src: m.image, alt: "Imagem criada por " + assistantName(), loading: "lazy" })));
     }
-    const wrap = h("div", { class: "msg " + m.role }, h("div", { class: "who", text: m.role === "user" ? (settings.name || "Você") : "DG IA" }), body);
+    const wrap = h("div", { class: "msg " + m.role }, h("div", { class: "who", text: m.role === "user" ? (settings.name || "Você") : assistantName() }), body);
     for (const l of m.links || []) {
       if (typeof l.url === "string" && /^https:\/\//.test(l.url)) {
       const link = h("a", { class: "lnk", href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.label || l.url });
@@ -321,7 +337,7 @@
     }
   }
   /* ---------- IA ---------- */
-  function persona() { return settings.persona + (settings.activePrompt ? "\nInstruções adicionais do prompt ativo: " + settings.activePrompt : "") + (settings.name ? " O usuário se chama " + settings.name + "." : ""); }
+  function persona() { return settings.persona + "\nNome de apresentação nesta região: " + assistantName() + ". No Brasil, o nome oficial de apresentação permanece DG IA. Esse nome é apenas uma identificação regional da mesma aplicação, não significa que exista um modelo separado, equipe local ou certificação legal. Não afirme o contrário." + (settings.activePrompt ? "\nInstruções adicionais do prompt ativo: " + settings.activePrompt : "") + (settings.name ? " O usuário se chama " + settings.name + "." : ""); }
   function buildMessages() {
     const turns = history.filter((m) => m.text).slice(-14).map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.text }));
     while (turns.length && turns[0].role !== "user") turns.shift();
@@ -929,6 +945,22 @@
   /* ---------- interface: ajustes ---------- */
   function bindSettings() {
     $("#setName").value = settings.name; $("#setPersona").value = settings.persona;
+    const countrySelect = $("#setCountry");
+    if (countrySelect) {
+      const locale = settings.language && settings.language !== "auto" ? settings.language : (navigator.language || "en");
+      let countryNames;
+      try { countryNames = new Intl.DisplayNames([locale], { type: "region" }); } catch (_) { countryNames = null; }
+      countrySelect.replaceChildren(...COUNTRY_CODES.map(code => {
+        const option = document.createElement("option");
+        option.value = code;
+        option.textContent = code === "BR" ? "Brasil — DG IA" : ((countryNames && countryNames.of(code)) || code) + " — " + ((countryNames && countryNames.of(code)) || code) + " AI";
+        return option;
+      }));
+      if (!COUNTRY_CODES.includes(settings.country)) settings.country = "BR";
+      countrySelect.value = settings.country;
+      countrySelect.addEventListener("change", e => { settings.country = e.target.value; save(); refreshAssistantIdentity(); });
+    }
+    refreshAssistantIdentity();
     $("#setLanguage").value = settings.language || "auto"; input.lang = settings.language === "en-US" ? "en-US" : "pt-BR";
     $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
     const save = () => store.set("settings", settings);
@@ -1228,7 +1260,7 @@
 
   /* ---------- início ---------- */
   function greet() {
-    push("assistant", "Olá" + (settings.name ? ", " + settings.name : "") + ". Sou a DG IA. Posso conversar e executar comandos compatíveis no seu dispositivo. Toque no círculo para falar ou digite um comando.");
+    push("assistant", "Olá" + (settings.name ? ", " + settings.name : "") + ". Sou " + assistantName() + ". Posso conversar e executar comandos compatíveis no seu dispositivo. Toque no círculo para falar ou digite um comando.");
   }
   const SUG = ["Que horas são?", "Quanto é 15 vezes 8?", "Timer de 1 minuto", "Criar imagem de uma cidade futurista", "Anota comprar café", "Abrir Spotify", "Tocar Spotify", "Abrir YouTube", "Tocar música de Ana Castela no Spotify"];
   $("#suggestions").append(...SUG.map((s) => h("button", { class: "sug", type: "button", text: s, onclick: () => send(s) })));
