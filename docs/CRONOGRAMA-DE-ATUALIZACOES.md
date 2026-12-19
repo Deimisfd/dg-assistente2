@@ -10,18 +10,28 @@ Este documento substitui o calendário anterior baseado em ciclos de 25 dias út
 
 Foi autorizada uma publicação extraordinária nesta data, mesmo que não seja dia útil. Esta exceção atende à solicitação específica de antecipar a correção do botão de download e a atualização da página principal do repositório. Ela não altera a regra mensal do quinto dia útil para as próximas atualizações. A publicação dos pacotes continua condicionada à compilação e aos testes concluídos com sucesso.
 
-## Prioridades antecipadas — atualização extraordinária de 19 de dezembro de 2026
+## Prioridades antecipadas — conclusão planejada até 22 de dezembro de 2026
 
-A atualização extraordinária de hoje deverá priorizar a preparação e a revisão dos requisitos de proteção contra abusos e privacidade, antecipando parte do trabalho que estava previsto para ciclos posteriores. O escopo de planejamento inclui:
+A prioridade é antecipar para 2026 aproximadamente **80% do escopo planejado** de proteção contra abusos, privacidade e segurança, com prazo de planejamento até **22 de dezembro de 2026**. Os **20% restantes** ficam reservados para aperfeiçoamentos e validações adicionais em 2028.
 
-- revisar os mecanismos de prevenção e resposta a uso abusivo, incluindo avisos, limitação proporcional, suspensão temporária quando necessária e possibilidade de contestação;
+### Escopo prioritário de 2026 — meta de aproximadamente 80%
+
+- revisar e documentar mecanismos de prevenção e resposta a uso abusivo, incluindo avisos, limitação proporcional, suspensão temporária quando necessária e possibilidade de contestação;
 - revisar autenticação, proteção de sessões, permissões e armazenamento seguro de credenciais, sem expor chaves, tokens ou dados pessoais;
 - conferir minimização de dados, transparência sobre dados tratados, fornecedores, retenção, exclusão e direitos das pessoas usuárias;
-- reforçar salvaguardas para crianças e adolescentes, com atenção ao melhor interesse, à adequação etária e aos requisitos legais aplicáveis;
-- documentar tratamento de denúncias e incidentes, revisão humana de medidas relevantes e comunicação clara das decisões;
-- identificar lacunas técnicas e jurídicas que precisem de implementação ou validação posterior.
+- revisar salvaguardas para crianças e adolescentes, considerando o melhor interesse, adequação etária e requisitos legais aplicáveis;
+- documentar o tratamento de denúncias e incidentes, a revisão humana de medidas relevantes e a comunicação clara das decisões;
+- identificar e registrar lacunas técnicas e jurídicas que precisem de implementação ou validação posterior.
 
-Esta antecipação não declara que controles já estejam implementados, que o sistema esteja certificado ou que a conformidade legal esteja comprovada. Cada medida deverá ser implementada e testada antes de ser anunciada como disponível.
+### Aperfeiçoamentos reservados para 2028 — aproximadamente 20%
+
+- aprofundar testes independentes e avaliações recorrentes de segurança e privacidade;
+- aperfeiçoar ferramentas de controle, transparência e gestão de dados para as pessoas usuárias;
+- melhorar monitoramento, análise de abuso, resposta a incidentes e revisão de decisões, com salvaguardas contra falsos positivos;
+- ampliar avaliações de proteção etária e de riscos dos recursos multimodais;
+- revisar os controles implementados em 2026 e corrigir lacunas identificadas.
+
+**Como interpretar a porcentagem:** 80% e 20% são metas aproximadas de distribuição do escopo no cronograma, não medições de funcionalidades prontas, testes aprovados ou conformidade legal. O prazo de 22 de dezembro é uma meta de planejamento; cada item só poderá ser marcado como concluído após implementação, testes e evidências verificáveis. Se não for possível validar até essa data, o item deverá permanecer pendente e ser reprogramado, sem declarar conclusão fictícia.
 
 ## Regra mensal
 
