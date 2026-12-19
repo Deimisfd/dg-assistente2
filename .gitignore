@@ -32,6 +32,21 @@ android/.externalNativeBuild/
 secrets/
 credentials/
 
+# Código e configurações que devem permanecer somente no ambiente privado
+/private-ai/
+/ai-private/
+/private/
+/config/private/
+/src/private/
+/www/private/
+/.dg-private/
+**/*.secret
+**/*.secret.*
+**/*private-key*
+**/*api-key*
+**/*access-token*
+**/*refresh-token*
+
 # Logs e arquivos temporários
 *.log
 logs/
