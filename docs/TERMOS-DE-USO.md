@@ -3,6 +3,8 @@
 **Projeto brasileiro de inteligência artificial, desenvolvido no Brasil.**  
 **Versão inicial: 1.0 — 18 de dezembro de 2026.**
 
+> **STATUS: EM DESENVOLVIMENTO.** O DG IA ainda não é uma versão final. Recursos podem estar incompletos, instáveis, indisponíveis ou sujeitos a erros. O funcionamento pode não corresponder às expectativas das pessoas usuárias. A publicação do código ou de instaladores não representa garantia de funcionamento, disponibilidade ou conclusão dos recursos.
+
 > **Aviso de publicação:** este é um texto-base de produto e precisa de revisão jurídica e preenchimento dos dados do responsável antes da disponibilização pública. Não substitui contrato ou aconselhamento jurídico.
 
 ## 1. Sobre o serviço
