@@ -35,29 +35,39 @@
     try { window.dispatchEvent(new CustomEvent("dg:navigation", { detail: item })); } catch (e) {}
   }
   async function nativeCall(method,...args) {
-    if(window.dgNative&&typeof window.dgNative[method]==="function") return window.dgNative[method](...args);
-    const capacitor = window.Capacitor || window.cap || null;
-    const plugins = capacitor && capacitor.Plugins ? capacitor.Plugins : null;
-    let devicePlugin = plugins && plugins.DgDevice;
-    /* Aceita também plugins registrados pela API de compatibilidade ou pelo pacote core. */
-    if (!devicePlugin && capacitor && typeof capacitor.registerPlugin === "function") {
-      try { devicePlugin = capacitor.registerPlugin("DgDevice"); } catch (e) {}
+    if (window.dgNative && typeof window.dgNative[method] === "function") {
+      return window.dgNative[method](...args);
+    }
+
+    /* Não chame capacitor.registerPlugin() no objeto global: em várias builds
+       Capacitor esse método não existe no runtime global e causava exatamente
+       "cap.registerPlugin is not a function". O plugin Java já registrado pelo
+       MainActivity deve estar exposto em Capacitor.Plugins / cap.Plugins. */
+    const registries = [
+      window.Capacitor && window.Capacitor.Plugins,
+      window.cap && window.cap.Plugins
+    ];
+    let devicePlugin = null;
+    for (const registry of registries) {
+      if (registry && registry.DgDevice) {
+        devicePlugin = registry.DgDevice;
+        break;
+      }
     }
     if (!devicePlugin) return null;
 
-    if (method === "openApp" && typeof devicePlugin.openApp === "function") {
-      return devicePlugin.openApp({ name: args[0] });
+    const calls = {
+      openApp: () => devicePlugin.openApp({ name: args[0] }),
+      playMusic: () => devicePlugin.playMusic({ query: args[0], provider: args[1] }),
+      spotifyControl: () => devicePlugin.spotifyControl({ action: args[0] }),
+      requestSpotifyAccess: () => devicePlugin.requestSpotifyAccess()
+    };
+    const invoke = calls[method];
+    if (typeof invoke !== "function") return null;
+    try { return await invoke(); }
+    catch (error) {
+      return { ok: false, error: String(error && error.message || error || "Falha ao chamar o plugin DgDevice.") };
     }
-    if (method === "playMusic" && typeof devicePlugin.playMusic === "function") {
-      return devicePlugin.playMusic({ query: args[0], provider: args[1] });
-    }
-    if (method === "spotifyControl" && typeof devicePlugin.spotifyControl === "function") {
-      return devicePlugin.spotifyControl({ action: args[0] });
-    }
-    if (method === "requestSpotifyAccess" && typeof devicePlugin.requestSpotifyAccess === "function") {
-      return devicePlugin.requestSpotifyAccess();
-    }
-    return null;
   }
   window.DG_DEVICE={
     recordNavigation(action, target, detail) { record(String(action || "link"), String(target || ""), detail); },
