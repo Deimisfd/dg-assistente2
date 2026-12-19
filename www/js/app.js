@@ -39,9 +39,9 @@
   /* ---------- estado ---------- */
   const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
   const DEVICE_TIME_ZONE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (_) { return "UTC"; } })();
-  const settings = Object.assign({ provider: "openai", name: "", country: "BR", timeZone: DEVICE_TIME_ZONE, timeZoneAuto: true, persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
+  const settings = Object.assign({ provider: "cloudflare", name: "", country: "BR", timeZone: DEVICE_TIME_ZONE, timeZoneAuto: true, persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
   if (settings.timeZoneAuto !== false) { settings.timeZone = DEVICE_TIME_ZONE; settings.timeZoneAuto = true; }
-  if (!["openai", "gemini", "cloudflare"].includes(settings.provider)) settings.provider = "openai";
+  if (!["openai", "gemini", "cloudflare"].includes(settings.provider)) settings.provider = "cloudflare";
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
   let chats = store.get("chats", []);
