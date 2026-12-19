@@ -280,16 +280,3 @@ jobs:
           path: build-output/android/DG-IA.apk
           if-no-files-found: error
           retention-days: 14
-
-      - name: Publicar APK na release v1.3.1
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          TAG="ultima"
-          APK="build-output/android/DG-IA.apk"
-          test -s "$APK"
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
-          gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name == "DG-IA.apk") | .name' | grep -Fx "DG-IA.apk"
