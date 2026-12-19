@@ -65,7 +65,7 @@ jobs:
               config = json.loads(match.group(1)) if match else {}
           except Exception:
               config = {}
-          config["aiEndpoint"] = os.environ.get("DG_AI_ENDPOINT", "")
+          endpoint = os.environ.get("DG_AI_ENDPOINT", "").strip()\nif endpoint:\n    config["aiEndpoint"] = endpoint
           with open(path, "w", encoding="utf-8") as f:
               f.write("window.DG_CONFIG = " + json.dumps(config) + ";\n")
           PY
