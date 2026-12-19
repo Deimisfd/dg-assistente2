@@ -108,10 +108,26 @@ jobs:
           if (!(Test-Path 'build-output/windows/installer/DG-Instalador-Setup-x86-32bits.exe')) { throw 'Instalador x86 32 bits ausente.' }
 
       - uses: actions/upload-artifact@v4
-        name: Guardar instalador Windows
+        name: Guardar instalador x64
         with:
-          name: DG-Windows-Instalavel
-          path: build-output/windows/installer/*.exe
+          name: DG-Windows-x64-Instalador
+          path: build-output/windows/installer/DG-Instalador-Setup.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        name: Guardar instalador x86 32 bits
+        with:
+          name: DG-Windows-x86-32bits-Instalador
+          path: build-output/windows/installer/DG-Instalador-Setup-x86-32bits.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        name: Guardar instalador ARM64
+        with:
+          name: DG-Windows-ARM64-Instalador
+          path: build-output/windows/installer/DG-Instalador-Setup-arm64.exe
           if-no-files-found: error
           retention-days: 14
       - name: Anexar instalador à Release principal
