@@ -53,18 +53,21 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 
 Todos os downloads de versões já publicadas continuam organizados **nesta mesma página principal (README)**, por sistema operacional. Os links diretos abaixo apontam para arquivos que já existiam na Release principal `ultima`, conferidos em 19/12/2026.
 
-### Windows — x64 (Intel/AMD)
-- [Windows x64 — instalador (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
-- [Windows x64 — versão portátil (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
+### Windows — Intel/AMD
+- **x64 (64 bits):** [instalador](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) · [portátil](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
+- **x86 (32 bits):** instalador e portátil — serão anexados à Release depois da validação das compilações.
+- **ARM64 (64 bits):** instalador e portátil — serão anexados à Release depois da validação das compilações.
 
-### Android — APK
+### Android
 - [Android 8 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-8-mais.apk)
 - [Android 9 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-9-mais.apk)
 
-### Linux — x64 (Intel/AMD)
-- [Linux / Debian / Ubuntu — pacote .deb x64, versão 1.3.3](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.deb)
+### Linux — x86_64 / ARM64 / ARMv7
+- **x64 (64 bits, Intel/AMD):** [.deb](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.deb) · [AppImage](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.AppImage)
+- **ARM64 (64 bits):** .deb e AppImage — serão anexados à Release depois da validação das compilações.
+- **ARMv7 (32 bits, ARM):** .deb e AppImage — serão anexados à Release depois da validação das compilações.
 
-- [Linux — AppImage x64, versão 1.3.3](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.AppImage)
+**Limitação importante:** Linux x86 (Intel/AMD) de 32 bits não é suportado pelo Electron moderno usado neste projeto. ARMv7 é uma arquitetura ARM de 32 bits diferente de x86; não serve para computadores Intel/AMD de 32 bits.
 
 ### macOS
 - **Apple Silicon (ARM64 — M1/M2/M3 e posteriores):**
@@ -74,25 +77,15 @@ Todos os downloads de versões já publicadas continuam organizados **nesta mesm
   - [macOS — DMG x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.dmg)
   - [macOS — ZIP x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.zip)
 
-### Windows x86 — 32 bits
+### Arquiteturas e disponibilidade
 
-Também serão geradas versões para computadores Windows antigos de 32 bits:
+Os workflows estão configurados para separar as compilações por arquitetura e anexar os arquivos gerados à Release principal `ultima`:
 
-- **Windows x86 32 bits:** portátil (.exe) e instalador (.exe).
-- **Windows x64 64 bits:** portátil (.exe) e instalador (.exe).
-- **Windows ARM64 64 bits:** portátil (.exe) e instalador (.exe).
+- **Windows:** x86 32 bits, x64 64 bits e ARM64 64 bits; cada arquitetura terá instalador e versão portátil.
+- **Linux:** x64 64 bits, ARM64 64 bits e ARMv7 32 bits; cada arquitetura terá pacote `.deb` e AppImage.
+- **Android:** APKs Android 8+ e Android 9+ permanecem na seção acima.
 
-Os arquivos terão nomes diferentes para evitar instalar por engano uma arquitetura incompatível. A compilação ainda precisa terminar e ser validada antes de os novos arquivos serem considerados disponíveis na Release principal.
-
-### Builds ARM64 para computadores
-
-Os workflows foram atualizados para gerar pacotes ARM64, separados dos pacotes x64:
-
-- **Windows ARM64:** [portátil e instalador — acompanhar compilação](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml) · [workflow do instalador](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
-- **Linux ARM64:** [pacote .deb e AppImage — acompanhar compilação](https://github.com/Deimisfd/dg-assistente2/actions/workflows/linux-packages.yml)
-- **macOS ARM64 (Apple Silicon):** [DMG e ZIP — acompanhar compilação](https://github.com/Deimisfd/dg-assistente2/actions/workflows/macos-build.yml)
-
-**Importante:** os links acima abrem os workflows; não são links diretos de instaladores. Os downloads ARM64 só devem ser adicionados à Release `ultima` depois que cada compilação terminar e os arquivos forem verificados. Não use os pacotes x64 em um computador ARM64 sem confirmar a compatibilidade.
+Os pacotes novos só devem ser considerados disponíveis depois que o GitHub Actions concluir a compilação e os arquivos aparecerem na Release. Linux x86 Intel/AMD de 32 bits não é oferecido porque o Electron moderno não fornece suporte a essa arquitetura; ARMv7 32 bits é apenas para dispositivos ARM compatíveis.
 
 ### Histórico de compilações anteriores
 Os workflows anteriores permanecem disponíveis para consulta:
