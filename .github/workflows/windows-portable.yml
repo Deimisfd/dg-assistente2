@@ -90,11 +90,11 @@ jobs:
           $file = 'dist/DG-Portatil.exe'
           if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'DG-Portatil.exe não foi gerado.' }
 
-      - name: Separar saída Windows portátil
+      - name: Conferir os dois executáveis portáteis
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path 'build-output/windows/portable' | Out-Null
-          Copy-Item 'dist/DG-Portatil.exe' 'build-output/windows/portable/DG-Portatil.exe' -Force
+          if (!(Test-Path 'build-output/windows/portable/DG-Portatil.exe')) { throw 'Build x64 ausente.' }
+          if (!(Test-Path 'build-output/windows/portable/DG-Portatil-arm64.exe')) { throw 'Build ARM64 ausente.' }
 
       - uses: actions/upload-artifact@v4
         name: Guardar EXE portátil
