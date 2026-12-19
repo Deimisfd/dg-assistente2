@@ -906,20 +906,25 @@
     $("#downloadGame").addEventListener("click",()=>downloadFile(new Blob([gameOutput],{type:"text/plain"}),$("#gamePlatform").value==="roblox"?"jogo-roblox.lua":"jogo-android-kotlin.txt"));
   }
 
-  /* ---------- abas ---------- */
-  const tabs = ["chat", "tools", "plugins", "prompts", "settings"];
+  /* ---------- navegação pela barra lateral ---------- */
+  const panels = ["chat", "tools", "plugins", "prompts", "settings"];
   function show(name) {
-    for (const t of tabs) {
-      $("#panel-" + t).hidden = t !== name;
-      $("#tab-" + t).setAttribute("aria-selected", String(t === name));
+    for (const panel of panels) {
+      const element = $("#panel-" + panel);
+      if (element) element.hidden = panel !== name;
     }
-    const sideMap = { prompts: "sideLibrary", tools: "sideCreate", settings: "sideSettings" };
+    const sideMap = {
+      chat: "sideChat",
+      prompts: "sideLibrary",
+      tools: "sideCreate",
+      plugins: "sidePlugins",
+      settings: "sideSettings"
+    };
     document.querySelectorAll(".sidebar .side-link").forEach(el => el.classList.remove("active"));
     const active = sideMap[name] && $("#" + sideMap[name]);
     if (active) active.classList.add("active");
     if (name === "chat") renderSidebarChats();
   }
-  for (const t of tabs) $("#tab-" + t).addEventListener("click", () => show(t));
   function newChat() {
     persist();
     activeChatId = "chat-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
@@ -933,10 +938,6 @@
     if (cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; }
     speaking = false; busy = false; pending = ""; setStatus("idle");
   }
-  const menuTrigger = $("#menuTrigger"), menuPop = $("#menuPop");
-  menuTrigger.addEventListener("click", () => { const open = menuPop.hidden; menuPop.hidden = !open; menuTrigger.setAttribute("aria-expanded", String(open)); });
-  $("#menuSettings").addEventListener("click", () => { menuPop.hidden = true; show("settings"); closeSidebar(); });
-  $("#menuNewChat").addEventListener("click", () => { menuPop.hidden = true; newChat(); closeSidebar(); });
   function closeSidebar() { document.body.classList.remove("sidebar-open"); }
   function openSidebar() { document.body.classList.add("sidebar-open"); }
   $("#sidebarToggle").addEventListener("click", () => {
@@ -951,6 +952,7 @@
   document.addEventListener("keydown", event => { if (event.key === "Escape") closeSidebar(); });
   $("#sidebarBackdrop").addEventListener("click", closeSidebar);
   $("#sideNewChat").addEventListener("click", () => { newChat(); closeSidebar(); });
+  $("#sideChat").addEventListener("click", () => { show("chat"); closeSidebar(); input.focus(); });
   $("#sideLibrary").addEventListener("click", () => { show("prompts"); closeSidebar(); });
   $("#sideCreate").addEventListener("click", () => { show("tools"); closeSidebar(); });
   $("#sidePlugins").addEventListener("click", () => { show("plugins"); closeSidebar(); });
@@ -969,7 +971,6 @@
     closeSidebar();
   });
   $("#sideSettings").addEventListener("click", () => { show("settings"); closeSidebar(); });
-  document.addEventListener("click", e => { if (!e.target.closest(".menu-wrap")) menuPop.hidden = true; });
 
 
   /* ---------- memória local: histórico de navegação e ações ---------- */
