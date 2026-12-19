@@ -72,7 +72,7 @@ Esta frente integra o pacote de segurança e privacidade. A meta é implementar,
 ## Regra mensal
 
 - A data-base de cada mês é o **quinto dia útil**, contando segunda a sexta-feira.
-- **Janela de execução das atualizações mensais: das 02h00 às 06h00 (America/Sao_Paulo)**. O horário preferencial de início é 03h00, e a atualização deverá ser concluída até 04h00. Se não for possível concluir e validar nesse intervalo, não anunciar a atualização como concluída; registrar a pendência e reagendar a conclusão com segurança.
+- **Janela de execução das atualizações mensais: das 02h00 às 06h00 (America/Sao_Paulo)**. O horário preferencial de início é 02h00, e a atualização deverá ser concluída até 06h00. Se não for possível concluir e validar nesse intervalo, não anunciar a atualização como concluída; registrar a pendência e reagendar a conclusão com segurança.
 - Antes de confirmar a data, excluir feriados oficiais nacionais, estaduais e municipais aplicáveis, além das datas comemorativas e observâncias internacionais relevantes para o público/país da distribuição.
 - Para o calendário brasileiro, também excluir as datas comemorativas municipais da localidade de referência mantida em configuração privada. O nome do município e qualquer indicação de residência não devem ser publicados no site, no README, no GitHub, nos instaladores ou nas notas de versão.
 - Bloquear sempre 24 e 25 de dezembro, 30 e 31 de dezembro e 1º de janeiro, além de outras datas comemorativas importantes identificadas no calendário aplicável.
