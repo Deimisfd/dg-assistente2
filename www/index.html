@@ -309,6 +309,7 @@ body.sidebar-settings-open #panel-settings{display:block!important}
     <div class="card">
       <h3>Perfil</h3>
       <div class="field" style="margin-top:10px"><span>Como devo chamar você</span><input type="text" id="setName" placeholder="Seu nome"></div>
+      <div class="field"><span>País de apresentação da IA (195 países)</span><select id="setCountry" aria-describedby="countryHelp"></select><p class="muted" id="countryHelp">No Brasil, o nome permanece DG IA. Nos outros países, o nome de apresentação usa o nome do país no idioma da interface, seguido de AI. Isso altera a identificação exibida, não cria um modelo independente nem comprova conformidade jurídica local.</p><p><a href="mapa-legal-internacional.html" target="_blank" rel="noopener noreferrer">Consultar mapa internacional de leis</a></p></div>
       <div class="field"><span>Personalidade (instruções para a IA)</span><textarea id="setPersona" rows="5"></textarea></div>
     </div>
     <div class="card">
@@ -364,7 +365,7 @@ body.sidebar-settings-open #panel-settings{display:block!important}
 </aside>
 <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Fechar navegação" hidden></button>
 <div class="app-main">
-  <header class="app-header"><div class="brand-area"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Abrir navegação">☰</button><h1>DG IA</h1></div><div class="header-actions"><span class="chip" id="status" data-state="idle">Pronto</span></div></header>
+  <header class="app-header"><div class="brand-area"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Abrir navegação">☰</button><h1 id="brandTitle">DG IA</h1></div><div class="header-actions"><span class="chip" id="status" data-state="idle">Pronto</span></div></header>
 <div role="status" style="margin:12px 0;padding:12px 14px;border:1px solid var(--warn);border-radius:12px;background:var(--surface);color:var(--fg)"><strong>DG IA — PROJETO BRASILEIRO DE INTELIGÊNCIA ARTIFICIAL, DESENVOLVIDO NO BRASIL — EM DESENVOLVIMENTO</strong><br>Esta ainda não é uma versão final. Algumas funções podem estar incompletas, instáveis, indisponíveis ou apresentar erros. O funcionamento pode não corresponder às expectativas; nem todos os recursos estão prontos ou garantidos.</div>
 
 
