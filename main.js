@@ -149,6 +149,38 @@ ipcMain.handle("dg:play-music", async (_event, { query, provider }) => {
   catch (e) { return { ok: false, error: "Não consegui abrir o streaming escolhido." }; }
 });
 
+// Controle do Spotify no aplicativo desktop. Android usa o plugin nativo DgDevice.
+function runSpotifyCommand(command, args = []) {
+  return new Promise(resolve => {
+    const child = spawn(command, args, { windowsHide: true, stdio: "ignore" });
+    child.once("error", error => resolve({ ok: false, error: String(error && error.message || "Comando de mídia indisponível.") }));
+    child.once("exit", code => resolve(code === 0 ? { ok: true } : { ok: false, error: "O Spotify não respondeu ao comando de mídia. Confirme se está instalado e aberto." }));
+  });
+}
+ipcMain.handle("dg:spotify-control", async (_event, action) => {
+  const command = action === "next" ? "next" : action === "play" ? "play" : "";
+  if (!command) return { ok: false, error: "Comando do Spotify inválido." };
+  try {
+    if (process.platform === "darwin") {
+      const script = command === "next" ? 'tell application "Spotify" to next track' : 'tell application "Spotify" to play';
+      const result = await runSpotifyCommand("osascript", ["-e", script]);
+      return result.ok ? { ok: true, action: command, mode: "desktop" } : result;
+    }
+    if (process.platform === "linux") {
+      const result = await runSpotifyCommand("playerctl", ["--player=spotify", command === "next" ? "next" : "play"]);
+      return result.ok ? { ok: true, action: command, mode: "desktop" } : { ok: false, error: "No Linux, instale o playerctl e deixe o Spotify aberto para controlar a reprodução." };
+    }
+    if (process.platform === "win32") {
+      try { await shell.openExternal("spotify:"); } catch (e) {}
+      const vk = command === "next" ? "0xB0" : "0xB3";
+      const script = "Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class DGMediaKey { [DllImport(\"user32.dll\")] public static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo); }'; [DGMediaKey]::keybd_event(" + vk + ",0,0,[UIntPtr]::Zero); [DGMediaKey]::keybd_event(" + vk + ",0,2,[UIntPtr]::Zero)";
+      const result = await runSpotifyCommand("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script]);
+      return result.ok ? { ok: true, action: command, mode: command === "play" ? "windows-media-toggle" : "desktop" } : { ok: false, error: "Não consegui enviar o comando de mídia do Windows." };
+    }
+    return { ok: false, error: "Controle direto do Spotify não disponível neste sistema." };
+  } catch (e) { return { ok: false, error: String(e && e.message || "Falha no controle do Spotify.") }; }
+});
+
 ipcMain.handle("dg:ai", async (_event, { endpoint, body }) => {
   try {
     if (!/^https:\/\//i.test(String(endpoint || ""))) return { status: 0, data: null, error: "Serviço de IA não configurado." };
