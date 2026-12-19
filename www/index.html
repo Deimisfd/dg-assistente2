@@ -152,10 +152,46 @@ nav[role=tablist]{display:none}
  .app-header h1{font-size:1.35rem}
 }
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+/* Refinamento da barra lateral: navegação compacta, pesquisa e estados acessíveis */
+:root{--sidebar-width:272px}
+.wrap{grid-template-columns:var(--sidebar-width) minmax(0,1fr);transition:grid-template-columns .2s ease}
+.sidebar{background:var(--bg);border-right:1px solid var(--line);padding:14px 12px;gap:8px}
+.side-new{min-height:44px;border-radius:10px;background:var(--surface);border-color:var(--line);font-weight:600;transition:background .15s,border-color .15s}
+.side-new:hover{background:var(--surface2);border-color:var(--accent)}
+.side-search-wrap{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 12px;border:1px solid transparent;border-radius:10px;background:var(--surface);color:var(--muted)}
+.side-search-wrap:focus-within{border-color:var(--accent);color:var(--accent)}
+.side-search-wrap>span{font-size:1.25rem;line-height:1}
+.side-search-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--fg);font:400 .86rem var(--font-body)}
+.side-search-wrap input::placeholder{color:var(--muted)}
+.side-label{padding:16px 10px 5px;font-size:.66rem}
+.side-link{min-height:40px;border-radius:9px;transition:background .15s,color .15s}
+.side-link:hover{background:var(--surface2);color:var(--fg)}
+.side-link.active{background:var(--surface2);color:var(--accent)}
+.side-chat-list{overflow-y:auto;min-height:0}
+.side-chat-list:empty:after{content:'Suas conversas recentes aparecerão aqui.';display:block;padding:8px 10px;color:var(--muted);font-size:.78rem;line-height:1.5}
+.side-brand{font-family:var(--font-body);letter-spacing:0;font-size:.88rem}
+.side-brand:before{content:'DG';display:inline-grid;place-items:center;width:28px;height:28px;margin-right:9px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.sidebar-toggle{border:0;background:transparent;font-size:1.25rem}
+.sidebar-toggle:hover{background:var(--surface2)}
+body.sidebar-collapsed .wrap{grid-template-columns:76px minmax(0,1fr)}
+body.sidebar-collapsed .sidebar{padding-inline:10px;align-items:center}
+body.sidebar-collapsed .side-new{justify-content:center;width:48px;padding:8px;font-size:0}
+body.sidebar-collapsed .side-new span{font-size:1.35rem}
+body.sidebar-collapsed .side-search-wrap{width:48px;justify-content:center;padding:0;font-size:0}
+body.sidebar-collapsed .side-search-wrap input,body.sidebar-collapsed .side-search-wrap>span{display:none}
+body.sidebar-collapsed .side-label,body.sidebar-collapsed .side-brand small{display:none}
+body.sidebar-collapsed .side-link{justify-content:center;width:48px;padding:9px;font-size:0}
+body.sidebar-collapsed .side-link span{font-size:1rem}
+body.sidebar-collapsed .side-chat-list .side-link{display:none}
+body.sidebar-collapsed .side-brand{font-size:0;padding:14px 0}
+body.sidebar-collapsed .side-brand:before{margin:0}
+@media(max-width:760px){.wrap{display:block}body.sidebar-collapsed .wrap{display:block}.sidebar{align-items:stretch}body.sidebar-collapsed .sidebar{align-items:stretch}body.sidebar-collapsed .side-new{width:100%;justify-content:flex-start;font-size:.92rem}body.sidebar-collapsed .side-new span{font-size:1.25rem}body.sidebar-collapsed .side-search-wrap{width:100%;justify-content:flex-start;padding:0 12px;font-size:inherit}body.sidebar-collapsed .side-search-wrap input,body.sidebar-collapsed .side-search-wrap>span{display:block}body.sidebar-collapsed .side-label,body.sidebar-collapsed .side-brand small{display:block}body.sidebar-collapsed .side-link{width:100%;justify-content:flex-start;font-size:.88rem}body.sidebar-collapsed .side-link span{font-size:1rem}body.sidebar-collapsed .side-chat-list .side-link{display:flex}body.sidebar-collapsed .side-brand{font-size:.88rem;padding:14px 10px}body.sidebar-collapsed .side-brand:before{margin-right:9px}}
+@media(prefers-reduced-motion:reduce){.wrap,.side-new,.side-link{transition:none}}
 </style><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body>
 
 <div class="wrap"><aside class="sidebar" id="sidebar" aria-label="Navegação principal">
-  <button class="side-new" id="sideNewChat" type="button"><span>＋</span> New chat</button>
+  <button class="side-new" id="sideNewChat" type="button" title="Nova conversa"><span>＋</span> Nova conversa</button>
+  <label class="side-search-wrap" aria-label="Pesquisar conversas"><span>⌕</span><input id="sideSearch" type="search" placeholder="Pesquisar conversas" autocomplete="off"></label>
   <div class="side-label">Biblioteca</div>
   <button class="side-link" id="sideLibrary" type="button"><span>▤</span> Biblioteca de prompts</button>
   <button class="side-link" id="sideCreate" type="button"><span>✧</span> Criações</button>
