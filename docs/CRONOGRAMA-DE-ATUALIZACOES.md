@@ -13,7 +13,7 @@ Foi autorizada uma publicação extraordinária nesta data, mesmo que não seja 
 ## Regra mensal
 
 - A data-base de cada mês é o **quinto dia útil**, contando segunda a sexta-feira.
-- **Horário de todas as atualizações mensais: 03h00 (America/Sao_Paulo)**. O horário é o início planejado da janela de atualização; não garante que a publicação termine nesse horário.
+- **Janela de execução das atualizações mensais: das 03h00 às 04h00 (America/Sao_Paulo)**. O horário preferencial de início é 03h00, e a atualização deverá ser concluída até 04h00. Se não for possível concluir e validar nesse intervalo, não anunciar a atualização como concluída; registrar a pendência e reagendar a conclusão com segurança.
 - Antes de confirmar a data, excluir feriados oficiais nacionais, estaduais e municipais aplicáveis, além das datas comemorativas e observâncias internacionais relevantes para o público/país da distribuição.
 - Para o calendário brasileiro, também excluir as datas comemorativas municipais da localidade de referência mantida em configuração privada. O nome do município e qualquer indicação de residência não devem ser publicados no site, no README, no GitHub, nos instaladores ou nas notas de versão.
 - Bloquear sempre 24 e 25 de dezembro, 30 e 31 de dezembro e 1º de janeiro, além de outras datas comemorativas importantes identificadas no calendário aplicável.
@@ -65,7 +65,7 @@ A monetização e os limites comerciais de utilização só poderão começar a 
 
 ## Revisão anual da documentação do GitHub — quinto dia útil de janeiro
 
-A documentação do repositório deverá passar por uma revisão anual integrada à atualização de janeiro, no **quinto dia útil de janeiro, às 03h00 (America/Sao_Paulo)**. Assim, a revisão documental segue a mesma data e o mesmo horário planejados para as demais atualizações. O horário busca um período de menor movimento, mas não é possível garantir que ninguém esteja usando o GitHub.
+A documentação do repositório deverá passar por uma revisão anual integrada à atualização de janeiro, no **quinto dia útil de janeiro**, dentro da janela das **03h00 às 04h00 (America/Sao_Paulo)**. O horário preferencial de início é 03h00 e a revisão deve ser concluída até 04h00. O horário busca um período de menor movimento, mas não é possível garantir que ninguém esteja usando o GitHub.
 
 A revisão anual deverá:
 
@@ -81,11 +81,12 @@ Esta revisão anual integra a atualização de janeiro. A inclusão neste cronog
 ## Processo de cada atualização
 
 1. Calcular o quinto dia útil e aplicar a lista atualizada de feriados e bloqueios.
-2. Registrar o escopo e os critérios de aceitação.
-3. Implementar alterações pequenas, preservando o histórico Git e os recursos existentes.
-4. Executar verificações automatizadas e testes manuais pertinentes.
-5. Atualizar documentação, traduções e notas de versão.
-6. Publicar somente os pacotes que tenham sido compilados e verificados. Se um teste falhar ou não puder ser executado, manter o pacote como pendente e explicar a limitação.
+2. Iniciar preferencialmente às 03h00 e concluir atualização, validações e publicação até 04h00 (America/Sao_Paulo); se não for possível, registrar a pendência sem declarar sucesso.
+3. Registrar o escopo e os critérios de aceitação.
+4. Implementar alterações pequenas, preservando o histórico Git e os recursos existentes.
+5. Executar verificações automatizadas e testes manuais pertinentes.
+6. Atualizar documentação, traduções e notas de versão.
+7. Publicar somente os pacotes que tenham sido compilados e verificados. Se um teste falhar ou não puder ser executado, manter o pacote como pendente e explicar a limitação.
 
 ## Plataformas e critérios de publicação
 
