@@ -123,11 +123,15 @@
     const email = String(event && event.detail && event.detail.email || "").trim().toLowerCase();
     accountScope = email ? encodeURIComponent(email) : "";
     if (accountScope) {
+      const legacyActiveChatId = activeChatId;
       const scopedChats = store.get("chats:" + accountScope, null);
       if (Array.isArray(scopedChats)) chats = scopedChats;
-      else if (!store.get("legacyChatsMigrated", false)) { store.set("legacyChatsMigrated", true); store.set("chats:" + accountScope, chats); }
-      else chats = [];
-      activeChatId = store.get("activeChatId:" + accountScope, "");
+      else if (!store.get("legacyChatsMigrated", false)) {
+        store.set("legacyChatsMigrated", true);
+        store.set("chats:" + accountScope, chats);
+        store.set("activeChatId:" + accountScope, legacyActiveChatId);
+      } else chats = [];
+      activeChatId = store.get("activeChatId:" + accountScope, legacyActiveChatId);
     }
     const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
     if (!endpoint || !window.DG_AUTH || !window.DG_AUTH.isAuthenticated()) return;
