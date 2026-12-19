@@ -84,6 +84,16 @@ jobs:
           if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'Instalador ARM64 não foi gerado.' }
           Copy-Item $file 'build-output/windows/installer/DG-Instalador-Setup-arm64.exe' -Force
 
+      - name: Compilar versão Windows x86 32 bits
+        run: npm run build:win:installer:ia32
+
+      - name: Validar e guardar versão Windows x86 32 bits
+        shell: pwsh
+        run: |
+          $file = 'dist/DG-Instalador-Setup.exe'
+          if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'Build Windows x86 32 bits não foi gerado.' }
+          Copy-Item $file 'build-output/windows/installer/DG-Instalador-Setup-x86-32bits.exe' -Force
+
       - name: Validar instalador
         shell: pwsh
         run: |
@@ -95,6 +105,7 @@ jobs:
         run: |
           if (!(Test-Path 'build-output/windows/installer/DG-Instalador-Setup.exe')) { throw 'Instalador x64 ausente.' }
           if (!(Test-Path 'build-output/windows/installer/DG-Instalador-Setup-arm64.exe')) { throw 'Instalador ARM64 ausente.' }
+          if (!(Test-Path 'build-output/windows/installer/DG-Instalador-Setup-x86-32bits.exe')) { throw 'Instalador x86 32 bits ausente.' }
 
       - uses: actions/upload-artifact@v4
         name: Guardar instalador Windows
