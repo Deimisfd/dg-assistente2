@@ -17,7 +17,7 @@ Foi autorizada uma publicação extraordinária nesta data, mesmo que não seja 
 
 **Prioridade de publicação:** implementar, testar e, se todas as verificações forem aprovadas, publicar hoje, **19/12/2026**, os escopos prioritários de aproximadamente **80%** da frente de privacidade/segurança e **90%** da frente de prevenção de criação abusiva de múltiplas contas. O prazo-limite de prioridade para concluir e validar os itens restantes do escopo de hoje é **22/12/2026**. A data de hoje é uma meta de execução, não prova de que a implementação ou a publicação já ocorreu.
 
-Os aperfeiçoamentos restantes das duas frentes passam a ser planejados para o **quinto dia útil de janeiro de 2027: sexta-feira, 08/01/2027**, na janela das **02h00 às 06h00 (America/Sao_Paulo)**. Para privacidade/segurança, essa etapa corresponde aos **20% restantes**; para prevenção de múltiplas contas, corresponde aos **10% restantes**. Essa revisão de janeiro substitui as previsões anteriores de reservar os 20% de privacidade para 2028 e os 10% de múltiplas contas para outro período de 2027.
+Os aperfeiçoamentos restantes das duas frentes passam a ser planejados para o **quinto dia útil de janeiro de 2027: sexta-feira, 08/01/2027**, na janela das **02h00 às 06h45 (America/Sao_Paulo)**. Para privacidade/segurança, essa etapa corresponde aos **20% restantes**; para prevenção de múltiplas contas, corresponde aos **10% restantes**. Essa revisão de janeiro substitui as previsões anteriores de reservar os 20% de privacidade para 2028 e os 10% de múltiplas contas para outro período de 2027.
 
 ### Escopo prioritário de 2026 — meta de aproximadamente 80%
 
@@ -40,7 +40,7 @@ Os aperfeiçoamentos restantes das duas frentes passam a ser planejados para o *
 
 ### Proteção contra criação abusiva de múltiplas contas — prioridade em 19/12/2026
 
-Esta frente integra o pacote de segurança e privacidade. A meta é implementar, testar e, se aprovada, publicar **90% do escopo prioritário hoje, 19/12/2026**, com conclusão dos itens prioritários pendentes até 22/12/2026. Os **10% restantes** ficam para a revisão de aperfeiçoamentos no quinto dia útil de janeiro de 2027 (**08/01/2027**, 02h00–06h00, horário de Brasília). As porcentagens representam distribuição planejada, não funcionalidades concluídas.
+Esta frente integra o pacote de segurança e privacidade. A meta é implementar, testar e, se aprovada, publicar **90% do escopo prioritário hoje, 19/12/2026**, com conclusão dos itens prioritários pendentes até 22/12/2026. Os **10% restantes** ficam para a revisão de aperfeiçoamentos no quinto dia útil de janeiro de 2027 (**08/01/2027**, 02h00–06h45, horário de Brasília). As porcentagens representam distribuição planejada, não funcionalidades concluídas.
 
 #### Escopo prioritário — 90% até 22/12/2026
 
@@ -69,10 +69,19 @@ Esta frente integra o pacote de segurança e privacidade. A meta é implementar,
 
 **Resultado observado nesta execução:** o workflow de publicação do Worker falhou na etapa de validação porque os quatro GitHub Secrets exigidos pelo workflow estavam vazios/indisponíveis: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GOOGLE_CLIENT_ID` e `SESSION_SIGNING_SECRET`. Portanto, o novo código está no branch `main`, mas **não foi implantado na Cloudflare e não está ativo para usuários**. O responsável pela conta deve configurar os valores diretamente em GitHub → Settings → Secrets and variables → Actions; nunca enviar esses valores por chat ou commitá-los no repositório. Os builds de aplicativos dependem de workflows próprios e não comprovam, por si só, que o backend foi implantado. A frente só poderá ser considerada concluída após configuração segura, deploy, health check e testes funcionais.
 
+## Janela semanal de atualização — regra vigente
+
+- **Dias autorizados:** segunda-feira a sábado.
+- **Horário:** início preferencial às **02h00** e término previsto até **06h45**, no fuso **America/Sao_Paulo** (horário de Brasília).
+- **Domingo:** sem atualizações programadas.
+- A janela de 02h00 a 06h45 é o período operacional planejado para iniciar, compilar, testar e publicar quando houver alterações aprovadas. Não significa que uma execução iniciada às 02h00 necessariamente terminará até 06h45.
+- O GitHub Actions pode atrasar o início de execuções agendadas e não garante conclusão dentro da janela. Se uma compilação, teste ou publicação ultrapassar 06h45, ela não deve ser declarada concluída sem validação; registrar o estado real e continuar/reagendar com segurança.
+- Esta regra substitui os horários anteriores de término às 06h00 em todo este cronograma. Preservar o histórico Git das versões anteriores da documentação.
+
 ## Regra mensal
 
 - A data-base de cada mês é o **quinto dia útil**, contando segunda a sexta-feira.
-- **Janela de execução das atualizações mensais: das 02h00 às 06h00 (America/Sao_Paulo)**. O horário preferencial de início é 02h00, e a atualização deverá ser concluída até 06h00. Se não for possível concluir e validar nesse intervalo, não anunciar a atualização como concluída; registrar a pendência e reagendar a conclusão com segurança.
+- **Janela de execução das atualizações mensais: das 02h00 às 06h45 (America/Sao_Paulo)**. O horário preferencial de início é 02h00, e a atualização deverá ser concluída até 06h45. Se não for possível concluir e validar nesse intervalo, não anunciar a atualização como concluída; registrar a pendência e reagendar a conclusão com segurança.
 - Antes de confirmar a data, excluir feriados oficiais nacionais, estaduais e municipais aplicáveis, além das datas comemorativas e observâncias internacionais relevantes para o público/país da distribuição.
 - Para o calendário brasileiro, também excluir as datas comemorativas municipais da localidade de referência mantida em configuração privada. O nome do município e qualquer indicação de residência não devem ser publicados no site, no README, no GitHub, nos instaladores ou nas notas de versão.
 - Bloquear sempre 24 e 25 de dezembro, 30 e 31 de dezembro e 1º de janeiro, além de outras datas comemorativas importantes identificadas no calendário aplicável.
@@ -124,7 +133,7 @@ A monetização e os limites comerciais de utilização só poderão começar a 
 
 ## Revisão anual da documentação do GitHub — quinto dia útil de janeiro
 
-A documentação do repositório deverá passar por uma revisão anual integrada à atualização de janeiro, no **quinto dia útil de janeiro**. Em 2027, essa data é **08/01/2027 (sexta-feira)**, dentro da janela das **02h00 às 06h00 (America/Sao_Paulo)**. O horário preferencial de início é 02h00 e a revisão deve ser concluída até 06h00. O horário busca um período de menor movimento, mas não é possível garantir que ninguém esteja usando o GitHub.
+A documentação do repositório deverá passar por uma revisão anual integrada à atualização de janeiro, no **quinto dia útil de janeiro**. Em 2027, essa data é **08/01/2027 (sexta-feira)**, dentro da janela das **02h00 às 06h45 (America/Sao_Paulo)**. O horário preferencial de início é 02h00 e a revisão deve ser concluída até 06h45. O horário busca um período de menor movimento, mas não é possível garantir que ninguém esteja usando o GitHub.
 
 A revisão anual deverá:
 
@@ -140,7 +149,7 @@ Esta revisão anual integra a atualização de janeiro. A inclusão neste cronog
 ## Processo de cada atualização
 
 1. Calcular o quinto dia útil e aplicar a lista atualizada de feriados e bloqueios.
-2. Iniciar preferencialmente às 02h00 e concluir atualização, validações e publicação até 06h00 (America/Sao_Paulo); se não for possível, registrar a pendência sem declarar sucesso.
+2. Iniciar preferencialmente às 02h00 e concluir atualização, validações e publicação até 06h45 (America/Sao_Paulo); se não for possível, registrar a pendência sem declarar sucesso.
 3. Registrar o escopo e os critérios de aceitação.
 4. Implementar alterações pequenas, preservando o histórico Git e os recursos existentes.
 5. Executar verificações automatizadas e testes manuais pertinentes.
@@ -188,5 +197,5 @@ O cronograma é uma meta de planejamento, não uma confirmação de implementaç
 - Prioridade: desenhar/implementar e validar gateway central no Cloudflare Worker, para que o usuário use os modelos configurados dentro do DG IA sem acessar sites externos dos provedores.
 - Credenciais dos provedores permanecem protegidas no servidor; o gateway não elimina a necessidade de credenciais e contratos/limites próprios de cada provedor.
 - Política planejada: até três contas por pessoa. Registros adicionais/sinais de abuso passam por verificação e revisão; não aplicar banimento automático por diferenças de nome/e-mail, IP ou dispositivo compartilhado. Prever aviso, revisão humana e contestação.
-- Prazo de prioridade: 19/12/2026. Itens finais e revisão: quinto dia útil de abril de 2027, 08/04/2027, 02:00–06:00 (America/Sao_Paulo).
+- Prazo de prioridade: 19/12/2026. Itens finais e revisão: quinto dia útil de abril de 2027, 08/04/2027, 02h00–06h45 (America/Sao_Paulo).
 - Este cronograma é planejamento. Não comprova implementação, compilação, publicação ou deploy.
