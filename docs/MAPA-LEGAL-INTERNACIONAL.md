@@ -83,9 +83,9 @@ A legislação federal e as leis provinciais podem dividir a aplicação conform
 ## Japão
 
 1. [Act on the Protection of Personal Information — APPI](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en) — proteção de informações pessoais.
-2. [Unauthorized Computer Access Act](https://www.japaneselawtranslation.go.jp/en/laws/view/4041) — acesso não autorizado a computadores; conferir versão oficial traduzida.
-3. [Act on Specified Commercial Transactions](https://www.japaneselawtranslation.go.jp/en/) — comércio e transações comerciais especificadas.
-4. [Consumer Contract Act](https://www.japaneselawtranslation.go.jp/en/) — contratos de consumo.
+2. [Unauthorized Computer Access Act](https://www.japaneselawtranslation.go.jp/en/) — acesso não autorizado a computadores; localizar a tradução oficial vigente no portal.
+3. [Act on Specified Commercial Transactions](https://www.japaneselawtranslation.go.jp/en/) — comércio e transações comerciais especificadas; localizar a tradução oficial vigente no portal.
+4. [Consumer Contract Act](https://www.japaneselawtranslation.go.jp/en/) — contratos de consumo; localizar a tradução oficial vigente no portal.
 
 ## Coreia do Sul
 
@@ -97,7 +97,7 @@ A legislação federal e as leis provinciais podem dividir a aplicação conform
 ## China
 
 1. [Personal Information Protection Law — PIPL](https://en.npc.gov.cn.cdurl.cn/2021-12/29/c_694559.htm) — proteção de informações pessoais.
-2. [Data Security Law](https://en.npc.gov.cn.cdurl.cn/2021-12/29/c_694559.htm) — segurança de dados.
+2. [Data Security Law](https://en.npc.gov.cn.cdurl.cn/2021-06/10/c_689311.htm) — segurança de dados.
 3. [Cybersecurity Law](https://www.npc.gov.cn/englishnpc/c2759/c23934/202012/t20201204_309107.html) — cibersegurança; conferir texto consolidado e reformas.
 4. [Consumer Rights and Interests Protection Law](https://www.npc.gov.cn/englishnpc/c2759/c23934/202012/t20201204_309107.html) — direitos do consumidor; consultar versão vigente.
 
