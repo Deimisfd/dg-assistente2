@@ -23,8 +23,7 @@ Este documento substitui o calendário anterior baseado em ciclos de 25 dias út
 |---|---|
 | **2027–2036** | Atualizações mensais no quinto dia útil permitido; aperfeiçoar estabilidade, voz, recursos multimodais, vídeo, plugins, criação de apps/jogos, pesquisa, privacidade, desempenho e acessibilidade. |
 | **2037** | Continuar as atualizações pelo quinto dia útil permitido. A etapa planejada de expansão internacional deve ser concluída até **30 de novembro de 2037**, sujeita à tradução, revisão, testes e disponibilidade real dos pacotes. |
-| **2038–2040** | Introduzir gradualmente recursos pagos opcionais, como planos com limites ampliados, ferramentas avançadas de criação e armazenamento adicional, somente após validar custos, segurança, suporte e demanda. Manter uma modalidade gratuita útil. |
-| **2038–2040** | Novo ciclo de aperfeiçoamento, manutenção, compatibilidade, segurança e recursos, seguindo a mesma regra mensal do quinto dia útil permitido. |
+| **2038–2040** | Aperfeiçoamento, manutenção, compatibilidade e segurança; iniciar, somente nesse período, a introdução gradual de limites de utilização e recursos pagos opcionais, após validação técnica, jurídica e operacional. Manter uma modalidade gratuita útil. |
 | **2041–2047** | Expandir e aperfeiçoar os recursos pagos opcionais, com novos níveis ou complementos quando sustentáveis; manter transparência de preços, renovação e cancelamento, controles parentais/adequação etária quando aplicáveis, segurança de pagamentos e uma experiência gratuita funcional. |
 
 ## Temas técnicos de referência
@@ -48,9 +47,9 @@ Os temas abaixo são prioridades de planejamento, não promessas de implementaç
 
 A monetização será introduzida de forma gradual e condicionada à viabilidade técnica, legal e operacional. A previsão não significa que pagamentos ou assinaturas já estejam implementados.
 
-- **2037:** estudar e desenhar a estrutura de planos; não cobrar antes de existir serviço funcional, termos claros, suporte e meios de pagamento seguros.
-- **2038–2040:** possível lançamento gradual de recursos premium opcionais, por exemplo limites maiores de uso, processamento prioritário, ferramentas avançadas de criação e espaço adicional, conforme custos e capacidade dos provedores.
-- **2041–2047:** avaliar novos níveis e complementos premium, mantendo revisão de preços, benefícios e sustentabilidade.
+- **2027–2037:** não adicionar planos pagos, assinaturas nem limites de utilização pagos. Manter o funcionamento gratuito previsto para esse período.
+- **2038–2040:** começar a avaliar e, se estiver tudo pronto, introduzir gradualmente limites de utilização e recursos premium opcionais, como limites ampliados, processamento prioritário, ferramentas avançadas de criação e espaço adicional.
+- **2041–2047:** aperfeiçoar e ampliar gradualmente os limites e recursos pagos, se houver viabilidade, mantendo uma modalidade gratuita útil.
 - Manter uma opção gratuita com utilidade real e informar claramente quais recursos são gratuitos e quais são pagos.
 - Exibir preço total, moeda, periodicidade, renovação automática quando houver, condições de teste, limites e política de reembolso antes da confirmação da compra.
 - Oferecer cancelamento simples e informações claras sobre cobrança e renovação; não usar telas enganosas, custos ocultos ou pressão para contratar.
