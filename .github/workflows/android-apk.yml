@@ -55,6 +55,17 @@ jobs:
               f.write("window.DG_CONFIG = " + json.dumps(config) + ";\n")
           PY
 
+      - name: Validar sintaxe JavaScript da aplicação
+        shell: bash
+        run: |
+          set -e
+          node --check main.js
+          node --check preload.js
+          node --check www/shim.js
+          node --check www/device.js
+          node --check www/js/app.js
+          node --check www/padrao.js
+
       - name: Instalar dependências JavaScript
         run: npm install --no-audit --no-fund
 
