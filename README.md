@@ -37,35 +37,28 @@ A página **Releases**, incluindo a release chamada `ultima`, é uma área separ
 
 Para consultar a versão principal e mais unificada, entre em **Code / main** pelo link acima. Os downloads Android e Windows desta área são disponibilizados como artefatos de compilação do GitHub Actions, sem depender da página Releases.
 
-## Downloads e builds
+## Downloads diretos — página principal
 
-Os pacotes abaixo foram conferidos na página de Releases e em execuções concluídas com sucesso do GitHub Actions. Artefatos de Actions são temporários e expiram; Releases são os links preferenciais.
+Os links abaixo ficam nesta página inicial do GitHub. Quando as compilações terminarem e os anexos forem publicados na Release principal `ultima`, cada link abrirá diretamente o arquivo correspondente, sem exigir que a pessoa procure em outras páginas.
 
 ### Android
-- [⬇️ DG-IA.apk — versão publicada v1.3.1](https://github.com/Deimisfd/dg-assistente2/releases/download/v1.3.1/DG-IA.apk)
-- [Abrir compilação APK e logs](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994142)
-- **AAB:** não há pacote AAB verificado/publicado nesta release. O workflow Android atualmente gera APK de depuração; não anunciar AAB como disponível nem como pronto para Play Store sem build de release, assinatura adequada e validação.
+- [⬇️ Baixar DG IA para Android — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA.apk)
 
 ### Windows
-- [⬇️ Instalador Windows — artefato ZIP](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994049/artifacts/17296496199)
-- [⬇️ Windows portátil — artefato ZIP](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994115/artifacts/17296303054)
-- [Ver compilação Windows instalável](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994049)
-- [Ver compilação Windows portátil](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994115)
+- [⬇️ Baixar DG IA — instalador Windows (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
+- [⬇️ Baixar DG IA — versão portátil Windows (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
 
-### macOS — Intel (x64) e Apple Silicon (arm64)
-- [DMG e ZIP para macOS — versão 1.3.1](https://github.com/Deimisfd/dg-assistente2/releases/tag/v1.3.1)
-- [Ver compilação macOS](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994140)
+### Linux / Ubuntu
+- [⬇️ Abrir downloads Linux (AppImage e .deb)](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima)
 
-### Linux / Ubuntu — x64
-- [⬇️ AppImage — versão 1.3.1](https://github.com/Deimisfd/dg-assistente2/releases/download/v1.3.1/DG-IA-1.3.1-linux-x64.AppImage)
-- [⬇️ Debian (.deb) — versão 1.3.1](https://github.com/Deimisfd/dg-assistente2/releases/download/v1.3.1/DG-IA-1.3.1-linux-x64.deb)
-- [Ver compilação Linux](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994095)
+### macOS — iMac e MacBook
+- [⬇️ Abrir downloads macOS (DMG e ZIP)](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima)
 
-### Todos os downloads
-- [Abrir todas as Releases](https://github.com/Deimisfd/dg-assistente2/releases)
-- [Ver todas as compilações e seus resultados](https://github.com/Deimisfd/dg-assistente2/actions)
+### Todos os arquivos
+- [Abrir a página principal de downloads — Release DG - última versão](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima)
+- [Ver compilações e resultados](https://github.com/Deimisfd/dg-assistente2/actions)
 
-**Observação:** os builds Windows citados são artefatos do Actions, não anexos permanentes da Release v1.3.1. Artefatos podem expirar após o prazo do GitHub. A existência do arquivo não substitui testes de instalação em dispositivos reais, assinatura confiável ou validação de segurança.
+**Nota de transparência:** os links Android e Windows apontam para os nomes de arquivos que os workflows estão configurados para anexar à Release `ultima`. Eles só funcionarão depois que as respectivas compilações concluírem e o GitHub confirmar o upload. A página inicial exibe os links; os arquivos binários ficam armazenados como anexos da Release, não como conteúdo de texto do README. O APK atual é gerado em modo debug e não deve ser tratado como pacote assinado de produção.
 
 ## Instalação
 
