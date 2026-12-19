@@ -1071,6 +1071,30 @@
     $("#runPpt").addEventListener("click",runPpt);
     $("#downloadPpt").addEventListener("click",()=>{if(window.__dgPpt)window.__dgPpt.writeFile({fileName:"apresentacao-dg-ia.pptx"});});
     $("#runGame").addEventListener("click",runGame);
+    $("#musicCompose").addEventListener("click", async () => {
+      const theme = $("#musicTheme").value.trim();
+      const style = $("#musicStyle").value.trim() || "pop contemporâneo";
+      const language = $("#musicLanguage").value;
+      const status = $("#musicStatus"), result = $("#musicResult"), copy = $("#musicCopy");
+      if (!theme) { status.textContent = "Descreva o tema da música."; return; }
+      status.textContent = "Criando letra e descrição musical…";
+      copy.disabled = true;
+      try {
+        const output = await ask("Crie uma música original em " + language + ". Estilo: " + style + ". Tema: " + theme + ". Entregue título, letra completa dividida em [Verso], [Pré-refrão], [Refrão], [Ponte] quando adequado, e ao final um prompt curto de estilo/produção para um gerador musical. Não imite artistas específicos nem reproduza letras existentes.");
+        result.textContent = output;
+        copy.disabled = !output;
+        status.textContent = "Letra e prompt preparados. O áudio ainda precisa ser gerado no serviço externo.";
+      } catch (error) {
+        status.textContent = "Não foi possível preparar a música: " + (error.message || error);
+      }
+    });
+    $("#musicOpenService").addEventListener("click", () => {
+      window.open("https://suno.com/create", "_blank", "noopener,noreferrer");
+    });
+    $("#musicCopy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText($("#musicResult").textContent); $("#musicStatus").textContent = "Resultado copiado."; }
+      catch (_) { $("#musicStatus").textContent = "Não foi possível copiar automaticamente. Selecione o texto e copie manualmente."; }
+    });
     $("#downloadGame").addEventListener("click",()=>downloadFile(new Blob([gameOutput],{type:"text/plain"}),$("#gamePlatform").value==="roblox"?"jogo-roblox.lua":"jogo-android-kotlin.txt"));
   }
 
@@ -1126,6 +1150,11 @@
   $("#sideChat").addEventListener("click", () => { show("chat"); closeSidebar(); input.focus(); });
   $("#sideLibrary").addEventListener("click", () => { show("prompts"); closeSidebar(); });
   $("#sideCreate").addEventListener("click", () => { show("tools"); closeSidebar(); });
+  $("#sideMusic").addEventListener("click", () => {
+    show("tools");
+    closeSidebar();
+    $("#musicCreateCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("#sidePlugins").addEventListener("click", () => { show("plugins"); closeSidebar(); });
   $("#sideSpotifyPlay").addEventListener("click", () => { closeSidebar(); show("chat"); send("Tocar Spotify"); });
   $("#sideSpotifyNext").addEventListener("click", () => { closeSidebar(); show("chat"); send("Mudar música do Spotify"); });
