@@ -104,3 +104,10 @@ Em Ajustes > Voz, escolha Cloudflare/Grok, OpenAI TTS ou Gemini TTS e, em seguid
 - Gemini: `gemini-3.8-flash-tts`, com vozes prebuilt incluídas no seletor. Exige chave Gemini habilitada para esse modelo.
 
 A disponibilidade, cota e cobrança dependem das contas e dos provedores. Nenhuma chamada real de geração foi executada nesta atualização.
+
+
+## Leitura obrigatória após pedidos ditados
+
+Quando o microfone entrega uma transcrição final, o aplicativo ativa temporariamente a preferência de fala para aquela resposta. Isso vale para a resposta normal e para mensagens de erro geradas pelo fluxo principal. A opção configurada em Ajustes continua sendo a preferência para mensagens digitadas. No modo de chamada por palavra de ativação, a resposta falada depende de a frase reconhecida conter o comando ou de o modo de escuta retomar corretamente após a confirmação.
+
+A ativação da fala não garante que o sistema tenha uma voz instalada ou que o navegador permita reprodução automática. Se a fala não começar, verifique a permissão de áudio, a lista de vozes do sistema e a disponibilidade de `speechSynthesis`; se o endpoint remoto estiver configurado, confira também o Worker e os secrets de TTS.
