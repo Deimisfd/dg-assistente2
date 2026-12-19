@@ -62,6 +62,21 @@ A monetização e os limites comerciais de utilização só poderão começar a 
 - Implementar pagamentos apenas após revisão jurídica e de conformidade nos países atendidos, incluindo regras de consumo, privacidade, impostos, idade e autorização de responsáveis quando exigidas. Para menores de idade, aplicar os requisitos legais e de consentimento dos responsáveis pertinentes.
 - Não ativar compras, assinaturas ou cobrança em versões de teste ou demonstrações.
 
+## Revisão anual da documentação do GitHub — todo 10 de janeiro
+
+Além da regra mensal de atualização do produto, a documentação do repositório deverá passar por uma revisão anual em **10 de janeiro, às 03h00 (America/Sao_Paulo)**, buscando um horário de menor movimento. Esse horário é uma preferência operacional; como o GitHub é uma plataforma mundial, não é possível garantir que ninguém esteja usando o serviço nesse momento.
+
+A revisão anual deverá:
+
+1. Consultar o estado atual do branch `main`, os arquivos do projeto e os workflows antes de editar a documentação.
+2. Revisar o `README.md`, os arquivos de `docs/`, instruções de instalação, plataformas, requisitos, segurança, privacidade, links e cronogramas.
+3. Conferir os artefatos e arquivos de distribuição disponíveis; baixar cópias de arquivos do próprio projeto somente quando necessário para inspeção, validação ou preservação, sem substituir arquivos do repositório por cópias antigas.
+4. Corrigir informações desatualizadas e links quebrados apenas quando o destino correto puder ser confirmado.
+5. Preservar o histórico Git, não incluir segredos ou dados pessoais e não alterar código, credenciais ou configurações de segurança como parte desta revisão documental.
+6. Registrar as alterações em commit no branch `main`, se houver mudanças necessárias, e informar o resultado com links para os arquivos e o commit. Se a documentação já estiver correta, registrar que a revisão não exigiu alterações.
+
+Esta revisão anual é independente das atualizações mensais do produto. A inclusão neste cronograma documenta a intenção e a data planejada; **não cria, por si só, uma tarefa automática nem garante que downloads ou alterações ocorrerão sem uma automação autorizada e acesso disponível ao GitHub**.
+
 ## Processo de cada atualização
 
 1. Calcular o quinto dia útil e aplicar a lista atualizada de feriados e bloqueios.
