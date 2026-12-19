@@ -140,7 +140,7 @@ Esta revisão anual integra a atualização de janeiro. A inclusão neste cronog
 ## Processo de cada atualização
 
 1. Calcular o quinto dia útil e aplicar a lista atualizada de feriados e bloqueios.
-2. Iniciar preferencialmente às 03h00 e concluir atualização, validações e publicação até 04h00 (America/Sao_Paulo); se não for possível, registrar a pendência sem declarar sucesso.
+2. Iniciar preferencialmente às 02h00 e concluir atualização, validações e publicação até 06h00 (America/Sao_Paulo); se não for possível, registrar a pendência sem declarar sucesso.
 3. Registrar o escopo e os critérios de aceitação.
 4. Implementar alterações pequenas, preservando o histórico Git e os recursos existentes.
 5. Executar verificações automatizadas e testes manuais pertinentes.
