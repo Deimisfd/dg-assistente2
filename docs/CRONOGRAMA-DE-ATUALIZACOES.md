@@ -1,68 +1,69 @@
-# Novo cronograma de atualizações da DG IA — 2027 a 2037
+# Calendário de atualizações do DG IA — 2027 a 2047
 
 **Repositório:** [Deimisfd/dg-assistente2](https://github.com/Deimisfd/dg-assistente2)  
-**Fuso horário de referência:** America/Sao_Paulo (Brasília)  
-**Início do novo plano:** 25/01/2027  
-**Encerramento do período de aperfeiçoamento:** 31/12/2036  
-**Marco de liberação final planejada:** 25/01/2037
+**Fuso de referência para o calendário brasileiro:** America/Sao_Paulo  
+**Período:** janeiro de 2027 a dezembro de 2047
 
-Este documento substitui o planejamento antigo de funcionalidades. As propostas abaixo são um roteiro de desenvolvimento, não uma promessa de que cada recurso já esteja implementado ou será lançado automaticamente.
+Este documento substitui o calendário anterior baseado em ciclos de 25 dias úteis e a previsão antiga de liberação em janeiro de 2037. O calendário define uma data-base recorrente; não significa que uma versão será publicada sem revisão, compilação e testes.
 
-## Regras gerais do calendário
+## Regra mensal
 
-- Manter ciclos contínuos de manutenção a cada 25 dias úteis, contando a partir de 25/01/2027; não reiniciar a contagem na virada do ano.
-- Considerar dias úteis de segunda a sexta, excluindo feriados nacionais brasileiros e datas bloqueadas.
-- Se uma manutenção coincidir com feriado ou bloqueio, transferi-la para o próximo dia útil permitido.
-- Não programar lançamento, publicação ou manutenção especial em 31 de dezembro ou 1º de janeiro. Quando a virada do ano exigir remanejamento, retomar a partir de 5 de janeiro ou do próximo dia útil permitido.
-- Não publicar versões automaticamente apenas porque uma data chegou. Cada alteração precisa de revisão, compilação e testes compatíveis com o recurso.
-- Preservar o histórico Git. Atualizações de arquivos não significam apagar commits antigos.
-- Não publicar chaves, tokens, senhas ou credenciais. Integrações externas dependem de configuração segura e permissões adequadas.
+- A data-base de cada mês é o **quinto dia útil**, contando segunda a sexta-feira.
+- Antes de confirmar a data, excluir feriados oficiais nacionais, estaduais e municipais aplicáveis, além das datas comemorativas e observâncias internacionais relevantes para o público/país da distribuição.
+- Para o calendário brasileiro, também excluir as datas comemorativas municipais da localidade de referência mantida em configuração privada. O nome do município e qualquer indicação de residência não devem ser publicados no site, no README, no GitHub, nos instaladores ou nas notas de versão.
+- Bloquear sempre 24 e 25 de dezembro, 30 e 31 de dezembro e 1º de janeiro, além de outras datas comemorativas importantes identificadas no calendário aplicável.
+- Se o quinto dia útil cair em qualquer data bloqueada, deslocar a data-base para o próximo dia útil que não esteja bloqueado.
+- Se a data deslocada também estiver bloqueada, continuar avançando até encontrar o primeiro dia útil permitido.
+- Para lançamentos internacionais, aplicar também os feriados e datas locais do país ou território de destino. Não presumir que um feriado de um país seja feriado mundial.
+- Calendários futuros devem ser revisados quando governos e autoridades publicarem leis, decretos e calendários oficiais. Não afirmar que uma lista futura de feriados está completa antes de ser publicada e verificada.
 
-## Novo roteiro anual
+## Etapas de planejamento
 
-| Ano | Atualizações planejadas |
+| Período | Objetivo |
 |---|---|
-| **2027 — Base estável e voz** | Revisar arquitetura e segurança do servidor; aprimorar seleção de vozes pt-BR e internacionais; melhorar carregamento e diagnóstico de vozes; adicionar fila de fala, botão parar/repetir e controles de velocidade; melhorar acessibilidade e funcionamento em telas pequenas; criar testes de regressão para conversa e voz. |
-| **2028 — Multimodal** | Criar adaptadores separados para geração de imagem, análise de imagem, áudio e transcrição; padronizar estados de tarefas longas; mostrar progresso, falhas e limites; permitir histórico de resultados com controles de privacidade; validar arquivos e formatos antes do envio. |
-| **2029 — Vídeo e criação** | Desenvolver fluxo de geração e edição de vídeo por provedores compatíveis; adicionar painel de tarefas, pré-visualização e exportação quando o provedor permitir; organizar projetos de vídeo, áudio e imagem; documentar custos, limites e formatos suportados. |
-| **2030 — Plugins e integrações** | Reformular catálogo e permissões de plugins; criar fluxo de conexão OAuth quando oficialmente suportado; adicionar controles para revogar conexões; ampliar integrações oficiais com GitHub e serviços de produtividade; manter serviços de streaming como atalhos quando não houver API pública autorizada para a função pretendida. |
-| **2031 — Aplicativos e jogos** | Melhorar geração assistida de projetos para web, Android, desktop e engines de jogos; criar modelos de projeto e verificações de dependências; adicionar validação de scripts e instruções de execução; separar claramente código gerado de builds realmente compilados e testados. |
-| **2032 — Pesquisa e conhecimento** | Desenvolver pesquisa com fontes e referências verificáveis; adicionar organização de documentos e notas; melhorar resumo e comparação de arquivos; incluir indicação de incerteza, data da fonte e rastreabilidade das respostas. |
-| **2033 — Privacidade e segurança** | Revisar permissões por recurso; fortalecer autenticação, limites de uso, proteção contra abuso e armazenamento seguro; criar painel de dados locais e exportação/exclusão com confirmação; auditar plugins e dependências; reduzir dados enviados a serviços externos. |
-| **2034 — Desempenho e compatibilidade** | Otimizar inicialização, memória, bateria e uso de rede; reduzir tarefas em segundo plano; ampliar testes em diferentes versões de Android, Windows, Linux e macOS; publicar uma matriz real de compatibilidade baseada em dispositivos testados. |
-| **2035 — Acessibilidade e personalização** | Aprimorar navegação por teclado e leitor de tela; adicionar tamanhos de texto, contraste e preferências de interface; ampliar perfis de voz e idioma conforme disponibilidade; permitir configurações exportáveis e importáveis com segurança. |
-| **2036 — Estabilização e auditoria** | Congelar novas funcionalidades gradualmente; corrigir falhas prioritárias; revisar licenças, dependências, segurança e documentação; executar testes completos de instalação, atualização e remoção; preparar notas de versão e pacotes candidatos; encerrar o ciclo de aperfeiçoamento até 31/12/2036, sem lançamento nessa data. |
-| **2037 — Verificação e liberação final** | Até 24/01, concluir a conferência dos artefatos e das pendências. Em **25/01/2037**, realizar o marco planejado de liberação somente para pacotes compilados, verificados e compatíveis. Se algum pacote falhar nos testes, manter esse pacote pendente e informar claramente; não publicar arquivo incompleto. |
+| **2027–2036** | Atualizações mensais no quinto dia útil permitido; aperfeiçoar estabilidade, voz, recursos multimodais, vídeo, plugins, criação de apps/jogos, pesquisa, privacidade, desempenho e acessibilidade. |
+| **2037** | Continuar as atualizações pelo quinto dia útil permitido. A etapa planejada de expansão internacional deve ser concluída até **30 de novembro de 2037**, sujeita à tradução, revisão, testes e disponibilidade real dos pacotes. |
+| **2038–2040** | Novo ciclo de aperfeiçoamento, manutenção, compatibilidade, segurança e recursos, seguindo a mesma regra mensal do quinto dia útil permitido. |
+| **2041–2047** | Continuidade do desenvolvimento e das atualizações mensais, com revisão periódica do calendário, das plataformas e dos requisitos técnicos. |
 
-## Marcos de revisão durante cada ano
+## Temas técnicos de referência
 
-Os temas anuais serão trabalhados ao longo dos ciclos de 25 dias úteis. Em cada ciclo:
+Os temas abaixo são prioridades de planejamento, não promessas de implementação:
 
-1. Escolher uma melhoria compatível com o tema anual e com a capacidade real do projeto.
-2. Registrar escopo, dependências, riscos e critérios de aceitação antes de alterar o código.
-3. Implementar em alterações pequenas, preservando recursos existentes e o histórico Git.
+- **2027:** arquitetura, estabilidade, segurança, voz, acessibilidade e testes de regressão.
+- **2028:** recursos multimodais, imagem, áudio, transcrição e tarefas longas.
+- **2029:** fluxos de criação e edição de vídeo, pré-visualização e exportação quando houver provedor compatível.
+- **2030:** plugins, permissões e integrações oficiais.
+- **2031:** criação assistida de aplicativos e jogos, validação de scripts e dependências.
+- **2032:** pesquisa com fontes, organização de documentos e rastreabilidade.
+- **2033:** privacidade, autenticação, proteção contra abuso e controles de dados.
+- **2034:** desempenho, consumo de recursos e compatibilidade multiplataforma.
+- **2035:** acessibilidade e personalização.
+- **2036:** estabilização, auditoria, correção de falhas e revisão de documentação.
+- **2037–2047:** expansão internacional, manutenção, evolução técnica e revisões de segurança e compatibilidade conforme a capacidade real do projeto.
+
+## Processo de cada atualização
+
+1. Calcular o quinto dia útil e aplicar a lista atualizada de feriados e bloqueios.
+2. Registrar o escopo e os critérios de aceitação.
+3. Implementar alterações pequenas, preservando o histórico Git e os recursos existentes.
 4. Executar verificações automatizadas e testes manuais pertinentes.
-5. Atualizar documentação e informar o que foi concluído, o que depende de configuração e o que ainda não foi testado.
+5. Atualizar documentação, traduções e notas de versão.
+6. Publicar somente os pacotes que tenham sido compilados e verificados. Se um teste falhar ou não puder ser executado, manter o pacote como pendente e explicar a limitação.
 
-As datas específicas dos ciclos devem ser calculadas no calendário de cada ano, considerando feriados nacionais e bloqueios. Esta tabela anual substitui a antiga lista de funcionalidades de 2027; ela não inventa datas diárias de publicação.
+## Plataformas e critérios de publicação
 
-## Plataformas e pacotes que entram na matriz de validação
+A matriz de validação pode incluir Android (APK), Windows (instalável e portátil), Linux (AppImage/DEB) e macOS (Intel/Apple Silicon), conforme os ambientes de compilação e testes disponíveis. Um workflow configurado não comprova que um instalador foi gerado, e um artefato de compilação não equivale automaticamente a uma Release pública.
 
-- Android — APK; validar versão mínima e permissões no dispositivo real.
-- Windows — instalador e versão portátil.
-- Linux — AppImage e pacote DEB, conforme distribuição suportada.
-- macOS — Intel e Apple Silicon, quando os respectivos ambientes de compilação e testes estiverem disponíveis.
+Não publicar chaves, tokens, senhas ou credenciais. Não marcar voz, Spotify, tradução, IA remota ou qualquer integração como funcional sem testar o fluxo real na plataforma correspondente.
 
-Um workflow configurado não comprova que o pacote foi compilado com sucesso. Uma integração documentada ou um atalho para um site também não comprova conexão de conta, reprodução de mídia ou acesso a dados. Só marcar um recurso como disponível depois de testar o fluxo real e registrar os requisitos externos.
+## Limites e transparência
 
-## Critérios para a liberação final
-
-- Instalação, inicialização, atualização e remoção verificadas por plataforma.
-- Recursos principais testados e limitações conhecidas documentadas.
-- Nenhum segredo incluído no repositório ou nos pacotes.
-- Dependências e licenças revisadas.
-- Artefatos com versão, origem e notas de versão identificáveis.
-- Falhas impeditivas corrigidas; itens não verificados permanecem explicitamente pendentes.
+- Este documento é um planejamento técnico e editorial; sua inclusão no GitHub não cria, por si só, uma automação de publicação.
+- A regra do quinto dia útil precisa de um calendário de feriados atualizado e de uma rotina de cálculo/teste antes de poder ser executada automaticamente.
+- A lista de datas comemorativas internacionais depende do país e da comunidade atendidos; não existe um único calendário que represente todos os países.
+- O prazo de 30/11/2037 é uma meta de planejamento, não garantia de que todos os idiomas, países ou instaladores estarão prontos nessa data.
+- Cada versão só deve ser anunciada como publicada depois que o commit, o workflow, os artefatos e, quando aplicável, a Release forem conferidos.
 
 ## Acompanhamento
 
@@ -71,24 +72,3 @@ Um workflow configurado não comprova que o pacote foi compilado com sucesso. Um
 - [Código-fonte](https://github.com/Deimisfd/dg-assistente2)
 
 **Observação:** este cronograma é planejamento editorial e técnico. Ele não executa atualizações sozinho, não garante disponibilidade futura de provedores e não confirma que qualquer recurso esteja pronto antes da implementação e dos testes correspondentes.
-
-
-## Registro de atualização — 18/12/2026 (penúltima rodada planejada de hoje)
-
-### Escopo desta rodada
-- Manter a mesma barra lateral da interface compartilhada em Android, Windows, Linux, macOS e navegador; desktop usa coluna à direita e telas estreitas usam painel deslizante à direita.
-- Melhorar a identificação da conta Google no evento de autenticação para separar o cache local por e-mail e sincronizar o histórico remoto por identidade autenticada do Google no Worker.
-- Garantir leitura em voz alta também para respostas de erro quando o pedido foi feito por voz.
-- Adicionar botão e comando de voz/texto para abrir a página oficial de atualizações no GitHub.
-- Fortalecer a ponte de compatibilidade de plugins Capacitor para runtimes com/sem `registerPlugin`.
-- Aprimorar as instruções de geração e edição de imagens para composição, iluminação, consistência e preservação do que não deve ser alterado.
-- Adicionar ferramenta MCP Roblox para gerar plano técnico de jogo, com arquitetura, segurança, persistência e critérios de teste.
-- Corrigir os workflows Android, Windows, Linux e macOS para preservar as configurações OAuth do Google ao inserir o endpoint de IA no build.
-
-### Limites e validação pendente
-- A interface web comum é empacotada pelos workflows das plataformas; cada instalador precisa ser recompilado para receber as mudanças.
-- O histórico na nuvem depende da publicação do Worker e da configuração dos Secrets necessários.
-- A ponte de plugin precisa de teste no app real e no plugin que apresentou o erro; o teste de compatibilidade isolado não comprova funcionamento de todos os plugins.
-- Reconhecimento e síntese de voz dependem de permissões e recursos de cada navegador/sistema; validar Android, Windows, Linux, macOS e navegadores.
-- O projeto ainda não tem um provedor de geração de vídeo final ou de música/áudio não falado conectado. Roteiros e prompts não são arquivos de mídia renderizados.
-- Esta rodada é marcada como penúltima atualização planejada para hoje; correções adicionais ficam para a próxima rodada após os testes.
