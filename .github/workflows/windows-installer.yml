@@ -28,7 +28,7 @@ jobs:
       - name: Validar arquivos do projeto
         shell: pwsh
         run: |
-          $files = @('package.json','main.js','preload.js','www/index.html','www/shim.js','www/config.js','www/privacidade.html','www/termos.html','www/mapa-legal-internacional.html www/i18n/en-us.html www/i18n/es.html www/i18n/fr.html www/i18n/de.html','www/js/legal-consent.js','docs/TERMOS-DE-USO.md','docs/MAPA-LEGAL-INTERNACIONAL.md')
+          $files = @('package.json','main.js','preload.js','www/index.html','www/shim.js','www/config.js','www/privacidade.html','www/termos.html','www/mapa-legal-internacional.html','www/i18n/en-us.html','www/i18n/es.html','www/i18n/fr.html','www/i18n/de.html','www/js/legal-consent.js','docs/TERMOS-DE-USO.md','docs/MAPA-LEGAL-INTERNACIONAL.md')
           foreach ($file in $files) {
             if (!(Test-Path $file)) { throw "Arquivo obrigatório ausente: $file" }
           }
@@ -78,9 +78,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: pwsh
         run: |
-          gh release view v1.3.1 --repo $env:GITHUB_REPOSITORY 2>$null
+          gh release view ultima --repo $env:GITHUB_REPOSITORY 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create v1.3.1 --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'DG Assistente - última versão' --notes 'Downloads oficiais do DG Assistente.'
-            if ($LASTEXITCODE -ne 0) { gh release view v1.3.1 --repo $env:GITHUB_REPOSITORY; if ($LASTEXITCODE -ne 0) { throw 'Não foi possível criar ou localizar o Release v1.3.1.' } }
+            gh release create ultima --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'DG Assistente - última versão' --notes 'Downloads oficiais do DG Assistente.'
+            if ($LASTEXITCODE -ne 0) { gh release view ultima --repo $env:GITHUB_REPOSITORY; if ($LASTEXITCODE -ne 0) { throw 'Não foi possível criar ou localizar o Release ultima.' } }
           }
-          gh release upload v1.3.1 'build-output/windows/installer/DG-Instalador-Setup.exe#DG-Instalador-Setup.exe' --repo $env:GITHUB_REPOSITORY --clobber
+          gh release upload ultima 'build-output/windows/installer/DG-Instalador-Setup.exe#DG-Instalador-Setup.exe' --repo $env:GITHUB_REPOSITORY --clobber
