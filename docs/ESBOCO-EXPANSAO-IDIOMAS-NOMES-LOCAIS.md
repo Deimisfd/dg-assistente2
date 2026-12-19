@@ -158,3 +158,16 @@ Os nomes abaixo são **propostas fictícias de demonstração**, não nomes fina
 
 Cada nome da tabela é único dentro desta amostra. O catálogo integral deverá incluir todas as divisões administrativas de primeiro nível dos países abrangidos, sem reutilização de nomes entre quaisquer regiões ou países. A grafia final deve passar por revisão de falantes nativos, pesquisa de marca e validação jurídica.
 
+
+## 11. Organização dos arquivos no Git por idioma e divisão administrativa
+
+A estrutura de arquivos deverá distinguir cada idioma e cada divisão administrativa, sem usar um único arquivo genérico para todas as regiões. Padrão proposto:
+
+- Idiomas: `locales/<codigo-locale>/messages.json` (por exemplo, `locales/pt-BR/messages.json`, `locales/pt-PT/messages.json`, `locales/fr/messages.json`, `locales/en/messages.json`, `locales/es/messages.json` e `locales/ru/messages.json`).
+- Catálogo de países: `regions/<codigo-pais>/country.json`.
+- Catálogo de cada divisão administrativa: `regions/<codigo-pais>/<codigo-divisao>.json`, com identificador estável, nome oficial da divisão, tipo administrativo, idioma(s), nome exclusivo da IA e fonte de referência.
+- Brasil: os arquivos regionais brasileiros devem manter o nome exibido **DG IA** em todas as divisões.
+- Demais países: cada divisão administrativa de primeiro nível deve ter um nome exclusivo global, sem repetição dentro do país ou entre países.
+- Os códigos de idioma devem seguir BCP 47 e os códigos de país devem seguir ISO 3166-1; os identificadores administrativos devem ser estáveis e vinculados a fontes oficiais.
+
+**Estado real:** esta seção define uma convenção de organização. Os arquivos de tradução e os catálogos regionais individuais ainda não foram criados; portanto, não há traduções ou nomes regionais completos publicados por meio desta alteração documental. Cada arquivo só deve ser criado após confirmar o idioma e a divisão administrativa em fonte confiável e revisar o nome proposto.
