@@ -224,6 +224,7 @@ body.sidebar-collapsed .wrap{grid-template-columns:minmax(0,1fr) 76px}
     <a class="side-link" id="sideUpdate" href="https://github.com/Deimisfd/dg-assistente2/releases/latest" target="_blank" rel="noopener noreferrer"><span>↻</span> Atualizar aplicativo</a>
     <button class="side-link" id="sideGoogleLogin" type="button"><span>G</span> Conectar Google</button>
     <button class="side-link" id="sideSettings" type="button"><span>⚙</span> Configurações</button>
+    <a class="side-link" id="sidePrivacy" href="privacidade.html" target="_blank" rel="noopener noreferrer"><span>§</span> Privacidade e LGPD</a>
     <details class="side-more"><summary class="side-link" aria-label="Mais opções">⋮ Mais opções</summary><div class="side-more-menu"><button class="side-link" id="sideTogglePosition" type="button">Mover barra para a esquerda</button><button class="side-link" id="sideOpenConnectors" type="button">Abrir conectores</button></div></details>
     <div class="side-brand">DG IA <small>Assistente pessoal</small></div>
   </div>
@@ -333,6 +334,12 @@ body.sidebar-collapsed .wrap{grid-template-columns:minmax(0,1fr) 76px}
   </section>
 
   <section id="panel-settings" aria-label="Configurações" hidden>
+    <div class="card" id="privacySettingsCard">
+      <h3>Privacidade e LGPD</h3>
+      <p>Consulte a Política de Privacidade da DG IA, conheça os dados tratados, os serviços externos utilizados e como solicitar acesso, correção ou exclusão de dados.</p>
+      <div class="buttons"><a class="btn ghost small" href="privacidade.html" target="_blank" rel="noopener noreferrer">Ler Política de Privacidade</a><a class="btn ghost small" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">Consultar texto oficial da LGPD</a></div>
+      <p class="muted">Documento inicial; os dados do controlador e o canal oficial de privacidade precisam ser preenchidos antes da disponibilização pública.</p>
+    </div>
     <div class="card">
       <h3>Perfil</h3>
       <div class="field" style="margin-top:10px"><span>Como devo chamar você</span><input type="text" id="setName" placeholder="Seu nome"></div>
