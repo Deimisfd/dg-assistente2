@@ -1,0 +1,9 @@
+DG_AI_ENDPOINT=
+
+# Configuração pública de referência da DG IA
+# Preencha DG_AI_ENDPOINT com a URL HTTPS real do Cloudflare Worker.
+# Exemplo de formato: https://nome-do-worker.seu-subdominio.workers.dev
+#
+# Não coloque neste arquivo client secrets, API keys, tokens ou senhas.
+# ATENÇÃO: o aplicativo atualmente lê aiEndpoint em www/config.js.
+# Este arquivo é apenas uma referência pública e não ativa a conexão sozinho.
