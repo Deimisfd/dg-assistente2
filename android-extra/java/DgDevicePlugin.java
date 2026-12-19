@@ -174,6 +174,50 @@ public class DgDevicePlugin extends Plugin {
     }
 
     @PluginMethod
+    public void playMusic(PluginCall call) {
+        String query = call.getString("query", "").trim();
+        String provider = call.getString("provider", "spotify").trim().toLowerCase(Locale.ROOT);
+        String base = MUSIC.get(provider);
+        if (query.isEmpty()) {
+            call.reject("Informe o nome da música ou artista.");
+            return;
+        }
+        if (base == null) {
+            call.reject("Serviço de música não reconhecido.");
+            return;
+        }
+
+        Uri uri = Uri.parse(base + Uri.encode(query));
+        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+        if ("spotify".equals(provider)) intent.setPackage("com.spotify.music");
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            getContext().startActivity(intent);
+            JSObject out = new JSObject();
+            out.put("ok", true);
+            out.put("provider", provider);
+            out.put("mode", "app");
+            out.put("query", query);
+            call.resolve(out);
+        } catch (Exception appError) {
+            // Se o app específico não puder abrir o link, tenta o navegador/handler padrão.
+            try {
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, uri);
+                browserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(browserIntent);
+                JSObject out = new JSObject();
+                out.put("ok", true);
+                out.put("provider", provider);
+                out.put("mode", "web");
+                out.put("query", query);
+                call.resolve(out);
+            } catch (Exception webError) {
+                call.reject("Não foi possível abrir a pesquisa de música. Verifique se o Spotify ou um navegador está disponível.", webError);
+            }
+        }
+    }
+
+    @PluginMethod
     public void spotifyControl(PluginCall call) {
         final String action = call.getString("action", "play");
         if (!"play".equals(action) && !"next".equals(action)) {
