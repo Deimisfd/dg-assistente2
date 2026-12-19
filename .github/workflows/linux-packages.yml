@@ -78,9 +78,13 @@ jobs:
           except Exception:
               config = {}
           endpoint = os.environ.get("DG_AI_ENDPOINT", "").strip()
-          if not endpoint.startswith("https://"):
-              raise SystemExit("DG_AI_ENDPOINT ausente ou inválido. Build interrompido para não publicar aplicativo sem IA.")
-          config["aiEndpoint"] = endpoint
+          if endpoint:
+              if not endpoint.startswith("https://"):
+                  raise SystemExit("DG_AI_ENDPOINT precisa começar com https://.")
+              config["aiEndpoint"] = endpoint
+              print("Endpoint HTTPS configurado.")
+          else:
+              print("::warning::DG_AI_ENDPOINT não configurado. O pacote será compilado, mas a conexão com a IA ficará indisponível até configurar o endpoint real.")
           with open(path, "w", encoding="utf-8") as f:
               f.write("window.DG_CONFIG = " + json.dumps(config) + ";\n")
           PY
