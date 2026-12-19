@@ -61,7 +61,7 @@ Precisa de ajuda com a instalação no Linux? [Entre em contato pelo WhatsApp Bu
 
 ## Conta Google e criação/edição de imagens
 
-A DG IA inclui uma área para conectar uma conta Google e selecionar imagens do Drive, além de anexar imagens locais para edição. O acesso ao Drive usa o escopo limitado `drive.file`, destinado aos arquivos que o usuário escolhe ou compartilha com o aplicativo. Configure `googleClientId`, `googleApiKey` e `googleAppId` em `www/config.js` no Google Cloud Console. Para geração e edição por Gemini, configure o secret `GEMINI_API_KEY` no Cloudflare Worker. Entrar com Google não substitui a chave da API Gemini. O token OAuth permanece em memória durante a sessão; não é gravado no armazenamento local. A publicação pública pode exigir configuração e verificação da tela de consentimento do Google.
+A DG IA usa login Google no fluxo principal e oferece uma área separada para selecionar imagens do Drive. O acesso ao Drive usa o escopo limitado `drive.file`, destinado aos arquivos que o usuário escolhe ou compartilha com o aplicativo. A sincronização do histórico depende também do Worker publicado, de `GOOGLE_CLIENT_ID`, `SESSION_SIGNING_SECRET` e do armazenamento Durable Objects configurado. Configure `googleClientId`, `googleApiKey` e `googleAppId` em `www/config.js` no Google Cloud Console. Para geração e edição por Gemini, configure o secret `GEMINI_API_KEY` no Cloudflare Worker. Entrar com Google não substitui a chave da API Gemini. O token OAuth permanece em memória durante a sessão; não é gravado no armazenamento local. A publicação pública pode exigir configuração e verificação da tela de consentimento do Google.
 
 ## Inteligência artificial multimodelo
 
@@ -73,7 +73,7 @@ A DG IA possui caminhos de reconhecimento de fala para permitir pedidos falados,
 
 ## Interface de navegação
 
-A interface organiza a navegação em uma barra lateral: **New chat** inicia uma conversa; **Biblioteca de prompts** abre os prompts salvos; **Criações** reúne documentos, apresentações e geradores de jogos; e **Configurações** abre os ajustes. A lista lateral mantém até 30 conversas recentes localmente neste aparelho. Em telas menores, a barra lateral abre pelo botão de navegação no cabeçalho. O menu de três pontos permanece à direita.
+A interface organiza a navegação em uma barra lateral: **New chat** inicia uma conversa; **Biblioteca de prompts** abre os prompts salvos; **Criações** reúne documentos, apresentações e geradores de jogos; e **Configurações** abre os ajustes. A barra lateral faz parte da interface web compartilhada por Android, Windows, Linux, macOS e navegadores; em telas grandes fica à direita e em telas estreitas abre como painel lateral. Ela mostra até 30 conversas recentes. Quando a conta Google e o Worker estão configurados, o histórico pode ser sincronizado por conta; sem o endpoint e o login concluído, o histórico permanece local. O botão “Atualizar aplicativo” e comandos como “DG IA, atualizar aplicativo” abrem as versões oficiais no GitHub.
 
 ## Recursos existentes
 
@@ -215,3 +215,14 @@ A publicação ainda exige configurar `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOU
 ## Publicação e conexão com a Cloudflare
 
 Consulte [`server/DEPLOY-CLOUDFLARE.md`](server/DEPLOY-CLOUDFLARE.md) para configurar os GitHub Secrets, publicar o Worker, verificar o endpoint `/health` e conectar os builds Android, Windows, Linux e macOS pela variável `DG_AI_ENDPOINT`.
+
+
+## Atualização pelo GitHub
+
+Para atualizar o aplicativo, abra [Releases — versão mais recente](https://github.com/Deimisfd/dg-assistente2/releases/latest) e escolha o instalador ou pacote correspondente ao seu sistema. Dentro do app, use o botão **Atualizar aplicativo** na barra lateral ou diga/escreva “DG IA, atualizar aplicativo”. A DG IA abre a página oficial; a instalação continua sendo confirmada pela pessoa usuária.
+
+## Imagens, vídeo e áudio
+
+- **Imagens:** geração e edição pelo serviço Gemini configurado no Worker; os pedidos recebem instruções adicionais de composição, iluminação, consistência e preservação dos elementos não solicitados para alteração.
+- **Áudio de fala:** síntese de respostas por voz local ou por provedores configurados (Cloudflare Workers AI, OpenAI ou Gemini, conforme credenciais e modelos disponíveis).
+- **Áudio musical e vídeo final:** não há, neste repositório, um provedor de geração de música ou vídeo final conectado ao Worker. A DG IA pode ajudar a criar roteiros, storyboards, prompts, planos de edição e especificações de áudio, mas isso não equivale a renderizar um MP3 ou MP4. Consulte [Produção de mídia](docs/PRODUCAO-DE-MIDIA.md).
