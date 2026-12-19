@@ -83,7 +83,13 @@ A interface organiza a navegação em uma barra lateral compartilhada entre Andr
 
 ## Privacidade, proteção de dados e leis aplicáveis
 
-A política está em [docs/PRIVACIDADE-E-LGPD.md](docs/PRIVACIDADE-E-LGPD.md) e na [página de privacidade](www/privacidade.html), também acessível pelo aplicativo.
+Os documentos legais ficam acessíveis diretamente nesta página do repositório e dentro do aplicativo:
+
+- [Termos de Uso](docs/TERMOS-DE-USO.md) · [versão HTML](www/termos.html)
+- [Política de Privacidade](docs/PRIVACIDADE-E-LGPD.md) · [versão HTML](www/privacidade.html)
+- [Mapa internacional de referências legais](docs/MAPA-LEGAL-INTERNACIONAL.md) · [versão HTML](www/mapa-legal-internacional.html)
+
+Ao iniciar o aplicativo, a tela de ciência solicita que a pessoa leia e aceite os Termos de Uso e confirme que leu a Política de Privacidade. Isso não é uma declaração de que a pessoa usuária concorda com todas as leis de cada país, nem uma certificação de conformidade legal do DG IA.
 
 **Origem:** DG IA é um projeto brasileiro de inteligência artificial, desenvolvido no Brasil. A origem brasileira não elimina obrigações legais em outros países. A distribuição, a oferta do serviço, o público atendido, os dados tratados e a localização das pessoas podem fazer incidir regras estrangeiras.
 
