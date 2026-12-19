@@ -78,8 +78,9 @@ jobs:
           except Exception:
               config = {}
           endpoint = os.environ.get("DG_AI_ENDPOINT", "").strip()
-          if endpoint:
-              config["aiEndpoint"] = endpoint
+          if not endpoint.startswith("https://"):
+              raise SystemExit("DG_AI_ENDPOINT ausente ou inválido. Build interrompido para não publicar aplicativo sem IA.")
+          config["aiEndpoint"] = endpoint
           with open(path, "w", encoding="utf-8") as f:
               f.write("window.DG_CONFIG = " + json.dumps(config) + ";\n")
           PY
