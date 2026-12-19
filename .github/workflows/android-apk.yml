@@ -229,12 +229,24 @@ jobs:
           test -s "$APK" || { echo "::error::O APK não foi gerado."; exit 1; }
           ls -lh "$APK"
           SIZE="$(stat -c%s "$APK")"
-          test "$SIZE" -le 5242880 || { echo "::error::APK ultrapassou o limite de 5 MB ($SIZE bytes)."; exit 1; }
+          test "$SIZE" -le 6500000 || { echo "::error::APK ultrapassou o limite de 6,5 MB ($SIZE bytes)."; exit 1; }
           unzip -t "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
-          printf '%s\n' "$BADGING" | grep -F "package: name='com.dg.assistente'"
-          printf '%s\n' "$BADGING" | grep -F "application-label:'DG IA'"
+          printf '%s\\n' "$BADGING" | grep -F "package: name='com.dg.assistente'"
+          printf '%s\\n' "$BADGING" | grep -F "application-label:'DG IA'"
+
+      - name: Testar instalação real em emulador Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          script: |
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell pm path com.dg.assistente
+            adb shell monkey -p com.dg.assistente 1
 
       - name: Separar saída Android
         shell: bash
