@@ -156,7 +156,8 @@ async function verifyTwoFactor(body, env) {
     if (!await verifyTotp(secret, body.code)) return { error: "Código incorreto. Confira o aplicativo autenticador e tente novamente." };
     await env.TWO_FACTOR_KV.put("totp:" + challenge.sub, await encryptTotpSecret(secret, env.SESSION_SIGNING_SECRET));
   } else {
-    const encryptedSecret = await env.TWO_FACTOR_KV.get("totp:" + challenge.sub);\n    secret = encryptedSecret ? await decryptTotpSecret(encryptedSecret, env.SESSION_SIGNING_SECRET) : null;
+    const encryptedSecret = await env.TWO_FACTOR_KV.get("totp:" + challenge.sub);
+    secret = encryptedSecret ? await decryptTotpSecret(encryptedSecret, env.SESSION_SIGNING_SECRET) : null;
     if (!secret || !await verifyTotp(secret, body.code)) return { error: "Código de dois fatores incorreto." };
   }
   return await createSession(challenge.sub, challenge.email, env);
