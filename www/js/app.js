@@ -494,6 +494,13 @@
       match: (t) => /\bspotify\b/.test(norm(t)) && /\b(tocar|toque|toca|reproduzir|reproduza|iniciar|inicie|mudar|trocar|pular|proxima|seguinte|conectar|autorizar|ativar|permissao)\b/.test(norm(t)),
       run: async (t) => {
         const n = norm(t);
+        const trackPattern = new RegExp("(?:tocar|toque|toca|reproduzir|reproduza)\\s+(?:a\\s+)?(?:m[uú]sica\\s+)?(.+?)\\s+(?:no|na|em)\\s+spotify", "i");
+        const track = String(t || "").match(trackPattern);
+        if (track && track[1] && !/^(spotify|m[uú]sica)$/i.test(track[1].trim())) {
+          const search = await window.DG_DEVICE.playMusic(track[1].trim(), "spotify");
+          if (!search || !search.ok) return (search && search.error) || "Não consegui abrir a busca da faixa no Spotify.";
+          return "Abri a busca da música no Spotify. Selecione a faixa desejada para começar a reprodução.";
+        }
         if (/\b(conectar|autorizar|ativar|permissao)\b/.test(n)) {
           const access = await window.DG_DEVICE.requestSpotifyAccess();
           if (access && access.granted) return "O acesso de mídia do Spotify já está autorizado.";
@@ -962,6 +969,9 @@
   $("#sideLibrary").addEventListener("click", () => { show("prompts"); closeSidebar(); });
   $("#sideCreate").addEventListener("click", () => { show("tools"); closeSidebar(); });
   $("#sidePlugins").addEventListener("click", () => { show("plugins"); closeSidebar(); });
+  $("#sideSpotifyPlay").addEventListener("click", () => { closeSidebar(); show("chat"); send("Tocar Spotify"); });
+  $("#sideSpotifyNext").addEventListener("click", () => { closeSidebar(); show("chat"); send("Mudar música do Spotify"); });
+  $("#sideSpotifyConnect").addEventListener("click", () => { closeSidebar(); show("chat"); send("Conectar Spotify"); });
   $("#sideGoogleLogin").addEventListener("click", () => {
     const connectButton = $("#googleConnect");
     show("settings");
