@@ -21,9 +21,11 @@ Não publique esta política com os campos acima em aberto. A identidade do cont
 - **Conversas:** textos enviados e respostas. O aplicativo mantém histórico e preferências localmente; quando a sincronização em nuvem está habilitada, conversas podem ser enviadas ao backend e associadas à conta.
 - **Conteúdo enviado voluntariamente:** documentos, imagens, prompts e outros conteúdos escolhidos para recursos de IA.
 - **Áudio e microfone:** áudio pode ser capturado ou processado quando a pessoa ativa recursos de voz. O processamento depende do navegador, sistema operacional e provedor configurado.
-- **Dados técnicos:** informações necessárias ao funcionamento, segurança, diagnóstico e prevenção de abuso, conforme os registros efetivamente habilitados.
+- **Dados técnicos:** informações necessárias ao funcionamento, segurança, diagnóstico e prevenção de abuso, conforme os registros efetivamente habilitados. O Worker usa o endereço IP recebido da infraestrutura Cloudflare como chave de limitação de solicitações quando o limitador está configurado; o código do DG IA não usa esse IP para descobrir ou exibir endereço, coordenadas ou localização precisa. A infraestrutura do provedor pode processar dados de rede conforme seus próprios termos.
 
 A DG IA não deve solicitar dados que não sejam necessários à finalidade informada. Evite inserir dados sensíveis ou dados de terceiros em prompts e arquivos sem necessidade legítima e proteção adequada.
+
+**Localização e fuso horário:** o aplicativo não solicita permissão de GPS e não coleta coordenadas, endereço residencial ou localização precisa do dispositivo. Para pesquisas no Google Maps, usa somente o país selecionado manualmente como referência ampla; a pessoa pode ajustar a região diretamente no Maps. A indicação “Região de demonstração” é fictícia e não representa a localização de quem entrou na conta. O fuso horário também é selecionado nas configurações, sem geolocalização automática.
 
 ## 3. Finalidades
 
