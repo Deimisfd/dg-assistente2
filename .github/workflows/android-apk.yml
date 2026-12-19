@@ -246,15 +246,15 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Publicar APK na release ultima
+      - name: Publicar APK na release v1.3.1
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
-          set -e
-          gh release view v1.3.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create v1.3.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG IA - última versão" --notes "APK Android 8.0+ (API 26)." || gh release view v1.3.1 --repo "$GITHUB_REPOSITORY" >/dev/null
-          gh release upload v1.3.1 \
-            "build-output/android/DGA.apk#DGA.apk" \
-            "build-output/android/DGA.apk#DG-IA-Android-8-mais.apk" \
-            "build-output/android/DGA.apk#DG-IA-Android-9-mais.apk" \
-            --repo "$GITHUB_REPOSITORY" --clobber
+          set -euo pipefail
+          TAG="v1.3.1"
+          APK="build-output/android/DGA.apk"
+          test -s "$APK"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+          gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name == "DGA.apk") | .name' | grep -Fx "DGA.apk"
