@@ -8,14 +8,12 @@
      o objeto global window.Capacitor expõe os plugins nativos em Plugins.
      Esta ponte preserva os dois formatos sem substituir uma implementação real. */
   (function installCapacitorPluginCompat() {
-    var cap = window.Capacitor || window.cap || {};
-    if (!window.cap) window.cap = cap;
-    if (window.Capacitor && !cap.Plugins) {
-      try { cap.Plugins = {}; } catch (e) {}
-    }
-    if (typeof cap.registerPlugin !== "function") {
-      try {
-        cap.registerPlugin = function (pluginName) {
+    var runtime = window.Capacitor || window.cap || {};
+    var cap = runtime;
+    if (typeof runtime.registerPlugin !== "function") {
+      cap = Object.create(runtime);
+      cap.Plugins = runtime.Plugins || (window.cap && window.cap.Plugins) || {};
+      cap.registerPlugin = function (pluginName) {
           var name = String(pluginName || "").trim();
           if (!name) throw new Error("Informe o nome do plugin Capacitor.");
           function resolvePlugin() {
@@ -37,8 +35,14 @@
             }
           });
         };
-      } catch (e) {}
     }
+    try { window.cap = cap; } catch (e) {}
+    try {
+      if (!window.Capacitor) window.Capacitor = cap;
+      else if (typeof window.Capacitor.registerPlugin !== "function") {
+        Object.defineProperty(window.Capacitor, "registerPlugin", { configurable: true, value: cap.registerPlugin.bind(cap) });
+      }
+    } catch (e) {}
   })();
   function endpoint() { var c = window.DG_CONFIG || {}; return String(c.aiEndpoint || "").trim(); }
 
