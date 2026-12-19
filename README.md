@@ -53,10 +53,24 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 
 Todos os downloads de versões já publicadas continuam organizados **nesta mesma página principal (README)**, por sistema operacional. Os links diretos abaixo apontam para arquivos que já existiam na Release principal `ultima`, conferidos em 19/12/2026.
 
-### Windows — Intel/AMD
-- **x64 (64 bits):** [instalador](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe) · [portátil](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
-- **x86 (32 bits):** instalador e portátil — serão anexados à Release depois da validação das compilações.
-- **ARM64 (64 bits):** instalador e portátil — serão anexados à Release depois da validação das compilações.
+### Windows — downloads separados por arquitetura
+
+Cada arquitetura possui **dois pacotes independentes**: um executável portátil e um instalador. Os arquivos novos aparecem como artefatos separados nas páginas do GitHub Actions após a compilação e validação.
+
+#### Windows x86 — 32 bits (Intel/AMD)
+- **Portátil:** [abrir compilação e baixar o artefato x86 portátil](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml)
+- **Instalador:** [abrir compilação e baixar o artefato x86 instalável](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
+
+#### Windows x64 — 64 bits (Intel/AMD)
+- **Portátil:** [DG-Portatil.exe — versão x64 (Release atual)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
+- **Instalador:** [DG-Instalador-Setup.exe — versão x64 (Release atual)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
+- **Novas compilações:** [portátil x64 no Actions](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml) · [instalador x64 no Actions](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
+
+#### Windows ARM64 — 64 bits (processadores ARM)
+- **Portátil:** [abrir compilação e baixar o artefato ARM64 portátil](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml)
+- **Instalador:** [abrir compilação e baixar o artefato ARM64 instalável](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
+
+**Observação:** x86, x64 e ARM64 são arquiteturas diferentes. Escolha a seção correspondente ao processador do computador; os pacotes de 32 bits x86 não são os mesmos que ARM64.
 
 ### Android
 - [Android 8 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-8-mais.apk)
