@@ -94,12 +94,12 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json
+          import json, re
           path = "www/config.js"
           with open(path, encoding="utf-8") as f:
               source = f.read()
           endpoint = json.dumps(__import__("os").environ["DG_AI_ENDPOINT"])
-          updated, count = re.subn(r'("aiEndpoint"\\s*:\\s*)"(?:[^"\\\\]|\\\\.)*"', lambda m: m.group(1) + endpoint, source, count=1)
+          updated, count = re.subn(r'("aiEndpoint"\s*:\s*)"(?:[^"\\]|\\.)*"', lambda m: m.group(1) + endpoint, source, count=1)
           if count != 1:
               raise SystemExit("Não foi possível localizar exatamente um campo aiEndpoint em www/config.js")
           with open(path, "w", encoding="utf-8") as f:
