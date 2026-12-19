@@ -8,41 +8,51 @@
      o objeto global window.Capacitor expõe os plugins nativos em Plugins.
      Esta ponte preserva os dois formatos sem substituir uma implementação real. */
   (function installCapacitorPluginCompat() {
-    var runtime = window.Capacitor || window.cap || {};
-    var cap = runtime;
-    if (typeof runtime.registerPlugin !== "function") {
-      cap = Object.create(runtime);
-      cap.Plugins = runtime.Plugins || (window.cap && window.cap.Plugins) || {};
-      cap.registerPlugin = function (pluginName) {
-          var name = String(pluginName || "").trim();
-          if (!name) throw new Error("Informe o nome do plugin Capacitor.");
-          function resolvePlugin() {
-            var registry = cap.Plugins || {};
-            return registry[name] || null;
-          }
-          return new Proxy({}, {
-            get: function (_target, method) {
-              if (method === "then") return undefined;
-              if (method === "__esModule") return false;
-              var current = resolvePlugin();
-              if (current && typeof current[method] === "function") return current[method].bind(current);
-              if (typeof method !== "string") return current ? current[method] : undefined;
-              return function (options) {
-                var plugin = resolvePlugin();
-                if (plugin && typeof plugin[method] === "function") return plugin[method](options);
-                return Promise.reject(new Error("Plugin Capacitor \"" + name + "\" ou método \"" + method + "\" indisponível nesta plataforma."));
-              };
-            }
-          });
-        };
+    var nativeRuntime = window.Capacitor || window.cap || {};
+    function resolvePlugin(name) {
+      var registry = nativeRuntime && nativeRuntime.Plugins;
+      if (!registry && window.Capacitor) registry = window.Capacitor.Plugins;
+      if (!registry && window.cap) registry = window.cap.Plugins;
+      return registry && registry[name] || null;
     }
-    try { window.cap = cap; } catch (e) {}
-    try {
-      if (!window.Capacitor) window.Capacitor = cap;
-      else if (typeof window.Capacitor.registerPlugin !== "function") {
-        Object.defineProperty(window.Capacitor, "registerPlugin", { configurable: true, value: cap.registerPlugin.bind(cap) });
-      }
-    } catch (e) {}
+    function registerPlugin(pluginName) {
+      var name = String(pluginName || "").trim();
+      if (!name) throw new Error("Informe o nome do plugin Capacitor.");
+      return new Proxy({}, {
+        get: function (_target, method) {
+          if (method === "then") return undefined;
+          if (method === "__esModule") return false;
+          var plugin = resolvePlugin(name);
+          if (plugin && typeof plugin[method] === "function") return plugin[method].bind(plugin);
+          if (plugin && typeof method !== "string") return plugin[method];
+          if (typeof method !== "string") return undefined;
+          return function (options) {
+            var current = resolvePlugin(name);
+            if (current && typeof current[method] === "function") return current[method].call(current, options);
+            var nativeRegister = nativeRuntime && nativeRuntime.registerPlugin;
+            if (typeof nativeRegister === "function") {
+              try {
+                var registered = nativeRegister.call(nativeRuntime, name);
+                if (registered && typeof registered[method] === "function") return registered[method](options);
+              } catch (error) { return Promise.reject(error); }
+            }
+            return Promise.reject(new Error("Plugin Capacitor \"" + name + "\" ou método \"" + String(method) + "\" indisponível nesta plataforma."));
+          };
+        }
+      });
+    }
+    var compatibleRuntime = nativeRuntime;
+    if (typeof nativeRuntime.registerPlugin !== "function") {
+      compatibleRuntime = new Proxy(nativeRuntime, {
+        get: function (target, property) {
+          if (property === "registerPlugin") return registerPlugin;
+          return Reflect.get(target, property, target);
+        }
+      });
+    }
+    try { window.Capacitor = compatibleRuntime; } catch (e) {}
+    try { window.cap = compatibleRuntime; } catch (e) {}
+    try { window.registerPlugin = registerPlugin; } catch (e) {}
   })();
   function endpoint() { var c = window.DG_CONFIG || {}; return String(c.aiEndpoint || "").trim(); }
 
