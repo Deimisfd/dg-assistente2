@@ -36,24 +36,22 @@
   }
   async function nativeCall(method,...args) {
     if(window.dgNative&&typeof window.dgNative[method]==="function") return window.dgNative[method](...args);
-    const cap = window.Capacitor;
-    if (cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) {
-      const plugins = cap.Plugins || {};
-      const plugin = plugins.DgDevice;
-      if (!plugin) return null;
+    const capacitor = window.Capacitor;
+    const plugins = capacitor && capacitor.Plugins ? capacitor.Plugins : null;
+    const devicePlugin = plugins && plugins.DgDevice;
+    if (!devicePlugin) return null;
 
-      if (method === "openApp" && typeof plugin.openApp === "function") {
-        return plugin.openApp({ name: args[0] });
-      }
-      if (method === "playMusic" && typeof plugin.playMusic === "function") {
-        return plugin.playMusic({ query: args[0], provider: args[1] });
-      }
-      if (method === "spotifyControl" && typeof plugin.spotifyControl === "function") {
-        return plugin.spotifyControl({ action: args[0] });
-      }
-      if (method === "requestSpotifyAccess" && typeof plugin.requestSpotifyAccess === "function") {
-        return plugin.requestSpotifyAccess();
-      }
+    if (method === "openApp" && typeof devicePlugin.openApp === "function") {
+      return devicePlugin.openApp({ name: args[0] });
+    }
+    if (method === "playMusic" && typeof devicePlugin.playMusic === "function") {
+      return devicePlugin.playMusic({ query: args[0], provider: args[1] });
+    }
+    if (method === "spotifyControl" && typeof devicePlugin.spotifyControl === "function") {
+      return devicePlugin.spotifyControl({ action: args[0] });
+    }
+    if (method === "requestSpotifyAccess" && typeof devicePlugin.requestSpotifyAccess === "function") {
+      return devicePlugin.requestSpotifyAccess();
     }
     return null;
   }
