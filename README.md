@@ -9,6 +9,13 @@
 > O DG IA ainda está em desenvolvimento. Algumas funções podem estar incompletas, instáveis, indisponíveis ou apresentar erros; a experiência ainda não corresponde necessariamente ao que as pessoas esperam de uma versão final. Downloads e presença no GitHub não significam que todos os recursos estejam prontos, testados ou garantidos. Use com essa limitação em mente.  
 > **PROJECT STATUS — UNDER DEVELOPMENT:** DG IA is still being developed. Some features may be incomplete, unstable, unavailable, or contain errors; the experience may not yet meet users' expectations for a finished product. A GitHub listing or download does not mean every feature is ready, tested, or guaranteed.
 
+
+## Cronograma vigente de segurança e privacidade
+
+A programação vigente foi revisada em 19/12/2026. As versões anteriores dos cronogramas estão **arquivadas no histórico Git** e foram substituídas pelo documento atual. A meta é implementar, testar e, se aprovados, publicar hoje os escopos prioritários de **80%** para privacidade/segurança e **90%** para prevenção de criação abusiva de múltiplas contas. Os aperfeiçoamentos restantes (20% e 10%, respectivamente) estão planejados para **08/01/2027**, quinto dia útil de janeiro, das 03h00 às 04h00 (horário de Brasília).
+
+**Atenção:** esta atualização do README e do cronograma é documental. Ela não confirma que os recursos já foram implementados, testados, implantados ou publicados. Consulte [o cronograma vigente](docs/CRONOGRAMA-DE-ATUALIZACOES.md) e confira os resultados reais em [GitHub Actions](https://github.com/Deimisfd/dg-assistente2/actions) e [Releases](https://github.com/Deimisfd/dg-assistente2/releases).
+
 > **Origem / Origin:** DG IA is a Brazilian artificial-intelligence project, developed in Brazil. It is not an official government service. / O DG IA é um projeto brasileiro de inteligência artificial, desenvolvido no Brasil; não é um serviço governamental oficial.
 
 **For international users:** the project is Brazilian. Before downloading or using it, check the legal notice and privacy policy for the rules that may apply in your country or region. / **Para usuários internacionais:** o projeto é brasileiro. Antes de baixar ou usar, consulte o aviso legal e a política de privacidade sobre as regras que podem se aplicar no seu país ou região.
