@@ -39,36 +39,33 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 
 ## Downloads e builds
 
-Os links abaixo abrem as compilações da branch `main`. Quando uma execução terminar com sucesso, abra a execução mais recente e baixe o arquivo na seção **Artifacts**. Os artefatos têm retenção temporária de 14 dias; depois desse prazo, precisam ser gerados novamente.
+Os pacotes abaixo foram conferidos na página de Releases e em execuções concluídas com sucesso do GitHub Actions. Artefatos de Actions são temporários e expiram; Releases são os links preferenciais.
 
 ### Android
-- [⬇️ Baixar artefato Android — DG-IA-Android-APK (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794030/artifacts/17295696635)
-- [Ver compilação, logs e erros do APK](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794030)
-
-O ZIP contém o arquivo `DG-IA.apk`. [Abrir o workflow Android](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml).
+- [⬇️ DG-IA.apk — versão publicada v1.3.1](https://github.com/Deimisfd/dg-assistente2/releases/download/v1.3.1/DG-IA.apk)
+- [Abrir compilação APK e logs](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994142)
+- **AAB:** não há pacote AAB verificado/publicado nesta release. O workflow Android atualmente gera APK de depuração; não anunciar AAB como disponível nem como pronto para Play Store sem build de release, assinatura adequada e validação.
 
 ### Windows
-- [⬇️ Baixar instalador — DG-Windows-Instalavel (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794024/artifacts/17295661535)
-- [Ver compilação, logs e erros do instalador](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794024)
-- [⬇️ Baixar versão portátil — DG-Windows-Portatil (ZIP)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794045/artifacts/17295304232)
-- [Ver compilação, logs e erros da versão portátil](https://github.com/Deimisfd/dg-assistente2/actions/runs/50452794045)
+- [⬇️ Instalador Windows — artefato ZIP](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994049/artifacts/17296496199)
+- [⬇️ Windows portátil — artefato ZIP](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994115/artifacts/17296303054)
+- [Ver compilação Windows instalável](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994049)
+- [Ver compilação Windows portátil](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994115)
 
-Os artefatos acima foram gerados em 19/12/2026 e têm validade até 02/01/2027. O GitHub entrega cada artefato em ZIP; extraia o conteúdo para acessar o arquivo do aplicativo. Para novas versões, use as compilações mais recentes na aba Actions.
-
-### macOS — Intel (x64)
-- [DG-IA-1.3.0-mac-x64.dmg](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.dmg)
-- [DG-IA-1.3.0-mac-x64.zip](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.zip)
-
-### macOS — Apple Silicon (arm64)
-- [DG-IA-1.3.0-mac-arm64.dmg](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-arm64.dmg)
-- [DG-IA-1.3.0-mac-arm64.zip](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-arm64.zip)
+### macOS — Intel (x64) e Apple Silicon (arm64)
+- [DMG e ZIP para macOS — versão 1.3.1](https://github.com/Deimisfd/dg-assistente2/releases/tag/v1.3.1)
+- [Ver compilação macOS](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994140)
 
 ### Linux / Ubuntu — x64
-- [DG-IA-1.3.0-linux-x64.AppImage](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-linux-x64.AppImage)
-- [DG-IA-1.3.0-linux-x64.deb](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-linux-x64.deb)
+- [⬇️ AppImage — versão 1.3.1](https://github.com/Deimisfd/dg-assistente2/releases/download/v1.3.1/DG-IA-1.3.1-linux-x64.AppImage)
+- [⬇️ Debian (.deb) — versão 1.3.1](https://github.com/Deimisfd/dg-assistente2/releases/download/v1.3.1/DG-IA-1.3.1-linux-x64.deb)
+- [Ver compilação Linux](https://github.com/Deimisfd/dg-assistente2/actions/runs/50454994095)
 
-**Repositório:** https://github.com/Deimisfd/dg-assistente2  
-**Compilações:** https://github.com/Deimisfd/dg-assistente2/actions
+### Todos os downloads
+- [Abrir todas as Releases](https://github.com/Deimisfd/dg-assistente2/releases)
+- [Ver todas as compilações e seus resultados](https://github.com/Deimisfd/dg-assistente2/actions)
+
+**Observação:** os builds Windows citados são artefatos do Actions, não anexos permanentes da Release v1.3.1. Artefatos podem expirar após o prazo do GitHub. A existência do arquivo não substitui testes de instalação em dispositivos reais, assinatura confiável ou validação de segurança.
 
 ## Instalação
 
