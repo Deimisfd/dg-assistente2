@@ -65,32 +65,32 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 
 ## Downloads na página principal — organizados por sistema
 
-> **Estado em 19/12/2026:** os pacotes anteriores não devem ser tratados como builds atualizados com endpoint. O arquivo público `www/config.js` está sem `aiEndpoint`, e o endereço do Worker ainda não foi confirmado como implantado. Para impedir a publicação de aplicativos sem IA, os workflows agora interrompem a compilação quando `DG_AI_ENDPOINT` não contém um endereço HTTPS válido.
+> **Estado em 19/12/2026:** os workflows foram corrigidos para não interromper a geração dos instaladores quando a variável pública `DG_AI_ENDPOINT` estiver vazia. Nesse caso, os pacotes podem ser compilados, mas a função de conversa com IA permanece sem conexão até configurar um endpoint HTTPS real. Não confunda compilação concluída com serviço de IA ativo.
 
-### Compilações e downloads
-
-Os links abaixo abrem os workflows oficiais. Um pacote só estará pronto quando a execução terminar com sucesso, o artefato aparecer e a configuração do endpoint tiver sido validada.
+### Compilações oficiais
 
 - **Android APK:** [compilação Android](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
-- **Windows instalável:** [compilação Windows instalável](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
-- **Windows portátil:** [compilação Windows portátil](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml)
+- **Windows portátil:** [compilação Windows portátil — gera DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml)
+- **Windows instalável:** [compilação Windows instalável — gera DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
 - **Linux — DEB e AppImage:** [compilação Linux](https://github.com/Deimisfd/dg-assistente2/actions/workflows/linux-packages.yml)
 - **macOS — DMG e ZIP:** [compilação macOS](https://github.com/Deimisfd/dg-assistente2/actions/workflows/macos-build.yml)
 
 ### Arquiteturas previstas
 
 - **Android:** APK para Android 8 ou superior.
-- **Windows:** x86 32 bits, x64 64 bits e ARM64 64 bits; instalador e portátil.
+- **Windows:** x86 32 bits, x64 64 bits e ARM64 64 bits; instalador e portátil. O executável portátil x64 tem o nome `DG-Portatil.exe`.
 - **Linux:** x64 64 bits, ARM64 64 bits e ARMv7 32 bits; DEB e AppImage.
 - **macOS:** Intel x64 e Apple Silicon ARM64; DMG e ZIP.
 
 Linux x86 (Intel/AMD) de 32 bits não é oferecido porque o Electron utilizado não dá suporte a essa arquitetura. ARMv7 32 bits é destinado somente a dispositivos ARM compatíveis.
 
-### Requisito para ativar a IA nos instaladores
+### Configuração da conexão com IA
 
-O valor `DG_AI_ENDPOINT` deve ser configurado como variável de ambiente do repositório GitHub, apontando para o endpoint HTTPS real do Worker publicado. Não coloque chaves secretas nesse endereço nem dentro dos aplicativos. O binding Cloudflare Workers AI `AI` é configurado no Worker; ele não substitui o endereço público do Worker que o aplicativo precisa chamar.
+A variável de repositório `DG_AI_ENDPOINT` pode receber o endereço HTTPS do Worker publicado. Se estiver vazia, o workflow preserva a configuração atual do cliente e gera um aviso; o pacote não terá conexão com a IA. O binding Cloudflare Workers AI `AI` fica no Worker e não é uma chave de API que deva ser embutida nos aplicativos.
 
-**Situação atual:** não há endereço de Worker confirmado neste projeto e a conta Cloudflare informada anteriormente está bloqueada. Por isso, não é possível gerar honestamente APK/DEB/AppImage/EXE/DMG com conexão ativa à IA até que o serviço seja disponibilizado e o endpoint HTTPS real seja configurado. Não use um endereço inventado ou um endpoint de exemplo.
+**Situação atual:** o arquivo público `www/config.js` não contém um endpoint ativo confirmado, e o Worker não foi comprovado como publicado. A conta Cloudflare informada anteriormente está bloqueada. Portanto, não é possível afirmar que os novos instaladores terão IA conectada até que o serviço seja publicado e o endpoint real seja configurado.
+
+Os links de Actions permitem baixar os artefatos depois de cada execução concluída com sucesso. Só depois da validação os arquivos devem ser tratados como downloads oficiais da Release.
 
 - [Abrir a Release principal `ultima`](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima)
 - [Ver todos os resultados de compilação](https://github.com/Deimisfd/dg-assistente2/actions)
