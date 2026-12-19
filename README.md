@@ -37,45 +37,49 @@ A página **Releases**, incluindo a release chamada `ultima`, é uma área separ
 
 Para consultar a versão principal e mais unificada, entre em **Code / main** pelo link acima. Os downloads Android e Windows desta área são disponibilizados como artefatos de compilação do GitHub Actions, sem depender da página Releases.
 
-## Compilações mais recentes — download na página inicial
+## Downloads na página principal — organizados por sistema
 
-As compilações mais recentes da branch `main` foram geradas em 19/12/2026 a partir do commit `04b05f2a2e46cbb14c713b9eeca6cb37c8609db3`. Os links abaixo abrem os artefatos correspondentes no GitHub Actions:
-
-- [Windows instalável (.exe) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954529)
-- [Windows portátil (.exe) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954466)
-- [Android (.apk) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954526)
-- [Linux (AppImage/.deb) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954484)
-- [macOS (DMG/ZIP) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954496)
-
-**Importante:** os artefatos do Actions são temporários e expiram em 14 dias. As compilações Windows e Android foram geradas e validadas, mas a anexação automática à Release principal falhou por falta de permissão do token do workflow. Linux e macOS concluíram a publicação do workflow; confira a lista de anexos da Release antes de considerar qualquer pacote permanente. Os links da Release abaixo continuam sendo os downloads permanentes disponíveis.
-
-## Downloads diretos — página principal
-
-Os arquivos abaixo foram conferidos na Release principal `ultima` em 19/12/2026. Os links apontam para os nomes exatos dos anexos publicados.
-
-### Android
-- [Baixar DG IA para Android 8 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-8-mais.apk)
-- [Baixar DG IA para Android 9 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-9-mais.apk)
+Todos os downloads ficam **nesta mesma página principal (README)**, organizados por sistema operacional. Não são criadas abas separadas para cada plataforma. Os links diretos abaixo foram conferidos nos anexos da Release principal `ultima` em 19/12/2026.
 
 ### Windows
-- [Baixar DG IA — instalador Windows (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
-- [Baixar DG IA — versão portátil Windows (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
+- [Windows — instalador (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
+- [Windows — versão portátil (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
 
-### Linux / Ubuntu
-- [Baixar DG IA — Linux AppImage x64](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.1-linux-x64.AppImage)
-- [Baixar DG IA — Linux Debian/Ubuntu .deb x64](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.1-linux-x64.deb)
+### Android
+- [Android 8 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-8-mais.apk)
+- [Android 9 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-9-mais.apk)
 
-### macOS — iMac e MacBook
-- [Baixar DG IA — macOS Apple Silicon (DMG)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.1-mac-arm64.dmg)
-- [Baixar DG IA — macOS Apple Silicon (ZIP)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.1-mac-arm64.zip)
-- [Baixar DG IA — macOS Intel (DMG)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.1-mac-x64.dmg)
-- [Baixar DG IA — macOS Intel (ZIP)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.1-mac-x64.zip)
+### Linux
+- [Linux / Debian / Ubuntu — pacote .deb x64, versão 1.3.3](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.deb)
 
-### Todos os downloads
+### AppImage
+- [Linux — AppImage x64, versão 1.3.3](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.AppImage)
+
+### macOS
+- **Apple Silicon (M1/M2/M3 e posteriores):**
+  - [macOS — DMG arm64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-arm64.dmg)
+  - [macOS — ZIP arm64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-arm64.zip)
+- **Intel:**
+  - [macOS — DMG x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.dmg)
+  - [macOS — ZIP x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.zip)
+
+### Compilações da atualização atual
+Os workflows abaixo foram iniciados para a atualização do commit `c610260c42d05f5444729cd9ecbebfbe0e1db6fe`. Enquanto estiverem em execução, os links mostram o andamento; só devem ser considerados novos downloads depois que o GitHub confirmar a compilação e disponibilizar os artefatos.
+
+- **Windows**
+  - [Instalador Windows — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853576)
+  - [Windows portátil — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853607)
+- **Android**
+  - [APK Android — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853585)
+- **Linux**
+  - [Pacote Linux / Debian — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853570)
+- **macOS**
+  - [DMG / ZIP macOS — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853565)
+
+**Atenção:** os downloads diretos acima são os arquivos que já existem na Release `ultima`; eles não devem ser confundidos com as compilações novas ainda em andamento. A lista não afirma que os builds atuais já foram concluídos nem que os arquivos antigos foram substituídos.
+
 - [Abrir a Release DG - última versão](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima)
-- [Ver compilações e resultados](https://github.com/Deimisfd/dg-assistente2/actions)
-
-**Avisos importantes:** o Android pode pedir autorização para instalar aplicativos baixados de fora da loja. O Windows pode exibir o UAC ou alertas do SmartScreen; o instalador não deve tentar contorná-los. O instalador Windows ainda pode pedir autorização administrativa conforme o escopo escolhido. A versão portátil evita a instalação tradicional, mas não elimina os avisos de segurança do Windows. Os pacotes publicados não comprovam assinatura de produção, certificação ou funcionamento em todos os aparelhos.
+- [Ver todos os workflows e resultados](https://github.com/Deimisfd/dg-assistente2/actions)
 
 ## Instalação
 
