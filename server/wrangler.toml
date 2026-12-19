@@ -12,7 +12,10 @@ simple = { limit = 30, period = 60 }
 [ai]
 binding = "AI"
 
-# O workflow cria/reutiliza este namespace e substitui o ID antes do deploy.
-[[kv_namespaces]]
-binding = "TWO_FACTOR_KV"
-id = "__DG_2FA_KV_ID__"
+[[durable_objects.bindings]]
+name = "TWO_FACTOR"
+class_name = "TwoFactorStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TwoFactorStore"]
