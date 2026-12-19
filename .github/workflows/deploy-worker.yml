@@ -1,10 +1,15 @@
 name: Deploy DG IA Worker
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - ".github/workflows/deploy-worker.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: dg-cloudflare-deploy
@@ -83,6 +88,33 @@ jobs:
           url="https://dg-assistente-ia.$subdomain.workers.dev"
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "DG_AI_ENDPOINT=$url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Atualizar endpoint do aplicativo
+        env:
+          DG_AI_ENDPOINT: ${{ steps.endpoint.outputs.url }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          path = "www/config.js"
+          with open(path, encoding="utf-8") as f:
+              source = f.read()
+          endpoint = json.dumps(__import__("os").environ["DG_AI_ENDPOINT"])
+          updated = source.replace('aiEndpoint: ""', 'aiEndpoint: ' + endpoint)
+          if updated == source and "aiEndpoint: " + endpoint not in source:
+              raise SystemExit("Não foi possível localizar o campo aiEndpoint em www/config.js")
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(updated)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add www/config.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: configure deployed DG IA endpoint"
+            git push
+          else
+            echo "Endpoint do aplicativo já está atualizado."
+          fi
 
       - name: Testar endpoint de saúde
         env:
