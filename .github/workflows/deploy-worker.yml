@@ -30,6 +30,8 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Configure CLOUDFLARE_API_TOKEN nos GitHub Secrets."; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Configure CLOUDFLARE_ACCOUNT_ID nos GitHub Secrets."; exit 1; }
+          test -n "${{ secrets.GOOGLE_CLIENT_ID }}" || { echo "::error::Configure GOOGLE_CLIENT_ID nos GitHub Secrets."; exit 1; }
+          test -n "${{ secrets.SESSION_SIGNING_SECRET }}" || { echo "::error::Configure SESSION_SIGNING_SECRET nos GitHub Secrets."; exit 1; }
 
       - name: Instalar Wrangler
         run: npm install --global wrangler@4
