@@ -61,6 +61,14 @@ Esta frente integra o pacote de segurança e privacidade. A meta é implementar,
 
 **Regra de aplicação:** não existe banimento automático de todas as contas associadas a uma pessoa apenas por terem e-mails ou nomes diferentes. Ações sobre contas relacionadas exigem evidências suficientes de abuso, proporcionalidade, proteção de dados e possibilidade de contestação. A implementação deve respeitar a legislação aplicável e não deve coletar contatos, ler caixas de e-mail ou tentar descobrir todos os endereços de e-mail de uma pessoa.
 
+### Estado real da implementação — 19/12/2026
+
+**Implementado no código-fonte nesta data:** limites adicionais de tentativas de autenticação no Cloudflare Worker, por endereço IP e por identificador estável da conta Google, com resposta temporária HTTP 429 após 10 tentativas por janela de 60 segundos em cada limitador configurado. O controle não aplica banimento, não conclui que contas diferentes pertencem à mesma pessoa e não usa nome ou variação de e-mail como prova.
+
+**Ainda não implementado nem validado:** detecção confiável de criação de múltiplas contas por uma mesma pessoa; análise de risco mais ampla; revisão humana e fluxo de contestação dentro do produto; painel/auditoria de moderação; política operacional completa de retenção; testes independentes de falsos positivos e avaliação jurídica/privacidade. Portanto, os percentuais de 80% e 90% continuam sendo metas de planejamento, e **não podem ser declarados como entregues** com base apenas neste patch inicial.
+
+A implantação do Worker depende da conclusão do workflow Cloudflare e de seu health check. Os builds de aplicativos dependem de workflows próprios e não comprovam, por si só, que o backend foi implantado. A frente só poderá ser considerada concluída após evidências de código, testes e publicação verificadas.
+
 ## Regra mensal
 
 - A data-base de cada mês é o **quinto dia útil**, contando segunda a sexta-feira.
