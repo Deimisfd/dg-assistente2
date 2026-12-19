@@ -63,12 +63,47 @@ A interface utiliza armazenamento local para preferências e histórico. O site 
 
 Atualizações devem refletir mudanças nos recursos, fornecedores ou obrigações legais. Informar a versão e a data da política e comunicar mudanças relevantes às pessoas afetadas.
 
-## 12. Referências legais — somente LGPD e ANPD
+## 12. Aplicação internacional: COPPA e CCPA/CPRA
+
+A inclusão destas referências não significa que todas as regras dos Estados Unidos se apliquem automaticamente ao DG IA. A incidência depende do público, das atividades do serviço, dos dados tratados, da localização dos titulares e dos critérios legais de cada norma.
+
+### 12.1 COPPA — proteção de dados de crianças menores de 13 anos
+
+A COPPA (Children's Online Privacy Protection Act, 15 U.S.C. §§ 6501–6506) e a regra da FTC em 16 CFR Part 312 alcançam, em linhas gerais, serviços comerciais direcionados a crianças menores de 13 anos e serviços de público geral que tenham conhecimento real de que coletam informações pessoais de crianças menores de 13 anos. A regra exige, conforme o caso, aviso aos pais, consentimento parental verificável antes da coleta/uso/divulgação, acesso e exclusão pelos pais, minimização e segurança dos dados.
+
+As alterações da regra publicadas em 2025 entraram em vigor em 23 de junho de 2025. O controlador deve avaliar o público efetivamente pretendido, o conhecimento sobre a idade e os fluxos de dados. Não se deve declarar que a COPPA está integralmente atendida apenas por incluir esta referência na política.
+
+### 12.2 CCPA, conforme alterada pela CPRA
+
+A California Consumer Privacy Act (CCPA), conforme alterada pela California Privacy Rights Act (CPRA), pode alcançar determinadas empresas com fins lucrativos que fazem negócios na Califórnia, determinam as finalidades e os meios do tratamento e atendem a pelo menos um dos critérios legais de faturamento ou volume/receita de dados. A CPRA é uma alteração da CCPA, não uma lei separada.
+
+Quando aplicável, os direitos podem incluir saber/acessar, excluir, corrigir, optar por não participar da venda ou compartilhamento de informações pessoais, limitar certos usos de informações pessoais sensíveis e não sofrer discriminação por exercer direitos. A empresa também pode ter deveres de aviso, atendimento de solicitações, contratos com prestadores e controles de privacidade.
+
+A aplicabilidade e os limites financeiros devem ser confirmados conforme a regulamentação vigente e o porte/atividade real do controlador. Não há evidência suficiente neste repositório para afirmar que o controlador do DG IA está sujeito à CCPA/CPRA.
+
+## 13. Funcionamento multiplataforma
+
+As obrigações de privacidade decorrem do tratamento de dados e da legislação aplicável, não do nome ou da versão do sistema operacional. A mesma política e os mesmos controles de servidor devem abranger os clientes Android, Windows, Linux, macOS e web. Cada versão, porém, precisa ser testada para permissões, armazenamento local, exclusão de dados, atualizações e comunicação com o backend. Não é possível garantir conformidade em todas as versões futuras ou em sistemas não testados.
+
+## 14. Pontos que ainda exigem decisão e validação do controlador
+
+- Identificar publicamente o controlador e disponibilizar um canal de privacidade funcional.
+- Definir a finalidade e a base legal de cada fluxo, inclusive autenticação Google, histórico sincronizado, áudio, anexos e provedores de IA.
+- Definir prazos de retenção e rotinas reais de eliminação para dados locais, Durable Objects, registros operacionais e cópias de segurança.
+- Confirmar contratos, subprocessadores, localização dos dados e mecanismos de transferência internacional.
+- Decidir se o serviço é direcionado a menores de 13 anos ou se terá conhecimento de coleta de dados dessa faixa etária; se sim, implementar o fluxo COPPA adequado antes da coleta.
+- Verificar os critérios empresariais e territoriais da CCPA/CPRA antes de declarar sua aplicabilidade.
+- Testar solicitações de acesso, correção e exclusão de ponta a ponta em cada cliente e no servidor.
+
+## 15. Referências legais — Brasil e Estados Unidos
 
 - **Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD):** [consultar texto compilado no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
 - **Lei nº 15.352/2026 — atualização da estrutura da Agência Nacional de Proteção de Dados (ANPD):** altera a LGPD para dispor sobre a Agência Nacional de Proteção de Dados. [Consultar texto oficial no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15352.htm).
 
-A lista de referências legais desta página contém somente essas duas normas. A Lei nº 15.352/2026 não é uma “lei da ANPD” isolada: é uma lei que, entre outros assuntos, altera a LGPD e dispõe sobre a Agência Nacional de Proteção de Dados. A inclusão dessas referências não significa que o aplicativo tenha sido aprovado, certificado ou auditado pela ANPD, nem comprova conformidade com a LGPD.
+As referências brasileiras principais do projeto são as duas normas abaixo. As normas norte-americanas são referências condicionais, aplicáveis somente quando seus critérios legais forem atendidos. A Lei nº 15.352/2026 não é uma “lei da ANPD” isolada: é uma lei que, entre outros assuntos, altera a LGPD e dispõe sobre a Agência Nacional de Proteção de Dados. A inclusão dessas referências não significa que o aplicativo tenha sido aprovado, certificado ou auditado pela ANPD, nem comprova conformidade com a LGPD, COPPA ou CCPA/CPRA.
+
+- **Estados Unidos — COPPA:** [texto oficial da FTC](https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa) · [regra federal 16 CFR Part 312 (edição 2026)](https://www.govinfo.gov/app/details/CFR-2026-title16-vol1/CFR-2026-title16-vol1-part312).
+- **Califórnia — CCPA/CPRA:** [orientação oficial do Attorney General da Califórnia](https://oag.ca.gov/privacy/ccpa) · [perguntas oficiais da California Privacy Protection Agency](https://cppa.ca.gov/faq).
 
 ## Checklist antes do lançamento público
 
@@ -77,4 +112,6 @@ A lista de referências legais desta página contém somente essas duas normas. 
 - [ ] Definir bases legais e prazos de retenção por finalidade.
 - [ ] Implementar e testar solicitações de acesso, correção e exclusão.
 - [ ] Revisar cookies, transferências internacionais, segurança e dados de crianças/adolescentes.
+- [ ] Avaliar COPPA e CCPA/CPRA somente se os respectivos critérios de aplicação forem atendidos.
+- [ ] Testar a exclusão de dados locais e sincronizados em Android, Windows, Linux, macOS e web.
 - [ ] Submeter política e produto a revisão jurídica e de segurança.
