@@ -1,4 +1,5 @@
 name: Android APK
+# Rebuild conjunto Android APK + Windows portátil solicitado em 19/12/2026.
 
 on:
   push:
