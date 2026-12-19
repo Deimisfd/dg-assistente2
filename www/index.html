@@ -310,6 +310,8 @@ body.sidebar-settings-open #panel-settings{display:block!important}
       <h3>Perfil</h3>
       <div class="field" style="margin-top:10px"><span>Como devo chamar você</span><input type="text" id="setName" placeholder="Seu nome"></div>
       <div class="field"><span>País de apresentação da IA (195 países)</span><select id="setCountry" aria-describedby="countryHelp"></select><p class="muted" id="countryHelp">No Brasil, o nome permanece DG IA. Nos outros países, o nome de apresentação usa o nome do país no idioma da interface, seguido de AI. Isso altera a identificação exibida, não cria um modelo independente nem comprova conformidade jurídica local.</p><p><a href="mapa-legal-internacional.html" target="_blank" rel="noopener noreferrer">Consultar mapa internacional de leis</a></p></div>
+      <div class="field"><span>Fuso horário da conta</span><select id="setTimeZone"></select><p class="muted" id="timeZonePreview" aria-live="polite">O horário será mostrado conforme o fuso escolhido.</p></div>
+      <div class="field"><span>Privacidade da localização</span><p class="muted">O DG IA não solicita GPS nem coleta coordenadas ou endereço exato. Para pesquisas em mapas, usa apenas o país escolhido como referência geral. Localidade demonstrativa: “Região de demonstração” (fictícia; não representa a localização da pessoa).</p></div>
       <div class="field"><span>Personalidade (instruções para a IA)</span><textarea id="setPersona" rows="5"></textarea></div>
     </div>
     <div class="card">
