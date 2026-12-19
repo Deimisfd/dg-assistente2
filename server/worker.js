@@ -115,7 +115,7 @@ async function decryptTotpSecret(value, signingSecret) {
   return new TextDecoder().decode(plain);
 }
 async function verifyTotp(secret, code) {
-  if (!/^\\d{6}$/.test(String(code || ""))) return false;
+  if (!/^\d{6}$/.test(String(code || ""))) return false;
   const step = Math.floor(Date.now() / 30000);
   for (let drift = -1; drift <= 1; drift++) if (await totpCode(secret, step + drift) === String(code)) return true;
   return false;
@@ -209,7 +209,7 @@ export default {
         return json(auth);
       } catch (_) { return json({ error: "Falha ao validar o segundo fator." }, 502); }
     }
-    const bearer = (request.headers.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
+    const bearer = (request.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
     if (!env.SESSION_SIGNING_SECRET) return json({ error: "SESSION_SIGNING_SECRET não configurado no Worker." }, 503);
     const session = bearer && await verifySession(bearer[1], env.SESSION_SIGNING_SECRET);
     if (!session) return json({ error: "Conecte sua conta Google para usar as funções de IA.", code: "google_auth_required" }, 401);
