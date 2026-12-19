@@ -1,13 +1,12 @@
 /**
  * Serviço de IA do DG Assistente (Cloudflare Worker).
  * As credenciais dos provedores ficam SOMENTE nos secrets do Worker:
- * OPENAI_API_KEY, GEMINI_API_KEY e ANTHROPIC_API_KEY.
+ * OPENAI_API_KEY e GEMINI_API_KEY.
  * Todos os clientes usam este backend; nenhuma chave é enviada ao app.
  *
  * Limites de segurança: tamanho da conversa, tamanho da resposta e, se o binding
  * RATE_LIMITER existir, limite de pedidos por IP.
  */
-const MODEL = "claude-sonnet-5-5"; // Modelo configurado no servidor; confirme acesso no painel do provedor.
 const MAX_TOKENS = 4096;
 const MAX_MESSAGES = 30;
 const MAX_CHARS = 24000;
@@ -256,7 +255,6 @@ export default {
         providers: {
           openai: !!env.OPENAI_API_KEY,
           gemini: !!env.GEMINI_API_KEY,
-          claude: !!env.ANTHROPIC_API_KEY,
           cloudflare: !!(env.AI && typeof env.AI.run === "function")
         },
         workersAI: !!(env.AI && typeof env.AI.run === "function"),
@@ -442,7 +440,7 @@ export default {
       } catch (e) { return json({ error: "Falha ao gerar imagem no Workers AI." }, 502); }
     }
 
-    const provider = ["openai", "gemini", "claude", "cloudflare"].includes(body && body.provider) ? body.provider : "claude";
+    const provider = ["openai", "gemini", "cloudflare"].includes(body && body.provider) ? body.provider : "openai";
     const msgs = Array.isArray(body && body.messages) ? body.messages.slice(-MAX_MESSAGES) : null;
     if (!msgs || !msgs.length) return json({ error: "Sem mensagens." }, 400);
     const clean = [];
@@ -478,18 +476,13 @@ export default {
       if (!env.OPENAI_API_KEY) return json({ error: "OpenAI não configurada neste serviço." }, 503);
       url = "https://api.openai.com/v1/chat/completions";
       headers = { "content-type": "application/json", authorization: "Bearer " + env.OPENAI_API_KEY };
-      payload = { model: env.OPENAI_MODEL || "gpt-4.1-mini", messages: clean, max_tokens: MAX_TOKENS, stream: body.stream === true };
+      payload = { model: env.OPENAI_MODEL || "gpt-6.3-astra", messages: clean, max_completion_tokens: MAX_TOKENS, stream: body.stream === true };
     } else if (provider === "gemini") {
       if (!env.GEMINI_API_KEY) return json({ error: "Gemini não configurado neste serviço." }, 503);
-      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      const model = env.GEMINI_MODEL || "gemini-4-hydrogen";
       url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + (body.stream === true ? ":streamGenerateContent?alt=sse&key=" : ":generateContent?key=") + encodeURIComponent(env.GEMINI_API_KEY);
       headers = { "content-type": "application/json" };
       payload = { contents: clean.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })), generationConfig: { maxOutputTokens: MAX_TOKENS } };
-    } else {
-      if (!env.ANTHROPIC_API_KEY) return json({ error: "Claude não configurado neste serviço." }, 503);
-      url = "https://api.anthropic.com/v1/messages";
-      headers = { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" };
-      payload = { model: env.ANTHROPIC_MODEL || "claude-3-7-sonnet-latest", max_tokens: MAX_TOKENS, messages: clean, stream: body.stream === true };
     }
 
     let res, data = null;
@@ -507,7 +500,7 @@ export default {
     let answer = "";
     if (provider === "openai") answer = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "";
     else if (provider === "gemini") answer = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts || []).map(p => p.text || "").join("");
-    else answer = ((data && data.content) || []).filter(b => b.type === "text").map(b => b.text).join("");
+
     if (!answer) return json({ error: "O provedor não retornou texto." }, 502);
     return json({ text: answer, provider, truncated: false });
   }
