@@ -87,3 +87,11 @@ jobs:
           path: build-output/windows/portable/DG-Portatil.exe
           if-no-files-found: error
           retention-days: 14
+      - name: Anexar versão portátil à Release principal
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ultima
+          files: build-output/windows/portable/DG-Portatil.exe
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
