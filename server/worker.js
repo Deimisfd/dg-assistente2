@@ -248,7 +248,7 @@ export default {
         },
         workersAI: !!(env.AI && typeof env.AI.run === "function"),
         rateLimit: !!env.RATE_LIMITER,
-        capabilities: ["chat-text", "local-app-actions", "local-navigation-history", "tts-cloudflare-openai-gemini", "image-cloudflare"]
+        capabilities: ["chat-text", "google-account-chat-history", "local-app-actions", "local-navigation-history", "tts-cloudflare-openai-gemini", "image-cloudflare"]
       });
     }
     if (request.method !== "POST") return json({ error: "Use POST." }, 405);
