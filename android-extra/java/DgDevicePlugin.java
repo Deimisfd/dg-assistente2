@@ -161,11 +161,19 @@ public class DgDevicePlugin extends Plugin {
 
     @PluginMethod
     public void spotifyControl(PluginCall call) {
-        String action = call.getString("action", "play");
+        final String action = call.getString("action", "play");
         if (!"play".equals(action) && !"next".equals(action)) {
             call.reject("Comando de Spotify inválido.");
             return;
         }
+
+        final PackageManager pm = getContext().getPackageManager();
+        Intent spotifyLaunch = pm.getLaunchIntentForPackage("com.spotify.music");
+        if (spotifyLaunch == null) {
+            call.reject("O Spotify não está instalado neste aparelho.");
+            return;
+        }
+
         if (!hasMediaControlAccess()) {
             JSObject out = new JSObject();
             out.put("ok", false);
@@ -176,38 +184,73 @@ public class DgDevicePlugin extends Plugin {
 
         if ("play".equals(action)) {
             try {
-                Intent launch = getContext().getPackageManager().getLaunchIntentForPackage("com.spotify.music");
-                if (launch == null) {
-                    call.reject("O aplicativo Spotify não está instalado.");
-                    return;
-                }
-                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                getContext().startActivity(launch);
+                spotifyLaunch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(spotifyLaunch);
             } catch (Exception e) {
-                call.reject("Não consegui iniciar o aplicativo Spotify.");
+                call.reject("Não consegui abrir o Spotify: " + e.getMessage());
                 return;
             }
         }
 
-        Handler handler = new Handler(Looper.getMainLooper());
-        final int[] attempts = {0};
+        final Handler handler = new Handler(Looper.getMainLooper());
+        final int maxAttempts = "play".equals(action) ? 40 : 16;
+        final String[] originalTrack = { null };
+        final boolean[] commandSent = { false };
+        final int[] attempts = { 0 };
+
         Runnable control = new Runnable() {
             @Override public void run() {
                 attempts[0]++;
                 try {
-                    MediaSessionManager manager = (MediaSessionManager) getContext().getSystemService(Context.MEDIA_SESSION_SERVICE);
+                    MediaSessionManager manager = (MediaSessionManager) getContext()
+                        .getSystemService(Context.MEDIA_SESSION_SERVICE);
                     List<MediaController> sessions = manager == null
                         ? Collections.emptyList()
                         : manager.getActiveSessions(spotifyListenerComponent());
+
+                    MediaController spotify = null;
                     for (MediaController controller : sessions) {
-                        if (!"com.spotify.music".equals(controller.getPackageName())) continue;
-                        if ("next".equals(action)) controller.getTransportControls().skipToNext();
-                        else controller.getTransportControls().play();
-                        JSObject out = new JSObject();
-                        out.put("ok", true);
-                        out.put("action", action);
-                        call.resolve(out);
-                        return;
+                        if ("com.spotify.music".equals(controller.getPackageName())) {
+                            spotify = controller;
+                            break;
+                        }
+                    }
+
+                    if (spotify != null) {
+                        if ("play".equals(action)) {
+                            if (!commandSent[0]) {
+                                spotify.getTransportControls().play();
+                                commandSent[0] = true;
+                            }
+                            android.media.session.PlaybackState state = spotify.getPlaybackState();
+                            if (state != null && state.getState() == android.media.session.PlaybackState.STATE_PLAYING) {
+                                JSObject out = new JSObject();
+                                out.put("ok", true);
+                                out.put("action", action);
+                                out.put("confirmed", true);
+                                call.resolve(out);
+                                return;
+                            }
+                        } else {
+                            android.media.MediaMetadata metadata = spotify.getMetadata();
+                            String currentTrack = metadata == null ? "" :
+                                String.valueOf(metadata.getDescription().getTitle()) + " - " +
+                                String.valueOf(metadata.getDescription().getSubtitle());
+
+                            if (!commandSent[0]) {
+                                originalTrack[0] = currentTrack;
+                                spotify.getTransportControls().skipToNext();
+                                commandSent[0] = true;
+                            } else if (!currentTrack.isEmpty() && !currentTrack.equals(originalTrack[0])) {
+                                JSObject out = new JSObject();
+                                out.put("ok", true);
+                                out.put("action", action);
+                                out.put("confirmed", true);
+                                out.put("trackChanged", true);
+                                call.resolve(out);
+                                return;
+                            }
+                        }
                     }
                 } catch (SecurityException e) {
                     JSObject out = new JSObject();
@@ -216,14 +259,22 @@ public class DgDevicePlugin extends Plugin {
                     call.resolve(out);
                     return;
                 } catch (Exception ignored) { }
-                if ("play".equals(action) && attempts[0] < 40) {
+
+                if (attempts[0] < maxAttempts) {
                     handler.postDelayed(this, 500);
-                } else {
-                    JSObject out = new JSObject();
-                    out.put("ok", false);
-                    out.put("error", "O Spotify foi aberto, mas o Android ainda não disponibilizou uma sessão de mídia. Abra o Spotify, inicie uma música manualmente uma vez e depois tente o comando novamente. Confirme também que “DG IA - Controle de mídia” está autorizado nas configurações de acesso às notificações.");
-                    call.resolve(out);
+                    return;
                 }
+
+                JSObject out = new JSObject();
+                out.put("ok", false);
+                if ("play".equals(action)) {
+                    out.put("error", "O Spotify abriu, mas não confirmou a reprodução. Abra o Spotify, escolha uma música e verifique se a autorização “DG IA - Controle de mídia” está ativa. Depois tente novamente.");
+                } else {
+                    out.put("error", commandSent[0]
+                        ? "O comando de próxima música foi enviado, mas o Spotify não confirmou a mudança de faixa. Verifique se há outra música na fila."
+                        : "Não encontrei uma sessão ativa do Spotify. Abra o Spotify e inicie uma música antes de pedir a próxima faixa.");
+                }
+                call.resolve(out);
             }
         };
         handler.post(control);
