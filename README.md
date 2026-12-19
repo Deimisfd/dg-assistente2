@@ -78,7 +78,7 @@ A interface organiza a navegação em uma barra lateral compartilhada entre Andr
 
 ## Privacidade e LGPD
 
-A política inicial está em [`docs/PRIVACIDADE-E-LGPD.md`](docs/PRIVACIDADE-E-LGPD.md) e na página [`www/privacidade.html`](www/privacidade.html), também acessível pela barra lateral e pelas Configurações do aplicativo. O documento é um modelo inicial, não uma declaração de conformidade. Antes do lançamento público, preencher os dados do controlador e contato, confirmar fluxos de dados e fornecedores, definir bases legais e retenção, implementar os direitos dos titulares e realizar revisão jurídica e de segurança. Texto oficial: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm.
+A política inicial está em [`docs/PRIVACIDADE-E-LGPD.md`](docs/PRIVACIDADE-E-LGPD.md) e na página [`www/privacidade.html`](www/privacidade.html), também acessível pela barra lateral e pelas Configurações do aplicativo. A lista de referências legais contém somente: **Lei nº 13.709/2018 (LGPD)** e **Lei nº 15.352/2026 (atualização da estrutura da ANPD)**. [Texto oficial da LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) · [Lei nº 15.352/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15352.htm). A política é um modelo inicial, não uma declaração de conformidade; antes do lançamento público, preencher os dados do controlador e contato, confirmar fluxos de dados e fornecedores, definir bases legais e retenção, implementar os direitos dos titulares e realizar revisão jurídica e de segurança.
 
 ## Conectores de música
 
