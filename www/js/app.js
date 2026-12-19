@@ -1253,7 +1253,9 @@
     $("#sideTogglePosition").textContent = left ? "Mover barra para a direita" : "Mover barra para a esquerda";
   });
   try {
-    const left = localStorage.getItem("dg:sidebar-position") === "left";
+    const savedSidebarPosition = localStorage.getItem("dg:sidebar-position");
+    const left = savedSidebarPosition == null ? true : savedSidebarPosition === "left";
+    if (savedSidebarPosition == null) localStorage.setItem("dg:sidebar-position", "left");
     document.body.classList.toggle("sidebar-left", left);
     $("#sideTogglePosition").textContent = left ? "Mover barra para a direita" : "Mover barra para a esquerda";
   } catch (_) {}
