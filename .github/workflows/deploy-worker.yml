@@ -45,9 +45,17 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          SESSION_SIGNING_SECRET: ${{ secrets.SESSION_SIGNING_SECRET }}
         run: |
           set -euo pipefail
           for key in ANTHROPIC_API_KEY OPENAI_API_KEY GEMINI_API_KEY; do
+            value="${!key}"
+            if [ -n "$value" ]; then
+              printf '%s' "$value" | npx wrangler secret put "$key" --config server/wrangler.toml
+            fi
+          done
+          for key in GOOGLE_CLIENT_ID SESSION_SIGNING_SECRET; do
             value="${!key}"
             if [ -n "$value" ]; then
               printf '%s' "$value" | npx wrangler secret put "$key" --config server/wrangler.toml
