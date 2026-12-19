@@ -271,12 +271,3 @@ jobs:
           path: build-output/android/*.apk
           if-no-files-found: error
           retention-days: 14
-
-      - name: Publicar APK para download direto no GitHub
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ultima
-          files: build-output/android/*.apk
-          overwrite_files: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
