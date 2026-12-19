@@ -93,8 +93,10 @@ jobs:
       - name: Guardar pacotes Linux x64
         run: |
           set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
           mkdir -p build-output/linux
-          cp dist/*.deb dist/*.AppImage build-output/linux/
+          cp "dist/DG-IA-${VERSION}-linux-amd64.deb" "build-output/linux/DG-IA-${VERSION}-linux-x64.deb"
+          cp "dist/DG-IA-${VERSION}-linux-x86_64.AppImage" "build-output/linux/DG-IA-${VERSION}-linux-x64.AppImage"
 
       - name: Compilar AppImage e DEB ARM64
         run: npm run build:linux:arm64
@@ -102,7 +104,9 @@ jobs:
       - name: Guardar pacotes Linux ARM64
         run: |
           set -euo pipefail
-          cp dist/*.deb dist/*.AppImage build-output/linux/
+          VERSION=$(node -p "require('./package.json').version")
+          cp "dist/DG-IA-${VERSION}-linux-arm64.deb" "build-output/linux/DG-IA-${VERSION}-linux-arm64.deb"
+          cp "dist/DG-IA-${VERSION}-linux-arm64.AppImage" "build-output/linux/DG-IA-${VERSION}-linux-arm64.AppImage"
 
       - name: Compilar AppImage e DEB ARMv7 32 bits
         run: npm run build:linux:armv7l
@@ -110,7 +114,9 @@ jobs:
       - name: Guardar pacotes Linux ARMv7 32 bits
         run: |
           set -euo pipefail
-          cp dist/*.deb dist/*.AppImage build-output/linux/
+          VERSION=$(node -p "require('./package.json').version")
+          cp "dist/DG-IA-${VERSION}-linux-armv7l.deb" "build-output/linux/DG-IA-${VERSION}-linux-armv7l.deb"
+          cp "dist/DG-IA-${VERSION}-linux-armv7l.AppImage" "build-output/linux/DG-IA-${VERSION}-linux-armv7l.AppImage"
 
       - name: Validar pacotes Linux x64, ARM64 e ARMv7
         run: |
