@@ -68,7 +68,7 @@ async function verifySession(token, secret) {
     const raw = Uint8Array.from(atob(parts[2].replace(/-/g, "+").replace(/_/g, "/") + "===".slice((parts[2].length + 3) % 4)), c => c.charCodeAt(0));
     if (!await crypto.subtle.verify("HMAC", key, raw, new TextEncoder().encode(data))) return null;
     const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/") + "===".slice((parts[1].length + 3) % 4)));
-    if (!payload.exp || payload.exp <= Math.floor(Date.now() / 1000) || !payload.uid || !payload.sub) return null;
+    if (!payload.exp || payload.exp <= Math.floor(Date.now() / 1000) || !payload.sub || (!payload.uid && !payload.purpose)) return null;
     return payload;
   } catch (_) { return null; }
 }
@@ -98,6 +98,22 @@ async function totpCode(secret, counter) {
   const binary = ((mac[offset] & 127) << 24) | ((mac[offset + 1] & 255) << 16) | ((mac[offset + 2] & 255) << 8) | (mac[offset + 3] & 255);
   return String(binary % 1000000).padStart(6, "0");
 }
+async function encryptTotpSecret(secret, signingSecret) {
+  const material = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(signingSecret));
+  const key = await crypto.subtle.importKey("raw", material, "AES-GCM", false, ["encrypt"]);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(secret));
+  return b64url(iv) + "." + b64url(encrypted);
+}
+async function decryptTotpSecret(value, signingSecret) {
+  const parts = String(value).split(".");
+  if (parts.length !== 2) throw new Error("Registro 2FA inválido.");
+  const decode = (part) => Uint8Array.from(atob(part.replace(/-/g,"+").replace(/_/g,"/") + "===".slice((part.length+3)%4)), c => c.charCodeAt(0));
+  const material = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(signingSecret));
+  const key = await crypto.subtle.importKey("raw", material, "AES-GCM", false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({ name:"AES-GCM", iv:decode(parts[0]) }, key, decode(parts[1]));
+  return new TextDecoder().decode(plain);
+}
 async function verifyTotp(secret, code) {
   if (!/^\\d{6}$/.test(String(code || ""))) return false;
   const step = Math.floor(Date.now() / 30000);
@@ -119,12 +135,12 @@ async function authenticateGoogle(idToken, env) {
   if (profile.aud !== env.GOOGLE_CLIENT_ID || !["https://accounts.google.com","accounts.google.com"].includes(profile.iss) || !(profile.email_verified === "true" || profile.email_verified === true) || !profile.sub) return { error: "A conta Google não corresponde ao aplicativo ou não está verificada." };
   const stored = await env.TWO_FACTOR_KV.get("totp:" + profile.sub);
   if (stored) {
-    const challengeToken = await signSession({ purpose: "2fa-login", sub: profile.sub, email: profile.email || "", exp: Math.floor(Date.now()/1000) + 300 }, env.SESSION_SIGNING_SECRET);
+    const challengeToken = await signSession({ purpose: "2fa-login", uid: crypto.randomUUID(), sub: profile.sub, email: profile.email || "", exp: Math.floor(Date.now()/1000) + 300 }, env.SESSION_SIGNING_SECRET);
     return { twoFactorRequired: true, challengeToken, email: profile.email || "" };
   }
   const secretBytes = crypto.getRandomValues(new Uint8Array(20));
   const secret = base32Encode(secretBytes);
-  const setupToken = await signSession({ purpose: "2fa-setup", sub: profile.sub, email: profile.email || "", secret, exp: Math.floor(Date.now()/1000) + 600 }, env.SESSION_SIGNING_SECRET);
+  const setupToken = await signSession({ purpose: "2fa-setup", uid: crypto.randomUUID(), sub: profile.sub, email: profile.email || "", secret, exp: Math.floor(Date.now()/1000) + 600 }, env.SESSION_SIGNING_SECRET);
   const issuer = "DG%20IA";
   const label = encodeURIComponent((profile.email || profile.sub));
   const otpauthUrl = "otpauth://totp/" + issuer + ":" + label + "?secret=" + secret + "&issuer=" + issuer + "&algorithm=SHA1&digits=6&period=30";
@@ -138,9 +154,9 @@ async function verifyTwoFactor(body, env) {
   if (challenge.purpose === "2fa-setup") {
     secret = challenge.secret;
     if (!await verifyTotp(secret, body.code)) return { error: "Código incorreto. Confira o aplicativo autenticador e tente novamente." };
-    await env.TWO_FACTOR_KV.put("totp:" + challenge.sub, secret);
+    await env.TWO_FACTOR_KV.put("totp:" + challenge.sub, await encryptTotpSecret(secret, env.SESSION_SIGNING_SECRET));
   } else {
-    secret = await env.TWO_FACTOR_KV.get("totp:" + challenge.sub);
+    const encryptedSecret = await env.TWO_FACTOR_KV.get("totp:" + challenge.sub);\n    secret = encryptedSecret ? await decryptTotpSecret(encryptedSecret, env.SESSION_SIGNING_SECRET) : null;
     if (!secret || !await verifyTotp(secret, body.code)) return { error: "Código de dois fatores incorreto." };
   }
   return await createSession(challenge.sub, challenge.email, env);
