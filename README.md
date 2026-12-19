@@ -128,7 +128,7 @@ A área **Conectores** apresenta Spotify, YouTube Music, Apple Music, Deezer, Am
 - Abertura de alguns aplicativos e pesquisas em serviços compatíveis.
 - Integração com serviço de IA somente quando o endpoint estiver configurado e testado.
 
-- Pesquisa de locais e abertura de rotas pelo Google Maps; a localização do dispositivo só é solicitada quando necessária e após permissão do usuário. Esta primeira etapa abre pesquisas/rotas no Maps e ainda não é uma integração Google Places com resultados estruturados dentro do chat.
+- Pesquisa de locais e abertura de rotas pelo Google Maps sem solicitar GPS, coordenadas ou endereço exato. A pesquisa usa apenas o país escolhido manualmente como referência ampla; a pessoa ajusta a região no próprio Maps. O fuso horário é selecionado nas configurações, e a hora/data são exibidas conforme o fuso escolhido. A localidade de demonstração é explicitamente fictícia. Esta etapa ainda não é uma integração Google Places com resultados estruturados dentro do chat.
 
 ## Jogos e aplicativos
 
