@@ -9,13 +9,22 @@ Este inventário reúne quatro referências legislativas por jurisdição, confo
 
 ## Escopo internacional e cobertura
 
-Este catálogo exclui deliberadamente a seção de legislação brasileira, conforme o escopo editorial solicitado. Isso **não dispensa o projeto, desenvolvido no Brasil, de cumprir normas brasileiras que sejam obrigatórias**.
+Este mapa inclui também uma seção brasileira, sem substituir a análise das obrigações aplicáveis ao projeto. A seleção brasileira desta revisão concentra-se na LGPD e nas normas institucionais relacionadas à ANPD; não pretende ser um inventário completo de toda a legislação brasileira.
 
 **Meta de cobertura:** 195 países, com até quatro referências legais verificadas por país, priorizando proteção de dados/privacidade, segurança e crimes digitais, defesa do consumidor e serviços digitais/inteligência artificial.
 
 **Estado real desta revisão:** este arquivo ainda não contém 195 países. Ele reúne uma seleção inicial de jurisdições e não deve ser apresentado como catálogo mundial concluído. Não serão inventadas quatro leis quando não houver quatro normas pertinentes e verificáveis. Países federativos podem exigir análise de normas estaduais/provinciais; blocos regionais, como a União Europeia, não substituem a análise dos países membros.
 
 A UNCTAD mantém um rastreador de legislação de comércio eletrônico e economia digital para 195 países: [UNCTAD — Summary of adoption of e-commerce legislation worldwide](https://unctad.org/topic/ecommerce-and-digital-economy/ecommerce-law-reform/summary-adoption-e-commerce-legislation-worldwide). Esse rastreador é uma fonte de mapeamento, não uma confirmação de que cada país tenha quatro leis em todas as áreas. Cada referência deve ser conferida no diário oficial, portal legislativo ou órgão regulador competente antes de ser tratada como vigente.
+
+## Brasil
+
+1. [Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) — regras gerais para tratamento de dados pessoais, inclusive em meios digitais.
+2. [Lei nº 13.853/2019](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13853.htm) — alterou a LGPD e dispôs sobre a criação da Autoridade Nacional de Proteção de Dados.
+3. [Lei nº 14.460/2022](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14460.htm) — transformou a ANPD em autarquia de natureza especial e alterou a legislação relacionada.
+4. [Lei nº 15.352/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15352.htm) — alterou a legislação relativa à ANPD e sua estrutura como agência reguladora.
+
+**Autoridade reguladora:** a [ANPD — Autoridade Nacional de Proteção de Dados](https://www.gov.br/anpd/pt-br) fiscaliza, orienta e regulamenta a aplicação da LGPD. A ANPD não é uma lei; suas resoluções e regulamentos devem ser identificados separadamente e verificados conforme o assunto e a vigência.
 
 ## Estados Unidos
 
