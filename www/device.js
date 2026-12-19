@@ -36,9 +36,13 @@
   }
   async function nativeCall(method,...args) {
     if(window.dgNative&&typeof window.dgNative[method]==="function") return window.dgNative[method](...args);
-    const capacitor = window.Capacitor;
+    const capacitor = window.Capacitor || window.cap || null;
     const plugins = capacitor && capacitor.Plugins ? capacitor.Plugins : null;
-    const devicePlugin = plugins && plugins.DgDevice;
+    let devicePlugin = plugins && plugins.DgDevice;
+    /* Aceita também plugins registrados pela API de compatibilidade ou pelo pacote core. */
+    if (!devicePlugin && capacitor && typeof capacitor.registerPlugin === "function") {
+      try { devicePlugin = capacitor.registerPlugin("DgDevice"); } catch (e) {}
+    }
     if (!devicePlugin) return null;
 
     if (method === "openApp" && typeof devicePlugin.openApp === "function") {
@@ -82,7 +86,7 @@
     async spotifyControl(action) {
       const a=action==="next"?"next":"play";
       const result=await nativeCall("spotifyControl",a);
-      if(!result) return {ok:false,error:"O controle direto do Spotify requer o aplicativo Android da DG IA."};
+      if(!result) return {ok:false,error:"O controle direto do Spotify não está disponível nesta plataforma. No Android, instale a versão nativa; no computador, abra o aplicativo DG IA."};
       if(result.ok) record("spotify-control",a,a==="next"?"Próxima faixa":"Reprodução solicitada");
       return result;
     },
