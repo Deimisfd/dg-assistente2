@@ -108,10 +108,26 @@ jobs:
           if (!(Test-Path 'build-output/windows/portable/DG-Portatil-x86-32bits.exe')) { throw 'Build x86 32 bits ausente.' }
 
       - uses: actions/upload-artifact@v4
-        name: Guardar EXE portátil
+        name: Guardar portátil x64
         with:
-          name: DG-Windows-Portatil
-          path: build-output/windows/portable/*.exe
+          name: DG-Windows-x64-Portatil
+          path: build-output/windows/portable/DG-Portatil.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        name: Guardar portátil x86 32 bits
+        with:
+          name: DG-Windows-x86-32bits-Portatil
+          path: build-output/windows/portable/DG-Portatil-x86-32bits.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        name: Guardar portátil ARM64
+        with:
+          name: DG-Windows-ARM64-Portatil
+          path: build-output/windows/portable/DG-Portatil-arm64.exe
           if-no-files-found: error
           retention-days: 14
       - name: Anexar versão portátil à Release principal
