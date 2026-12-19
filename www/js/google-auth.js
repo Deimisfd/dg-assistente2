@@ -63,8 +63,12 @@
         const res = await originalFetch(endpoint, { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({action:"verify-two-factor", challengeToken:data.setupToken || data.challengeToken, code}) });
         const result = await res.json();
         if (!res.ok || !result.token) throw new Error(result.error || "Não foi possível confirmar o segundo fator.");
-        sessionToken = result.token; window.DG_GOOGLE_USER = result.user || null; showApp();
-        document.dispatchEvent(new CustomEvent("dg-google-authenticated", { detail: result.user || {} }));
+        sessionToken = result.token;
+        window.DG_GOOGLE_USER = result.user || { email: data.email || "" };
+        showApp();
+        document.dispatchEvent(new CustomEvent("dg-google-authenticated", {
+          detail: { email: (result.user && result.user.email) || data.email || "" }
+        }));
       } catch (e) { showError(e.message || "Falha na verificação."); submit.disabled = false; }
     });
     box.append(input, submit); buttonBox.append(box); input.focus();
