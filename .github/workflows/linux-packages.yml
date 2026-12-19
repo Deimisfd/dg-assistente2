@@ -102,20 +102,17 @@ jobs:
           set -euo pipefail
           cp dist/*linux-arm64.deb dist/*linux-arm64.AppImage build-output/linux/
 
-      - name: Validar pacotes Linux
+      - name: Validar pacotes Linux x64 e ARM64
         run: |
           set -euo pipefail
           VERSION=$(node -p "require('./package.json').version")
-          DEB=$(find dist -maxdepth 1 -type f -name '*.deb' -print -quit)
-          APPIMAGE=$(find dist -maxdepth 1 -type f -name '*.AppImage' -print -quit)
-          test -n "$DEB" && test -s "$DEB"
-          test -n "$APPIMAGE" && test -s "$APPIMAGE"
-          DEB_TARGET="dist/DG-IA-${VERSION}-linux-x64.deb"
-          APPIMAGE_TARGET="dist/DG-IA-${VERSION}-linux-x64.AppImage"
-          if [ "$DEB" != "$DEB_TARGET" ]; then mv -f "$DEB" "$DEB_TARGET"; fi
-          if [ "$APPIMAGE" != "$APPIMAGE_TARGET" ]; then mv -f "$APPIMAGE" "$APPIMAGE_TARGET"; fi
-          file "$DEB_TARGET" "$APPIMAGE_TARGET"
-          ls -lh "$DEB_TARGET" "$APPIMAGE_TARGET"
+          for ARCH in x64 arm64; do
+            DEB="build-output/linux/DG-IA-${VERSION}-linux-${ARCH}.deb"
+            APPIMAGE="build-output/linux/DG-IA-${VERSION}-linux-${ARCH}.AppImage"
+            test -s "$DEB" || { echo "::error::Pacote DEB ${ARCH} ausente"; exit 1; }
+            test -s "$APPIMAGE" || { echo "::error::AppImage ${ARCH} ausente"; exit 1; }
+            file "$DEB" "$APPIMAGE"
+          done
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: Separar saídas Linux
