@@ -490,7 +490,7 @@
         }
         return notes.length ? "Suas notas:\n" + notes.map((x, i) => (i + 1) + ". " + x).join("\n") : "Você ainda não tem notas.";
       } },
-    { id: "musica", name: "Spotify — reprodução e controle", description: "Plugin nativo Android para abrir/reproduzir e avançar faixas usando a sessão de mídia do Spotify. Requer o acesso de controle de mídia autorizado pelo usuário.", examples: ["Tocar Spotify", "Mudar música do Spotify", "Próxima música do Spotify", "Conectar Spotify"],
+    { id: "musica", name: "Spotify — reprodução e controle", description: "Controla reprodução e próxima faixa no Android e no aplicativo desktop. No Android, requer autorização de acesso às notificações; no Windows, usa as teclas globais de mídia.", examples: ["Tocar Spotify", "Mudar música do Spotify", "Próxima música do Spotify", "Conectar Spotify"],
       match: (t) => /\bspotify\b/.test(norm(t)) && /\b(tocar|toque|toca|reproduzir|reproduza|iniciar|inicie|mudar|trocar|pular|proxima|seguinte|conectar|autorizar|ativar|permissao)\b/.test(norm(t)),
       run: async (t) => {
         const n = norm(t);
@@ -503,8 +503,10 @@
         }
         if (/\b(conectar|autorizar|ativar|permissao)\b/.test(n)) {
           const access = await window.DG_DEVICE.requestSpotifyAccess();
+          if (access && access.mode === "desktop") return "O controle do Spotify no aplicativo desktop não precisa da permissão de notificações do Android.";
           if (access && access.granted) return "O acesso de mídia do Spotify já está autorizado.";
-          return "Ative “DG IA - Controle de mídia” na tela de acesso às notificações do Android. Depois volte à DG IA e peça para tocar ou mudar a música.";
+          if (access && access.ok) return "Ative “DG IA - Controle de mídia” na tela de acesso às notificações do Android. Depois volte à DG IA e repita o comando.";
+          return (access && access.error) || "Não consegui abrir as configurações de controle de mídia.";
         }
         const action = /\b(mudar|trocar|pular|proxima|seguinte)\b/.test(n) ? "next" : "play";
         const r = await window.DG_DEVICE.spotifyControl(action);
@@ -513,6 +515,7 @@
           return "Para controlar o Spotify, ative “DG IA - Controle de mídia” nas configurações que foram abertas. Depois volte e repita o comando.";
         }
         if (!r || !r.ok) return (r && r.error) || "Não consegui controlar o Spotify. Abra o Spotify, inicie uma faixa e tente novamente.";
+        if (r.mode === "windows-media-toggle" && action === "play") return "Enviei o comando global de reproduzir/pausar do Windows. Como o Windows oferece uma tecla de alternância, o resultado depende do estado atual do Spotify.";
         return action === "next" ? "Solicitei a próxima música no Spotify." : "Solicitei a reprodução no Spotify.";
       } },
     { id: "musica-pesquisa", name: "Pesquisar música em streaming", description: "Pesquisa músicas e artistas quando você pedir uma faixa específica em um serviço.", examples: ["Pesquisar música de Ana Castela no Spotify", "Buscar artista no YouTube Music"],
