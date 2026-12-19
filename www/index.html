@@ -200,6 +200,26 @@ body.sidebar-collapsed .wrap{grid-template-columns:minmax(0,1fr) 76px}
 }
 
 #googleAuthGate{position:fixed;inset:0;z-index:99999;background:rgba(4,10,16,.96);display:flex;align-items:center;justify-content:center;padding:22px}#googleAuthGate[hidden]{display:none}#googleAuthGate .auth-card{width:min(440px,100%);padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:center;box-shadow:0 20px 80px #0008}#googleAuthGate h2{font-family:var(--font-display);letter-spacing:.08em}#googleAuthGate p{color:var(--muted)}#googleAuthError{color:var(--bad);min-height:1.4em;font-size:.85rem}
+
+/* Configurações integradas à própria barra lateral em todas as plataformas */
+.sidebar-settings-head{display:flex;align-items:center;gap:10px;padding:4px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.sidebar-settings-head[hidden]{display:none!important}
+.sidebar-settings-head strong{font-size:1rem}
+#panel-settings{width:100%;min-width:0;padding:0 2px 18px;overflow:visible}
+#panel-settings .card{padding:12px;margin:0 0 10px;min-width:0}
+#panel-settings h3{font-size:.94rem;margin:0 0 9px}
+#panel-settings p,#panel-settings li{font-size:.78rem;line-height:1.45}
+#panel-settings .field{margin:9px 0}
+#panel-settings input:not([type=checkbox]),#panel-settings select,#panel-settings textarea{max-width:100%;min-width:0;font-size:.84rem}
+#panel-settings .row{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#panel-settings .buttons{gap:6px}
+#panel-settings .btn{max-width:100%;white-space:normal}
+body.sidebar-settings-open{--sidebar-width:410px}
+body.sidebar-settings-open .sidebar{align-items:stretch;overflow-x:hidden}
+body.sidebar-settings-open .side-new,body.sidebar-settings-open #sideChat,body.sidebar-settings-open .side-search-wrap,body.sidebar-settings-open .side-label,body.sidebar-settings-open #sideLibrary,body.sidebar-settings-open #sideCreate,body.sidebar-settings-open #sideMusic,body.sidebar-settings-open #sideHistory,body.sidebar-settings-open #sidePlugins,body.sidebar-settings-open #sideConnectors,body.sidebar-settings-open #sideSpotifyPlay,body.sidebar-settings-open #sideSpotifyNext,body.sidebar-settings-open #sideSpotifyConnect,body.sidebar-settings-open .side-chat-list,body.sidebar-settings-open .side-bottom{display:none!important}
+body.sidebar-settings-open .sidebar-settings-head{display:flex!important}
+body.sidebar-settings-open #panel-settings{display:block!important}
+@media(max-width:760px){body.sidebar-settings-open .sidebar{width:min(94vw,440px);max-width:94vw}#panel-settings .card{padding:11px}}
 </style><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body>
 
 <section id="googleAuthGate" role="dialog" aria-modal="true" aria-labelledby="googleAuthTitle"><div class="auth-card"><h2 id="googleAuthTitle">Conectar conta Google</h2><p>Entre com sua conta Google para liberar o chat e os recursos de IA da DG IA.</p><div id="googleSignInButton"></div><p id="googleAuthError" role="status">Verificando configuração segura…</p></div></section>
@@ -227,6 +247,71 @@ body.sidebar-collapsed .wrap{grid-template-columns:minmax(0,1fr) 76px}
     <a class="side-link" id="sidePrivacy" href="privacidade.html" target="_blank" rel="noopener noreferrer"><span>§</span> Privacidade e LGPD</a>
     <details class="side-more"><summary class="side-link" aria-label="Mais opções">⋮ Mais opções</summary><div class="side-more-menu"><button class="side-link" id="sideTogglePosition" type="button">Mover barra para a esquerda</button><button class="side-link" id="sideOpenConnectors" type="button">Abrir conectores</button></div></details>
     <div class="side-brand">DG IA <small>Assistente pessoal</small></div>
+  <div class="sidebar-settings-head" id="sidebarSettingsHead" hidden>
+    <button class="side-link" id="sidebarSettingsBack" type="button" aria-label="Voltar à navegação">← Voltar</button>
+    <strong>Configurações</strong>
+  </div>
+  <section id="panel-settings" aria-label="Configurações" hidden>
+    <div class="card" id="privacySettingsCard">
+      <h3>Privacidade e LGPD</h3>
+      <p>Consulte a Política de Privacidade da DG IA, conheça os dados tratados, os serviços externos utilizados e como solicitar acesso, correção ou exclusão de dados.</p>
+      <div class="buttons"><a class="btn ghost small" href="privacidade.html" target="_blank" rel="noopener noreferrer">Ler Política de Privacidade</a><a class="btn ghost small" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">Consultar texto oficial da LGPD</a></div>
+      <p class="muted">Documento inicial; os dados do controlador e o canal oficial de privacidade precisam ser preenchidos antes da disponibilização pública.</p>
+    </div>
+    <div class="card">
+      <h3>Perfil</h3>
+      <div class="field" style="margin-top:10px"><span>Como devo chamar você</span><input type="text" id="setName" placeholder="Seu nome"></div>
+      <div class="field"><span>Personalidade (instruções para a IA)</span><textarea id="setPersona" rows="5"></textarea></div>
+    </div>
+    <div class="card">
+      <h3>Voz</h3>
+      <div class="row" style="margin:10px 0"><label class="sw"><input type="checkbox" id="setSpeak"> Falar respostas e resultados</label><label class="sw"><input type="checkbox" id="setHands"> Enviar sozinho ao terminar de falar</label><label class="sw" id="wakeRow" hidden><input type="checkbox" id="setWake"> Ficar ouvindo e acordar quando eu disser “DG” (só com o app aberto na tela)</label></div>
+      <div class="field"><span>Idioma das respostas e da voz</span><select id="setLanguage"><option value="auto">Automático (português BR ou inglês dos EUA)</option><option value="pt-BR">Português do Brasil (pt-BR)</option><option value="en-US">Inglês dos Estados Unidos (en-US)</option></select></div>
+      <div class="field"><span>Provedor de voz</span><select id="setVoiceProvider"><option value="cloudflare">Cloudflare / Grok</option><option value="openai">OpenAI (voz TTS)</option><option value="gemini">Google Gemini TTS</option></select></div>
+      <div class="field"><span>Escolha a voz</span><select id="setVoice"></select></div>
+      <p class="muted" id="voiceHelp">Carregando vozes da nuvem…</p>
+      <div class="buttons"><button class="btn ghost small" id="testVoice" type="button">Testar voz</button></div>
+    </div>
+    <div class="card" id="googleAccountCard">
+      <h3>Conta Google e imagens</h3>
+      <p>Conecte sua conta Google para escolher imagens do Drive. O acesso fica limitado aos arquivos que você selecionar.</p>
+      <div class="buttons"><button class="btn ghost small" id="googleConnect" type="button">Conectar conta Google</button><button class="btn ghost small" id="googleDisconnect" type="button">Desconectar</button></div>
+      <p class="msgline" id="googleAccountStatus" role="status">Conta Google não conectada.</p>
+      <p class="muted">Requer OAuth Client ID, chave da API Google Picker e App ID em www/config.js. Usa o escopo limitado drive.file.</p>
+    </div>
+    <div class="card" id="appCleanupCard"><h3>Limpeza de aplicativos</h3><p>Ajuda a revisar aplicativos que você não usa mais. A DG IA não apaga aplicativos silenciosamente nem decide sozinha o que remover. A desinstalação deve ser feita nas configurações do sistema, com sua confirmação.</p><ul><li><strong>Android:</strong> Configurações → Apps → selecione o aplicativo → Desinstalar.</li><li><strong>Windows:</strong> Configurações → Aplicativos → Aplicativos instalados → Desinstalar.</li><li><strong>macOS:</strong> Finder → Aplicativos; use o desinstalador oficial quando o app oferecer um.</li><li><strong>Linux:</strong> use a loja de aplicativos ou o gerenciador de pacotes da distribuição.</li></ul><p class="muted">A análise automática de tempo sem uso e a desinstalação multiplataforma ainda não estão implementadas. O sistema pode exigir senha de administrador, autorização ou confirmação. Revise os dados do aplicativo antes de removê-lo.</p></div>
+<div class="card">
+      <h3>Inteligência artificial</h3>
+      <div class="field"><span>Provedor de IA</span><select id="setProvider"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option><option value="cloudflare">Cloudflare Workers AI</option></select></div>
+      <p>Escolha o provedor disponibilizado pelo servidor. A troca não instala nem ativa credenciais automaticamente.</p>
+      <p id="aiStatus">A disponibilidade depende da configuração segura do servidor.</p><div class="buttons"><button class="btn ghost small" id="testAI" type="button">Testar conexão com a IA</button></div>
+      <p>O DG não pede chave de API. A IA responde por um serviço próprio do projeto, e nenhuma chave fica guardada neste aparelho.</p>
+    </div>
+    <div class="card">
+      <h3>Assistente padrão</h3>
+      <p id="defStatus">Verificando…</p>
+      <div class="row" style="margin:10px 0"><label class="sw"><input type="checkbox" id="defAlways"> Sempre usar o DG Assistente (quando ele for chamado pelo assistente do celular ou por Ctrl + Alt + D, já começa a ouvir)</label></div>
+      <div class="buttons">
+        <button class="btn ghost small" id="defSet" type="button">Definir como padrão</button>
+        <button class="btn ghost small" id="defClear" type="button">Remover minha escolha</button>
+      </div>
+      <p class="msgline" id="defMsg" role="status"></p>
+      <p id="winNote" hidden>O Windows não tem uma opção oficial para trocar o assistente padrão por um app de terceiros. O DG faz o que o sistema permite: abrir sozinho quando o computador liga, abrir de qualquer programa com Ctrl + Alt + D e ficar pronto para ouvir.</p>
+    </div>
+    <div class="card">
+      <h3>Dados</h3>
+      <p>O histórico, as notas, os prompts e os plugins ficam salvos só neste aparelho.</p>
+      <div class="buttons">
+        <button class="btn ghost small" id="clearHist" type="button">Limpar conversa</button>
+        <button class="btn ghost small danger" id="resetAll" type="button">Apagar tudo</button>
+      </div>
+      <p class="msgline" id="dataMsg" role="status"></p>
+    </div>
+    <div class="card">
+      <h3>Registro de erros</h3>
+      <div class="logbox" id="errBox">Nenhum erro até agora.</div>
+    </div>
+  </section>
   </div>
 </aside>
 <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Fechar navegação" hidden></button>
@@ -333,67 +418,7 @@ body.sidebar-collapsed .wrap{grid-template-columns:minmax(0,1fr) 76px}
     </div>
   </section>
 
-  <section id="panel-settings" aria-label="Configurações" hidden>
-    <div class="card" id="privacySettingsCard">
-      <h3>Privacidade e LGPD</h3>
-      <p>Consulte a Política de Privacidade da DG IA, conheça os dados tratados, os serviços externos utilizados e como solicitar acesso, correção ou exclusão de dados.</p>
-      <div class="buttons"><a class="btn ghost small" href="privacidade.html" target="_blank" rel="noopener noreferrer">Ler Política de Privacidade</a><a class="btn ghost small" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">Consultar texto oficial da LGPD</a></div>
-      <p class="muted">Documento inicial; os dados do controlador e o canal oficial de privacidade precisam ser preenchidos antes da disponibilização pública.</p>
-    </div>
-    <div class="card">
-      <h3>Perfil</h3>
-      <div class="field" style="margin-top:10px"><span>Como devo chamar você</span><input type="text" id="setName" placeholder="Seu nome"></div>
-      <div class="field"><span>Personalidade (instruções para a IA)</span><textarea id="setPersona" rows="5"></textarea></div>
-    </div>
-    <div class="card">
-      <h3>Voz</h3>
-      <div class="row" style="margin:10px 0"><label class="sw"><input type="checkbox" id="setSpeak"> Falar respostas e resultados</label><label class="sw"><input type="checkbox" id="setHands"> Enviar sozinho ao terminar de falar</label><label class="sw" id="wakeRow" hidden><input type="checkbox" id="setWake"> Ficar ouvindo e acordar quando eu disser “DG” (só com o app aberto na tela)</label></div>
-      <div class="field"><span>Idioma das respostas e da voz</span><select id="setLanguage"><option value="auto">Automático (português BR ou inglês dos EUA)</option><option value="pt-BR">Português do Brasil (pt-BR)</option><option value="en-US">Inglês dos Estados Unidos (en-US)</option></select></div>
-      <div class="field"><span>Provedor de voz</span><select id="setVoiceProvider"><option value="cloudflare">Cloudflare / Grok</option><option value="openai">OpenAI (voz TTS)</option><option value="gemini">Google Gemini TTS</option></select></div>
-      <div class="field"><span>Escolha a voz</span><select id="setVoice"></select></div>
-      <p class="muted" id="voiceHelp">Carregando vozes da nuvem…</p>
-      <div class="buttons"><button class="btn ghost small" id="testVoice" type="button">Testar voz</button></div>
-    </div>
-    <div class="card" id="googleAccountCard">
-      <h3>Conta Google e imagens</h3>
-      <p>Conecte sua conta Google para escolher imagens do Drive. O acesso fica limitado aos arquivos que você selecionar.</p>
-      <div class="buttons"><button class="btn ghost small" id="googleConnect" type="button">Conectar conta Google</button><button class="btn ghost small" id="googleDisconnect" type="button">Desconectar</button></div>
-      <p class="msgline" id="googleAccountStatus" role="status">Conta Google não conectada.</p>
-      <p class="muted">Requer OAuth Client ID, chave da API Google Picker e App ID em www/config.js. Usa o escopo limitado drive.file.</p>
-    </div>
-    <div class="card" id="appCleanupCard"><h3>Limpeza de aplicativos</h3><p>Ajuda a revisar aplicativos que você não usa mais. A DG IA não apaga aplicativos silenciosamente nem decide sozinha o que remover. A desinstalação deve ser feita nas configurações do sistema, com sua confirmação.</p><ul><li><strong>Android:</strong> Configurações → Apps → selecione o aplicativo → Desinstalar.</li><li><strong>Windows:</strong> Configurações → Aplicativos → Aplicativos instalados → Desinstalar.</li><li><strong>macOS:</strong> Finder → Aplicativos; use o desinstalador oficial quando o app oferecer um.</li><li><strong>Linux:</strong> use a loja de aplicativos ou o gerenciador de pacotes da distribuição.</li></ul><p class="muted">A análise automática de tempo sem uso e a desinstalação multiplataforma ainda não estão implementadas. O sistema pode exigir senha de administrador, autorização ou confirmação. Revise os dados do aplicativo antes de removê-lo.</p></div>
-<div class="card">
-      <h3>Inteligência artificial</h3>
-      <div class="field"><span>Provedor de IA</span><select id="setProvider"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option><option value="cloudflare">Cloudflare Workers AI</option></select></div>
-      <p>Escolha o provedor disponibilizado pelo servidor. A troca não instala nem ativa credenciais automaticamente.</p>
-      <p id="aiStatus">A disponibilidade depende da configuração segura do servidor.</p><div class="buttons"><button class="btn ghost small" id="testAI" type="button">Testar conexão com a IA</button></div>
-      <p>O DG não pede chave de API. A IA responde por um serviço próprio do projeto, e nenhuma chave fica guardada neste aparelho.</p>
-    </div>
-    <div class="card">
-      <h3>Assistente padrão</h3>
-      <p id="defStatus">Verificando…</p>
-      <div class="row" style="margin:10px 0"><label class="sw"><input type="checkbox" id="defAlways"> Sempre usar o DG Assistente (quando ele for chamado pelo assistente do celular ou por Ctrl + Alt + D, já começa a ouvir)</label></div>
-      <div class="buttons">
-        <button class="btn ghost small" id="defSet" type="button">Definir como padrão</button>
-        <button class="btn ghost small" id="defClear" type="button">Remover minha escolha</button>
-      </div>
-      <p class="msgline" id="defMsg" role="status"></p>
-      <p id="winNote" hidden>O Windows não tem uma opção oficial para trocar o assistente padrão por um app de terceiros. O DG faz o que o sistema permite: abrir sozinho quando o computador liga, abrir de qualquer programa com Ctrl + Alt + D e ficar pronto para ouvir.</p>
-    </div>
-    <div class="card">
-      <h3>Dados</h3>
-      <p>O histórico, as notas, os prompts e os plugins ficam salvos só neste aparelho.</p>
-      <div class="buttons">
-        <button class="btn ghost small" id="clearHist" type="button">Limpar conversa</button>
-        <button class="btn ghost small danger" id="resetAll" type="button">Apagar tudo</button>
-      </div>
-      <p class="msgline" id="dataMsg" role="status"></p>
-    </div>
-    <div class="card">
-      <h3>Registro de erros</h3>
-      <div class="logbox" id="errBox">Nenhum erro até agora.</div>
-    </div>
-  </section>
+
 </div>
 </div>
 
