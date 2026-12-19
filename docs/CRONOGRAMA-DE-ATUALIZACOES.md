@@ -67,7 +67,7 @@ Esta frente integra o pacote de segurança e privacidade. A meta é implementar,
 
 **Ainda não implementado nem validado:** detecção confiável de criação de múltiplas contas por uma mesma pessoa; análise de risco mais ampla; revisão humana e fluxo de contestação dentro do produto; painel/auditoria de moderação; política operacional completa de retenção; testes independentes de falsos positivos e avaliação jurídica/privacidade. Portanto, os percentuais de 80% e 90% continuam sendo metas de planejamento, e **não podem ser declarados como entregues** com base apenas neste patch inicial.
 
-A implantação do Worker depende da conclusão do workflow Cloudflare e de seu health check. Os builds de aplicativos dependem de workflows próprios e não comprovam, por si só, que o backend foi implantado. A frente só poderá ser considerada concluída após evidências de código, testes e publicação verificadas.
+**Resultado observado nesta execução:** o workflow de publicação do Worker falhou na etapa de validação porque os quatro GitHub Secrets exigidos pelo workflow estavam vazios/indisponíveis: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GOOGLE_CLIENT_ID` e `SESSION_SIGNING_SECRET`. Portanto, o novo código está no branch `main`, mas **não foi implantado na Cloudflare e não está ativo para usuários**. O responsável pela conta deve configurar os valores diretamente em GitHub → Settings → Secrets and variables → Actions; nunca enviar esses valores por chat ou commitá-los no repositório. Os builds de aplicativos dependem de workflows próprios e não comprovam, por si só, que o backend foi implantado. A frente só poderá ser considerada concluída após configuração segura, deploy, health check e testes funcionais.
 
 ## Regra mensal
 
