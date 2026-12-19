@@ -37,6 +37,18 @@ A página **Releases**, incluindo a release chamada `ultima`, é uma área separ
 
 Para consultar a versão principal e mais unificada, entre em **Code / main** pelo link acima. Os downloads Android e Windows desta área são disponibilizados como artefatos de compilação do GitHub Actions, sem depender da página Releases.
 
+## Compilações mais recentes — download na página inicial
+
+As compilações mais recentes da branch `main` foram geradas em 19/12/2026 a partir do commit `04b05f2a2e46cbb14c713b9eeca6cb37c8609db3`. Os links abaixo abrem os artefatos correspondentes no GitHub Actions:
+
+- [Windows instalável (.exe) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954529)
+- [Windows portátil (.exe) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954466)
+- [Android (.apk) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954526)
+- [Linux (AppImage/.deb) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954484)
+- [macOS (DMG/ZIP) — compilação recente](https://github.com/Deimisfd/dg-assistente2/actions/runs/50493954496)
+
+**Importante:** os artefatos do Actions são temporários e expiram em 14 dias. As compilações Windows e Android foram geradas e validadas, mas a anexação automática à Release principal falhou por falta de permissão do token do workflow. Linux e macOS concluíram a publicação do workflow; confira a lista de anexos da Release antes de considerar qualquer pacote permanente. Os links da Release abaixo continuam sendo os downloads permanentes disponíveis.
+
 ## Downloads diretos — página principal
 
 Os arquivos abaixo foram conferidos na Release principal `ultima` em 19/12/2026. Os links apontam para os nomes exatos dos anexos publicados.
