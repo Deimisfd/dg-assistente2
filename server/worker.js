@@ -213,18 +213,18 @@ export default {
       if (!env.OPENAI_API_KEY) return json({ error: "OpenAI não configurada neste serviço." }, 503);
       url = "https://api.openai.com/v1/chat/completions";
       headers = { "content-type": "application/json", authorization: "Bearer " + env.OPENAI_API_KEY };
-      payload = { model: env.OPENAI_MODEL || "gpt-4.1-mini", messages: clean, max_tokens: MAX_TOKENS };
+      payload = { model: env.OPENAI_MODEL || "gpt-4.1-mini", messages: clean, max_tokens: MAX_TOKENS, stream: body.stream === true };
     } else if (provider === "gemini") {
       if (!env.GEMINI_API_KEY) return json({ error: "Gemini não configurado neste serviço." }, 503);
       const model = env.GEMINI_MODEL || "gemini-2.5-flash";
-      url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY);
+      url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + (body.stream === true ? ":streamGenerateContent?alt=sse&key=" : ":generateContent?key=") + encodeURIComponent(env.GEMINI_API_KEY);
       headers = { "content-type": "application/json" };
       payload = { contents: clean.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })), generationConfig: { maxOutputTokens: MAX_TOKENS } };
     } else {
       if (!env.ANTHROPIC_API_KEY) return json({ error: "Claude não configurado neste serviço." }, 503);
       url = "https://api.anthropic.com/v1/messages";
       headers = { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" };
-      payload = { model: env.ANTHROPIC_MODEL || "claude-3-7-sonnet-latest", max_tokens: MAX_TOKENS, messages: clean };
+      payload = { model: env.ANTHROPIC_MODEL || "claude-3-7-sonnet-latest", max_tokens: MAX_TOKENS, messages: clean, stream: body.stream === true };
     }
 
     let res, data = null;
@@ -233,6 +233,12 @@ export default {
       data = await res.json();
     } catch (e) { return json({ error: "Não foi possível conectar ao provedor selecionado." }, 502); }
     if (!res.ok) return json({ error: "O provedor " + provider + " retornou um erro. Verifique a configuração e os limites da conta." }, res.status === 429 ? 429 : 502);
+    if (body.stream === true && res.body && provider !== "cloudflare") {
+      return new Response(res.body, {
+        status: 200,
+        headers: { ...CORS, "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache, no-transform", "x-accel-buffering": "no" }
+      });
+    }
     let answer = "";
     if (provider === "openai") answer = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "";
     else if (provider === "gemini") answer = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts || []).map(p => p.text || "").join("");
