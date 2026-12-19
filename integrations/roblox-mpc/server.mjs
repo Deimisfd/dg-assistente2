@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
+import { generateRobloxProject, validateRobloxProject } from "./game-generator.mjs";
 
 const server = new McpServer({
   name: "dg-ia-roblox-mpc",
@@ -196,6 +197,41 @@ server.tool(
       "- Faça cópia de segurança antes de executar scripts gerados."
     ].join("\n");
     return { content: [{ type: "text", text: plan }] };
+  }
+);
+
+
+server.tool(
+  "roblox_generate_complete_project",
+  "Gera um projeto inicial Roblox Studio com arquivos Luau separados para configuração, lógica segura no servidor e HUD local. Retorna os conteúdos para revisão e instalação manual; não publica a experiência.",
+  {
+    gameName: z.string().min(1).max(40).default("DG_Game"),
+    genre: z.enum(["obby", "coleta", "aventura", "simulador"]).default("obby"),
+    difficulty: z.enum(["facil", "medio", "dificil"]).default("medio"),
+    targetCoins: z.number().int().min(5).max(40).default(16)
+  },
+  async (options) => {
+    const project = generateRobloxProject(options);
+    const errors = validateRobloxProject(project);
+    if (errors.length) {
+      return { isError: true, content: [{ type: "text", text: "Falha na validação do scaffold: " + errors.join("; ") }] };
+    }
+    const output = [
+      "# Projeto Roblox gerado: " + project.gameName,
+      "",
+      "Gênero: " + project.genre + " | Dificuldade: " + project.difficulty,
+      "",
+      project.readme,
+      "",
+      ...project.files.flatMap((file) => [
+        "",
+        "## Arquivo: " + file.path,
+        "```lua",
+        file.content,
+        "```"
+      ])
+    ].join("\n");
+    return { content: [{ type: "text", text: output }] };
   }
 );
 
