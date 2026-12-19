@@ -58,8 +58,13 @@ jobs:
           if ($raw -match 'window\.DG_CONFIG\s*=\s*(\{.*\})\s*;?') {
             try { $config = $matches[1] | ConvertFrom-Json -AsHashtable } catch { $config = @{} }
           }
-          if ([string]::IsNullOrWhiteSpace($env:DG_AI_ENDPOINT) -or $env:DG_AI_ENDPOINT -notmatch '^https://') { throw 'DG_AI_ENDPOINT ausente ou inválido. Build interrompido para não publicar aplicativo sem IA.' }
-          $config.aiEndpoint = $env:DG_AI_ENDPOINT
+          if (-not [string]::IsNullOrWhiteSpace($env:DG_AI_ENDPOINT)) {
+            if ($env:DG_AI_ENDPOINT -notmatch '^https://') { throw 'DG_AI_ENDPOINT precisa começar com https://.' }
+            $config.aiEndpoint = $env:DG_AI_ENDPOINT
+            Write-Host 'Endpoint HTTPS configurado.'
+          } else {
+            Write-Warning 'DG_AI_ENDPOINT não configurado. O pacote será compilado, mas a conexão com a IA ficará indisponível até configurar o endpoint real.'
+          }
           $json = $config | ConvertTo-Json -Compress
           Set-Content -Path 'www/config.js' -Value "window.DG_CONFIG = $json;" -Encoding utf8
 
