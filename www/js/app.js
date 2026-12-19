@@ -38,7 +38,7 @@
 
   /* ---------- estado ---------- */
   const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
-  const settings = Object.assign({ provider: "claude", name: "", country: "BR", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
+  const settings = Object.assign({ provider: "claude", name: "", country: "BR", timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"), persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
   let chats = store.get("chats", []);
@@ -65,7 +65,7 @@
   const logEl = $("#log"), input = $("#cmd"), chip = $("#status"), orb = $("#orb"), hint = $("#hint");
 
   function logErr(msg) {
-    errors.unshift(new Date().toLocaleTimeString("pt-BR") + "  " + msg);
+    errors.unshift(formatAccountTime() + " (" + (settings.timeZone || "UTC") + ")  " + msg);
     errors.length = Math.min(errors.length, 30);
     $("#errBox").textContent = errors.join("\n");
   }
@@ -475,24 +475,25 @@
   }
   const fmtDur = (s) => s >= 3600 ? (s / 3600).toLocaleString("pt-BR") + " hora(s)" : s >= 60 ? (s / 60).toLocaleString("pt-BR") + " minuto(s)" : s + " segundo(s)";
 
-  function currentPosition() {
-    return new Promise((resolve, reject) => {
-      if (!navigator.geolocation) { reject(new Error("Este aparelho ou navegador não oferece localização neste ambiente.")); return; }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
-        (err) => reject(new Error(err && err.code === 1 ? "Permissão de localização negada. Você pode permitir o acesso nas configurações do aparelho." : "Não consegui obter sua localização. Confira o GPS, a conexão e tente novamente.")),
-        { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 }
-      );
-    });
+  function selectedCountryLabel() {
+    try { return new Intl.DisplayNames([settings.language && settings.language !== "auto" ? settings.language : (navigator.language || "en")], { type: "region" }).of(settings.country || "BR"); }
+    catch (_) { return settings.country || "BR"; }
   }
-  function mapsSearchUrl(query, position) {
-    const q = position ? String(query || "lugares") + " perto de " + position.latitude + "," + position.longitude : query;
+  function mapsSearchUrl(query) {
+    const q = [String(query || "lugares"), selectedCountryLabel()].filter(Boolean).join(" ");
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q || "Google Maps");
   }
-  function mapsDirectionsUrl(destination, position) {
-    let url = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination);
-    if (position) url += "&origin=" + encodeURIComponent(position.latitude + "," + position.longitude);
-    return url;
+  function mapsDirectionsUrl(destination) {
+    return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination);
+  }
+  function currentDateTimeOptions() {
+    return { timeZone: settings.timeZone || "UTC" };
+  }
+  function formatAccountTime() {
+    return new Intl.DateTimeFormat(settings.language && settings.language !== "auto" ? settings.language : "pt-BR", Object.assign({ hour: "2-digit", minute: "2-digit", second: "2-digit" }, currentDateTimeOptions())).format(new Date());
+  }
+  function formatAccountDate() {
+    return new Intl.DateTimeFormat(settings.language && settings.language !== "auto" ? settings.language : "pt-BR", Object.assign({ weekday: "long", day: "numeric", month: "long", year: "numeric" }, currentDateTimeOptions())).format(new Date());
   }
 
   const BUILTINS = [
@@ -584,15 +585,9 @@
         if (!isCurrent && !isRoute) {
           return { text: "Encontrei a pesquisa para abrir no Google Maps. O aplicativo mostrará os resultados disponíveis.", links: [{ label: "Pesquisar no Google Maps: " + destination, url: mapsSearchUrl(destination) }] };
         }
-        try {
-          const position = await currentPosition();
-          if (isRoute) return { text: "Localização obtida com sua autorização. Abra o Google Maps para ver a rota até " + destination + ".", links: [{ label: "Ver rota no Google Maps", url: mapsDirectionsUrl(destination, position) }] };
-          const search = destination || "lugares";
-          return { text: "Usei sua localização apenas para montar esta pesquisa. Ela não é salva no histórico do DG. Veja os resultados próximos no Google Maps.", links: [{ label: "Ver " + search + " perto de mim", url: mapsSearchUrl(search, position) }] };
-        } catch (e) {
-          if (isRoute) return { text: e.message + " Vou abrir a rota sem definir sua origem; você poderá escolher o ponto de partida no Google Maps.", links: [{ label: "Definir rota no Google Maps", url: mapsDirectionsUrl(destination, null) }] };
-          return { text: e.message + " Você ainda pode pesquisar no Google Maps sem compartilhar sua localização.", links: [{ label: "Pesquisar no Google Maps", url: mapsSearchUrl(destination || "lugares") }] };
-        }
+        if (isRoute) return { text: "Por privacidade, o DG IA não acessa seu GPS nem define sua origem. A rota será aberta sem localização de partida; escolha o ponto manualmente no Google Maps.", links: [{ label: "Definir rota no Google Maps", url: mapsDirectionsUrl(destination) }] };
+        const search = destination || "lugares";
+        return { text: "Não acessei sua localização exata. A pesquisa usa apenas o país de referência selecionado (" + selectedCountryLabel() + "); ajuste a região diretamente no Google Maps para obter resultados locais.", links: [{ label: "Pesquisar " + search + " no país selecionado", url: mapsSearchUrl(search) }] };
       } },
     { id: "ajuda", name: "Ajuda", description: "Lista o que o DG sabe fazer.", examples: ["O que você faz?"],
       match: (t) => /\b(ajuda|comandos)\b|o que voce (faz|sabe)/.test(norm(t)),
@@ -603,8 +598,8 @@
     { id: "relogio", name: "Hora e data", description: "Diz a hora e a data de hoje.", examples: ["Que horas são?", "Que dia é hoje?"],
       match: (t) => /\bque horas\b|\bhoras sao\b|\bhora atual\b|\bque dia\b|\bdata de hoje\b|\bdia da semana\b|\bqual (e )?a data\b/.test(norm(t)),
       run: (t) => /\bdia\b|\bdata\b/.test(norm(t)) && !/\bhoras?\b/.test(norm(t))
-        ? "Hoje é " + new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + "."
-        : "Agora são " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "." },
+        ? "Hoje é " + formatAccountDate() + "."
+        : "Agora são " + formatAccountTime() + " (" + (settings.timeZone || "UTC") + ")." },
     { id: "calculadora", name: "Calculadora", description: "Faz contas simples, por escrito ou por voz.", examples: ["Quanto é 15 vezes 8?", "120 dividido por 5"],
       match: (t) => toExpr(t) !== null,
       run: (t) => {
@@ -961,6 +956,21 @@
       countrySelect.addEventListener("change", e => { settings.country = e.target.value; save(); refreshAssistantIdentity(); });
     }
     refreshAssistantIdentity();
+    const tzSelect = $("#setTimeZone");
+    if (tzSelect) {
+      let zones = [];
+      try { zones = Intl.supportedValuesOf("timeZone"); } catch (_) { zones = ["UTC", "America/Sao_Paulo", "America/Manaus", "America/Rio_Branco", "America/Belem", "America/Fortaleza", "America/Recife", "America/Noronha"]; }
+      if (!zones.includes("UTC")) zones.unshift("UTC");
+      const brZones = ["America/Noronha","America/Sao_Paulo","America/Belem","America/Fortaleza","America/Recife","America/Manaus","America/Boa_Vista","America/Porto_Velho","America/Rio_Branco","America/Eirunepe","America/Campo_Grande","America/Cuiaba","America/Santarem","America/Araguaina","America/Bahia"];
+      zones = [...new Set([...brZones, ...zones])];
+      tzSelect.replaceChildren(...zones.map(zone => { const option = document.createElement("option"); option.value = zone; option.textContent = zone.replace(/_/g, " "); return option; }));
+      if (!zones.includes(settings.timeZone)) settings.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      tzSelect.value = settings.timeZone;
+      const preview = $("#timeZonePreview");
+      const updatePreview = () => { if (preview) preview.textContent = "Horário neste fuso: " + formatAccountTime() + " — " + formatAccountDate() + ". O fuso não revela o endereço nem as coordenadas da pessoa."; };
+      tzSelect.addEventListener("change", e => { settings.timeZone = e.target.value; save(); updatePreview(); });
+      updatePreview();
+    }
     $("#setLanguage").value = settings.language || "auto"; input.lang = settings.language === "en-US" ? "en-US" : "pt-BR";
     $("#setSpeak").checked = settings.speak; $("#setHands").checked = settings.handsfree;
     const save = () => store.set("settings", settings);
@@ -1246,7 +1256,7 @@
     box.textContent = "";
     if (!Array.isArray(items) || !items.length) { box.textContent = "Nenhuma ação registrada ainda."; return; }
     items.slice(0,100).forEach(item => {
-      const when = new Date(item.at || Date.now()).toLocaleString("pt-BR");
+      const when = new Date(item.at || Date.now()).toLocaleString(settings.language && settings.language !== "auto" ? settings.language : "pt-BR", { timeZone: settings.timeZone || "UTC" });
       const label = item.action === "app" ? "Aplicativo aberto" : item.action === "site" ? "Atalho web" : "Pesquisa de música";
       box.append(h("div", { text: when + " — " + label + ": " + (item.target || "") + (item.detail ? " — " + item.detail : "") }));
     });
