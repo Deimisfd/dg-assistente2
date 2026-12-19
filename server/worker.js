@@ -310,6 +310,15 @@ export default {
     if (!env.SESSION_SIGNING_SECRET) return json({ error: "SESSION_SIGNING_SECRET não configurado no Worker." }, 503);
     const session = bearer && await verifySession(bearer[1], env.SESSION_SIGNING_SECRET);
     if (!session) return json({ error: "Conecte sua conta Google para usar as funções de IA.", code: "google_auth_required" }, 401);
+    if (body && body.action === "get-approximate-region") {
+      const cf = request.cf || {};
+      return json({
+        city: typeof cf.city === "string" ? cf.city.slice(0, 100) : "",
+        region: typeof cf.region === "string" ? cf.region.slice(0, 100) : "",
+        country: typeof cf.country === "string" ? cf.country.slice(0, 2) : "",
+        precision: "approximate-network-region"
+      });
+    }
     if (body && body.action === "chats-load") {
       try {
         const id = env.TWO_FACTOR.idFromName(String(session.sub));
