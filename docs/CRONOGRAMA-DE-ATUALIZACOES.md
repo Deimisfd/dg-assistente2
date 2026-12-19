@@ -88,3 +88,16 @@ Não publicar chaves, tokens, senhas ou credenciais. Não marcar voz, Spotify, t
 - [Código-fonte](https://github.com/Deimisfd/dg-assistente2)
 
 **Observação:** este cronograma é planejamento editorial e técnico. Ele não executa atualizações sozinho, não garante disponibilidade futura de provedores e não confirma que qualquer recurso esteja pronto antes da implementação e dos testes correspondentes.
+
+
+## Expansão internacional de idiomas e nomes regionais (planejamento até 2047)
+
+A localização internacional da DG IA deverá avançar gradualmente em lotes até 2047, conforme o documento [Esboço de expansão de idiomas e nomes locais](ESBOCO-EXPANSAO-IDIOMAS-NOMES-LOCAIS.md).
+
+- Brasil: manter o nome **DG IA** em todos os estados e regiões.
+- Demais países: atribuir um nome exclusivo a cada divisão administrativa de primeiro nível, sem repetir nomes dentro do mesmo país ou entre países.
+- 2027–2037: expansão progressiva por lotes, com validação de países, subdivisões e idiomas.
+- 2038–2040: revisão e aperfeiçoamento da cobertura.
+- 2041–2047: continuidade da expansão e atualização de divisões administrativas.
+
+O cronograma é uma meta de planejamento, não uma confirmação de implementação ou promessa de disponibilidade em datas futuras. Cada lote só poderá ser anunciado como publicado após implementação, testes e verificação dos artefatos correspondentes.
