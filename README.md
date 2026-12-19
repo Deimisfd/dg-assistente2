@@ -305,3 +305,13 @@ Para atualizar o aplicativo, abra [Releases — versão mais recente](https://gi
 - **Imagens:** geração e edição pelo serviço Gemini configurado no Worker; os pedidos recebem instruções adicionais de composição, iluminação, consistência e preservação dos elementos não solicitados para alteração.
 - **Áudio de fala:** síntese de respostas por voz local ou por provedores configurados (Cloudflare Workers AI, OpenAI ou Gemini, conforme credenciais e modelos disponíveis).
 - **Áudio musical e vídeo final:** não há, neste repositório, um provedor de geração de música ou vídeo final conectado ao Worker. A DG IA pode ajudar a criar roteiros, storyboards, prompts, planos de edição e especificações de áudio, mas isso não equivale a renderizar um MP3 ou MP4. Consulte [Produção de mídia](docs/PRODUCAO-DE-MIDIA.md).
+
+
+## Gateway único de IA e controle de contas — revisão 19/12/2026
+
+- Objetivo: oferecer uma interface única no DG IA para encaminhar solicitações aos provedores/modelos de IA configurados, sem exigir que cada usuário visite os sites dos provedores.
+- Arquitetura prevista: gateway no servidor (Cloudflare Worker), roteamento por provedor/modelo, autenticação, limites de uso, tratamento de erros e proteção contra abuso.
+- As credenciais dos provedores devem permanecer exclusivamente em secrets/variáveis protegidas do servidor. Cada provedor ainda exige credenciais válidas e pode ter custos, limites e termos próprios. Não inserir chaves no aplicativo, navegador, APK ou repositório.
+- Contas: política planejada de até três contas por pessoa; sinais de abuso ou criação adicional devem gerar verificação e revisão proporcional. Não suspender automaticamente apenas por nome/e-mail diferente, IP compartilhado ou dispositivo compartilhado. Prever aviso, revisão humana e contestação.
+- Status: documentação/planejamento. A centralização só será considerada ativa após implementação, configuração segura das credenciais, testes e deploy verificado.
+- Cronograma: prioridade de implementação e validação em 19/12/2026; revisão final dos itens restantes no quinto dia útil de abril de 2027 (08/04/2027), 03:00–04:00, horário de Brasília. O cronograma não dispara tarefas automaticamente.
