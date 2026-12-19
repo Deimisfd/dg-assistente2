@@ -68,6 +68,22 @@ jobs:
       - name: Compilar instalador Windows
         run: npm run build:win:installer
 
+      - name: Guardar instalador Windows x64
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path 'build-output/windows/installer' | Out-Null
+          Copy-Item 'dist/DG-Instalador-Setup.exe' 'build-output/windows/installer/DG-Instalador-Setup.exe' -Force
+
+      - name: Compilar instalador Windows ARM64
+        run: npm run build:win:installer:arm64
+
+      - name: Validar e guardar instalador Windows ARM64
+        shell: pwsh
+        run: |
+          $file = 'dist/DG-Instalador-Setup.exe'
+          if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'Instalador ARM64 não foi gerado.' }
+          Copy-Item $file 'build-output/windows/installer/DG-Instalador-Setup-arm64.exe' -Force
+
       - name: Validar instalador
         shell: pwsh
         run: |
@@ -84,14 +100,14 @@ jobs:
         name: Guardar instalador Windows
         with:
           name: DG-Windows-Instalavel
-          path: build-output/windows/installer/DG-Instalador-Setup.exe
+          path: build-output/windows/installer/*.exe
           if-no-files-found: error
           retention-days: 14
       - name: Anexar instalador à Release principal
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ultima
-          files: build-output/windows/installer/DG-Instalador-Setup.exe
+          files: build-output/windows/installer/*.exe
           overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
