@@ -255,6 +255,7 @@ jobs:
           printf '%s\\n' "$BADGING" | grep -F "application-label:'DG IA'"
 
       - name: Testar instalação real em emulador Android (verificação complementar)
+        timeout-minutes: 10
         # Emuladores hospedados podem falhar ao iniciar por limitações do runner;
         # isso não deve descartar um APK que já compilou e passou nas validações.
         continue-on-error: true
