@@ -289,3 +289,18 @@ npm run mpc:roblox
 No cliente MCP, cadastre o servidor usando o executável `node` e o caminho absoluto para `integrations/roblox-mpc/server.mjs`. O processo comunica-se por stdio. As ferramentas retornam scripts Luau para inspeção; a pessoa desenvolvedora deve revisar e executar os scripts no Roblox Studio, em uma cópia de teste.
 
 **Limite atual:** este é um servidor local Roblox MPC, implementado sobre o protocolo MCP, não uma integração direta com a sessão do Roblox Studio e ainda não é um cliente MCP embutido na DG IA. A integração interna da DG IA requer implementar descoberta, conexão e chamadas MCP no aplicativo, além de uma interface de permissões/confirmacão para ações de construção. O servidor não publica jogos, não altera experiências online e não acessa credenciais Roblox.
+
+
+## Interface compartilhada e atualizações multiplataforma
+
+A interface principal está em `www/` e é empacotada pelos destinos Android (Capacitor), Windows, Linux e macOS (Electron), além da versão web hospedada. A barra lateral da direita, o histórico, o comando de atualização e os recursos comuns de voz/imagem são implementados nessa camada compartilhada; portanto, uma alteração em `www/` precisa ser incluída no novo build de cada plataforma para chegar aos instaladores.
+
+Os workflows de compilação correspondentes são:
+- `.github/workflows/android-apk.yml`
+- `.github/workflows/windows-installer.yml` e `windows-portable.yml`
+- `.github/workflows/linux-packages.yml`
+- `.github/workflows/macos-build.yml`
+
+Os workflows devem preservar `googleClientId`, `googleApiKey` e `googleAppId` da configuração pública ao preencher `aiEndpoint`. Os segredos de API e de sessão continuam exclusivamente nos secrets do serviço, nunca no aplicativo distribuído.
+
+O botão **Atualizar aplicativo** e o comando “DG IA, atualizar aplicativo” levam à página de Releases do GitHub. Essa navegação informa e abre o pacote adequado; a pessoa usuária ainda confirma o download e a instalação.
