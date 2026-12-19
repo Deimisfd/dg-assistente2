@@ -63,9 +63,12 @@ A interface utiliza armazenamento local para preferências e histórico. O site 
 
 Atualizações devem refletir mudanças nos recursos, fornecedores ou obrigações legais. Informar a versão e a data da política e comunicar mudanças relevantes às pessoas afetadas.
 
-## 12. Texto oficial
+## 12. Referências legais — somente LGPD e ANPD
 
-[Lei nº 13.709/2018 — LGPD, texto compilado no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
+- **Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD):** [consultar texto compilado no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
+- **Lei nº 15.352/2026 — atualização da estrutura da Agência Nacional de Proteção de Dados (ANPD):** altera a LGPD para dispor sobre a Agência Nacional de Proteção de Dados. [Consultar texto oficial no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15352.htm).
+
+A lista de referências legais desta página contém somente essas duas normas. A Lei nº 15.352/2026 não é uma “lei da ANPD” isolada: é uma lei que, entre outros assuntos, altera a LGPD e dispõe sobre a Agência Nacional de Proteção de Dados. A inclusão dessas referências não significa que o aplicativo tenha sido aprovado, certificado ou auditado pela ANPD, nem comprova conformidade com a LGPD.
 
 ## Checklist antes do lançamento público
 
