@@ -110,14 +110,17 @@ Este documento é apenas um plano. Não altera automaticamente o código-fonte, 
 **Aprovação pendente:** os nomes locais são rascunhos para discussão e não devem ser tratados como definitivos.
 
 
-## 8. Regra de nomes por estado, província e região administrativa
+## 8. Regra obrigatória de nomes por estado, província e região administrativa
 
-Esta regra foi acrescentada após confirmação do responsável pelo projeto:
+Esta regra foi confirmada pelo responsável pelo projeto:
 
-- **Brasil:** usar exclusivamente **DG IA** em todos os estados, municípios e regiões brasileiras. Não criar nomes regionais diferentes dentro do Brasil.
-- **Demais países abrangidos:** cada estado, província, território, região autônoma ou outra divisão administrativa de primeiro nível deverá receber um nome próprio e exclusivo da IA. O nome será diferente dos nomes atribuídos às demais divisões do mesmo país e dos outros países.
-- Quando a divisão administrativa não tiver uma estrutura equivalente (por exemplo, país organizado em regiões, cantões, departamentos ou oblasts), usar a divisão oficial de primeiro nível aplicável.
-- Não atribuir nomes a subdivisões com base em listas incompletas ou inventadas. Antes da implementação, obter e validar a lista atual de divisões administrativas de cada país.
-- Nomes regionais são propostas de marca e precisam de revisão linguística, cultural e jurídica antes de aparecerem no aplicativo.
+- **Brasil:** usar exclusivamente **DG IA** em todos os estados, municípios e regiões brasileiras. O nome permanece igual em todo o território nacional.
+- **Todos os demais países abrangidos:** atribuir um nome próprio e exclusivo a **cada** estado, província, território, região autônoma, departamento, cantão, oblast ou outra divisão administrativa de primeiro nível.
+- **Não repetir nomes entre subdivisões:** cada divisão administrativa deve ter nome diferente de todas as outras divisões já nomeadas, inclusive quando estiverem no mesmo país, em províncias vizinhas ou em regiões com o mesmo idioma.
+- **Não reutilizar nomes entre países:** um nome usado numa região de um país não pode ser atribuído a uma região de outro país.
+- Se um país usar uma estrutura administrativa diferente, aplicar a divisão oficial de primeiro nível correspondente. Não inventar subdivisões.
+- Antes de atribuir nomes definitivos, validar a lista atual de divisões administrativas de cada país e revisar os nomes quanto a idioma, cultura, pronúncia, significado e possíveis conflitos de marca.
 
-**Estado de implementação:** esta regra está documentada, mas o catálogo completo de nomes por subdivisão e a lógica no aplicativo ainda não foram implementados. A publicação deste documento não deve ser anunciada como lançamento funcional.
+### Estado de implementação
+
+A regra está documentada. **O catálogo completo de nomes únicos para cada divisão administrativa ainda não foi criado e a lógica correspondente não foi implementada no aplicativo.** Este commit atualiza a especificação, mas não deve ser anunciado como lançamento funcional nem como cobertura concluída para hoje.
