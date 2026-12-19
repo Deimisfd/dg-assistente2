@@ -4,6 +4,11 @@
 
 **Versão da documentação:** 18 de dezembro de 2026.
 
+> **Origem / Origin:** DG IA is a Brazilian artificial-intelligence project, developed in Brazil. It is not an official government service. / O DG IA é um projeto brasileiro de inteligência artificial, desenvolvido no Brasil; não é um serviço governamental oficial.
+
+**For international users:** the project is Brazilian. Before downloading or using it, check the legal notice and privacy policy for the rules that may apply in your country or region. / **Para usuários internacionais:** o projeto é brasileiro. Antes de baixar ou usar, consulte o aviso legal e a política de privacidade sobre as regras que podem se aplicar no seu país ou região.
+
+
 ## Downloads e builds
 
 Selecione o arquivo pelo nome. Os links abaixo apontam diretamente para os arquivos publicados na [Release ultima](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). No GitHub, abrir esses links inicia o download do arquivo; arquivos ainda não publicados não terão link disponível.
@@ -78,13 +83,16 @@ A interface organiza a navegação em uma barra lateral compartilhada entre Andr
 
 ## Privacidade, proteção de dados e leis aplicáveis
 
-A política está em [docs/PRIVACIDADE-E-LGPD.md](docs/PRIVACIDADE-E-LGPD.md) e na [página de privacidade](www/privacidade.html), também acessível pelo aplicativo. As referências brasileiras são a **Lei nº 13.709/2018 (LGPD)** e a **Lei nº 15.352/2026**. A revisão também considera, de forma condicional, a **COPPA** dos Estados Unidos e a **CCPA, conforme alterada pela CPRA**, da Califórnia.
+A política está em [docs/PRIVACIDADE-E-LGPD.md](docs/PRIVACIDADE-E-LGPD.md) e na [página de privacidade](www/privacidade.html), também acessível pelo aplicativo.
 
-A COPPA trata de serviços direcionados a crianças menores de 13 anos ou que tenham conhecimento real de coleta de dados pessoais dessa faixa etária. A CCPA/CPRA só alcança empresas que atendam aos critérios legais de atividade, território e porte/volume de dados. A CPRA é uma alteração da CCPA, não uma lei independente. A inclusão dessas referências não significa que todas sejam aplicáveis ao controlador nem comprova conformidade.
+**Origem:** DG IA é um projeto brasileiro de inteligência artificial, desenvolvido no Brasil. A origem brasileira não elimina obrigações legais em outros países. A distribuição, a oferta do serviço, o público atendido, os dados tratados e a localização das pessoas podem fazer incidir regras estrangeiras.
 
-As obrigações de privacidade não mudam simplesmente por ser Android, Windows, Linux, macOS ou web: dependem dos dados e do tratamento. Cada cliente e versão precisa de testes próprios de permissões, armazenamento, exclusão e comunicação com o backend. A política ainda contém campos que o controlador precisa preencher, incluindo identidade, contato de privacidade e prazos de retenção. **Não declarar conformidade integral antes de preencher esses dados, validar os fluxos reais e testar os direitos dos titulares.**
+**Brasil:** a referência legal brasileira de proteção de dados indicada neste projeto é a **Lei nº 13.709/2018 (LGPD)**. Não incluir o ECA Digital nesta lista de referências do projeto.
 
-Fontes oficiais: [LGPD compilada](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) · [Lei nº 15.352/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15352.htm) · [COPPA/FTC](https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa) · [CCPA/Attorney General da Califórnia](https://oag.ca.gov/privacy/ccpa) · [CPPA FAQ](https://cppa.ca.gov/faq).
+**Outras jurisdições:** a documentação considera, como mapa inicial e não exaustivo, as normas de privacidade, proteção de dados, segurança, consumo, crianças e inteligência artificial que possam ser aplicáveis nos Estados Unidos (leis federais, estaduais e setoriais), União Europeia/EEE, Reino Unido e demais países em que o serviço seja oferecido ou utilizado. Exemplos e fontes oficiais estão na política de privacidade. A aplicabilidade deve ser avaliada caso a caso; não se afirma que todas as leis estrangeiras se aplicam simultaneamente.
+
+A presença de uma lei ou referência nesta documentação não comprova conformidade. O controlador precisa mapear os fluxos reais, identificar sua entidade responsável, fornecedores, transferências internacionais, público e territórios atendidos, implementar os controles exigidos e obter revisão jurídica local quando necessário. A lista deve ser revisada periodicamente; não é possível garantir que contenha literalmente toda norma existente no mundo ou que cubra alterações futuras.
+
 ## Conectores de música
 
 A área **Conectores** apresenta Spotify, YouTube Music, Apple Music, Deezer, Amazon Music, SoundCloud e TIDAL, com identificação de autoria **Criado pela DG IA**. Nesta versão, ela é um catálogo/estrutura de navegação, não uma conexão OAuth funcional. Cada integração real exige que o aplicativo DG IA seja registrado no programa oficial do provedor e receba o identificador público de cliente correspondente; não existe um Client ID universal emitido automaticamente pelas plataformas. A pessoa usuária autoriza o acesso na tela oficial do serviço, mas essa autorização não cria o registro de desenvolvedor nem o Client ID do aplicativo. Não inserir senhas ou Client Secrets no cliente. Spotify e os demais controles de reprodução só devem ser marcados como conectados depois de implementar e testar o fluxo oficial de autorização e a API compatível.
