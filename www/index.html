@@ -191,6 +191,7 @@ body.sidebar-collapsed .side-brand:before{margin:0}
 
 <div class="wrap"><aside class="sidebar" id="sidebar" aria-label="Navegação principal">
   <button class="side-new" id="sideNewChat" type="button" title="Nova conversa"><span>＋</span> Nova conversa</button>
+  <button class="side-link active" id="sideChat" type="button"><span>⌂</span> Chat</button>
   <label class="side-search-wrap" aria-label="Pesquisar conversas"><span>⌕</span><input id="sideSearch" type="search" placeholder="Pesquisar conversas" autocomplete="off"></label>
   <div class="side-label">Biblioteca</div>
   <button class="side-link" id="sideLibrary" type="button"><span>▤</span> Biblioteca de prompts</button>
@@ -207,16 +208,10 @@ body.sidebar-collapsed .side-brand:before{margin:0}
 </aside>
 <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Fechar navegação" hidden></button>
 <div class="app-main">
-  <header class="app-header"><div class="brand-area"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Abrir navegação">☰</button><h1>DG IA</h1></div><div class="header-actions"><span class="chip" id="status" data-state="idle">Pronto</span><div class="menu-wrap"><button class="menu-trigger" id="menuTrigger" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu-pop" id="menuPop" hidden><button type="button" id="menuSettings">⚙ Configurações</button><div class="menu-sep"></div><button type="button" id="menuNewChat">＋ New chat</button></div></div></div></header>
+  <header class="app-header"><div class="brand-area"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Abrir navegação">☰</button><h1>DG IA</h1></div><div class="header-actions"><span class="chip" id="status" data-state="idle">Pronto</span></div></header>
 
-  <nav role="tablist" aria-label="Seções">
-    <button role="tab" id="tab-chat" aria-selected="true" aria-controls="panel-chat">Conversa</button><button role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools">Criar</button>
-    <button role="tab" id="tab-plugins" aria-selected="false" aria-controls="panel-plugins">Plugins</button>
-    <button role="tab" id="tab-prompts" aria-selected="false" aria-controls="panel-prompts">Prompts</button>
-    <button role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings">Ajustes</button>
-  </nav>
 
-  <section role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" style="padding:0; flex:1; display:flex; flex-direction:column;">
+  <section id="panel-chat" aria-label="Chat" style="padding:0; flex:1; display:flex; flex-direction:column;">
     <div class="orbbox">
       <button class="orb" id="orb" data-state="idle" aria-label="Falar com o DG">
         <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -242,7 +237,7 @@ body.sidebar-collapsed .side-brand:before{margin:0}
   </section>
 
   
-<section role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+<section id="panel-tools" aria-label="Criações" hidden>
 <div class="card" id="imageEditCard"><h3>Criar e editar imagens</h3><p>Anexe uma imagem do aparelho ou escolha uma imagem no Google Drive e descreva a edição desejada.</p><div class="field"><span>Imagem de referência</span><input id="imageEditFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="buttons"><button class="btn ghost small" id="imageDrivePick" type="button">Escolher do Google Drive</button></div><div id="imageEditPreview" class="tool-preview">Nenhuma imagem selecionada.</div><div class="field"><span>O que deseja criar ou mudar?</span><textarea id="imageEditPrompt" rows="3" maxlength="2048" placeholder="Descreva a edição desejada..."></textarea></div><div class="buttons"><button class="btn small" id="runImageEdit" type="button">Gerar / editar imagem</button></div><p class="msgline" id="imageEditStatus" role="status"></p><div id="imageEditResult" class="tool-preview"></div><p class="muted">A edição usa Gemini no servidor e requer GEMINI_API_KEY. Entrar com Google não substitui a chave da API.</p></div>
 <div class="card"><h3>Documentos com IA</h3><p>Importe PDF, Word DOCX, TXT ou Markdown (até 10 MB) para resumir, revisar, traduzir ou criar documentos.</p>
 <div class="field"><span>Arquivo</span><input id="docFile" type="file" accept=".pdf,.docx,.txt,.md,.rtf"></div><p class="msgline" id="docFileStatus">Nenhum arquivo selecionado.</p>
@@ -253,7 +248,7 @@ body.sidebar-collapsed .side-brand:before{margin:0}
 <div class="card"><h3>Gerador de PowerPoint</h3><div class="field"><span>Tema</span><input id="pptTopic" type="text" placeholder="Tema da apresentação"></div><div class="field"><span>Quantidade de slides</span><select id="pptCount"><option>5</option><option selected>8</option><option>10</option><option>12</option><option>15</option></select></div><div class="field"><span>Estilo / público</span><input id="pptStyle" type="text" placeholder="Ex.: escolar, 1ª série do Ensino Médio"></div><div class="buttons"><button class="btn small" id="runPpt" type="button">Criar apresentação</button><button class="btn ghost small" id="downloadPpt" type="button" disabled>Baixar .pptx</button></div><p class="msgline" id="pptStatus"></p></div>
 <div class="card"><h3>Gerador de jogos</h3><div class="field"><span>Plataforma</span><select id="gamePlatform"><option value="roblox">Roblox Studio (Luau)</option><option value="android">Android / Google Play (Kotlin)</option></select></div><div class="field"><span>Ideia do jogo</span><textarea id="gamePrompt" rows="4" placeholder="Descreva o jogo, objetivo, fases e mecânicas..."></textarea></div><div class="buttons"><button class="btn small" id="runGame" type="button">Gerar código inicial</button><button class="btn ghost small" id="downloadGame" type="button" disabled>Baixar código</button></div><p class="msgline" id="gameStatus"></p><p class="muted">Gera código-fonte inicial. Compilar, testar, configurar contas e publicar no Roblox ou Google Play são etapas separadas.</p></div>
 </section>
-<section role="tabpanel" id="panel-plugins" aria-labelledby="tab-plugins" hidden>
+<section id="panel-plugins" aria-label="Plugins" hidden>
     <div id="pluginList"></div>
     <div class="card">
       <details id="editor">
@@ -269,7 +264,7 @@ body.sidebar-collapsed .side-brand:before{margin:0}
     </div>
   </section>
 
-  <section role="tabpanel" id="panel-prompts" aria-labelledby="tab-prompts" hidden>
+  <section id="panel-prompts" aria-label="Biblioteca de prompts" hidden>
     <div class="card">
       <h3>Biblioteca de prompts</h3>
       <p>Crie, salve, edite e reutilize instruções para personalizar o trabalho da DG IA. Os prompts ficam salvos localmente neste aparelho.</p>
@@ -298,7 +293,7 @@ body.sidebar-collapsed .side-brand:before{margin:0}
     </div>
   </section>
 
-  <section role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+  <section id="panel-settings" aria-label="Configurações" hidden>
     <div class="card">
       <h3>Perfil</h3>
       <div class="field" style="margin-top:10px"><span>Como devo chamar você</span><input type="text" id="setName" placeholder="Seu nome"></div>
