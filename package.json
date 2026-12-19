@@ -21,7 +21,8 @@
     "build:win:installer:arm64": "electron-builder --win nsis --arm64 --publish never",
     "build:linux:arm64": "electron-builder --linux AppImage deb --arm64 --publish never",
     "build:win:portable:ia32": "electron-builder --win portable --ia32 --publish never",
-    "build:win:installer:ia32": "electron-builder --win nsis --ia32 --publish never"
+    "build:win:installer:ia32": "electron-builder --win nsis --ia32 --publish never",
+    "build:linux:armv7l": "electron-builder --linux AppImage deb --armv7l --publish never"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^6.0.0",
