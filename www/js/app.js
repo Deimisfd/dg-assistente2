@@ -1199,7 +1199,11 @@
   $("#sideSearch").addEventListener("input", renderSidebarChats);
   document.addEventListener("keydown", event => { if (event.key === "Escape") closeSidebar(); });
   $("#sidebarBackdrop").addEventListener("click", closeSidebar);
-  $("#sideNewChat").addEventListener("click", () => { newChat(); closeSidebar(); });
+  const startNewChat = () => { newChat(); closeSidebar(); const menu = $("#headerMoreMenu"); if (menu) menu.open = false; input.focus(); };
+  $("#sideNewChat").addEventListener("click", startNewChat);
+  $("#headerNewChat").addEventListener("click", startNewChat);
+  $("#menuNewChat").addEventListener("click", startNewChat);
+  $("#menuOpenSettings").addEventListener("click", () => { show("settings"); openSidebar(); const menu = $("#headerMoreMenu"); if (menu) menu.open = false; });
   $("#sideChat").addEventListener("click", () => { show("chat"); closeSidebar(); input.focus(); });
   $("#sideLibrary").addEventListener("click", () => { show("prompts"); closeSidebar(); });
   $("#sideCreate").addEventListener("click", () => { show("tools"); closeSidebar(); });
