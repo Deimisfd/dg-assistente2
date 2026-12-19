@@ -199,7 +199,13 @@ export default {
       if (!env.AI || typeof env.AI.run !== "function") return json({ error: "Cloudflare Workers AI não está habilitado neste Worker." }, 503);
       const model = env.CLOUDFLARE_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it";
       try {
-        const generated = await env.AI.run(model, { messages: clean, max_tokens: MAX_TOKENS });
+        const generated = await env.AI.run(model, { messages: clean, max_tokens: MAX_TOKENS, stream: body.stream === true });
+        if (body.stream === true && generated instanceof ReadableStream) {
+          return new Response(generated, {
+            status: 200,
+            headers: { ...CORS, "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache, no-transform", "x-accel-buffering": "no" }
+          });
+        }
         const answer = generated && (generated.response || generated.output || generated.text);
         if (typeof answer !== "string" || !answer.trim()) return json({ error: "Cloudflare Workers AI não retornou texto." }, 502);
         return json({ text: answer.trim(), provider, model, truncated: false });
