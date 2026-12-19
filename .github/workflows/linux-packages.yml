@@ -36,6 +36,13 @@ jobs:
           test -s main.js
           test -s preload.js
           test -s www/index.html
+          test -s www/termos.html
+          test -s www/privacidade.html
+          test -s www/mapa-legal-internacional.html
+          test -s www/i18n/en-us.html
+          test -s www/i18n/es.html
+          test -s www/i18n/fr.html
+          test -s www/i18n/de.html
 
       - name: Configurar endpoint da IA sem chave no aplicativo
         env:
