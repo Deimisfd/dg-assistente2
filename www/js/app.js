@@ -407,7 +407,7 @@
     } catch (e) {
       logErr("IA: " + (e && (e.code || "") + " " + (e && e.message || e)));
       const msg = explain(e);
-      b.m.text = msg; b.body.textContent = msg; persist(); speak(msg);
+      b.m.text = msg; b.body.textContent = msg; persist(); speak(msg, forceVoiceReply);
     }
   }
   async function ask(prompt) {
@@ -747,6 +747,18 @@
   const ctx = () => ({ nome: settings.name, ask, generateImage, speak: (t) => speak(t, true), norm });
 
   async function route(text) {
+    const normalizedCommand = norm(text);
+    if (/\b(atualizar|atualizacao|atualizacoes|nova versao|versao mais recente)\b/.test(normalizedCommand)
+      && /\b(dg|dg ia|assistente|aplicativo|app|programa)\b/.test(normalizedCommand)) {
+      reply({
+        text: "Para atualizar a DG IA, abra a página oficial de versões no GitHub e baixe o pacote correspondente ao seu sistema. Confira o nome do arquivo e a versão antes de instalar.",
+        links: [
+          { label: "Baixar atualização oficial da DG IA", url: "https://github.com/Deimisfd/dg-assistente2/releases/latest" },
+          { label: "Ver código-fonte no GitHub", url: "https://github.com/Deimisfd/dg-assistente2" }
+        ]
+      });
+      return;
+    }
     for (const p of activePlugins()) {
       let hit = false;
       try { hit = typeof p.match === "function" ? !!p.match(text) : p.match.test(text); }
