@@ -131,6 +131,14 @@ Antes de disponibilizar o DG IA em um território, o responsável deve avaliar: 
 
 A lista deverá ser revisada antes de cada nova expansão territorial e sempre que houver alteração legal relevante. Não se declara que o DG IA cumpre todas as leis do mundo, que está aprovado por autoridades estrangeiras ou que uma simples menção legal substitui a implementação técnica e a avaliação jurídica.
 
+## 12.7 Referências adicionais: União Europeia, Reino Unido e Canadá
+
+- **União Europeia — GDPR (Regulamento (UE) 2016/679):** estabelece regras de proteção de dados pessoais. Pode alcançar organizações fora da UE quando se enquadram nos critérios territoriais do artigo 3º, como oferecer bens ou serviços a pessoas na UE ou monitorar seu comportamento na UE. [Texto oficial no EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/) · [explicação oficial da Comissão Europeia sobre o âmbito de aplicação](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/application-gdpr_en).
+- **Reino Unido — UK GDPR e Data Protection Act 2018:** formam parte do quadro britânico de proteção de dados; a aplicação depende dos vínculos territoriais e das atividades abrangidas. [Orientação oficial GOV.UK](https://www.gov.uk/data-protection) · [Data Protection Act 2018](https://www.legislation.gov.uk/ukpga/2018/12/contents).
+- **Canadá — PIPEDA (Personal Information Protection and Electronic Documents Act):** lei federal aplicável a determinadas organizações privadas e atividades comerciais, incluindo situações interprovinciais ou internacionais; a incidência deve ser analisada considerando também leis provinciais. [Office of the Privacy Commissioner of Canada](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/).
+
+A presença destas referências não significa que todas se aplicam ao DG IA, nem que o serviço esteja em conformidade com elas. A análise deve considerar o controlador, os usuários atendidos, a atividade, os fluxos de dados e a legislação local vigente.
+
 ## 13. Funcionamento multiplataforma
 
 As obrigações decorrem do tratamento de dados e das leis aplicáveis, não do nome ou da versão do sistema operacional. A política e os controles devem abranger Android, Windows, Linux, macOS e web. Cada versão precisa ser testada para permissões, armazenamento local, exclusão de dados, atualizações e comunicação com o backend. Não é possível garantir conformidade em versões futuras ou sistemas não testados.
