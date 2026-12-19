@@ -15,7 +15,7 @@ const MAX_CHARS = 24000;
 const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "POST, OPTIONS",
-  "access-control-allow-headers": "content-type"
+  "access-control-allow-headers": "content-type, authorization"
 };
 function bytesToBase64(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -44,10 +44,56 @@ function isDisallowedImagePrompt(value) {
   return nudityTerms.test(normalized) || (sexualTerms.test(normalized) && personTerms.test(normalized));
 }
 
+
+function b64url(value) {
+  const bytes = typeof value === "string" ? new TextEncoder().encode(value) : new Uint8Array(value);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+}
+async function signSession(payload, secret) {
+  const head = b64url(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+  const body = b64url(JSON.stringify(payload));
+  const data = head + "." + body;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data));
+  return data + "." + b64url(sig);
+}
+async function verifySession(token, secret) {
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return null;
+    const data = parts[0] + "." + parts[1];
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+    const raw = Uint8Array.from(atob(parts[2].replace(/-/g, "+").replace(/_/g, "/") + "===".slice((parts[2].length + 3) % 4)), c => c.charCodeAt(0));
+    if (!await crypto.subtle.verify("HMAC", key, raw, new TextEncoder().encode(data))) return null;
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/") + "===".slice((parts[1].length + 3) % 4)));
+    if (!payload.exp || payload.exp <= Math.floor(Date.now() / 1000) || !payload.uid || !payload.sub) return null;
+    return payload;
+  } catch (_) { return null; }
+}
+async function authenticateGoogle(idToken, env) {
+  if (!env.GOOGLE_CLIENT_ID || !env.SESSION_SIGNING_SECRET) return { error: "Autenticação Google não configurada no Worker. Configure GOOGLE_CLIENT_ID e SESSION_SIGNING_SECRET nos Secrets." };
+  if (typeof idToken !== "string" || idToken.length > 10000) return { error: "Credencial Google inválida." };
+  const response = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(idToken));
+  if (!response.ok) return { error: "O Google não validou a conta. Entre novamente." };
+  const profile = await response.json();
+  if (profile.aud !== env.GOOGLE_CLIENT_ID || profile.iss !== "https://accounts.google.com" || profile.email_verified !== "true" || !profile.sub) return { error: "A conta Google não corresponde ao aplicativo ou não está verificada." };
+  const uid = crypto.randomUUID();
+  const now = Math.floor(Date.now() / 1000);
+  const token = await signSession({ iss: "dg-ia", sub: profile.sub, uid, email: profile.email || "", iat: now, exp: now + 43200 }, env.SESSION_SIGNING_SECRET);
+  return { token, user: { email: profile.email || "", id: uid }, expiresIn: 43200 };
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-    if (request.method === "GET" && new URL(request.url).pathname.endsWith("/health")) {
+    const pathname = new URL(request.url).pathname;
+    if (request.method === "GET" && pathname.endsWith("/auth/config")) {
+      if (!env.GOOGLE_CLIENT_ID) return json({ error: "GOOGLE_CLIENT_ID não configurado no Worker." }, 503);
+      return json({ clientId: env.GOOGLE_CLIENT_ID });
+    }
+    if (request.method === "GET" && pathname.endsWith("/health")) {
       return json({
         ok: true,
         service: "DG IA",
@@ -72,6 +118,17 @@ export default {
     let body;
     try { body = await request.json(); } catch (e) { return json({ error: "JSON inválido." }, 400); }
 
+    if (body && body.action === "google-login") {
+      try {
+        const auth = await authenticateGoogle(body.credential, env);
+        if (auth.error) return json({ error: auth.error }, 401);
+        return json(auth);
+      } catch (_) { return json({ error: "Falha ao validar a conta Google." }, 502); }
+    }
+    const bearer = (request.headers.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
+    if (!env.SESSION_SIGNING_SECRET) return json({ error: "SESSION_SIGNING_SECRET não configurado no Worker." }, 503);
+    const session = bearer && await verifySession(bearer[1], env.SESSION_SIGNING_SECRET);
+    if (!session) return json({ error: "Conecte sua conta Google para usar as funções de IA.", code: "google_auth_required" }, 401);
     if (body && body.action === "generate-speech") {
       const text = typeof body.text === "string" ? body.text.trim() : "";
       const provider = ["cloudflare", "openai", "gemini"].includes(body.provider) ? body.provider : "cloudflare";
