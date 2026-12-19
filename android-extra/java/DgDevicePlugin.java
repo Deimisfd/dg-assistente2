@@ -216,12 +216,12 @@ public class DgDevicePlugin extends Plugin {
                     call.resolve(out);
                     return;
                 } catch (Exception ignored) { }
-                if ("play".equals(action) && attempts[0] < 20) {
+                if ("play".equals(action) && attempts[0] < 40) {
                     handler.postDelayed(this, 500);
                 } else {
                     JSObject out = new JSObject();
                     out.put("ok", false);
-                    out.put("error", "Não encontrei uma sessão ativa do Spotify. Abra o Spotify e tente novamente.");
+                    out.put("error", "O Spotify foi aberto, mas o Android ainda não disponibilizou uma sessão de mídia. Abra o Spotify, inicie uma música manualmente uma vez e depois tente o comando novamente. Confirme também que “DG IA - Controle de mídia” está autorizado nas configurações de acesso às notificações.");
                     call.resolve(out);
                 }
             }
