@@ -153,6 +153,25 @@ export class TwoFactorStore {
       await this.ctx.storage.put("totp-secret", body.secret);
       return Response.json({ ok: true });
     }
+    if (request.method === "POST" && path === "/chats/get") {
+      return Response.json({ chats: (await this.ctx.storage.get("conversations")) || [] });
+    }
+    if (request.method === "POST" && path === "/chats/put") {
+      const body = await request.json();
+      if (!Array.isArray(body.chats) || body.chats.length > 30) return Response.json({ error: "Histórico inválido." }, { status: 400 });
+      const safe = body.chats.map(chat => ({
+        id: String(chat.id || "").slice(0,100),
+        title: String(chat.title || "Novo chat").slice(0,100),
+        updatedAt: Number(chat.updatedAt) || Date.now(),
+        history: (Array.isArray(chat.history) ? chat.history : []).slice(-60).map(message => ({
+          role: message.role === "user" ? "user" : "assistant",
+          text: String(message.text || "").slice(0,12000),
+          links: Array.isArray(message.links) ? message.links.slice(0,10).filter(link => link && typeof link.url === "string" && /^https:\/\//i.test(link.url)).map(link => ({url:link.url.slice(0,2048),label:String(link.label || "").slice(0,160)})) : []
+        }))
+      }));
+      await this.ctx.storage.put("conversations", safe);
+      return Response.json({ ok: true, count: safe.length });
+    }
     return new Response("Not found", { status: 404 });
   }
 }
@@ -250,6 +269,25 @@ export default {
     if (!env.SESSION_SIGNING_SECRET) return json({ error: "SESSION_SIGNING_SECRET não configurado no Worker." }, 503);
     const session = bearer && await verifySession(bearer[1], env.SESSION_SIGNING_SECRET);
     if (!session) return json({ error: "Conecte sua conta Google para usar as funções de IA.", code: "google_auth_required" }, 401);
+    if (body && body.action === "chats-load") {
+      try {
+        const id = env.TWO_FACTOR.idFromName(String(session.sub));
+        const stub = env.TWO_FACTOR.get(id);
+        const response = await stub.fetch("https://dg-account.internal/chats/get", { method: "POST" });
+        if (!response.ok) return json({ error: "Não foi possível carregar o histórico." }, 502);
+        return json(await response.json());
+      } catch (_) { return json({ error: "Falha ao carregar o histórico da conta." }, 502); }
+    }
+    if (body && body.action === "chats-save") {
+      if (!Array.isArray(body.chats) || body.chats.length > 30) return json({ error: "Histórico inválido." }, 400);
+      try {
+        const id = env.TWO_FACTOR.idFromName(String(session.sub));
+        const stub = env.TWO_FACTOR.get(id);
+        const response = await stub.fetch("https://dg-account.internal/chats/put", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chats: body.chats }) });
+        if (!response.ok) return json({ error: "Não foi possível salvar o histórico." }, 502);
+        return json(await response.json());
+      } catch (_) { return json({ error: "Falha ao salvar o histórico da conta." }, 502); }
+    }
     if (body && body.action === "generate-speech") {
       const text = typeof body.text === "string" ? body.text.trim() : "";
       const provider = ["cloudflare", "openai", "gemini"].includes(body.provider) ? body.provider : "cloudflare";
