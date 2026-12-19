@@ -53,27 +53,36 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 
 Todos os downloads de versões já publicadas continuam organizados **nesta mesma página principal (README)**, por sistema operacional. Os links diretos abaixo apontam para arquivos que já existiam na Release principal `ultima`, conferidos em 19/12/2026.
 
-### Windows
-- [Windows — instalador (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
-- [Windows — versão portátil (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
+### Windows — x64 (Intel/AMD)
+- [Windows x64 — instalador (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
+- [Windows x64 — versão portátil (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
 
-### Android
+### Android — APK
 - [Android 8 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-8-mais.apk)
 - [Android 9 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-9-mais.apk)
 
-### Linux
+### Linux — x64 (Intel/AMD)
 - [Linux / Debian / Ubuntu — pacote .deb x64, versão 1.3.3](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.deb)
 
-### AppImage
 - [Linux — AppImage x64, versão 1.3.3](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.AppImage)
 
 ### macOS
-- **Apple Silicon (M1/M2/M3 e posteriores):**
+- **Apple Silicon (ARM64 — M1/M2/M3 e posteriores):**
   - [macOS — DMG arm64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-arm64.dmg)
   - [macOS — ZIP arm64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-arm64.zip)
 - **Intel:**
   - [macOS — DMG x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.dmg)
   - [macOS — ZIP x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.zip)
+
+### Builds ARM64 para computadores
+
+Os workflows foram atualizados para gerar pacotes ARM64, separados dos pacotes x64:
+
+- **Windows ARM64:** [portátil e instalador — acompanhar compilação](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml) · [workflow do instalador](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
+- **Linux ARM64:** [pacote .deb e AppImage — acompanhar compilação](https://github.com/Deimisfd/dg-assistente2/actions/workflows/linux-packages.yml)
+- **macOS ARM64 (Apple Silicon):** [DMG e ZIP — acompanhar compilação](https://github.com/Deimisfd/dg-assistente2/actions/workflows/macos-build.yml)
+
+**Importante:** os links acima abrem os workflows; não são links diretos de instaladores. Os downloads ARM64 só devem ser adicionados à Release `ultima` depois que cada compilação terminar e os arquivos forem verificados. Não use os pacotes x64 em um computador ARM64 sem confirmar a compatibilidade.
 
 ### Histórico de compilações anteriores
 Os workflows anteriores permanecem disponíveis para consulta:
