@@ -65,78 +65,35 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 
 ## Downloads na página principal — organizados por sistema
 
-> **Atualização mais recente — 19/12/2026:** as compilações Android e Windows abaixo foram concluídas e validadas pelo GitHub Actions. Os links de Actions são artefatos de compilação; ainda não foram anexados à Release `ultima`.
+> **Estado em 19/12/2026:** os pacotes anteriores não devem ser tratados como builds atualizados com endpoint. O arquivo público `www/config.js` está sem `aiEndpoint`, e o endereço do Worker ainda não foi confirmado como implantado. Para impedir a publicação de aplicativos sem IA, os workflows agora interrompem a compilação quando `DG_AI_ENDPOINT` não contém um endereço HTTPS válido.
 
-### Últimas compilações validadas — 19/12/2026
+### Compilações e downloads
 
-- **Android**
-  - [APK Android — artefato validado (3,43 MB)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494983432/artifacts/17312498160) — build debug; não é uma versão assinada para distribuição de produção.
-- **Windows**
-  - [Windows portátil — artefato validado (75,68 MB)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494983445/artifacts/17311894347)
-  - [Windows instalador — artefato validado (84,18 MB)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494983386/artifacts/17311764527)
+Os links abaixo abrem os workflows oficiais. Um pacote só estará pronto quando a execução terminar com sucesso, o artefato aparecer e a configuração do endpoint tiver sido validada.
 
-**Estado da publicação:** os três artefatos foram gerados e validados, mas a etapa automática de anexá-los à Release principal falhou por falta de permissão da integração GitHub (`Resource not accessible by integration`). Portanto, eles ainda não fazem parte dos anexos da Release `ultima`. Não substituem os arquivos antigos abaixo.
+- **Android APK:** [compilação Android](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
+- **Windows instalável:** [compilação Windows instalável](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
+- **Windows portátil:** [compilação Windows portátil](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml)
+- **Linux — DEB e AppImage:** [compilação Linux](https://github.com/Deimisfd/dg-assistente2/actions/workflows/linux-packages.yml)
+- **macOS — DMG e ZIP:** [compilação macOS](https://github.com/Deimisfd/dg-assistente2/actions/workflows/macos-build.yml)
 
-Todos os downloads de versões já publicadas continuam organizados **nesta mesma página principal (README)**, por sistema operacional. Os links diretos abaixo apontam para arquivos que já existiam na Release principal `ultima`, conferidos em 19/12/2026.
+### Arquiteturas previstas
 
-### Windows — downloads separados por arquitetura
+- **Android:** APK para Android 8 ou superior.
+- **Windows:** x86 32 bits, x64 64 bits e ARM64 64 bits; instalador e portátil.
+- **Linux:** x64 64 bits, ARM64 64 bits e ARMv7 32 bits; DEB e AppImage.
+- **macOS:** Intel x64 e Apple Silicon ARM64; DMG e ZIP.
 
-Cada arquitetura possui **dois pacotes independentes**: um executável portátil e um instalador. Os arquivos novos aparecem como artefatos separados nas páginas do GitHub Actions após a compilação e validação.
+Linux x86 (Intel/AMD) de 32 bits não é oferecido porque o Electron utilizado não dá suporte a essa arquitetura. ARMv7 32 bits é destinado somente a dispositivos ARM compatíveis.
 
-#### Windows x86 — 32 bits (Intel/AMD)
-- **Portátil:** [abrir compilação e baixar o artefato x86 portátil](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml)
-- **Instalador:** [abrir compilação e baixar o artefato x86 instalável](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
+### Requisito para ativar a IA nos instaladores
 
-#### Windows x64 — 64 bits (Intel/AMD)
-- **Portátil:** [DG-Portatil.exe — versão x64 (Release atual)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
-- **Instalador:** [DG-Instalador-Setup.exe — versão x64 (Release atual)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
-- **Novas compilações:** [portátil x64 no Actions](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml) · [instalador x64 no Actions](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
+O valor `DG_AI_ENDPOINT` deve ser configurado como variável de ambiente do repositório GitHub, apontando para o endpoint HTTPS real do Worker publicado. Não coloque chaves secretas nesse endereço nem dentro dos aplicativos. O binding Cloudflare Workers AI `AI` é configurado no Worker; ele não substitui o endereço público do Worker que o aplicativo precisa chamar.
 
-#### Windows ARM64 — 64 bits (processadores ARM)
-- **Portátil:** [abrir compilação e baixar o artefato ARM64 portátil](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml)
-- **Instalador:** [abrir compilação e baixar o artefato ARM64 instalável](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
+**Situação atual:** não há endereço de Worker confirmado neste projeto e a conta Cloudflare informada anteriormente está bloqueada. Por isso, não é possível gerar honestamente APK/DEB/AppImage/EXE/DMG com conexão ativa à IA até que o serviço seja disponibilizado e o endpoint HTTPS real seja configurado. Não use um endereço inventado ou um endpoint de exemplo.
 
-**Observação:** x86, x64 e ARM64 são arquiteturas diferentes. Escolha a seção correspondente ao processador do computador; os pacotes de 32 bits x86 não são os mesmos que ARM64.
-
-### Android
-- [Android 8 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-8-mais.apk)
-- [Android 9 ou superior — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-9-mais.apk)
-
-### Linux — x86_64 / ARM64 / ARMv7
-- **x64 (64 bits, Intel/AMD):** [.deb](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.deb) · [AppImage](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.3-linux-x64.AppImage)
-- **ARM64 (64 bits):** .deb e AppImage — serão anexados à Release depois da validação das compilações.
-- **ARMv7 (32 bits, ARM):** .deb e AppImage — serão anexados à Release depois da validação das compilações.
-
-**Limitação importante:** Linux x86 (Intel/AMD) de 32 bits não é suportado pelo Electron moderno usado neste projeto. ARMv7 é uma arquitetura ARM de 32 bits diferente de x86; não serve para computadores Intel/AMD de 32 bits.
-
-### macOS
-- **Apple Silicon (ARM64 — M1/M2/M3 e posteriores):**
-  - [macOS — DMG arm64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-arm64.dmg)
-  - [macOS — ZIP arm64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-arm64.zip)
-- **Intel:**
-  - [macOS — DMG x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.dmg)
-  - [macOS — ZIP x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.zip)
-
-### Arquiteturas e disponibilidade
-
-Os workflows estão configurados para separar as compilações por arquitetura e anexar os arquivos gerados à Release principal `ultima`:
-
-- **Windows:** x86 32 bits, x64 64 bits e ARM64 64 bits; cada arquitetura terá instalador e versão portátil.
-- **Linux:** x64 64 bits, ARM64 64 bits e ARMv7 32 bits; cada arquitetura terá pacote `.deb` e AppImage.
-- **Android:** APKs Android 8+ e Android 9+ permanecem na seção acima.
-
-Os pacotes novos só devem ser considerados disponíveis depois que o GitHub Actions concluir a compilação e os arquivos aparecerem na Release. Linux x86 Intel/AMD de 32 bits não é oferecido porque o Electron moderno não fornece suporte a essa arquitetura; ARMv7 32 bits é apenas para dispositivos ARM compatíveis.
-
-### Histórico de compilações anteriores
-Os workflows anteriores permanecem disponíveis para consulta:
-- [Windows instalador — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853576)
-- [Windows portátil — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853607)
-- [Android APK — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853585)
-- [Linux — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853570)
-- [macOS — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853565)
-
-- [Abrir a Release DG - última versão](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima)
-- [Ver todos os workflows e resultados](https://github.com/Deimisfd/dg-assistente2/actions)
+- [Abrir a Release principal `ultima`](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima)
+- [Ver todos os resultados de compilação](https://github.com/Deimisfd/dg-assistente2/actions)
 
 ## Instalação
 
