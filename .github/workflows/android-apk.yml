@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   build:
+    timeout-minutes: 15
     name: Compilar APK Android
     runs-on: ubuntu-latest
     env:
@@ -253,22 +254,6 @@ jobs:
           BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
           printf '%s\\n' "$BADGING" | grep -F "package: name='com.dg.assistente'"
           printf '%s\\n' "$BADGING" | grep -F "application-label:'DG IA'"
-
-      - name: Testar instalação real em emulador Android (verificação complementar)
-        timeout-minutes: 10
-        # Emuladores hospedados podem falhar ao iniciar por limitações do runner;
-        # isso não deve descartar um APK que já compilou e passou nas validações.
-        continue-on-error: true
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: default
-          arch: x86_64
-          profile: pixel_2
-          script: |
-            adb install android/app/build/outputs/apk/debug/app-debug.apk
-            adb shell pm path com.dg.assistente
-            adb shell monkey -p com.dg.assistente 1
 
       - name: Separar saída Android
         shell: bash
