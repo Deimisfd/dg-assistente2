@@ -87,11 +87,11 @@ A política está em [docs/PRIVACIDADE-E-LGPD.md](docs/PRIVACIDADE-E-LGPD.md) e 
 
 **Origem:** DG IA é um projeto brasileiro de inteligência artificial, desenvolvido no Brasil. A origem brasileira não elimina obrigações legais em outros países. A distribuição, a oferta do serviço, o público atendido, os dados tratados e a localização das pessoas podem fazer incidir regras estrangeiras.
 
-**Brasil:** a referência legal brasileira de proteção de dados indicada neste projeto é a **Lei nº 13.709/2018 (LGPD)**. Não incluir o ECA Digital nesta lista de referências do projeto.
+**Brasil:** a referência brasileira de proteção de dados deste projeto é a **Lei nº 13.709/2018 (LGPD)**.
 
 **Outras jurisdições:** a documentação considera, como mapa inicial e não exaustivo, as normas de privacidade, proteção de dados, segurança, consumo, crianças e inteligência artificial que possam ser aplicáveis nos Estados Unidos (leis federais, estaduais e setoriais), União Europeia/EEE, Reino Unido e demais países em que o serviço seja oferecido ou utilizado. Exemplos e fontes oficiais estão na política de privacidade. A aplicabilidade deve ser avaliada caso a caso; não se afirma que todas as leis estrangeiras se aplicam simultaneamente.
 
-A presença de uma lei ou referência nesta documentação não comprova conformidade. O controlador precisa mapear os fluxos reais, identificar sua entidade responsável, fornecedores, transferências internacionais, público e territórios atendidos, implementar os controles exigidos e obter revisão jurídica local quando necessário. A lista deve ser revisada periodicamente; não é possível garantir que contenha literalmente toda norma existente no mundo ou que cubra alterações futuras.
+O inventário detalhado, com quatro referências selecionadas para cada jurisdição incluída, está em [docs/MAPA-LEGAL-INTERNACIONAL.md](docs/MAPA-LEGAL-INTERNACIONAL.md). A lista não é exaustiva e contém também normas setoriais ou territoriais cuja incidência depende do caso. A presença de uma lei ou referência nesta documentação não comprova conformidade. O controlador precisa mapear os fluxos reais, identificar sua entidade responsável, fornecedores, transferências internacionais, público e territórios atendidos, implementar os controles exigidos e obter revisão jurídica local quando necessário. A lista deve ser revisada periodicamente; não é possível garantir que contenha literalmente toda norma existente no mundo ou que cubra alterações futuras.
 
 ## Conectores de música
 

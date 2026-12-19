@@ -71,7 +71,7 @@ Esta política apresenta um **mapa inicial, não exaustivo**. Não existe uma li
 
 ### 12.1 Brasil
 
-A referência brasileira de proteção de dados pessoais adotada nesta documentação é a **Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais — LGPD)**. A análise de obrigações e regulamentações relacionadas deve considerar o texto vigente e as orientações oficiais da Autoridade Nacional de Proteção de Dados (ANPD). O ECA Digital não integra a lista de referências solicitada para este projeto.
+A referência brasileira de proteção de dados pessoais adotada nesta documentação é a **Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais — LGPD)**. A análise de obrigações e regulamentações relacionadas deve considerar o texto vigente e as orientações oficiais da Autoridade Nacional de Proteção de Dados (ANPD).
 
 Fonte oficial: [LGPD — texto compilado no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) · [ANPD](https://www.gov.br/anpd/pt-br).
 
@@ -169,3 +169,8 @@ As fontes comparativas auxiliam a localizar normas, mas não substituem o texto 
 - [ ] Avaliar a legislação aplicável em cada país, estado ou região em que o serviço será oferecido.
 - [ ] Testar a exclusão de dados locais e sincronizados em Android, Windows, Linux, macOS e web.
 - [ ] Submeter política e produto a revisão jurídica e de segurança.
+
+
+## 16. Inventário internacional por jurisdição
+
+A lista detalhada com quatro referências legais selecionadas por cada jurisdição solicitada está em [Mapa internacional de referências legais](MAPA-LEGAL-INTERNACIONAL.md). Ela diferencia leis gerais, setoriais, estaduais/provinciais e normas com vigência escalonada. A seleção é informativa e não representa todas as leis existentes nem afirma que todas se aplicam ao DG IA.
