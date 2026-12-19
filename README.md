@@ -12,7 +12,7 @@
 
 ## Proteções de autenticação — implementação inicial
 
-O Worker contém limitadores adicionais para tentativas de login Google e verificação em duas etapas: por IP e por identificador da conta Google, com limite configurado de 10 tentativas por janela de 60 segundos e resposta temporária HTTP 429. Isso não equivale à detecção de múltiplas contas de uma mesma pessoa, não aplica banimento automático e não prova que os percentuais planejados de proteção contra abuso e privacidade foram concluídos. A ativação depende do workflow de implantação Cloudflare e da verificação do endpoint. Consulte [Política de Privacidade](docs/PRIVACIDADE-E-LGPD.md) e [cronograma](docs/CRONOGRAMA-DE-ATUALIZACOES.md).
+O Worker contém limitadores adicionais para tentativas de login Google e verificação em duas etapas: por IP e por identificador da conta Google, com limite configurado de 10 tentativas por janela de 60 segundos e resposta temporária HTTP 429. Isso não equivale à detecção de múltiplas contas de uma mesma pessoa, não aplica banimento automático e não prova que os percentuais planejados de proteção contra abuso e privacidade foram concluídos. **Estado do deploy em 19/12/2026:** o workflow Cloudflare falhou na validação porque `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GOOGLE_CLIENT_ID` e `SESSION_SIGNING_SECRET` não estavam disponíveis nos GitHub Secrets. Assim, o patch está versionado, mas não está ativo no servidor. O responsável deve configurar os secrets diretamente nas configurações do repositório, sem compartilhá-los por chat. Consulte [Política de Privacidade](docs/PRIVACIDADE-E-LGPD.md) e [cronograma](docs/CRONOGRAMA-DE-ATUALIZACOES.md).
 
 ## Cronograma vigente de segurança e privacidade
 
