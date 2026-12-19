@@ -28,10 +28,24 @@ jobs:
       - name: Validar arquivos do projeto
         shell: pwsh
         run: |
-          $files = @('package.json','main.js','preload.js','www/index.html','www/shim.js','www/config.js','www/privacidade.html','www/termos.html','www/mapa-legal-internacional.html','www/i18n/en-us.html','www/i18n/es.html','www/i18n/fr.html','www/i18n/de.html','www/js/legal-consent.js','docs/TERMOS-DE-USO.md','docs/MAPA-LEGAL-INTERNACIONAL.md')
+          $files = @('package.json','main.js','preload.js','www/index.html','www/shim.js','www/device.js','www/config.js','www/privacidade.html','www/termos.html','www/mapa-legal-internacional.html','www/i18n/en-us.html','www/i18n/es.html','www/i18n/fr.html','www/i18n/de.html','www/js/app.js','www/js/legal-consent.js','docs/TERMOS-DE-USO.md','docs/PRIVACIDADE-E-LGPD.md','docs/MAPA-LEGAL-INTERNACIONAL.md')
           foreach ($file in $files) {
             if (!(Test-Path $file)) { throw "Arquivo obrigatório ausente: $file" }
           }
+
+      - name: Validar sintaxe e presença do aviso legal
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node --check main.js
+          node --check preload.js
+          node --check www/shim.js
+          node --check www/device.js
+          node --check www/js/app.js
+          node --check www/js/legal-consent.js
+          $html = Get-Content 'www/index.html' -Raw
+          if ($html -notmatch 'legalConsentGate' -or $html -notmatch 'mapa-legal-internacional.html') { throw 'Aviso legal ou mapa de leis não encontrado na interface.' }
+          if ($html -match 'navigator\.geolocation|getCurrentPosition') { throw 'Foi encontrada chamada de geolocalização no HTML.' }
 
       - name: Configurar endpoint da IA sem chave no aplicativo
         shell: pwsh
