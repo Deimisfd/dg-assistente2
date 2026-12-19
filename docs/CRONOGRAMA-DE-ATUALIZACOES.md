@@ -10,6 +10,19 @@ Este documento substitui o calendário anterior baseado em ciclos de 25 dias út
 
 Foi autorizada uma publicação extraordinária nesta data, mesmo que não seja dia útil. Esta exceção atende à solicitação específica de antecipar a correção do botão de download e a atualização da página principal do repositório. Ela não altera a regra mensal do quinto dia útil para as próximas atualizações. A publicação dos pacotes continua condicionada à compilação e aos testes concluídos com sucesso.
 
+## Prioridades antecipadas — atualização extraordinária de 19 de dezembro de 2026
+
+A atualização extraordinária de hoje deverá priorizar a preparação e a revisão dos requisitos de proteção contra abusos e privacidade, antecipando parte do trabalho que estava previsto para ciclos posteriores. O escopo de planejamento inclui:
+
+- revisar os mecanismos de prevenção e resposta a uso abusivo, incluindo avisos, limitação proporcional, suspensão temporária quando necessária e possibilidade de contestação;
+- revisar autenticação, proteção de sessões, permissões e armazenamento seguro de credenciais, sem expor chaves, tokens ou dados pessoais;
+- conferir minimização de dados, transparência sobre dados tratados, fornecedores, retenção, exclusão e direitos das pessoas usuárias;
+- reforçar salvaguardas para crianças e adolescentes, com atenção ao melhor interesse, à adequação etária e aos requisitos legais aplicáveis;
+- documentar tratamento de denúncias e incidentes, revisão humana de medidas relevantes e comunicação clara das decisões;
+- identificar lacunas técnicas e jurídicas que precisem de implementação ou validação posterior.
+
+Esta antecipação não declara que controles já estejam implementados, que o sistema esteja certificado ou que a conformidade legal esteja comprovada. Cada medida deverá ser implementada e testada antes de ser anunciada como disponível.
+
 ## Regra mensal
 
 - A data-base de cada mês é o **quinto dia útil**, contando segunda a sexta-feira.
@@ -36,12 +49,12 @@ Foi autorizada uma publicação extraordinária nesta data, mesmo que não seja 
 Os temas abaixo são prioridades de planejamento, não promessas de implementação:
 
 - **2027:** arquitetura, estabilidade, segurança, voz, acessibilidade e testes de regressão.
-- **2028:** recursos multimodais, imagem, áudio, transcrição e tarefas longas.
+- **2028:** aperfeiçoar e validar proteção contra abusos, privacidade e segurança de contas; aprimorar transparência, minimização e retenção de dados, controles de usuário, denúncias, revisão e contestação de medidas; fortalecer salvaguardas para crianças e adolescentes; evoluir recursos multimodais, imagem, áudio, transcrição e tarefas longas com avaliações de segurança e privacidade desde o projeto.
 - **2029:** fluxos de criação e edição de vídeo, pré-visualização e exportação quando houver provedor compatível.
 - **2030:** plugins, permissões e integrações oficiais.
 - **2031:** criação assistida de aplicativos e jogos, validação de scripts e dependências.
 - **2032:** pesquisa com fontes, organização de documentos e rastreabilidade.
-- **2033:** privacidade, autenticação, proteção contra abuso e controles de dados.
+- **2033:** auditorias aprofundadas e aperfeiçoamento contínuo de privacidade, autenticação, proteção contra abuso e controles de dados, incluindo revisão das medidas introduzidas nos ciclos anteriores.
 - **2034:** desempenho, consumo de recursos e compatibilidade multiplataforma.
 - **2035:** acessibilidade e personalização.
 - **2036:** estabilização, auditoria, correção de falhas e revisão de documentação.
