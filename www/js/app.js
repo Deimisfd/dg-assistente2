@@ -40,7 +40,7 @@
   let enabled = store.get("enabled", {});
   let customs = store.get("customs", []);
   let prompts = store.get("prompts", []);
-  let busy = false, speaking = false, status = "idle", pending = "", forceVoiceReply = false, cloudSyncTimer = null, cloudSyncChain = Promise.resolve();
+  let busy = false, speaking = false, status = "idle", pending = "", forceVoiceReply = false, cloudSyncTimer = null, cloudSyncChain = Promise.resolve(), accountScope = "";
   let wakeMode = false, wakeAck = false, wakeTimer = null, wakeFails = 0;
   const STANDALONE = !!document.querySelector('script[src="shim.js"]');
   let sample = null, dict = null, capsReady = false;
@@ -92,6 +92,7 @@
     chats.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     chats = chats.slice(0, 30);
     store.set("chats", chats);
+    if (accountScope) { store.set("chats:" + accountScope, chats); store.set("activeChatId:" + accountScope, activeChatId); }
     renderSidebarChats();
     scheduleCloudChatSync();
   }
@@ -118,7 +119,16 @@
       }).catch(error => logErr("Sincronização do histórico: " + (error.message || error)));
     }, 650);
   }
-  async function loadCloudChats() {
+  async function loadCloudChats(event) {
+    const email = String(event && event.detail && event.detail.email || "").trim().toLowerCase();
+    accountScope = email ? encodeURIComponent(email) : "";
+    if (accountScope) {
+      const scopedChats = store.get("chats:" + accountScope, null);
+      if (Array.isArray(scopedChats)) chats = scopedChats;
+      else if (!store.get("legacyChatsMigrated", false)) { store.set("legacyChatsMigrated", true); store.set("chats:" + accountScope, chats); }
+      else chats = [];
+      activeChatId = store.get("activeChatId:" + accountScope, "");
+    }
     const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
     if (!endpoint || !window.DG_AUTH || !window.DG_AUTH.isAuthenticated()) return;
     try {
@@ -130,7 +140,11 @@
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
       const remote = Array.isArray(data.chats) ? data.chats : [];
-      if (!remote.length) { scheduleCloudChatSync(); return; }
+      if (!remote.length) {
+        if (!chats.length) { history = []; activeChatId = ""; store.set("history", []); logEl.textContent = ""; newChat(); }
+        else scheduleCloudChatSync();
+        return;
+      }
       const byId = new Map();
       [...remote, ...chats].forEach(chat => {
         if (!chat || !chat.id) return;
@@ -146,7 +160,7 @@
         logEl.textContent = ""; if (history.length) history.forEach(renderMsg); else greet();
         updateSuggestions();
       }
-      store.set("chats", chats); renderSidebarChats();
+      store.set("chats", chats); if (accountScope) store.set("chats:" + accountScope, chats); renderSidebarChats();
       scheduleCloudChatSync();
     } catch (error) { logErr("Não foi possível carregar o histórico da conta: " + (error.message || error)); }
   }
@@ -172,6 +186,7 @@
     activeChatId = id;
     history = Array.isArray(selected.history) ? selected.history.slice() : [];
     store.set("activeChatId", activeChatId);
+    if (accountScope) store.set("activeChatId:" + accountScope, activeChatId);
     store.set("history", history);
     logEl.textContent = "";
     if (history.length) history.forEach(renderMsg); else greet();
@@ -1069,7 +1084,9 @@
     chats.unshift({ id: activeChatId, title: "Novo chat", history: [], updatedAt: Date.now() });
     chats = chats.slice(0, 30);
     store.set("activeChatId", activeChatId);
+    if (accountScope) store.set("activeChatId:" + accountScope, activeChatId);
     store.set("chats", chats);
+    if (accountScope) store.set("chats:" + accountScope, chats);
     store.set("history", history);
     scheduleCloudChatSync();
     logEl.textContent = ""; input.value = ""; updateSuggestions(); greet(); show("chat"); renderSidebarChats();
