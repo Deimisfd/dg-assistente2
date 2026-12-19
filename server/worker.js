@@ -154,22 +154,32 @@ export class TwoFactorStore {
       return Response.json({ ok: true });
     }
     if (request.method === "POST" && path === "/chats/get") {
-      return Response.json({ chats: (await this.ctx.storage.get("conversations")) || [] });
+      const ids = (await this.ctx.storage.get("conversation-index")) || [];
+      const chats = [];
+      for (const id of ids) {
+        const chat = await this.ctx.storage.get("conversation:" + id);
+        if (chat) chats.push(chat);
+      }
+      return Response.json({ chats });
     }
     if (request.method === "POST" && path === "/chats/put") {
       const body = await request.json();
       if (!Array.isArray(body.chats) || body.chats.length > 30) return Response.json({ error: "Histórico inválido." }, { status: 400 });
-      const safe = body.chats.map(chat => ({
-        id: String(chat.id || "").slice(0,100),
+      const safe = body.chats.filter(chat => chat && typeof chat.id === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(chat.id)).map(chat => ({
+        id: chat.id,
         title: String(chat.title || "Novo chat").slice(0,100),
         updatedAt: Number(chat.updatedAt) || Date.now(),
-        history: (Array.isArray(chat.history) ? chat.history : []).slice(-60).map(message => ({
+        history: (Array.isArray(chat.history) ? chat.history : []).slice(-24).map(message => ({
           role: message.role === "user" ? "user" : "assistant",
-          text: String(message.text || "").slice(0,12000),
-          links: Array.isArray(message.links) ? message.links.slice(0,10).filter(link => link && typeof link.url === "string" && /^https:\/\//i.test(link.url)).map(link => ({url:link.url.slice(0,2048),label:String(link.label || "").slice(0,160)})) : []
+          text: String(message.text || "").slice(0,4000),
+          links: Array.isArray(message.links) ? message.links.slice(0,5).filter(link => link && typeof link.url === "string" && /^https:\/\//i.test(link.url)).map(link => ({url:link.url.slice(0,1024),label:String(link.label || "").slice(0,100)})) : []
         }))
       }));
-      await this.ctx.storage.put("conversations", safe);
+      const oldIds = (await this.ctx.storage.get("conversation-index")) || [];
+      const newIds = safe.map(chat => chat.id);
+      for (const oldId of oldIds) if (!newIds.includes(oldId)) await this.ctx.storage.delete("conversation:" + oldId);
+      for (const chat of safe) await this.ctx.storage.put("conversation:" + chat.id, chat);
+      await this.ctx.storage.put("conversation-index", newIds);
       return Response.json({ ok: true, count: safe.length });
     }
     return new Response("Not found", { status: 404 });
