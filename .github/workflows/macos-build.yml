@@ -34,10 +34,29 @@ jobs:
           test -f www/termos.html
           test -f www/privacidade.html
           test -f www/mapa-legal-internacional.html
+          test -f www/js/app.js
+          test -f www/js/legal-consent.js
+          test -f docs/TERMOS-DE-USO.md
+          test -f docs/PRIVACIDADE-E-LGPD.md
+          test -f docs/MAPA-LEGAL-INTERNACIONAL.md
           test -f www/i18n/en-us.html
           test -f www/i18n/es.html
           test -f www/i18n/fr.html
           test -f www/i18n/de.html
+
+      - name: Validar sintaxe e presença do aviso legal
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check main.js
+          node --check preload.js
+          node --check www/shim.js
+          node --check www/device.js
+          node --check www/js/app.js
+          node --check www/js/legal-consent.js
+          grep -q 'legalConsentGate' www/index.html
+          grep -q 'mapa-legal-internacional.html' www/index.html
+          ! grep -Eq 'navigator[.]geolocation|getCurrentPosition' www/js/app.js www/*.js
 
       - name: Configurar endpoint da IA sem chave no aplicativo
         env:
