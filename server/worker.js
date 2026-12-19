@@ -72,17 +72,78 @@ async function verifySession(token, secret) {
     return payload;
   } catch (_) { return null; }
 }
+function base32Encode(bytes) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = 0, value = 0, out = "";
+  for (const byte of bytes) { value = (value << 8) | byte; bits += 8; while (bits >= 5) { out += alphabet[(value >>> (bits - 5)) & 31]; bits -= 5; } }
+  if (bits) out += alphabet[(value << (5 - bits)) & 31];
+  return out;
+}
+function base32Decode(value) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = 0, buffer = 0; const out = [];
+  for (const char of String(value).toUpperCase().replace(/=+$/,"")) {
+    const n = alphabet.indexOf(char); if (n < 0) throw new Error("Secret TOTP inválido.");
+    buffer = (buffer << 5) | n; bits += 5;
+    if (bits >= 8) { out.push((buffer >>> (bits - 8)) & 255); bits -= 8; }
+  }
+  return new Uint8Array(out);
+}
+async function totpCode(secret, counter) {
+  const key = await crypto.subtle.importKey("raw", base32Decode(secret), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+  const msg = new Uint8Array(8); let n = BigInt(counter);
+  for (let i = 7; i >= 0; i--) { msg[i] = Number(n & 255n); n >>= 8n; }
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, msg));
+  const offset = mac[mac.length - 1] & 15;
+  const binary = ((mac[offset] & 127) << 24) | ((mac[offset + 1] & 255) << 16) | ((mac[offset + 2] & 255) << 8) | (mac[offset + 3] & 255);
+  return String(binary % 1000000).padStart(6, "0");
+}
+async function verifyTotp(secret, code) {
+  if (!/^\\d{6}$/.test(String(code || ""))) return false;
+  const step = Math.floor(Date.now() / 30000);
+  for (let drift = -1; drift <= 1; drift++) if (await totpCode(secret, step + drift) === String(code)) return true;
+  return false;
+}
+async function createSession(sub, email, env) {
+  const uid = crypto.randomUUID();
+  const now = Math.floor(Date.now() / 1000);
+  const token = await signSession({ iss: "dg-ia", sub, uid, email: email || "", iat: now, exp: now + 43200 }, env.SESSION_SIGNING_SECRET);
+  return { token, user: { email: email || "", id: uid }, expiresIn: 43200 };
+}
 async function authenticateGoogle(idToken, env) {
-  if (!env.GOOGLE_CLIENT_ID || !env.SESSION_SIGNING_SECRET) return { error: "Autenticação Google não configurada no Worker. Configure GOOGLE_CLIENT_ID e SESSION_SIGNING_SECRET nos Secrets." };
+  if (!env.GOOGLE_CLIENT_ID || !env.SESSION_SIGNING_SECRET || !env.TWO_FACTOR_KV) return { error: "Configure GOOGLE_CLIENT_ID, SESSION_SIGNING_SECRET e o armazenamento TWO_FACTOR_KV no Worker." };
   if (typeof idToken !== "string" || idToken.length > 10000) return { error: "Credencial Google inválida." };
   const response = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(idToken));
   if (!response.ok) return { error: "O Google não validou a conta. Entre novamente." };
   const profile = await response.json();
-  if (profile.aud !== env.GOOGLE_CLIENT_ID || profile.iss !== "https://accounts.google.com" || profile.email_verified !== "true" || !profile.sub) return { error: "A conta Google não corresponde ao aplicativo ou não está verificada." };
-  const uid = crypto.randomUUID();
-  const now = Math.floor(Date.now() / 1000);
-  const token = await signSession({ iss: "dg-ia", sub: profile.sub, uid, email: profile.email || "", iat: now, exp: now + 43200 }, env.SESSION_SIGNING_SECRET);
-  return { token, user: { email: profile.email || "", id: uid }, expiresIn: 43200 };
+  if (profile.aud !== env.GOOGLE_CLIENT_ID || !["https://accounts.google.com","accounts.google.com"].includes(profile.iss) || !(profile.email_verified === "true" || profile.email_verified === true) || !profile.sub) return { error: "A conta Google não corresponde ao aplicativo ou não está verificada." };
+  const stored = await env.TWO_FACTOR_KV.get("totp:" + profile.sub);
+  if (stored) {
+    const challengeToken = await signSession({ purpose: "2fa-login", sub: profile.sub, email: profile.email || "", exp: Math.floor(Date.now()/1000) + 300 }, env.SESSION_SIGNING_SECRET);
+    return { twoFactorRequired: true, challengeToken, email: profile.email || "" };
+  }
+  const secretBytes = crypto.getRandomValues(new Uint8Array(20));
+  const secret = base32Encode(secretBytes);
+  const setupToken = await signSession({ purpose: "2fa-setup", sub: profile.sub, email: profile.email || "", secret, exp: Math.floor(Date.now()/1000) + 600 }, env.SESSION_SIGNING_SECRET);
+  const issuer = "DG%20IA";
+  const label = encodeURIComponent((profile.email || profile.sub));
+  const otpauthUrl = "otpauth://totp/" + issuer + ":" + label + "?secret=" + secret + "&issuer=" + issuer + "&algorithm=SHA1&digits=6&period=30";
+  return { setupRequired: true, setupToken, secret, otpauthUrl, email: profile.email || "" };
+}
+async function verifyTwoFactor(body, env) {
+  if (!env.SESSION_SIGNING_SECRET || !env.TWO_FACTOR_KV) return { error: "Armazenamento 2FA não configurado." };
+  const challenge = await verifySession(String(body.challengeToken || ""), env.SESSION_SIGNING_SECRET);
+  if (!challenge || !["2fa-setup","2fa-login"].includes(challenge.purpose)) return { error: "Desafio expirado. Entre novamente com Google." };
+  let secret;
+  if (challenge.purpose === "2fa-setup") {
+    secret = challenge.secret;
+    if (!await verifyTotp(secret, body.code)) return { error: "Código incorreto. Confira o aplicativo autenticador e tente novamente." };
+    await env.TWO_FACTOR_KV.put("totp:" + challenge.sub, secret);
+  } else {
+    secret = await env.TWO_FACTOR_KV.get("totp:" + challenge.sub);
+    if (!secret || !await verifyTotp(secret, body.code)) return { error: "Código de dois fatores incorreto." };
+  }
+  return await createSession(challenge.sub, challenge.email, env);
 }
 
 export default {
@@ -121,9 +182,16 @@ export default {
     if (body && body.action === "google-login") {
       try {
         const auth = await authenticateGoogle(body.credential, env);
-        if (auth.error) return json({ error: auth.error }, 401);
+        if (auth.error) return json({ error: auth.error }, 503);
         return json(auth);
       } catch (_) { return json({ error: "Falha ao validar a conta Google." }, 502); }
+    }
+    if (body && body.action === "verify-two-factor") {
+      try {
+        const auth = await verifyTwoFactor(body, env);
+        if (auth.error) return json({ error: auth.error }, 401);
+        return json(auth);
+      } catch (_) { return json({ error: "Falha ao validar o segundo fator." }, 502); }
     }
     const bearer = (request.headers.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
     if (!env.SESSION_SIGNING_SECRET) return json({ error: "SESSION_SIGNING_SECRET não configurado no Worker." }, 503);
