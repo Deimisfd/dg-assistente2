@@ -103,9 +103,9 @@
         id: String(chat.id || "").slice(0, 100),
         title: String(chat.title || "Novo chat").slice(0, 100),
         updatedAt: Number(chat.updatedAt) || Date.now(),
-        history: (Array.isArray(chat.history) ? chat.history : []).slice(-60).map(m => ({
+        history: (Array.isArray(chat.history) ? chat.history : []).slice(-24).map(m => ({
           role: m.role === "user" ? "user" : "assistant",
-          text: String(m.text || "").slice(0, 12000),
+          text: String(m.text || "").slice(0, 4000),
           links: Array.isArray(m.links) ? m.links.slice(0, 10) : []
         }))
       }));
