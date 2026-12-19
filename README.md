@@ -98,6 +98,15 @@ Ao iniciar o aplicativo, a tela de ciência solicita que a pessoa leia e aceite 
 
 **Outras jurisdições:** a documentação considera, como mapa inicial e não exaustivo, as normas de privacidade, proteção de dados, segurança, consumo, crianças e inteligência artificial que possam ser aplicáveis nos Estados Unidos (leis federais, estaduais e setoriais), União Europeia/EEE, Reino Unido e demais países em que o serviço seja oferecido ou utilizado. Exemplos e fontes oficiais estão na política de privacidade. A aplicabilidade deve ser avaliada caso a caso; não se afirma que todas as leis estrangeiras se aplicam simultaneamente.
 
+
+
+**Referências estrangeiras destacadas:**
+- **União Europeia — GDPR (Regulamento UE 2016/679):** [texto oficial no EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/).
+- **Reino Unido — UK GDPR e Data Protection Act 2018:** [orientação oficial do governo britânico](https://www.gov.uk/data-protection) e [texto do Data Protection Act](https://www.legislation.gov.uk/ukpga/2018/12/contents).
+- **Canadá — PIPEDA:** [guia oficial do Office of the Privacy Commissioner](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/).
+
+Essas normas não se aplicam automaticamente a toda pessoa ou operação mundial. A incidência depende, entre outros fatores, de território, oferta de serviços, monitoramento, atividade comercial e dados tratados. A inclusão é uma referência para avaliação, não uma declaração de conformidade.
+
 O inventário detalhado, com quatro referências selecionadas para cada jurisdição incluída, está em [docs/MAPA-LEGAL-INTERNACIONAL.md](docs/MAPA-LEGAL-INTERNACIONAL.md). A lista não é exaustiva e contém também normas setoriais ou territoriais cuja incidência depende do caso. A presença de uma lei ou referência nesta documentação não comprova conformidade. O controlador precisa mapear os fluxos reais, identificar sua entidade responsável, fornecedores, transferências internacionais, público e territórios atendidos, implementar os controles exigidos e obter revisão jurídica local quando necessário. A lista deve ser revisada periodicamente; não é possível garantir que contenha literalmente toda norma existente no mundo ou que cubra alterações futuras.
 
 ## Conectores de música
