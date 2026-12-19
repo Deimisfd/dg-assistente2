@@ -365,8 +365,8 @@ export default {
       if (env.GEMINI_API_KEY) {
         try {
           const parts = editing
-            ? [imagePart, { text: "Edite a imagem fornecida conforme estas instruções. Preserve os elementos que não foram solicitados para alterar. Instruções: " + prompt }]
-            : [{ text: "Crie uma imagem original com esta descrição: " + prompt }];
+            ? [imagePart, { text: "Edite a imagem fornecida com acabamento visual profissional. Preserve o enquadramento, a identidade visual, os objetos e todos os elementos que não foram explicitamente solicitados para mudar. Altere somente o que foi pedido; mantenha proporções, perspectiva, iluminação e continuidade visual coerentes. Não acrescente logotipos, marcas d'água ou texto que não tenha sido solicitado. Instruções específicas: " + prompt }]
+            : [{ text: "Crie uma imagem original com acabamento visual profissional. Defina um assunto principal claro, composição equilibrada, hierarquia visual, perspectiva coerente, iluminação intencional, cores harmoniosas, detalhes nítidos e fundo adequado ao contexto. Respeite fielmente o estilo e os elementos solicitados. Não inclua texto, logotipos ou marcas d'água, a menos que o pedido solicite explicitamente. Descrição: " + prompt }];
           const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent", {
             method: "POST",
             headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
