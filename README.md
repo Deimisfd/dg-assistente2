@@ -211,3 +211,7 @@ O backend em `server/worker.js` agora pode usar **Cloudflare Workers AI** també
 A publicação ainda exige configurar `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` nos Secrets do GitHub e executar o workflow **Deploy DG IA Worker**. Depois, configure `DG_AI_ENDPOINT` nas Variables do GitHub e gere novamente os instaladores. Consulte o passo a passo em [server/LEIA-ME.md](server/LEIA-ME.md).
 
 **Importante:** adicionar o código ao GitHub não publica automaticamente o serviço na sua conta Cloudflare. Não coloque tokens ou chaves de API no repositório.
+
+## Publicação e conexão com a Cloudflare
+
+Consulte [`server/DEPLOY-CLOUDFLARE.md`](server/DEPLOY-CLOUDFLARE.md) para configurar os GitHub Secrets, publicar o Worker, verificar o endpoint `/health` e conectar os builds Android, Windows, Linux e macOS pela variável `DG_AI_ENDPOINT`.
