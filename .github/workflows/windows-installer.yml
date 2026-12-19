@@ -130,11 +130,3 @@ jobs:
           path: build-output/windows/installer/DG-Instalador-Setup-arm64.exe
           if-no-files-found: error
           retention-days: 14
-      - name: Anexar instalador à Release principal
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ultima
-          files: build-output/windows/installer/*.exe
-          overwrite_files: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
