@@ -3,13 +3,25 @@
 **Revisão documental: 18 de dezembro de 2026**  
 **Origem do projeto:** DG IA é um projeto brasileiro de inteligência artificial, desenvolvido no Brasil.
 
+> **STATUS: EM DESENVOLVIMENTO.** O DG IA ainda não é uma versão final; funções podem estar incompletas, instáveis, indisponíveis ou apresentar erros. Este mapa é informativo e não prova conformidade jurídica.
+
 Este inventário reúne quatro referências legislativas por jurisdição, conforme solicitado. É uma **seleção inicial de normas relacionadas a privacidade/dados, segurança digital, consumo, serviços online e inteligência artificial**, não um catálogo completo de toda a legislação. Algumas referências são setoriais, provinciais/estaduais ou dependem de requisitos específicos; não se aplicam automaticamente a qualquer aplicativo. A menção não certifica conformidade.
 
 ## Brasil
 
-A referência brasileira de proteção de dados deste projeto é a **Lei nº 13.709/2018 — LGPD**. Outras normas brasileiras podem ser relevantes a depender do serviço, mas não são adicionadas a esta lista de referências conforme o escopo definido para o projeto.
+A principal referência brasileira de proteção de dados é a **Lei nº 13.709/2018 — LGPD**. Devem ser avaliadas também suas alterações e normas complementares aplicáveis. A **Lei nº 15.352/2026** altera dispositivos da LGPD relativos à ANPD, entre outros assuntos; não é uma nova LGPD nem substitui a Lei nº 13.709/2018.
 
 - [Lei nº 13.709/2018 — LGPD (texto compilado oficial)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm)
+- [Lei nº 13.853/2019 — altera a LGPD e estrutura a ANPD](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13853.htm)
+- [Lei nº 15.352/2026 — alterações relativas à ANPD, entre outras disposições](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15352.htm)
+- [Resolução CD/ANPD nº 1/2021 — fiscalização e processo sancionador](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd)
+- [Resolução CD/ANPD nº 2/2022 — agentes de tratamento de pequeno porte](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd)
+- [Resolução CD/ANPD nº 4/2023 — dosimetria e sanções administrativas](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd)
+- [Resolução CD/ANPD nº 18/2024 — atuação do encarregado](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd)
+- [Resolução CD/ANPD nº 19/2024 — transferências internacionais de dados](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd)
+- [Resolução CD/ANPD nº 32/2026 — adequação da União Europeia para transferências internacionais](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd)
+
+A lista brasileira acima não inclui o ECA Digital nem seu decreto, conforme o escopo solicitado. As normas citadas devem ser lidas em seus textos vigentes e aplicadas conforme o caso.
 
 ## Estados Unidos
 
