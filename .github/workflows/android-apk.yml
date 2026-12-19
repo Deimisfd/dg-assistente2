@@ -80,18 +80,26 @@ jobs:
           path = "android/app/src/main/AndroidManifest.xml"
           with open(path, encoding="utf-8") as f:
               s = f.read()
-          if "DgInteractionService" not in s:
-              svc = """
+          services = {
+              "DgInteractionService": """
                   <service android:name="com.dg.assistente.DgInteractionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true">
                       <meta-data android:name="android.voice_interaction" android:resource="@xml/dg_interaction" />
                       <intent-filter><action android:name="android.service.voice.VoiceInteractionService" /></intent-filter>
                   </service>
+              """,
+              "DgSessionService": """
                   <service android:name="com.dg.assistente.DgSessionService" android:permission="android.permission.BIND_VOICE_INTERACTION" android:exported="true" />
+              """,
+              "DgMediaNotificationListener": """
                   <service android:name="com.dg.assistente.DgMediaNotificationListener" android:label="DG IA - Controle de mídia" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:exported="true">
                       <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>
                   </service>
               """
-              s = s.replace("</application>", svc + "\n    </application>")
+          }
+          for service_name, service_xml in services.items():
+              if service_name not in s:
+                  s = s.replace("</application>", service_xml + "\n    </application>")
+          if "android.intent.action.ASSIST" not in s:
               assist = """
                       <intent-filter>
                           <action android:name="android.intent.action.ASSIST" />
