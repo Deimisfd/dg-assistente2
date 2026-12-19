@@ -23,19 +23,18 @@ A **área exclusiva** do projeto é a área principal antiga do GitHub: a aba **
 
 A página **Releases**, incluindo a release chamada `ultima`, é uma área separada destinada aos pacotes de distribuição e download. Ela não deve ser confundida com a área exclusiva de código-fonte. Os arquivos publicados em Releases podem ser compilados a partir de uma versão do código; a existência de um pacote ali não significa que a tag da release e a branch `main` apontem para o mesmo commit.
 
-Para consultar a versão principal e mais unificada, entre em **Code / main** pelo link acima. Para baixar instaladores, consulte a seção **Downloads e builds** e a página Releases.
+Para consultar a versão principal e mais unificada, entre em **Code / main** pelo link acima. Os downloads Android e Windows desta área são disponibilizados como artefatos de compilação do GitHub Actions, sem depender da página Releases.
 
 ## Downloads e builds
 
-Selecione o arquivo pelo nome. Os links abaixo apontam diretamente para os arquivos publicados na [Release ultima](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima). No GitHub, abrir esses links inicia o download do arquivo; arquivos ainda não publicados não terão link disponível.
+Os links abaixo abrem as compilações da branch `main`. Quando uma execução terminar com sucesso, abra a execução mais recente e baixe o arquivo na seção **Artifacts**. Os artefatos têm retenção temporária de 14 dias; depois desse prazo, precisam ser gerados novamente.
 
 ### Android
-- [DG-IA-Android-8-mais.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-8-mais.apk)
-- [DG-IA-Android-9-mais.apk](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-Android-9-mais.apk)
+- [Abrir compilação do APK DG IA](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
 
 ### Windows
-- [DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
-- [DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Portatil.exe)
+- [Baixar instalador — DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
+- [Baixar versão portátil — DG-Portatil.exe](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-portable.yml)
 
 ### macOS — Intel (x64)
 - [DG-IA-1.3.0-mac-x64.dmg](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.0-mac-x64.dmg)
@@ -55,13 +54,13 @@ Selecione o arquivo pelo nome. Os links abaixo apontam diretamente para os arqui
 ## Instalação
 
 ### Android
-1. Abra um dos links de APK acima para iniciar o download.
+1. Abra o link de compilação Android, selecione a execução mais recente concluída com sucesso e baixe o APK em **Artifacts**.
 2. Abra o arquivo e permita a instalação para essa origem, se o Android solicitar.
 3. Conceda acesso ao microfone apenas se quiser usar voz.
 
 ### Windows
-- Instalável: execute `DG-Instalador-Setup.exe`.
-- Portátil: execute `DG-Portatil.exe`.
+- Instalável: baixe `DG-Instalador-Setup.exe` no artefato da compilação Windows instalável.
+- Portátil: baixe `DG-Portatil.exe` no artefato da compilação Windows portátil.
 
 ### macOS (iMac e MacBook)
 Baixe o DMG ou ZIP diretamente na página de Releases. O workflow gera pacotes para Intel e Apple Silicon; assinatura e notarização precisam ser configuradas antes da distribuição pública. O primeiro build deve ser validado em um Mac real.
