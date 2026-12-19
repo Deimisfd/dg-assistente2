@@ -178,7 +178,7 @@ async function authenticateGoogle(idToken, env) {
   return { setupRequired: true, setupToken, secret, otpauthUrl, email: profile.email || "" };
 }
 async function verifyTwoFactor(body, env) {
-  if (!env.SESSION_SIGNING_SECRET || !env.TWO_FACTOR_KV) return { error: "Armazenamento 2FA não configurado." };
+  if (!env.SESSION_SIGNING_SECRET || !env.TWO_FACTOR) return { error: "Armazenamento 2FA não configurado." };
   const challenge = await verifySession(String(body.challengeToken || ""), env.SESSION_SIGNING_SECRET);
   if (!challenge || !["2fa-setup","2fa-login"].includes(challenge.purpose)) return { error: "Desafio expirado. Entre novamente com Google." };
   let secret;
