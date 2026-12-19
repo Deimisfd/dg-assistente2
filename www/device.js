@@ -88,7 +88,9 @@
     },
     async requestSpotifyAccess() {
       const result=await nativeCall("requestSpotifyAccess");
-      return result || {ok:false,error:"A autorização de controle de mídia só está disponível no aplicativo Android."};
+      if (result) return result;
+      if (window.dgNative) return {ok:true,granted:true,mode:"desktop"};
+      return {ok:false,error:"A autorização de controle de mídia só está disponível no aplicativo Android."};
     }
   };
 })();
