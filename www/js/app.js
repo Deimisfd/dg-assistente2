@@ -105,8 +105,8 @@
         updatedAt: Number(chat.updatedAt) || Date.now(),
         history: (Array.isArray(chat.history) ? chat.history : []).slice(-24).map(m => ({
           role: m.role === "user" ? "user" : "assistant",
-          text: String(m.text || "").slice(0, 4000),
-          links: Array.isArray(m.links) ? m.links.slice(0, 10) : []
+          text: String(m.text || "").slice(0, 3000),
+          links: Array.isArray(m.links) ? m.links.slice(0, 2).map(link => ({url:String(link.url || "").slice(0,512),label:String(link.label || "").slice(0,80)})) : []
         }))
       }));
       cloudSyncChain = cloudSyncChain.catch(() => {}).then(() => fetch(window.DG_CONFIG.aiEndpoint, {
@@ -239,6 +239,7 @@
         if (!busy && status === "speaking") setStatus("idle");
         if (event && event.error !== "canceled" && event.error !== "interrupted") logErr("Voz local: " + (event.error || "não foi possível reproduzir."));
       };
+      window.speechSynthesis.resume();
       window.speechSynthesis.speak(utterance);
       return true;
     } catch (error) {
@@ -830,7 +831,8 @@
         dict.onFinal(({ text }) => {
           if (!text || !text.trim()) return;
           if (wakeMode) { handleWake(text); return; }
-          if (settings.handsfree) { forceVoiceReply = true; settings.speak = true; store.set("settings", settings); if ($("#setSpeak")) $("#setSpeak").checked = true; pending = (pending + " " + text).trim(); input.value = pending; dict.stop().catch(() => {}); }
+          forceVoiceReply = true; settings.speak = true; store.set("settings", settings); if ($("#setSpeak")) $("#setSpeak").checked = true;
+          if (settings.handsfree) { pending = (pending + " " + text).trim(); input.value = pending; dict.stop().catch(() => {}); }
           else { input.value = (input.value + " " + text).trim(); }
         });
         dict.onState(({ state, reason, message }) => {
