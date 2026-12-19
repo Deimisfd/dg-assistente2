@@ -488,15 +488,18 @@ export default {
     let res, data = null;
     try {
       res = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload) });
+      if (!res.ok) {
+        try { data = await res.json(); } catch (_) {}
+        return json({ error: "O provedor " + provider + " retornou um erro. Verifique a configuração e os limites da conta.", detail: data && data.error && data.error.message || undefined }, res.status === 429 ? 429 : 502);
+      }
+      if (body.stream === true && res.body) {
+        return new Response(res.body, {
+          status: 200,
+          headers: { ...CORS, "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache, no-transform", "x-accel-buffering": "no" }
+        });
+      }
       data = await res.json();
     } catch (e) { return json({ error: "Não foi possível conectar ao provedor selecionado." }, 502); }
-    if (!res.ok) return json({ error: "O provedor " + provider + " retornou um erro. Verifique a configuração e os limites da conta." }, res.status === 429 ? 429 : 502);
-    if (body.stream === true && res.body && provider !== "cloudflare") {
-      return new Response(res.body, {
-        status: 200,
-        headers: { ...CORS, "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache, no-transform", "x-accel-buffering": "no" }
-      });
-    }
     let answer = "";
     if (provider === "openai") answer = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "";
     else if (provider === "gemini") answer = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts || []).map(p => p.text || "").join("");
