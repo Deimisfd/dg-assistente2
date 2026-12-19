@@ -13,6 +13,7 @@ Foi autorizada uma publicação extraordinária nesta data, mesmo que não seja 
 ## Regra mensal
 
 - A data-base de cada mês é o **quinto dia útil**, contando segunda a sexta-feira.
+- **Horário de todas as atualizações mensais: 03h00 (America/Sao_Paulo)**. O horário é o início planejado da janela de atualização; não garante que a publicação termine nesse horário.
 - Antes de confirmar a data, excluir feriados oficiais nacionais, estaduais e municipais aplicáveis, além das datas comemorativas e observâncias internacionais relevantes para o público/país da distribuição.
 - Para o calendário brasileiro, também excluir as datas comemorativas municipais da localidade de referência mantida em configuração privada. O nome do município e qualquer indicação de residência não devem ser publicados no site, no README, no GitHub, nos instaladores ou nas notas de versão.
 - Bloquear sempre 24 e 25 de dezembro, 30 e 31 de dezembro e 1º de janeiro, além de outras datas comemorativas importantes identificadas no calendário aplicável.
@@ -62,9 +63,9 @@ A monetização e os limites comerciais de utilização só poderão começar a 
 - Implementar pagamentos apenas após revisão jurídica e de conformidade nos países atendidos, incluindo regras de consumo, privacidade, impostos, idade e autorização de responsáveis quando exigidas. Para menores de idade, aplicar os requisitos legais e de consentimento dos responsáveis pertinentes.
 - Não ativar compras, assinaturas ou cobrança em versões de teste ou demonstrações.
 
-## Revisão anual da documentação do GitHub — todo 10 de janeiro
+## Revisão anual da documentação do GitHub — quinto dia útil de janeiro
 
-Além da regra mensal de atualização do produto, a documentação do repositório deverá passar por uma revisão anual em **10 de janeiro, às 03h00 (America/Sao_Paulo)**, buscando um horário de menor movimento. Esse horário é uma preferência operacional; como o GitHub é uma plataforma mundial, não é possível garantir que ninguém esteja usando o serviço nesse momento.
+A documentação do repositório deverá passar por uma revisão anual integrada à atualização de janeiro, no **quinto dia útil de janeiro, às 03h00 (America/Sao_Paulo)**. Assim, a revisão documental segue a mesma data e o mesmo horário planejados para as demais atualizações. O horário busca um período de menor movimento, mas não é possível garantir que ninguém esteja usando o GitHub.
 
 A revisão anual deverá:
 
@@ -75,7 +76,7 @@ A revisão anual deverá:
 5. Preservar o histórico Git, não incluir segredos ou dados pessoais e não alterar código, credenciais ou configurações de segurança como parte desta revisão documental.
 6. Registrar as alterações em commit no branch `main`, se houver mudanças necessárias, e informar o resultado com links para os arquivos e o commit. Se a documentação já estiver correta, registrar que a revisão não exigiu alterações.
 
-Esta revisão anual é independente das atualizações mensais do produto. A inclusão neste cronograma documenta a intenção e a data planejada; **não cria, por si só, uma tarefa automática nem garante que downloads ou alterações ocorrerão sem uma automação autorizada e acesso disponível ao GitHub**.
+Esta revisão anual integra a atualização de janeiro. A inclusão neste cronograma documenta a intenção e a data planejada; **não cria, por si só, uma tarefa automática nem garante que downloads ou alterações ocorrerão sem uma automação autorizada e acesso disponível ao GitHub**.
 
 ## Processo de cada atualização
 
