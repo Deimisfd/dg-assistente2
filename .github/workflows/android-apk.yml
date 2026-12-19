@@ -40,7 +40,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          for f in package.json capacitor.config.json www/index.html www/shim.js android-extra/java/DgInteractionService.java android-extra/java/DgSessionService.java android-extra/java/DgSession.java android-extra/java/DgMediaNotificationListener.java android-extra/xml/dg_interaction.xml; do
+          for f in package.json capacitor.config.json www/index.html www/termos.html www/privacidade.html www/mapa-legal-internacional.html www/js/legal-consent.js www/shim.js android-extra/java/DgInteractionService.java android-extra/java/DgSessionService.java android-extra/java/DgSession.java android-extra/java/DgMediaNotificationListener.java android-extra/xml/dg_interaction.xml; do
             test -f "$f" || { echo "::error::Arquivo obrigatório ausente: $f"; exit 1; }
           done
 
@@ -71,6 +71,7 @@ jobs:
           node --check www/shim.js
           node --check www/device.js
           node --check www/js/app.js
+          node --check www/js/legal-consent.js
           node --check www/padrao.js
 
       - name: Instalar dependências JavaScript
