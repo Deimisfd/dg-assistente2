@@ -1,6 +1,6 @@
 {
   "name": "dg-ia",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "DG IA — assistente pessoal multiplataforma",
   "main": "main.js",
   "author": {
@@ -15,7 +15,8 @@
     "build:win:installer": "electron-builder --win nsis --x64 --publish never",
     "build:linux": "electron-builder --linux AppImage deb --x64 --publish never",
     "build:mac": "electron-builder --mac dmg zip --x64 --arm64 --publish never",
-    "mpc:roblox": "node integrations/roblox-mpc/server.mjs"
+    "mpc:roblox": "node integrations/roblox-mpc/server.mjs",
+    "mcp:roblox": "node integrations/roblox-mpc/server.mjs"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^6.0.0",
@@ -39,7 +40,8 @@
       "main.js",
       "preload.js",
       "www/**/*",
-      "package.json"
+      "package.json",
+      "integrations/roblox-mpc/**/*"
     ],
     "win": {
       "target": [
@@ -85,6 +87,11 @@
       ],
       "category": "public.app-category.utilities",
       "artifactName": "DG-IA-${version}-mac-${arch}.${ext}"
-    }
+    },
+    "asarUnpack": [
+      "integrations/roblox-mpc/**/*",
+      "node_modules/@modelcontextprotocol/**/*",
+      "node_modules/zod/**/*"
+    ]
   }
 }
