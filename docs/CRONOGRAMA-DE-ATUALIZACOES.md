@@ -1,4 +1,7 @@
-# Calendário de atualizações do DG IA — 2027 a 2047
+# Calendário de atualizações do DG IA — revisão de 19/12/2026
+
+> **CRONOGRAMAS ANTERIORES ARQUIVADOS / SUPERADOS:** versões anteriores deste calendário permanecem no histórico Git para consulta, mas não devem ser usadas como programação vigente. Este documento é a referência atual. Nenhum histórico será apagado.
+
 
 **Repositório:** [Deimisfd/dg-assistente2](https://github.com/Deimisfd/dg-assistente2)  
 **Fuso de referência para o calendário brasileiro:** America/Sao_Paulo  
@@ -10,9 +13,11 @@ Este documento substitui o calendário anterior baseado em ciclos de 25 dias út
 
 Foi autorizada uma publicação extraordinária nesta data, mesmo que não seja dia útil. Esta exceção atende à solicitação específica de antecipar a correção do botão de download e a atualização da página principal do repositório. Ela não altera a regra mensal do quinto dia útil para as próximas atualizações. A publicação dos pacotes continua condicionada à compilação e aos testes concluídos com sucesso.
 
-## Prioridades antecipadas — conclusão planejada até 22 de dezembro de 2026
+## Atualização extraordinária de segurança — 19 a 22 de dezembro de 2026
 
-A prioridade é antecipar para 2026 aproximadamente **80% do escopo planejado** de proteção contra abusos, privacidade e segurança, com prazo de planejamento até **22 de dezembro de 2026**. Os **20% restantes** ficam reservados para aperfeiçoamentos e validações adicionais em 2028.
+**Prioridade de publicação:** implementar, testar e, se todas as verificações forem aprovadas, publicar hoje, **19/12/2026**, os escopos prioritários de aproximadamente **80%** da frente de privacidade/segurança e **90%** da frente de prevenção de criação abusiva de múltiplas contas. O prazo-limite de prioridade para concluir e validar os itens restantes do escopo de hoje é **22/12/2026**. A data de hoje é uma meta de execução, não prova de que a implementação ou a publicação já ocorreu.
+
+Os aperfeiçoamentos restantes das duas frentes passam a ser planejados para o **quinto dia útil de janeiro de 2027: sexta-feira, 08/01/2027**, na janela das **03h00 às 04h00 (America/Sao_Paulo)**. Para privacidade/segurança, essa etapa corresponde aos **20% restantes**; para prevenção de múltiplas contas, corresponde aos **10% restantes**. Essa revisão de janeiro substitui as previsões anteriores de reservar os 20% de privacidade para 2028 e os 10% de múltiplas contas para outro período de 2027.
 
 ### Escopo prioritário de 2026 — meta de aproximadamente 80%
 
@@ -23,7 +28,7 @@ A prioridade é antecipar para 2026 aproximadamente **80% do escopo planejado** 
 - documentar o tratamento de denúncias e incidentes, a revisão humana de medidas relevantes e a comunicação clara das decisões;
 - identificar e registrar lacunas técnicas e jurídicas que precisem de implementação ou validação posterior.
 
-### Aperfeiçoamentos reservados para 2028 — aproximadamente 20%
+### Aperfeiçoamentos restantes de privacidade e segurança — 20% em 08/01/2027
 
 - aprofundar testes independentes e avaliações recorrentes de segurança e privacidade;
 - aperfeiçoar ferramentas de controle, transparência e gestão de dados para as pessoas usuárias;
@@ -31,11 +36,11 @@ A prioridade é antecipar para 2026 aproximadamente **80% do escopo planejado** 
 - ampliar avaliações de proteção etária e de riscos dos recursos multimodais;
 - revisar os controles implementados em 2026 e corrigir lacunas identificadas.
 
-**Como interpretar a porcentagem:** 80% e 20% são metas aproximadas de distribuição do escopo no cronograma, não medições de funcionalidades prontas, testes aprovados ou conformidade legal. O prazo de 22 de dezembro é uma meta de planejamento; cada item só poderá ser marcado como concluído após implementação, testes e evidências verificáveis. Se não for possível validar até essa data, o item deverá permanecer pendente e ser reprogramado, sem declarar conclusão fictícia.
+**Como interpretar as porcentagens:** 80%/20% e 90%/10% são metas aproximadas de distribuição do escopo, não medições de funcionalidades prontas, testes aprovados ou conformidade legal. A publicação hoje e os prazos de 22/12/2026 e 08/01/2027 são metas; cada item só poderá ser marcado como concluído após implementação, testes e evidências verificáveis. Se não for possível validar, o item deverá permanecer pendente e ser reprogramado, sem declarar conclusão fictícia.
 
-### Proteção contra criação abusiva de múltiplas contas — início em 19 de dezembro de 2026
+### Proteção contra criação abusiva de múltiplas contas — prioridade em 19/12/2026
 
-Esta frente integra o pacote de segurança e privacidade e terá uma distribuição planejada de **90% do escopo até 22 de dezembro de 2026** e **10% para aperfeiçoamentos em 2027**. As porcentagens representam planejamento, não funcionalidades concluídas.
+Esta frente integra o pacote de segurança e privacidade. A meta é implementar, testar e, se aprovada, publicar **90% do escopo prioritário hoje, 19/12/2026**, com conclusão dos itens prioritários pendentes até 22/12/2026. Os **10% restantes** ficam para a revisão de aperfeiçoamentos no quinto dia útil de janeiro de 2027 (**08/01/2027**, 03h00–04h00, horário de Brasília). As porcentagens representam distribuição planejada, não funcionalidades concluídas.
 
 #### Escopo prioritário — 90% até 22/12/2026
 
@@ -47,7 +52,7 @@ Esta frente integra o pacote de segurança e privacidade e terá uma distribuiç
 - registrar decisões de moderação com justificativa, prazo de retenção e trilha de auditoria protegida;
 - testar falsos positivos, segurança, privacidade e acessibilidade antes de ativar controles em produção.
 
-#### Aperfeiçoamentos — 10% em 2027
+#### Aperfeiçoamentos restantes — 10% em 08/01/2027
 
 - calibrar detecção e limites com dados agregados e minimizados;
 - ampliar auditorias de falsos positivos, vieses e eficácia;
@@ -111,7 +116,7 @@ A monetização e os limites comerciais de utilização só poderão começar a 
 
 ## Revisão anual da documentação do GitHub — quinto dia útil de janeiro
 
-A documentação do repositório deverá passar por uma revisão anual integrada à atualização de janeiro, no **quinto dia útil de janeiro**, dentro da janela das **03h00 às 04h00 (America/Sao_Paulo)**. O horário preferencial de início é 03h00 e a revisão deve ser concluída até 04h00. O horário busca um período de menor movimento, mas não é possível garantir que ninguém esteja usando o GitHub.
+A documentação do repositório deverá passar por uma revisão anual integrada à atualização de janeiro, no **quinto dia útil de janeiro**. Em 2027, essa data é **08/01/2027 (sexta-feira)**, dentro da janela das **03h00 às 04h00 (America/Sao_Paulo)**. O horário preferencial de início é 03h00 e a revisão deve ser concluída até 04h00. O horário busca um período de menor movimento, mas não é possível garantir que ninguém esteja usando o GitHub.
 
 A revisão anual deverá:
 
