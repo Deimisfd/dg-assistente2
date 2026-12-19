@@ -2,6 +2,8 @@
 
 **Versão inicial: 18 de dezembro de 2026**
 
+> **STATUS DO PROJETO: EM DESENVOLVIMENTO.** O DG IA ainda não é uma versão final; recursos podem estar incompletos, instáveis, indisponíveis ou apresentar erros. Os fluxos de dados descritos abaixo são condicionais e precisam ser confirmados contra a implantação real antes de oferecer o serviço ao público.
+
 > **Aviso:** este é um modelo inicial de transparência, não uma certificação de conformidade com a LGPD nem parecer jurídico. Antes da disponibilização pública, o responsável deve preencher os campos indicados, confirmar os fluxos reais de dados, definir prazos de retenção e revisar o texto com orientação jurídica adequada.
 
 ## 1. Responsável pelo tratamento
@@ -71,7 +73,7 @@ Esta política apresenta um **mapa inicial, não exaustivo**. Não existe uma li
 
 ### 12.1 Brasil
 
-A referência brasileira de proteção de dados pessoais adotada nesta documentação é a **Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais — LGPD)**. A análise de obrigações e regulamentações relacionadas deve considerar o texto vigente e as orientações oficiais da Autoridade Nacional de Proteção de Dados (ANPD).
+A principal referência brasileira de proteção de dados pessoais é a **Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais — LGPD)**. Também devem ser consideradas as alterações e normas complementares aplicáveis, incluindo a **Lei nº 13.853/2019**, a **Lei nº 15.352/2026** (que altera dispositivos da LGPD relativos à ANPD, entre outros assuntos) e os atos normativos vigentes da ANPD. Entre as resoluções relevantes, conforme o tema, estão: **Resolução CD/ANPD nº 1/2021** (fiscalização e processo sancionador), **nº 2/2022** (agentes de pequeno porte, com alterações), **nº 4/2023** (dosimetria e sanções), **nº 18/2024** (atuação do encarregado), **nº 19/2024** (transferências internacionais) e **nº 32/2026** (reconhecimento da União Europeia como organismo internacional com grau adequado de proteção para transferências internacionais). A inclusão dessas referências não significa que todas se apliquem a toda operação nem certifica conformidade.
 
 Fonte oficial: [LGPD — texto compilado no Portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) · [ANPD](https://www.gov.br/anpd/pt-br).
 
