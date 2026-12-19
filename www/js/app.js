@@ -1099,7 +1099,7 @@
   }
 
   /* ---------- navegação pela barra lateral ---------- */
-  const panels = ["chat", "tools", "plugins", "prompts", "settings"];
+  const panels = ["chat", "tools", "plugins", "prompts", "settings", "connectors"];
   function show(name) {
     for (const panel of panels) {
       const element = $("#panel-" + panel);
@@ -1110,6 +1110,7 @@
       prompts: "sideLibrary",
       tools: "sideCreate",
       plugins: "sidePlugins",
+      connectors: "sideConnectors",
       settings: "sideSettings"
     };
     document.querySelectorAll(".sidebar .side-link").forEach(el => el.classList.remove("active"));
@@ -1156,6 +1157,23 @@
     $("#musicCreateCard").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("#sidePlugins").addEventListener("click", () => { show("plugins"); closeSidebar(); });
+  const openConnectors = () => { show("connectors"); closeSidebar(); };
+  $("#sideConnectors").addEventListener("click", openConnectors);
+  $("#sideOpenConnectors").addEventListener("click", openConnectors);
+  $("#spotifyOfficialConnect").addEventListener("click", () => {
+    $("#spotifyConnectorStatus").textContent = "A conexão OAuth real ainda não está configurada. Nenhuma permissão foi solicitada e nenhuma sessão foi iniciada.";
+  });
+  $("#sideTogglePosition").addEventListener("click", () => {
+    const left = !document.body.classList.contains("sidebar-left");
+    document.body.classList.toggle("sidebar-left", left);
+    try { localStorage.setItem("dg:sidebar-position", left ? "left" : "right"); } catch (_) {}
+    $("#sideTogglePosition").textContent = left ? "Mover barra para a direita" : "Mover barra para a esquerda";
+  });
+  try {
+    const left = localStorage.getItem("dg:sidebar-position") === "left";
+    document.body.classList.toggle("sidebar-left", left);
+    $("#sideTogglePosition").textContent = left ? "Mover barra para a direita" : "Mover barra para a esquerda";
+  } catch (_) {}
   $("#sideSpotifyPlay").addEventListener("click", () => { closeSidebar(); show("chat"); send("Tocar Spotify"); });
   $("#sideSpotifyNext").addEventListener("click", () => { closeSidebar(); show("chat"); send("Mudar música do Spotify"); });
   $("#sideSpotifyConnect").addEventListener("click", () => { closeSidebar(); show("chat"); send("Conectar Spotify"); });
