@@ -143,6 +143,20 @@ A legislação federal e as leis provinciais podem dividir a aplicação conform
 3. [Communications Law (Telecommunications and Broadcasting), 5742-1982](https://www.gov.il/) — telecomunicações e comunicações.
 4. [Consumer Protection Law, 5741-1981](https://www.gov.il/) — proteção do consumidor.
 
+## Reino Unido
+
+1. [UK GDPR — texto legislativo e versão aplicável no Reino Unido](https://www.legislation.gov.uk/eur/2016/679/contents) — proteção de dados pessoais no quadro jurídico britânico.
+2. [Data Protection Act 2018](https://www.legislation.gov.uk/ukpga/2018/12/contents) — complementa e estabelece disposições nacionais sobre proteção de dados.
+3. [Data Protection and Digital Information legislation — GOV.UK](https://www.gov.uk/data-protection) — orientação oficial e atualizações do quadro regulatório; conferir sempre a legislação efetivamente vigente.
+4. [Information Commissioner's Office — Data protection](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/) — orientações oficiais do regulador britânico.
+
+## Canadá
+
+1. [Personal Information Protection and Electronic Documents Act — PIPEDA](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/) — proteção de informações pessoais em atividades comerciais abrangidas.
+2. [Office of the Privacy Commissioner — PIPEDA](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/) — orientação oficial sobre escopo e aplicação.
+3. [Personal Information Protection Act — Alberta](https://kings-printer.alberta.ca/1266.cfm?page=P06.cfm&leg_type=Acts) — lei provincial de privacidade do setor privado.
+4. [Personal Information Protection Act — British Columbia](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03063_01) — lei provincial de privacidade do setor privado.
+
 ## União Europeia
 
 As normas europeias podem ter alcance próprio e interagir com leis nacionais dos Estados-Membros.
