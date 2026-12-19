@@ -184,15 +184,16 @@ jobs:
           echo "::error::A compilação Android falhou após cinco tentativas."
           exit 1
 
-      - name: Preparar Android SDK Build Tools
-        uses: android-actions/setup-android@v3
-
       - name: Instalar Android SDK Build Tools
         shell: bash
         run: |
-          set -e
-          sdkmanager "build-tools;35.0.0"
-          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+          set -euo pipefail
+          SDKMANAGER="$(command -v sdkmanager || find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          test -x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" --install "build-tools;35.0.0"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt"
 
       - name: Validar APK gerado
         shell: bash
