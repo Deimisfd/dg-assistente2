@@ -169,9 +169,9 @@ Compartilhe uma **recomendação positiva** depois de instalar e testar o DG IA.
 
 Encontrou um problema? Você pode falar diretamente pelo [WhatsApp Business do DG IA](https://wa.me/5541995040923) ou registrar os detalhes pelo [formulário de erros do DG IA](https://github.com/Deimisfd/dg-assistente2/issues/new?template=relatar-erro.yml). Informe a versão, a plataforma e os passos para reproduzir a falha. Não envie senhas, tokens, chaves de API nem outros dados confidenciais pelo WhatsApp ou pelo formulário.
 
-## Cronograma de atualizações
+## Cronograma oficial de atualizações
 
-O cronograma de manutenção do projeto está publicado em [docs/CRONOGRAMA-DE-ATUALIZACOES.md](docs/CRONOGRAMA-DE-ATUALIZACOES.md). A contagem começa em 25/01/2027 e segue ciclos contínuos de 25 dias úteis, com exclusão de feriados nacionais e datas bloqueadas. O período de aperfeiçoamentos termina em 31/12/2036; a liberação final está prevista para 25/01/2037, somente com pacotes compilados e verificados.
+O único cronograma oficial vigente está em [docs/CRONOGRAMA-DE-ATUALIZACOES.md](docs/CRONOGRAMA-DE-ATUALIZACOES.md) e cobre o período de 2027 a 2047. As atualizações são planejadas para o quinto dia útil permitido de cada mês, após considerar feriados e datas bloqueadas. O documento também registra a evolução gradual dos recursos e pagamentos: sem planos pagos ou níveis comerciais de utilização entre 2027 e 2037; implantação gradual entre 2038 e 2047. A integração do Mercado Pago está prevista para a última remessa de 2047. O cronograma é planejamento, não garantia de publicação automática.
 
 ## Workflows de compilação
 
