@@ -992,6 +992,10 @@
       const preview = $("#timeZonePreview");
       const updatePreview = () => { if (preview) preview.textContent = (settings.timeZoneAuto ? "Fuso detectado automaticamente no aparelho: " : "Fuso escolhido manualmente: ") + settings.timeZone + " — " + formatAccountTime() + " — " + formatAccountDate() + ". A localização geográfica aproximada é tratada separadamente."; };
       tzSelect.addEventListener("change", e => { settings.timeZone = e.target.value; settings.timeZoneAuto = false; save(); updatePreview(); });
+      $("#detectDeviceTimeZone")?.addEventListener("click", () => {
+        settings.timeZone = DEVICE_TIME_ZONE; settings.timeZoneAuto = true;
+        tzSelect.value = DEVICE_TIME_ZONE; save(); updatePreview();
+      });
       updatePreview();
     }
     $("#setLanguage").value = settings.language || "auto"; input.lang = settings.language === "en-US" ? "en-US" : "pt-BR";
