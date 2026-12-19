@@ -748,7 +748,7 @@
 
   async function route(text) {
     const normalizedCommand = norm(text);
-    if (/\b(atualizar|atualizacao|atualizacoes|nova versao|versao mais recente)\b/.test(normalizedCommand)
+    if (/\b(atualiza|atualizar|atualizacao|atualizacoes|nova versao|versao mais recente)\b/.test(normalizedCommand)
       && /\b(dg|dg ia|assistente|aplicativo|app|programa)\b/.test(normalizedCommand)) {
       reply({
         text: "Para atualizar a DG IA, abra a página oficial de versões no GitHub e baixe o pacote correspondente ao seu sistema. Confira o nome do arquivo e a versão antes de instalar.",
