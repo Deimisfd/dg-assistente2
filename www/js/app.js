@@ -159,19 +159,57 @@
         : "Vozes xAI Grok TTS via Cloudflare Workers AI. Requer binding AI.";
     store.set("settings", settings);
   }
+  function speakLocally(clean, language) {
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+      logErr("Este dispositivo/navegador não oferece síntese de voz local. Configure o serviço de voz remoto.");
+      return false;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.lang = language;
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const preferred = voices.find(v => v.lang && v.lang.toLowerCase() === language.toLowerCase())
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase()));
+      if (preferred) utterance.voice = preferred;
+      utterance.onstart = () => { speaking = true; setStatus("speaking"); };
+      utterance.onend = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); armWake(800); };
+      utterance.onerror = (event) => {
+        speaking = false;
+        if (!busy && status === "speaking") setStatus("idle");
+        if (event && event.error !== "canceled" && event.error !== "interrupted") logErr("Voz local: " + (event.error || "não foi possível reproduzir."));
+      };
+      window.speechSynthesis.speak(utterance);
+      return true;
+    } catch (error) {
+      logErr("Voz local: " + (error && error.message || error));
+      return false;
+    }
+  }
+
   async function speak(text, force) {
     if (!settings.speak && !force) return;
     const clean = String(text).replace(/[*_`#>]/g, "").trim().slice(0, 12000);
     if (!clean) return;
+    const language = detectLanguage(clean) === "en-US" || settings.language === "en-US" ? "en-US" : "pt-BR";
     const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
-    if (!endpoint) { logErr("Voz na nuvem: configure DG_AI_ENDPOINT no servidor."); return; }
+
+    /* Se não houver servidor remoto, use a voz instalada no próprio dispositivo.
+       Assim a fala funciona também em builds web/desktop sem TTS na nuvem. */
+    if (!endpoint) {
+      speakLocally(clean, language);
+      return;
+    }
+
     try {
       if (cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       const response = await fetch(endpoint, {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          action: "generate-speech", text: clean,
-          language: detectLanguage(clean) === "en-US" || settings.language === "en-US" ? "en-US" : "pt-BR",
+          action: "generate-speech", text: clean, language,
           provider: settings.voiceProvider || "cloudflare", voice: settings.voice || "ara"
         }),
         signal: AbortSignal.timeout(60000)
@@ -184,12 +222,18 @@
       speaking = true; setStatus("speaking");
       cloudAudio = new Audio(data.audioData || data.audioUrl);
       cloudAudio.onended = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); armWake(800); };
-      cloudAudio.onerror = () => { speaking = false; if (!busy && status === "speaking") setStatus("idle"); logErr("Voz na nuvem: falha ao reproduzir o áudio."); };
+      cloudAudio.onerror = () => {
+        speaking = false;
+        if (!busy && status === "speaking") setStatus("idle");
+        logErr("Voz na nuvem falhou; tentando voz local.");
+        speakLocally(clean, language);
+      };
       await cloudAudio.play();
     } catch (e) {
       speaking = false;
       if (!busy && status === "speaking") setStatus("idle");
-      logErr("Voz na nuvem: " + (e && e.message || e));
+      logErr("Voz remota indisponível; usando voz local. " + (e && e.message || e));
+      speakLocally(clean, language);
     }
   }
   /* ---------- IA ---------- */
