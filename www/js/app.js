@@ -38,7 +38,7 @@
 
   /* ---------- estado ---------- */
   const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
-  const settings = Object.assign({ provider: "claude", name: "", country: "BR", timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"), persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
+  const settings = Object.assign({ provider: "claude", name: "", country: "BR", timeZone: "America/Sao_Paulo", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
   let chats = store.get("chats", []);
@@ -964,7 +964,7 @@
       const brZones = ["America/Noronha","America/Sao_Paulo","America/Belem","America/Fortaleza","America/Recife","America/Manaus","America/Boa_Vista","America/Porto_Velho","America/Rio_Branco","America/Eirunepe","America/Campo_Grande","America/Cuiaba","America/Santarem","America/Araguaina","America/Bahia"];
       zones = [...new Set([...brZones, ...zones])];
       tzSelect.replaceChildren(...zones.map(zone => { const option = document.createElement("option"); option.value = zone; option.textContent = zone.replace(/_/g, " "); return option; }));
-      if (!zones.includes(settings.timeZone)) settings.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      if (!zones.includes(settings.timeZone)) settings.timeZone = "America/Sao_Paulo";
       tzSelect.value = settings.timeZone;
       const preview = $("#timeZonePreview");
       const updatePreview = () => { if (preview) preview.textContent = "Horário neste fuso: " + formatAccountTime() + " — " + formatAccountDate() + ". O fuso não revela o endereço nem as coordenadas da pessoa."; };
