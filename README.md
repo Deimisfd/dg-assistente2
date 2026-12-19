@@ -10,6 +10,10 @@
 > **PROJECT STATUS — UNDER DEVELOPMENT:** DG IA is still being developed. Some features may be incomplete, unstable, unavailable, or contain errors; the experience may not yet meet users' expectations for a finished product. A GitHub listing or download does not mean every feature is ready, tested, or guaranteed.
 
 
+## Proteções de autenticação — implementação inicial
+
+O Worker contém limitadores adicionais para tentativas de login Google e verificação em duas etapas: por IP e por identificador da conta Google, com limite configurado de 10 tentativas por janela de 60 segundos e resposta temporária HTTP 429. Isso não equivale à detecção de múltiplas contas de uma mesma pessoa, não aplica banimento automático e não prova que os percentuais planejados de proteção contra abuso e privacidade foram concluídos. A ativação depende do workflow de implantação Cloudflare e da verificação do endpoint. Consulte [Política de Privacidade](docs/PRIVACIDADE-E-LGPD.md) e [cronograma](docs/CRONOGRAMA-DE-ATUALIZACOES.md).
+
 ## Cronograma vigente de segurança e privacidade
 
 A programação vigente foi revisada em 19/12/2026. As versões anteriores dos cronogramas estão **arquivadas no histórico Git** e foram substituídas pelo documento atual. A meta é implementar, testar e, se aprovados, publicar hoje os escopos prioritários de **80%** para privacidade/segurança e **90%** para prevenção de criação abusiva de múltiplas contas. Os aperfeiçoamentos restantes (20% e 10%, respectivamente) estão planejados para **08/01/2027**, quinto dia útil de janeiro, das 03h00 às 04h00 (horário de Brasília).
