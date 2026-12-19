@@ -38,8 +38,14 @@ jobs:
         env:
           DG_AI_ENDPOINT: ${{ vars.DG_AI_ENDPOINT }}
         run: |
-          $config = @{ aiEndpoint = $env:DG_AI_ENDPOINT } | ConvertTo-Json -Compress
-          Set-Content -Path 'www/config.js' -Value "window.DG_CONFIG = $config;" -Encoding utf8
+          $raw = Get-Content 'www/config.js' -Raw
+          $config = @{}
+          if ($raw -match 'window\.DG_CONFIG\s*=\s*(\{.*\})\s*;?') {
+            try { $config = $matches[1] | ConvertFrom-Json -AsHashtable } catch { $config = @{} }
+          }
+          $config.aiEndpoint = $env:DG_AI_ENDPOINT
+          $json = $config | ConvertTo-Json -Compress
+          Set-Content -Path 'www/config.js' -Value "window.DG_CONFIG = $json;" -Encoding utf8
 
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
