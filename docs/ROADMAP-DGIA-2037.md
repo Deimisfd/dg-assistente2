@@ -71,3 +71,14 @@ Adicione abaixo uma entrada por incremento concluído. Uma tarefa planejada ou u
 3. Traduções revisadas por idioma/variante, sem texto inventado ou cobertura presumida.
 4. Limitações de plataforma, permissões, armazenamento e sincronização documentadas.
 5. Commit e arquivos alterados identificados.
+
+
+## Execução prioritária — 19/12/2026
+
+- **Spotify / Android:** identificado que o JavaScript chamava `DgDevice.playMusic()`, mas o plugin nativo `DgDevicePlugin.java` não declarava esse método. Foi adicionado o método nativo para abrir a pesquisa do serviço solicitado, priorizando o aplicativo Spotify e usando o handler web padrão como fallback. Commit: `e5590560f404028a19d6493a28fb2304d0260598`.
+- **Verificação do código:** o arquivo foi relido no GitHub e a presença do método e dos intents de abertura foi confirmada.
+- **Compilações:** GitHub Actions iniciou execuções Android APK (run `50438165401`), Windows instalável (run `50438165385`) e Windows portátil (run `50438165313`). No registro desta atualização, Android e Windows instalável ainda estavam pendentes, e Windows portátil estava em andamento. Não declarar instaladores prontos até conclusão bem-sucedida e presença dos artefatos.
+- **Barra lateral:** já existe na interface principal compartilhada do projeto, com navegação e histórico de conversas. Os dados de conversa são pessoais/locais ou sincronizados na conta autenticada; não são compartilhados entre usuários.
+- **Voz:** a configuração padrão já habilita respostas faladas (`speak: true`), há síntese de voz local/remota e a entrada por ditado ativa resposta falada para comandos reconhecidos. A disponibilidade real depende do navegador/dispositivo, permissões e serviços configurados.
+- **Compartilhamento de tela:** não foi implementado nesta execução. É necessário desenvolver captura voluntária, indicador visível, botão de encerramento e integração segura de quadros/imagens com o modelo de IA antes de publicar.
+- **Traduções:** não foram publicadas novas traduções nesta execução. O catálogo completo por idiomas oficiais dos países permanece trabalho progressivo; não afirmar cobertura integral dos 195 países.
