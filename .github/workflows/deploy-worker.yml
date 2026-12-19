@@ -99,9 +99,9 @@ jobs:
           with open(path, encoding="utf-8") as f:
               source = f.read()
           endpoint = json.dumps(__import__("os").environ["DG_AI_ENDPOINT"])
-          updated = source.replace('aiEndpoint: ""', 'aiEndpoint: ' + endpoint)
-          if updated == source and "aiEndpoint: " + endpoint not in source:
-              raise SystemExit("Não foi possível localizar o campo aiEndpoint em www/config.js")
+          updated, count = re.subn(r'("aiEndpoint"\\s*:\\s*)"(?:[^"\\\\]|\\\\.)*"', lambda m: m.group(1) + endpoint, source, count=1)
+          if count != 1:
+              raise SystemExit("Não foi possível localizar exatamente um campo aiEndpoint em www/config.js")
           with open(path, "w", encoding="utf-8") as f:
               f.write(updated)
           PY
@@ -131,3 +131,11 @@ jobs:
               raise SystemExit("Health check não confirmou o serviço.")
           print("Health check confirmado. Verifique os provedores habilitados no resultado.")
           PY
+
+      - name: Verificar configuração pública do login Google
+        env:
+          DG_AI_ENDPOINT: ${{ steps.endpoint.outputs.url }}
+        run: |
+          set -euo pipefail
+          response=$(curl --fail --silent --show-error --retry 5 --retry-delay 5 "$DG_AI_ENDPOINT/auth/config")
+          printf '%s' "$response" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert isinstance(d.get("clientId"), str) and d["clientId"].strip(), "O Worker não disponibilizou GOOGLE_CLIENT_ID"; print("Configuração OAuth Google disponível; Client ID recebido.")'
