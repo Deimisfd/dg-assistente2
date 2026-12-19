@@ -260,7 +260,7 @@
     var cap = window.Capacitor;
     if (cap && cap.isNativePlatform && cap.isNativePlatform()) {
       var primary = null;
-      try { primary = nativeDictation(cap.registerPlugin("SpeechRecognition")); } catch (e) { primary = null; }
+      try { var speechPlugin = cap.Plugins && cap.Plugins.SpeechRecognition; primary = speechPlugin ? nativeDictation(speechPlugin) : null; } catch (e) { primary = null; }
       return primary ? withFallback(primary, whisperDictation) : whisperDictation();
     }
     if (/Electron/i.test(navigator.userAgent)) return whisperDictation();
