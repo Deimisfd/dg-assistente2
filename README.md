@@ -10,10 +10,28 @@
 > **PROJECT STATUS — UNDER DEVELOPMENT:** DG IA is still being developed. Some features may be incomplete, unstable, unavailable, or contain errors; the experience may not yet meet users' expectations for a finished product. A GitHub listing or download does not mean every feature is ready, tested, or guaranteed.
 
 
-## Proteções de autenticação — implementação inicial
+## Autenticação, tokens e verificação em duas etapas — revisão 19/12/2026
 
-O Worker contém limitadores adicionais para tentativas de login Google e verificação em duas etapas: por IP e por identificador da conta Google, com limite configurado de 10 tentativas por janela de 60 segundos e resposta temporária HTTP 429. Isso não equivale à detecção de múltiplas contas de uma mesma pessoa, não aplica banimento automático e não prova que os percentuais planejados de proteção contra abuso e privacidade foram concluídos. **Estado do deploy em 19/12/2026:** o workflow Cloudflare falhou na validação porque `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GOOGLE_CLIENT_ID` e `SESSION_SIGNING_SECRET` não estavam disponíveis nos GitHub Secrets. Assim, o patch está versionado, mas não está ativo no servidor. O responsável deve configurar os secrets diretamente nas configurações do repositório, sem compartilhá-los por chat. Consulte [Política de Privacidade](docs/PRIVACIDADE-E-LGPD.md) e [cronograma](docs/CRONOGRAMA-DE-ATUALIZACOES.md).
+### Objetivo de segurança
+A meta do projeto é que **100% dos fluxos de autenticação** exijam validação de identidade e verificação em duas etapas (2FA), sem liberar funções por uma rota alternativa que ignore esses controles. Isso é uma meta de implementação e teste, não um percentual já comprovado.
 
+### Como funcionam os provedores de IA
+- A pessoa escolhe o provedor de IA disponível (por exemplo, OpenAI ou Google Gemini) na DG IA.
+- Na arquitetura atualmente documentada, o Worker usa credenciais de API administradas pelo serviço e guardadas como secrets no servidor. Essas chaves não são geradas pela DG IA para cada usuário e não devem ser entregues ao aplicativo.
+- O login Google da conta DG IA é separado da autenticação de API dos provedores. A implementação atual valida a conta Google e usa TOTP para 2FA; ela não implementa login OAuth individual com OpenAI nem com Google para cada chamada de IA.
+- Não confundir um token de sessão da DG IA com uma chave de API OpenAI/Gemini ou com um ID token emitido pelo Google. Cada credencial tem finalidade, emissor e ciclo de vida próprios.
+
+### Tokens e prazo de sete dias
+O objetivo solicitado é revalidar/renovar a autorização individual em ciclos de até **sete dias**. Para isso, a arquitetura deverá usar sessões de acesso de curta duração e um mecanismo seguro de renovação, com rotação e revogação no servidor. Não se deve simplesmente prolongar indefinidamente um token de acesso nem compartilhar o mesmo token entre usuários.
+
+**Estado verificado no código consultado em 19/12/2026:** o Worker emite atualmente um token de sessão DG IA com validade de **12 horas (43.200 segundos)** após a validação do login Google e do código TOTP. O fluxo ainda não possui renovação de sessão de sete dias nem autenticação OAuth individual com OpenAI. Portanto, o prazo de sete dias é uma especificação pendente, não uma função já ativa.
+
+### 2FA e proteção contra abuso
+O código atual oferece configuração e validação TOTP para o login Google. Os limitadores de tentativas por IP e por conta são controles adicionais; não substituem 2FA. Para atingir a meta de 100%, será necessário revisar e testar todos os caminhos de entrada, renovação, troca de provedor, recuperação de conta e acesso às funções protegidas, garantindo que nenhum deles contorne a autenticação.
+
+**Estado do deploy em 19/12/2026:** o workflow Cloudflare falhou na validação porque os secrets de implantação e autenticação necessários não estavam disponíveis no ambiente do GitHub Actions. Assim, o código versionado não comprova que os controles estejam ativos no servidor. O responsável deve configurar os secrets diretamente nas configurações do repositório/Cloudflare, sem compartilhá-los por chat. Não publique tokens, chaves de API, códigos TOTP ou segredos de recuperação.
+
+Consulte [Política de Privacidade](docs/PRIVACIDADE-E-LGPD.md), [Plataformas e integrações](docs/PLATAFORMAS-E-INTEGRACOES.md) e [cronograma](docs/CRONOGRAMA-DE-ATUALIZACOES.md).
 ## Localização geográfica aproximada e fuso horário
 
 Depois da autenticação Google, o aplicativo pode apresentar a cidade, a região e o país aproximados inferidos pela conexão de rede no Cloudflare Worker. Essa identificação é aproximada e pode apontar uma cidade próxima ou diferente; não é localização GPS, não fornece coordenadas nem endereço residencial, e o aplicativo não grava o resultado no histórico da conta. A disponibilidade depende dos metadados geográficos fornecidos pela rede.
