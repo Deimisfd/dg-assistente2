@@ -38,7 +38,9 @@
 
   /* ---------- estado ---------- */
   const DEFAULT_PERSONA = "Você é a DG IA, uma inteligência artificial pessoal educada, eficiente e clara. Responda no idioma definido nas configurações (ou acompanhe o idioma usado pelo usuário quando estiver em automático). Use respostas concisas, adequadas para serem faladas em voz alta.";
-  const settings = Object.assign({ provider: "openai", name: "", country: "BR", timeZone: "America/Sao_Paulo", persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
+  const DEVICE_TIME_ZONE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (_) { return "UTC"; } })();
+  const settings = Object.assign({ provider: "openai", name: "", country: "BR", timeZone: DEVICE_TIME_ZONE, timeZoneAuto: true, persona: DEFAULT_PERSONA, speak: true, handsfree: true, language: "auto", voiceProvider: "cloudflare", voice: "ara", wake: false }, store.get("settings", {}));
+  if (settings.timeZoneAuto !== false) { settings.timeZone = DEVICE_TIME_ZONE; settings.timeZoneAuto = true; }
   if (!["openai", "gemini", "cloudflare"].includes(settings.provider)) settings.provider = "openai";
   if (/Jarvis/.test(settings.persona)) settings.persona = settings.persona.replace(/Jarvis/g, "DG");
   let history = store.get("history", []).map((m) => Object.assign({}, m, { text: String(m.text || "").replace(/Jarvis/g, "DG") }));
@@ -191,6 +193,27 @@
       scheduleCloudChatSync();
     } catch (error) { logErr("Não foi possível carregar o histórico da conta: " + (error.message || error)); }
   }
+  async function loadApproximateLocation() {
+    const preview = $("#geoLocationPreview");
+    const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
+    if (!endpoint || !window.DG_AUTH || !window.DG_AUTH.isAuthenticated()) return;
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "get-approximate-region" }),
+        signal: AbortSignal.timeout(8000)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
+      const region = [data.city, data.region, data.country].filter(Boolean).join(", ");
+      if (preview) preview.textContent = region
+        ? "Região geográfica aproximada pela conexão: " + region + ". Nenhum endereço ou coordenada exata é exibido ou salvo."
+        : "A região aproximada não está disponível nesta conexão. O fuso horário do aparelho continua funcionando.";
+    } catch (_) {
+      if (preview) preview.textContent = "Não foi possível identificar a região aproximada pela conexão. O fuso horário do aparelho continua funcionando.";
+    }
+  }
+  document.addEventListener("dg-google-authenticated", loadApproximateLocation);
   document.addEventListener("dg-google-authenticated", loadCloudChats);
 
   function renderSidebarChats() {
@@ -967,8 +990,8 @@
       if (!zones.includes(settings.timeZone)) settings.timeZone = "America/Sao_Paulo";
       tzSelect.value = settings.timeZone;
       const preview = $("#timeZonePreview");
-      const updatePreview = () => { if (preview) preview.textContent = "Horário neste fuso: " + formatAccountTime() + " — " + formatAccountDate() + ". O fuso não revela o endereço nem as coordenadas da pessoa."; };
-      tzSelect.addEventListener("change", e => { settings.timeZone = e.target.value; save(); updatePreview(); });
+      const updatePreview = () => { if (preview) preview.textContent = (settings.timeZoneAuto ? "Fuso detectado automaticamente no aparelho: " : "Fuso escolhido manualmente: ") + settings.timeZone + " — " + formatAccountTime() + " — " + formatAccountDate() + ". A localização geográfica aproximada é tratada separadamente."; };
+      tzSelect.addEventListener("change", e => { settings.timeZone = e.target.value; settings.timeZoneAuto = false; save(); updatePreview(); });
       updatePreview();
     }
     $("#setLanguage").value = settings.language || "auto"; input.lang = settings.language === "en-US" ? "en-US" : "pt-BR";
