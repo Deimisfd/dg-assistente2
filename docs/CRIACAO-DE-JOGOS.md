@@ -87,3 +87,15 @@ A DG IA pode auxiliar com protótipos e scripts para aplicações web, Android, 
 5. Testar no editor/SDK oficial.
 6. Corrigir os erros a partir dos logs reais.
 7. Fazer build e validar o pacote antes de distribuir.
+
+
+## Planejamento avançado com o MCP Roblox
+
+O servidor em `integrations/roblox-mpc/server.mjs` também oferece a ferramenta `roblox_generate_game_plan`. Ela organiza o início de um projeto por gênero e plataforma-alvo e descreve:
+- estrutura sugerida de pastas e módulos no Roblox Studio;
+- separação entre interface/efeitos do cliente e regras autoritativas no servidor;
+- validação de RemoteEvents e prevenção de recompensas controladas pelo cliente;
+- persistência opcional com DataStoreService, tratamento de falhas e limites;
+- desempenho, testes com múltiplos clientes e critérios de aceite.
+
+O plano é uma especificação inicial, não cria nem publica automaticamente uma experiência. Os scripts gerados devem ser revisados e testados no Roblox Studio.
