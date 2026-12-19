@@ -39,10 +39,19 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 
 ## Downloads na página principal — organizados por sistema
 
-> Ciclo de compilação atualizado: os workflows de Windows, Android, Linux e macOS são acompanhados na seção abaixo. Os arquivos só serão marcados como novos após validação do GitHub Actions.
+> **Atualização mais recente — 19/12/2026:** as compilações Android e Windows abaixo foram concluídas e validadas pelo GitHub Actions. Os links de Actions são artefatos de compilação; ainda não foram anexados à Release `ultima`.
 
+### Últimas compilações validadas — 19/12/2026
 
-Todos os downloads ficam **nesta mesma página principal (README)**, organizados por sistema operacional. Não são criadas abas separadas para cada plataforma. Os links diretos abaixo foram conferidos nos anexos da Release principal `ultima` em 19/12/2026.
+- **Android**
+  - [APK Android — artefato validado (3,43 MB)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494983432/artifacts/17312498160) — build debug; não é uma versão assinada para distribuição de produção.
+- **Windows**
+  - [Windows portátil — artefato validado (75,68 MB)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494983445/artifacts/17311894347)
+  - [Windows instalador — artefato validado (84,18 MB)](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494983386/artifacts/17311764527)
+
+**Estado da publicação:** os três artefatos foram gerados e validados, mas a etapa automática de anexá-los à Release principal falhou por falta de permissão da integração GitHub (`Resource not accessible by integration`). Portanto, eles ainda não fazem parte dos anexos da Release `ultima`. Não substituem os arquivos antigos abaixo.
+
+Todos os downloads de versões já publicadas continuam organizados **nesta mesma página principal (README)**, por sistema operacional. Os links diretos abaixo apontam para arquivos que já existiam na Release principal `ultima`, conferidos em 19/12/2026.
 
 ### Windows
 - [Windows — instalador (.exe)](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-Instalador-Setup.exe)
@@ -66,20 +75,13 @@ Todos os downloads ficam **nesta mesma página principal (README)**, organizados
   - [macOS — DMG x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.dmg)
   - [macOS — ZIP x64, versão 1.3.2](https://github.com/Deimisfd/dg-assistente2/releases/download/ultima/DG-IA-1.3.2-mac-x64.zip)
 
-### Compilações da atualização atual
-Os workflows abaixo foram iniciados para a atualização do commit `c610260c42d05f5444729cd9ecbebfbe0e1db6fe`. Enquanto estiverem em execução, os links mostram o andamento; só devem ser considerados novos downloads depois que o GitHub confirmar a compilação e disponibilizar os artefatos.
-
-- **Windows**
-  - [Instalador Windows — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853576)
-  - [Windows portátil — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853607)
-- **Android**
-  - [APK Android — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853585)
-- **Linux**
-  - [Pacote Linux / Debian — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853570)
-- **macOS**
-  - [DMG / ZIP macOS — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853565)
-
-**Atenção:** os downloads diretos acima são os arquivos que já existem na Release `ultima`; eles não devem ser confundidos com as compilações novas ainda em andamento. A lista não afirma que os builds atuais já foram concluídos nem que os arquivos antigos foram substituídos.
+### Histórico de compilações anteriores
+Os workflows anteriores permanecem disponíveis para consulta:
+- [Windows instalador — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853576)
+- [Windows portátil — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853607)
+- [Android APK — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853585)
+- [Linux — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853570)
+- [macOS — Actions](https://github.com/Deimisfd/dg-assistente2/actions/runs/50494853565)
 
 - [Abrir a Release DG - última versão](https://github.com/Deimisfd/dg-assistente2/releases/tag/ultima)
 - [Ver todos os workflows e resultados](https://github.com/Deimisfd/dg-assistente2/actions)
