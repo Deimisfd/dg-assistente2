@@ -39,6 +39,9 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 
 ## Downloads na página principal — organizados por sistema
 
+> Ciclo de compilação atualizado: os workflows de Windows, Android, Linux e macOS são acompanhados na seção abaixo. Os arquivos só serão marcados como novos após validação do GitHub Actions.
+
+
 Todos os downloads ficam **nesta mesma página principal (README)**, organizados por sistema operacional. Não são criadas abas separadas para cada plataforma. Os links diretos abaixo foram conferidos nos anexos da Release principal `ultima` em 19/12/2026.
 
 ### Windows
