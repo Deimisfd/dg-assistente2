@@ -226,4 +226,8 @@ jobs:
         run: |
           set -e
           gh release view ultima --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ultima --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DG IA - última versão" --notes "APK Android 8.0+ (API 26)."
-          gh release upload ultima "build-output/android/DGA.apk#DGA.apk" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload ultima \
+  "build-output/android/DGA.apk#DGA.apk" \
+  "build-output/android/DGA.apk#DG-IA-Android-8-mais.apk" \
+  "build-output/android/DGA.apk#DG-IA-Android-9-mais.apk" \
+  --repo "$GITHUB_REPOSITORY" --clobber
