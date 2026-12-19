@@ -1111,6 +1111,10 @@
       const element = $("#panel-" + panel);
       if (element) element.hidden = panel !== name;
     }
+    const settingsOpen = name === "settings";
+    document.body.classList.toggle("sidebar-settings-open", settingsOpen);
+    const settingsHead = $("#sidebarSettingsHead");
+    if (settingsHead) settingsHead.hidden = !settingsOpen;
     const sideMap = {
       chat: "sideChat",
       prompts: "sideLibrary",
@@ -1186,7 +1190,7 @@
   $("#sideGoogleLogin").addEventListener("click", () => {
     const connectButton = $("#googleConnect");
     show("settings");
-    closeSidebar();
+    if (window.matchMedia("(max-width: 760px)").matches) openSidebar();
     if (connectButton) connectButton.click();
   });
   $("#sideHistory").addEventListener("click", () => {
@@ -1197,7 +1201,8 @@
     $("#navHistoryCard").scrollIntoView({ behavior: "smooth", block: "start" });
     closeSidebar();
   });
-  $("#sideSettings").addEventListener("click", () => { show("settings"); closeSidebar(); });
+  $("#sideSettings").addEventListener("click", () => { show("settings"); if (window.matchMedia("(max-width: 760px)").matches) openSidebar(); });
+  $("#sidebarSettingsBack").addEventListener("click", () => { show("chat"); if (window.matchMedia("(max-width: 760px)").matches) closeSidebar(); });
 
 
   /* ---------- memória local: histórico de navegação e ações ---------- */
