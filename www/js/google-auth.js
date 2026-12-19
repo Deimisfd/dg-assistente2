@@ -56,8 +56,8 @@
     submit.type = "button"; submit.textContent = "Confirmar e continuar";
     submit.className = "btn";
     submit.addEventListener("click", async () => {
-      const code = input.value.replace(/\\D/g, "");
-      if (!/^\\d{6}$/.test(code)) { showError("Informe o código de 6 dígitos."); return; }
+      const code = input.value.replace(/\D/g, "");
+      if (!/^\d{6}$/.test(code)) { showError("Informe o código de 6 dígitos."); return; }
       submit.disabled = true; showError("Verificando segundo fator…");
       try {
         const res = await originalFetch(endpoint, { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({action:"verify-two-factor", challengeToken:data.setupToken || data.challengeToken, code}) });
@@ -80,7 +80,7 @@
     gate.hidden = false;
     if (!endpoint) { showError("Serviço de IA não configurado. O administrador precisa publicar DG_AI_ENDPOINT."); return; }
     try {
-      const cfgRes = await originalFetch(endpoint.replace(/\\/$/, "") + "/auth/config");
+      const cfgRes = await originalFetch(endpoint.replace(/\/$/, "") + "/auth/config");
       const cfg = await cfgRes.json();
       if (!cfgRes.ok || !cfg.clientId) throw new Error(cfg.error || "OAuth Client ID não configurado no Worker.");
       await new Promise((resolve, reject) => {
