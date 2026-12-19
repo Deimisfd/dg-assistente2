@@ -953,6 +953,13 @@
   $("#sideNewChat").addEventListener("click", () => { newChat(); closeSidebar(); });
   $("#sideLibrary").addEventListener("click", () => { show("prompts"); closeSidebar(); });
   $("#sideCreate").addEventListener("click", () => { show("tools"); closeSidebar(); });
+  $("#sidePlugins").addEventListener("click", () => { show("plugins"); closeSidebar(); });
+  $("#sideGoogleLogin").addEventListener("click", () => {
+    const connectButton = $("#googleConnect");
+    show("settings");
+    closeSidebar();
+    if (connectButton) connectButton.click();
+  });
   $("#sideHistory").addEventListener("click", () => {
     show("prompts");
     document.querySelectorAll(".sidebar .side-link").forEach(el => el.classList.remove("active"));
