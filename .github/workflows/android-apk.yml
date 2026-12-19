@@ -273,11 +273,7 @@ jobs:
       - name: Publicar APK para download direto no GitHub
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-apk-latest
-          name: DG IA Android — última compilação
-          body: APK Android gerado pelo workflow Android APK da branch main. Consulte a aba Actions para ver os logs da compilação.
-          prerelease: true
-          make_latest: false
+          tag_name: ultima
           files: build-output/android/DG-IA.apk
           overwrite_files: true
         env:
