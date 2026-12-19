@@ -68,6 +68,22 @@ jobs:
       - name: Compilar Windows portátil
         run: npm run build:win:portable
 
+      - name: Guardar Windows portátil x64
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path 'build-output/windows/portable' | Out-Null
+          Copy-Item 'dist/DG-Portatil.exe' 'build-output/windows/portable/DG-Portatil.exe' -Force
+
+      - name: Compilar Windows portátil ARM64
+        run: npm run build:win:portable:arm64
+
+      - name: Validar e guardar Windows portátil ARM64
+        shell: pwsh
+        run: |
+          $file = 'dist/DG-Portatil.exe'
+          if (!(Test-Path $file) -or (Get-Item $file).Length -eq 0) { throw 'DG-Portatil.exe ARM64 não foi gerado.' }
+          Copy-Item $file 'build-output/windows/portable/DG-Portatil-arm64.exe' -Force
+
       - name: Validar executável portátil
         shell: pwsh
         run: |
@@ -84,14 +100,14 @@ jobs:
         name: Guardar EXE portátil
         with:
           name: DG-Windows-Portatil
-          path: build-output/windows/portable/DG-Portatil.exe
+          path: build-output/windows/portable/*.exe
           if-no-files-found: error
           retention-days: 14
       - name: Anexar versão portátil à Release principal
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ultima
-          files: build-output/windows/portable/DG-Portatil.exe
+          files: build-output/windows/portable/*.exe
           overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
