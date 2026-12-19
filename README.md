@@ -179,9 +179,9 @@ Encontrou um problema? Você pode falar diretamente pelo [WhatsApp Business do D
 
 ## Cronograma oficial de atualizações
 
-O único cronograma oficial vigente está em [docs/CRONOGRAMA-DE-ATUALIZACOES.md](docs/CRONOGRAMA-DE-ATUALIZACOES.md) e cobre o período de 2027 a 2047. **Todas as atualizações são planejadas para as 03h00 (horário de Brasília), no quinto dia útil permitido de cada mês**, após considerar feriados e datas bloqueadas.
+O único cronograma oficial vigente está em [docs/CRONOGRAMA-DE-ATUALIZACOES.md](docs/CRONOGRAMA-DE-ATUALIZACOES.md) e cobre o período de 2027 a 2047. **Todas as atualizações são planejadas para o quinto dia útil permitido de cada mês, com início preferencial às 03h00 e conclusão até 04h00 (horário de Brasília)**, após considerar feriados e datas bloqueadas.
 
-A revisão anual da documentação do GitHub também ocorre junto à atualização de janeiro: **no quinto dia útil de janeiro, às 03h00**, incluindo README, documentos, instruções, links e conferência dos artefatos disponíveis. O horário busca menor movimento, mas não garante que o GitHub esteja sem usuários.
+A revisão anual da documentação do GitHub também ocorre junto à atualização de janeiro: **no quinto dia útil de janeiro, entre 03h00 e 04h00**, incluindo README, documentos, instruções, links e conferência dos artefatos disponíveis. O horário busca menor movimento, mas não garante que o GitHub esteja sem usuários.
 
 O documento registra ainda a evolução gradual dos recursos e pagamentos: sem planos pagos ou níveis comerciais de utilização entre 2027 e 2037; implantação gradual entre 2038 e 2047. A integração do Mercado Pago está prevista para a última remessa de 2047. O cronograma é planejamento, não garantia de publicação automática.
 
