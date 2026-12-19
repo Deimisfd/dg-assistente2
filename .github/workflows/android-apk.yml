@@ -43,7 +43,7 @@ jobs:
           for f in package.json capacitor.config.json www/index.html www/termos.html www/privacidade.html www/mapa-legal-internacional.html www/i18n/en-us.html www/i18n/es.html www/i18n/fr.html www/i18n/de.html www/js/legal-consent.js www/shim.js android-extra/java/DgInteractionService.java android-extra/java/DgSessionService.java android-extra/java/DgSession.java android-extra/java/DgMediaNotificationListener.java android-extra/xml/dg_interaction.xml; do
             test -f "$f" || { echo "::error::Arquivo obrigatório ausente: $f"; exit 1; }
           done
-          if grep -Eq 'navigator\\.geolocation|getCurrentPosition' www/js/app.js www/*.js; then
+          if grep -Eq 'navigator[.]geolocation|getCurrentPosition' www/js/app.js www/*.js; then
             echo "::error::Foi encontrada chamada de geolocalização no cliente."
             exit 1
           fi
