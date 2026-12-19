@@ -1,6 +1,6 @@
 # Política de Privacidade e Proteção de Dados — DG IA
 
-**Versão inicial: 18 de dezembro de 2026**
+**Versão inicial: 19 de dezembro de 2026**
 
 > **STATUS DO PROJETO: EM DESENVOLVIMENTO.** O DG IA ainda não é uma versão final; recursos podem estar incompletos, instáveis, indisponíveis ou apresentar erros. Os fluxos de dados descritos abaixo são condicionais e precisam ser confirmados contra a implantação real antes de oferecer o serviço ao público.
 
@@ -184,3 +184,12 @@ As fontes comparativas auxiliam a localizar normas, mas não substituem o texto 
 ## 16. Inventário internacional por jurisdição
 
 A lista detalhada com quatro referências legais selecionadas por cada jurisdição solicitada está em [Mapa internacional de referências legais](MAPA-LEGAL-INTERNACIONAL.md). Ela diferencia leis gerais, setoriais, estaduais/provinciais e normas com vigência escalonada. A seleção é informativa e não representa todas as leis existentes nem afirma que todas se aplicam ao DG IA.
+
+
+## 17. Verificação de identidade, biometria e medidas de conta
+
+O DG IA não estabelece, nesta política, coleta obrigatória e universal de reconhecimento facial, impressão digital ou CPF/documento nacional. Esses dados não devem ser solicitados por padrão. Antes de qualquer recurso de verificação de identidade, o controlador deverá documentar finalidade específica, necessidade, proporcionalidade, base legal, retenção, segurança, fornecedores, transferências internacionais e alternativas menos invasivas. Dados biométricos usados para identificar uma pessoa podem receber proteção reforçada em diversas jurisdições.
+
+Se uma verificação de idade ou identidade vier a ser necessária em um mercado específico, deverá ser implementada somente após análise jurídica e técnica local, com coleta mínima, transparência, controles de acesso, prazo de eliminação e alternativa adequada quando disponível. Não reutilizar os dados para publicidade, perfilamento ou treinamento de modelos sem fundamento separado e informação clara.
+
+A conta não será desativada automaticamente e sem revisão apenas por uma detecção ou denúncia. Medidas de segurança devem ser proporcionais ao risco, documentadas e acompanhadas de aviso e canal de contestação quando isso não comprometer investigação, segurança ou obrigação legal. Suspensão emergencial pode ser temporária e sujeita a revisão.
