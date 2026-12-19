@@ -181,3 +181,12 @@ A localização internacional da DG IA deverá avançar gradualmente em lotes at
 - 2041–2047: continuidade da expansão e atualização de divisões administrativas.
 
 O cronograma é uma meta de planejamento, não uma confirmação de implementação ou promessa de disponibilidade em datas futuras. Cada lote só poderá ser anunciado como publicado após implementação, testes e verificação dos artefatos correspondentes.
+
+
+## Revisão complementar — gateway único e limites de contas (19/12/2026)
+
+- Prioridade: desenhar/implementar e validar gateway central no Cloudflare Worker, para que o usuário use os modelos configurados dentro do DG IA sem acessar sites externos dos provedores.
+- Credenciais dos provedores permanecem protegidas no servidor; o gateway não elimina a necessidade de credenciais e contratos/limites próprios de cada provedor.
+- Política planejada: até três contas por pessoa. Registros adicionais/sinais de abuso passam por verificação e revisão; não aplicar banimento automático por diferenças de nome/e-mail, IP ou dispositivo compartilhado. Prever aviso, revisão humana e contestação.
+- Prazo de prioridade: 19/12/2026. Itens finais e revisão: quinto dia útil de abril de 2027, 08/04/2027, 03:00–04:00 (America/Sao_Paulo).
+- Este cronograma é planejamento. Não comprova implementação, compilação, publicação ou deploy.
