@@ -58,7 +58,7 @@ jobs:
           if ($raw -match 'window\.DG_CONFIG\s*=\s*(\{.*\})\s*;?') {
             try { $config = $matches[1] | ConvertFrom-Json -AsHashtable } catch { $config = @{} }
           }
-          $config.aiEndpoint = $env:DG_AI_ENDPOINT
+          if (-not [string]::IsNullOrWhiteSpace($env:DG_AI_ENDPOINT)) { $config.aiEndpoint = $env:DG_AI_ENDPOINT }
           $json = $config | ConvertTo-Json -Compress
           Set-Content -Path 'www/config.js' -Value "window.DG_CONFIG = $json;" -Encoding utf8
 
