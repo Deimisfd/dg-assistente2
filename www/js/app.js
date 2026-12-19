@@ -785,7 +785,7 @@
     if (!m) return;
     wakeMode = false;
     const cmd = (m[2] || "").trim();
-    if (cmd) { pending = cmd; input.value = cmd; }
+    if (cmd) { forceVoiceReply = true; settings.speak = true; store.set("settings", settings); if ($("#setSpeak")) $("#setSpeak").checked = true; pending = cmd; input.value = cmd; }
     else { beep(); wakeAck = true; }
   }
 
@@ -1069,6 +1069,7 @@
     store.set("activeChatId", activeChatId);
     store.set("chats", chats);
     store.set("history", history);
+    scheduleCloudChatSync();
     logEl.textContent = ""; input.value = ""; updateSuggestions(); greet(); show("chat"); renderSidebarChats();
     if (cloudAudio) { cloudAudio.pause(); cloudAudio.src = ""; cloudAudio = null; }
     speaking = false; busy = false; pending = ""; setStatus("idle");
