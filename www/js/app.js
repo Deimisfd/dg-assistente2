@@ -250,6 +250,7 @@
       if (provider === "openai") piece = data.choices?.[0]?.delta?.content || "";
       else if (provider === "claude") piece = event === "content_block_delta" ? (data.delta?.text || "") : "";
       else if (provider === "gemini") piece = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+      else if (provider === "cloudflare") piece = data.response || data.output || data.text || "";
       if (piece) { answer += piece; if (onText) onText(answer); }
     };
     while (true) {
