@@ -6,6 +6,10 @@
 
 Este documento substitui o calendário anterior baseado em ciclos de 25 dias úteis e a previsão antiga de liberação em janeiro de 2037. O calendário define uma data-base recorrente; não significa que uma versão será publicada sem revisão, compilação e testes.
 
+## Exceção extraordinária — 19 de dezembro de 2026
+
+Foi autorizada uma publicação extraordinária nesta data, mesmo que não seja dia útil. Esta exceção atende à solicitação específica de antecipar a correção do botão de download e a atualização da página principal do repositório. Ela não altera a regra mensal do quinto dia útil para as próximas atualizações. A publicação dos pacotes continua condicionada à compilação e aos testes concluídos com sucesso.
+
 ## Regra mensal
 
 - A data-base de cada mês é o **quinto dia útil**, contando segunda a sexta-feira.
