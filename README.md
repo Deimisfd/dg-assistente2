@@ -2,7 +2,8 @@
 
 **DG IA** é um assistente pessoal multiplataforma para conversa, voz local, comandos permitidos, prompts e plugins. Também oferece suporte à criação assistida de scripts para jogos e aplicativos. **Suporte:** [fale pelo WhatsApp Business](https://wa.me/5541995040923).
 
-**Versão da documentação:** 18 de dezembro de 2026.
+**Versão do aplicativo:** 1.3.1 (definida em `package.json`).  
+**Versão da documentação:** 19 de dezembro de 2026.
 
 > **STATUS DO PROJETO — EM DESENVOLVIMENTO / IN DEVELOPMENT**  
 > O DG IA ainda está em desenvolvimento. Algumas funções podem estar incompletas, instáveis, indisponíveis ou apresentar erros; a experiência ainda não corresponde necessariamente ao que as pessoas esperam de uma versão final. Downloads e presença no GitHub não significam que todos os recursos estejam prontos, testados ou garantidos. Use com essa limitação em mente.  
@@ -30,8 +31,10 @@ Para consultar a versão principal e mais unificada, entre em **Code / main** pe
 Os links abaixo abrem as compilações da branch `main`. Quando uma execução terminar com sucesso, abra a execução mais recente e baixe o arquivo na seção **Artifacts**. Os artefatos têm retenção temporária de 14 dias; depois desse prazo, precisam ser gerados novamente.
 
 ### Android
-- [⬇️ Baixar DG IA para Android — APK](https://github.com/Deimisfd/dg-assistente2/releases/download/android-apk-latest/DG-IA.apk)
-- [Ver compilação, logs e erros do APK](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
+- [⬇️ Abrir compilação Android para baixar o APK](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
+- [Ver logs e erros do APK](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml)
+
+**Como baixar:** abra a execução mais recente com status **Success**, role até **Artifacts** e baixe **DG-IA-Android-APK**. O GitHub entrega o artefato em ZIP; dentro dele está o arquivo `DG-IA.apk`. O link antigo de Releases foi removido desta seção porque a publicação do arquivo nessa página ainda não foi confirmada.
 
 ### Windows
 - [Baixar instalador — DG-Instalador-Setup.exe](https://github.com/Deimisfd/dg-assistente2/actions/workflows/windows-installer.yml)
@@ -55,7 +58,7 @@ Os links abaixo abrem as compilações da branch `main`. Quando uma execução t
 ## Instalação
 
 ### Android
-1. Abra o link de compilação Android, selecione a execução mais recente concluída com sucesso e baixe o APK em **Artifacts**.
+1. Abra [a compilação Android](https://github.com/Deimisfd/dg-assistente2/actions/workflows/android-apk.yml), selecione a execução mais recente com status **Success** e baixe **DG-IA-Android-APK** em **Artifacts**. Extraia o ZIP para obter `DG-IA.apk`.
 2. Abra o arquivo e permita a instalação para essa origem, se o Android solicitar.
 3. Conceda acesso ao microfone apenas se quiser usar voz.
 
