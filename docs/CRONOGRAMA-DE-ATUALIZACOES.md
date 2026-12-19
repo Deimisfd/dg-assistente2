@@ -21,10 +21,10 @@ Este documento substitui o calendário anterior baseado em ciclos de 25 dias út
 
 | Período | Objetivo |
 |---|---|
-| **2027–2036** | Atualizações mensais no quinto dia útil permitido; aperfeiçoar estabilidade, voz, recursos multimodais, vídeo, plugins, criação de apps/jogos, pesquisa, privacidade, desempenho e acessibilidade. |
-| **2037** | Continuar as atualizações pelo quinto dia útil permitido. A etapa planejada de expansão internacional deve ser concluída até **30 de novembro de 2037**, sujeita à tradução, revisão, testes e disponibilidade real dos pacotes. |
-| **2038–2040** | Aperfeiçoamento, manutenção, compatibilidade e segurança; iniciar, somente nesse período, a introdução gradual de limites de utilização e recursos pagos opcionais, após validação técnica, jurídica e operacional. Manter uma modalidade gratuita útil. |
-| **2041–2047** | Expandir e aperfeiçoar os recursos pagos opcionais, com novos níveis ou complementos quando sustentáveis; manter transparência de preços, renovação e cancelamento, controles parentais/adequação etária quando aplicáveis, segurança de pagamentos e uma experiência gratuita funcional. |
+| **2027–2036** | Atualizações mensais no quinto dia útil permitido; aperfeiçoar estabilidade, voz, recursos multimodais, vídeo, plugins, criação de apps/jogos, pesquisa, privacidade, desempenho e acessibilidade. Sem planos pagos ou níveis comerciais de utilização. |
+| **2037** | Continuar as atualizações pelo quinto dia útil permitido. A etapa planejada de expansão internacional deve ser concluída até **30 de novembro de 2037**, sujeita à tradução, revisão, testes e disponibilidade real dos pacotes. Continuar sem planos pagos ou níveis comerciais de utilização. |
+| **2038–2040** | Aperfeiçoamento, manutenção, compatibilidade e segurança; iniciar gradualmente os planos opcionais, os limites/níveis de utilização e os meios de pagamento, somente após validação técnica, jurídica e operacional. |
+| **2041–2047** | Continuar a implantação progressiva e aperfeiçoar os planos, limites e meios de pagamento até a última remessa de atualização de 2047, sem antecipar recursos que ainda não tenham sido implementados e testados. Manter uma modalidade gratuita útil. |
 
 ## Temas técnicos de referência
 
@@ -42,19 +42,19 @@ Os temas abaixo são prioridades de planejamento, não promessas de implementaç
 - **2036:** estabilização, auditoria, correção de falhas e revisão de documentação.
 - **2037–2047:** expansão internacional, manutenção, evolução técnica e revisões de segurança e compatibilidade conforme a capacidade real do projeto.
 
+## Planejamento gradual de planos, limites e pagamentos (2038–2047)
 
-## Planejamento de recursos pagos (2037–2047)
+A monetização e os limites comerciais de utilização só poderão começar a ser introduzidos a partir de 2038. O planejamento não significa que pagamentos, assinaturas ou limites já estejam implementados.
 
-A monetização será introduzida de forma gradual e condicionada à viabilidade técnica, legal e operacional. A previsão não significa que pagamentos ou assinaturas já estejam implementados.
-
-- **2027–2037:** não adicionar planos pagos, assinaturas nem limites de utilização pagos. Manter o funcionamento gratuito previsto para esse período.
-- **2038–2040:** começar a avaliar e, se estiver tudo pronto, introduzir gradualmente limites de utilização e recursos premium opcionais, como limites ampliados, processamento prioritário, ferramentas avançadas de criação e espaço adicional.
-- **2041–2047:** aperfeiçoar e ampliar gradualmente os limites e recursos pagos, se houver viabilidade, mantendo uma modalidade gratuita útil.
+- **2027–2037:** manter o DG IA sem planos pagos, assinaturas ou níveis comerciais de utilização. Não introduzir cobrança nesse período.
+- **2038–2040:** iniciar a implantação por etapas dos planos opcionais e dos limites/níveis de utilização. Avaliar e, quando estiver pronto, oferecer recursos como limites ampliados, processamento prioritário, ferramentas avançadas de criação e espaço adicional.
+- **2038–2040 — meios de pagamento:** preparar e, após testes e aprovação do provedor, disponibilizar gradualmente **Pix, cartão de crédito e cartão de débito**. A disponibilidade de cada método dependerá do país, do provedor de pagamentos, da moeda e das regras locais. No Brasil, planejar Pix e cartões; não anunciar um método como disponível antes de sua integração e validação.
+- **2041–2047:** ampliar e aperfeiçoar gradualmente os planos, limites e meios de pagamento em remessas sucessivas, até a última atualização planejada de 2047. Cada remessa deverá passar por testes de cobrança, confirmação, cancelamento, reembolso, segurança e compatibilidade antes de ser liberada.
 - Manter uma opção gratuita com utilidade real e informar claramente quais recursos são gratuitos e quais são pagos.
 - Exibir preço total, moeda, periodicidade, renovação automática quando houver, condições de teste, limites e política de reembolso antes da confirmação da compra.
 - Oferecer cancelamento simples e informações claras sobre cobrança e renovação; não usar telas enganosas, custos ocultos ou pressão para contratar.
 - Não vender dados pessoais nem condicionar privacidade ou segurança básica à assinatura. Proteger dados de pagamento por meio de provedores adequados; não armazenar dados completos de cartão no app.
-- Implementar pagamentos apenas após revisão jurídica e de conformidade nos países atendidos, incluindo regras de consumo, privacidade, impostos, idade e autorização de responsáveis quando exigidas.
+- Implementar pagamentos apenas após revisão jurídica e de conformidade nos países atendidos, incluindo regras de consumo, privacidade, impostos, idade e autorização de responsáveis quando exigidas. Para menores de idade, aplicar os requisitos legais e de consentimento dos responsáveis pertinentes.
 - Não ativar compras, assinaturas ou cobrança em versões de teste ou demonstrações.
 
 ## Processo de cada atualização
@@ -70,7 +70,7 @@ A monetização será introduzida de forma gradual e condicionada à viabilidade
 
 A matriz de validação pode incluir Android (APK), Windows (instalável e portátil), Linux (AppImage/DEB) e macOS (Intel/Apple Silicon), conforme os ambientes de compilação e testes disponíveis. Um workflow configurado não comprova que um instalador foi gerado, e um artefato de compilação não equivale automaticamente a uma Release pública.
 
-Não publicar chaves, tokens, senhas ou credenciais. Não marcar voz, Spotify, tradução, IA remota ou qualquer integração como funcional sem testar o fluxo real na plataforma correspondente.
+Não publicar chaves, tokens, senhas ou credenciais. Não marcar voz, Spotify, tradução, IA remota, pagamentos ou qualquer integração como funcional sem testar o fluxo real na plataforma correspondente.
 
 ## Limites e transparência
 
