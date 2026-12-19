@@ -85,8 +85,22 @@ jobs:
       - name: Instalar dependências Node
         run: npm install --no-audit --no-fund
 
-      - name: Compilar AppImage e DEB
+      - name: Compilar AppImage e DEB x64
         run: npm run build:linux
+
+      - name: Guardar pacotes Linux x64
+        run: |
+          set -euo pipefail
+          mkdir -p build-output/linux
+          cp dist/*linux-x64.deb dist/*linux-x64.AppImage build-output/linux/
+
+      - name: Compilar AppImage e DEB ARM64
+        run: npm run build:linux:arm64
+
+      - name: Guardar pacotes Linux ARM64
+        run: |
+          set -euo pipefail
+          cp dist/*linux-arm64.deb dist/*linux-arm64.AppImage build-output/linux/
 
       - name: Validar pacotes Linux
         run: |
@@ -107,9 +121,10 @@ jobs:
       - name: Separar saídas Linux
         run: |
           set -euo pipefail
-          mkdir -p build-output/linux
-          cp "dist/DG-IA-${VERSION}-linux-x64.deb" build-output/linux/
-          cp "dist/DG-IA-${VERSION}-linux-x64.AppImage" build-output/linux/
+          test -s "build-output/linux/DG-IA-${VERSION}-linux-x64.deb"
+          test -s "build-output/linux/DG-IA-${VERSION}-linux-x64.AppImage"
+          test -s "build-output/linux/DG-IA-${VERSION}-linux-arm64.deb"
+          test -s "build-output/linux/DG-IA-${VERSION}-linux-arm64.AppImage"
 
       - uses: actions/upload-artifact@v4
         name: Guardar pacotes Linux
