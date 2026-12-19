@@ -120,6 +120,37 @@ async function verifyTotp(secret, code) {
   for (let drift = -1; drift <= 1; drift++) if (await totpCode(secret, step + drift) === String(code)) return true;
   return false;
 }
+async function getStoredTotp(env, sub) {
+  const id = env.TWO_FACTOR.idFromName(String(sub));
+  const stub = env.TWO_FACTOR.get(id);
+  const response = await stub.fetch("https://dg-2fa.internal/get", { method: "POST" });
+  if (!response.ok) throw new Error("Não foi possível consultar o cadastro 2FA.");
+  const data = await response.json();
+  return data.secret || null;
+}
+async function putStoredTotp(env, sub, secret) {
+  const id = env.TWO_FACTOR.idFromName(String(sub));
+  const stub = env.TWO_FACTOR.get(id);
+  const response = await stub.fetch("https://dg-2fa.internal/put", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ secret }) });
+  if (!response.ok) throw new Error("Não foi possível salvar o cadastro 2FA.");
+}
+export class TwoFactorStore {
+  constructor(ctx, env) { this.ctx = ctx; this.env = env; }
+  async fetch(request) {
+    const path = new URL(request.url).pathname;
+    if (request.method === "POST" && path === "/get") {
+      const secret = await this.ctx.storage.get("totp-secret");
+      return Response.json({ secret: secret || null });
+    }
+    if (request.method === "POST" && path === "/put") {
+      const body = await request.json();
+      if (typeof body.secret !== "string" || body.secret.length > 512) return Response.json({ error: "Registro inválido." }, { status: 400 });
+      await this.ctx.storage.put("totp-secret", body.secret);
+      return Response.json({ ok: true });
+    }
+    return new Response("Not found", { status: 404 });
+  }
+}
 async function createSession(sub, email, env) {
   const uid = crypto.randomUUID();
   const now = Math.floor(Date.now() / 1000);
@@ -127,13 +158,13 @@ async function createSession(sub, email, env) {
   return { token, user: { email: email || "", id: uid }, expiresIn: 43200 };
 }
 async function authenticateGoogle(idToken, env) {
-  if (!env.GOOGLE_CLIENT_ID || !env.SESSION_SIGNING_SECRET || !env.TWO_FACTOR_KV) return { error: "Configure GOOGLE_CLIENT_ID, SESSION_SIGNING_SECRET e o armazenamento TWO_FACTOR_KV no Worker." };
+  if (!env.GOOGLE_CLIENT_ID || !env.SESSION_SIGNING_SECRET || !env.TWO_FACTOR) return { error: "Configure GOOGLE_CLIENT_ID, SESSION_SIGNING_SECRET e o armazenamento TWO_FACTOR no Worker." };
   if (typeof idToken !== "string" || idToken.length > 10000) return { error: "Credencial Google inválida." };
   const response = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(idToken));
   if (!response.ok) return { error: "O Google não validou a conta. Entre novamente." };
   const profile = await response.json();
   if (profile.aud !== env.GOOGLE_CLIENT_ID || !["https://accounts.google.com","accounts.google.com"].includes(profile.iss) || !(profile.email_verified === "true" || profile.email_verified === true) || !profile.sub) return { error: "A conta Google não corresponde ao aplicativo ou não está verificada." };
-  const stored = await env.TWO_FACTOR_KV.get("totp:" + profile.sub);
+  const stored = await getStoredTotp(env, profile.sub);
   if (stored) {
     const challengeToken = await signSession({ purpose: "2fa-login", uid: crypto.randomUUID(), sub: profile.sub, email: profile.email || "", exp: Math.floor(Date.now()/1000) + 300 }, env.SESSION_SIGNING_SECRET);
     return { twoFactorRequired: true, challengeToken, email: profile.email || "" };
@@ -154,9 +185,9 @@ async function verifyTwoFactor(body, env) {
   if (challenge.purpose === "2fa-setup") {
     secret = challenge.secret;
     if (!await verifyTotp(secret, body.code)) return { error: "Código incorreto. Confira o aplicativo autenticador e tente novamente." };
-    await env.TWO_FACTOR_KV.put("totp:" + challenge.sub, await encryptTotpSecret(secret, env.SESSION_SIGNING_SECRET));
+    await putStoredTotp(env, challenge.sub, await encryptTotpSecret(secret, env.SESSION_SIGNING_SECRET));
   } else {
-    const encryptedSecret = await env.TWO_FACTOR_KV.get("totp:" + challenge.sub);
+    const encryptedSecret = await getStoredTotp(env, challenge.sub);
     secret = encryptedSecret ? await decryptTotpSecret(encryptedSecret, env.SESSION_SIGNING_SECRET) : null;
     if (!secret || !await verifyTotp(secret, body.code)) return { error: "Código de dois fatores incorreto." };
   }
