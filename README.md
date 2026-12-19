@@ -73,7 +73,7 @@ Os arquivos abaixo foram conferidos na Release principal `ultima` em 19/12/2026.
 3. O Android pode solicitar que você autorize a instalação dessa origem nas configurações de segurança. Essa confirmação é controlada pelo Android e não deve ser contornada.
 
 ### Windows
-- **Instalável:** baixe `DG-Instalador-Setup.exe) pelo link direto acima e execute-o. O Windows pode solicitar confirmação pelo UAC ou exibir o SmartScreen. Não há suporte para ignorar essas proteções.
+- **Instalável:** baixe `DG-Instalador-Setup.exe` pelo link direto acima e execute-o. O Windows pode solicitar confirmação pelo UAC ou exibir o SmartScreen. Não há suporte para ignorar essas proteções.
 - **Portátil:** baixe `DG-Portatil.exe` pelo link direto acima e execute-o. Essa opção não realiza a instalação tradicional, mas o Windows ainda pode exibir alertas de segurança.
 
 ### macOS (iMac e MacBook)
