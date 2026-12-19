@@ -40,7 +40,7 @@
   let enabled = store.get("enabled", {});
   let customs = store.get("customs", []);
   let prompts = store.get("prompts", []);
-  let busy = false, speaking = false, status = "idle", pending = "";
+  let busy = false, speaking = false, status = "idle", pending = "", forceVoiceReply = false, cloudSyncTimer = null, cloudSyncChain = Promise.resolve();
   let wakeMode = false, wakeAck = false, wakeTimer = null, wakeFails = 0;
   const STANDALONE = !!document.querySelector('script[src="shim.js"]');
   let sample = null, dict = null, capsReady = false;
@@ -93,7 +93,65 @@
     chats = chats.slice(0, 30);
     store.set("chats", chats);
     renderSidebarChats();
+    scheduleCloudChatSync();
   }
+  function scheduleCloudChatSync() {
+    if (!window.DG_AUTH || !window.DG_AUTH.isAuthenticated()) return;
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      const payload = chats.slice(0, 30).map(chat => ({
+        id: String(chat.id || "").slice(0, 100),
+        title: String(chat.title || "Novo chat").slice(0, 100),
+        updatedAt: Number(chat.updatedAt) || Date.now(),
+        history: (Array.isArray(chat.history) ? chat.history : []).slice(-60).map(m => ({
+          role: m.role === "user" ? "user" : "assistant",
+          text: String(m.text || "").slice(0, 12000),
+          links: Array.isArray(m.links) ? m.links.slice(0, 10) : []
+        }))
+      }));
+      cloudSyncChain = cloudSyncChain.catch(() => {}).then(() => fetch(window.DG_CONFIG.aiEndpoint, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "chats-save", chats: payload }),
+        signal: AbortSignal.timeout(20000)
+      })).then(async response => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+      }).catch(error => logErr("Sincronização do histórico: " + (error.message || error)));
+    }, 650);
+  }
+  async function loadCloudChats() {
+    const endpoint = window.DG_CONFIG && String(window.DG_CONFIG.aiEndpoint || "").trim();
+    if (!endpoint || !window.DG_AUTH || !window.DG_AUTH.isAuthenticated()) return;
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "chats-load" }),
+        signal: AbortSignal.timeout(20000)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
+      const remote = Array.isArray(data.chats) ? data.chats : [];
+      if (!remote.length) { scheduleCloudChatSync(); return; }
+      const byId = new Map();
+      [...remote, ...chats].forEach(chat => {
+        if (!chat || !chat.id) return;
+        const previous = byId.get(chat.id);
+        if (!previous || (Number(chat.updatedAt) || 0) > (Number(previous.updatedAt) || 0)) byId.set(chat.id, chat);
+      });
+      chats = Array.from(byId.values()).sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0,30);
+      if (!chats.some(chat => chat.id === activeChatId)) activeChatId = chats[0]?.id || activeChatId;
+      const current = chats.find(chat => chat.id === activeChatId);
+      if (current) {
+        history = Array.isArray(current.history) ? current.history.slice() : [];
+        store.set("activeChatId", activeChatId); store.set("history", history);
+        logEl.textContent = ""; if (history.length) history.forEach(renderMsg); else greet();
+        updateSuggestions();
+      }
+      store.set("chats", chats); renderSidebarChats();
+      scheduleCloudChatSync();
+    } catch (error) { logErr("Não foi possível carregar o histórico da conta: " + (error.message || error)); }
+  }
+  document.addEventListener("dg-google-authenticated", loadCloudChats);
+
   function renderSidebarChats() {
     const list = $("#sideChatList");
     if (!list) return;
@@ -325,7 +383,7 @@
         final = await callConfiguredAI(msgs, (partial) => { b.body.textContent = partial; });
       }
       final = final || "Não tenho uma resposta para isso.";
-      b.m.text = final; b.body.textContent = final; persist(); speak(final);
+      b.m.text = final; b.body.textContent = final; persist(); speak(final, forceVoiceReply);
     } catch (e) {
       logErr("IA: " + (e && (e.code || "") + " " + (e && e.message || e)));
       const msg = explain(e);
@@ -689,7 +747,7 @@
   function reply(r) {
     const text = typeof r === "string" ? r : String(r.text || "");
     push("assistant", text, typeof r === "object" ? r.links : [], typeof r === "object" ? r.image : null);
-    speak(text);
+    speak(text, forceVoiceReply);
   }
   async function send(text) {
     text = String(text || "").trim();
@@ -702,7 +760,7 @@
     setStatus("thinking");
     try { await route(text); }
     catch (e) { logErr("Falha geral: " + e.message); reply("Algo deu errado. Tente de novo."); }
-    finally { busy = false; if (!speaking) setStatus("idle"); armWake(800); }
+    finally { busy = false; forceVoiceReply = false; if (!speaking) setStatus("idle"); armWake(800); }
   }
 
   /* ---------- modo "DG": ouvir sempre e acordar pelo nome ---------- */
@@ -772,7 +830,7 @@
         dict.onFinal(({ text }) => {
           if (!text || !text.trim()) return;
           if (wakeMode) { handleWake(text); return; }
-          if (settings.handsfree) { pending = (pending + " " + text).trim(); input.value = pending; dict.stop().catch(() => {}); }
+          if (settings.handsfree) { forceVoiceReply = true; settings.speak = true; store.set("settings", settings); if ($("#setSpeak")) $("#setSpeak").checked = true; pending = (pending + " " + text).trim(); input.value = pending; dict.stop().catch(() => {}); }
           else { input.value = (input.value + " " + text).trim(); }
         });
         dict.onState(({ state, reason, message }) => {
