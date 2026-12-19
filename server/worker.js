@@ -449,7 +449,7 @@ export default {
       } catch (e) { return json({ error: "Falha ao gerar imagem no Workers AI." }, 502); }
     }
 
-    const provider = ["openai", "gemini", "cloudflare"].includes(body && body.provider) ? body.provider : "openai";
+    const provider = ["openai", "gemini", "cloudflare"].includes(body && body.provider) ? body.provider : "cloudflare";
     const msgs = Array.isArray(body && body.messages) ? body.messages.slice(-MAX_MESSAGES) : null;
     if (!msgs || !msgs.length) return json({ error: "Sem mensagens." }, 400);
     const clean = [];
