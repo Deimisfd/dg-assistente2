@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    timeout-minutes: 15
+    timeout-minutes: 25
     name: Gerar AppImage e pacote Debian
     runs-on: ubuntu-latest
     steps:
