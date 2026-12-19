@@ -171,8 +171,8 @@ export class TwoFactorStore {
         updatedAt: Number(chat.updatedAt) || Date.now(),
         history: (Array.isArray(chat.history) ? chat.history : []).slice(-24).map(message => ({
           role: message.role === "user" ? "user" : "assistant",
-          text: String(message.text || "").slice(0,4000),
-          links: Array.isArray(message.links) ? message.links.slice(0,5).filter(link => link && typeof link.url === "string" && /^https:\/\//i.test(link.url)).map(link => ({url:link.url.slice(0,1024),label:String(link.label || "").slice(0,100)})) : []
+          text: String(message.text || "").slice(0,3000),
+          links: Array.isArray(message.links) ? message.links.slice(0,2).filter(link => link && typeof link.url === "string" && /^https:\/\//i.test(link.url)).map(link => ({url:link.url.slice(0,512),label:String(link.label || "").slice(0,100)})) : []
         }))
       }));
       const oldIds = (await this.ctx.storage.get("conversation-index")) || [];
