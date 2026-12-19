@@ -62,7 +62,7 @@ Adicione abaixo uma entrada por incremento concluído. Uma tarefa planejada ou u
 
 | Data | Países/idiomas | Entrega e arquivos | Commit | Testes confirmados | Estado |
 |---|---|---|---|---|---|
-| 19/12/2026 | Global | Auditoria inicial e criação deste roadmap. | A registrar após gravação | Inspeção estática de `www/index.html` e `www/js/app.js`; não equivale a teste funcional. | Planejamento iniciado |
+| 19/12/2026 | Global | Auditoria inicial e criação deste roadmap. | `8913761719f3ea7ed5933ca7f3d21f520b140efb` | Inspeção estática de `www/index.html` e `www/js/app.js`; não equivale a teste funcional. | Planejamento iniciado |
 
 ## Critérios para marcar uma entrega como concluída
 
