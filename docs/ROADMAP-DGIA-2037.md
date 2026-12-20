@@ -17,6 +17,18 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Commit do incremento:** registrado pelo commit que adiciona este arquivo; SHA será confirmado após a gravação.
 - **Pendências:** validar compartilhamento de tela por plataforma; montar matriz de testes de voz; projetar armazenamento de arquivos sem confundir metadados com conteúdo; iniciar catálogo BCP 47/CLDR com fonte e revisão; adicionar testes automatizados apropriados.
 
+## Incremento executado — 20/12/2026: captura voluntária com prévia local
+
+- **Escopo:** primeira etapa funcional do compartilhamento de tela, sem transmitir conteúdo para serviços externos.
+- **Países/idiomas:** nenhum país ou lote de tradução neste incremento; interface em português brasileiro (pt-BR).
+- **Arquivos alterados:** `www/js/screen-share.js` (novo), `www/index.html` e este roadmap.
+- **Comportamento implementado:** botão inicia a captura somente após clique explícito; o seletor do navegador/sistema permite escolher aba, janela ou tela e cancelar; indicador de estado e prévia local ficam visíveis enquanto a captura está ativa; botão encerra as faixas; o evento `ended` e a saída da página também encerram a captura; erros de permissão, ausência de fonte e indisponibilidade apresentam mensagens de fallback. Captura de áudio foi desativada (`audio: false`).
+- **Limite importante:** nesta etapa, a tela fica somente em prévia local. Não é enviada à IA, não é gravada e não é armazenada. A integração do fluxo de vídeo com a conversa/IA ainda não foi implementada.
+- **Compatibilidade conhecida:** a implementação depende de `navigator.mediaDevices.getDisplayMedia` em contexto seguro e de suporte da plataforma. O `main.js` atual do Electron nega solicitações de permissão que não sejam exclusivamente de áudio; portanto, o compartilhamento no build Electron permanece bloqueado até uma integração nativa com seletor explícito e validação de permissões. Não alterei essa política nesta etapa. Plataformas sem API recebem fallback sem iniciar captura.
+- **Testes confirmados:** `node --check` no arquivo `www/js/screen-share.js` passou. Não há script de testes automatizados definido no `package.json`; não executei teste de navegador/dispositivo, compilação, APK, build Electron nem teste de integração com IA.
+- **Commit do código:** `b54245b6a47cb8be2fbf036b5afa21d50d82afaa` (controles e integração da interface); o módulo foi criado no commit `996f643d4178a7876c7e92c7ad116e796eed2af5`.
+- **Pendências:** validar a experiência em navegador real; implementar seletor nativo explícito no Electron sem seleção automática de fonte; desenhar e testar transporte seguro e consentido da captura para a IA; avaliar Android/iOS sem presumir suporte.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
