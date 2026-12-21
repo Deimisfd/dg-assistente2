@@ -29,6 +29,16 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Commit do código:** `b54245b6a47cb8be2fbf036b5afa21d50d82afaa` (controles e integração da interface); o módulo foi criado no commit `996f643d4178a7876c7e92c7ad116e796eed2af5`.
 - **Pendências:** validar a experiência em navegador real; implementar seletor nativo explícito no Electron sem seleção automática de fonte; desenhar e testar transporte seguro e consentido da captura para a IA; avaliar Android/iOS sem presumir suporte.
 
+## Incremento executado — 21/12/2026: testes automatizados do compartilhamento
+
+- **Escopo:** adicionar cobertura automatizada inicial para o módulo de compartilhamento local, sem alterar o comportamento de captura.
+- **Países/idiomas:** nenhum país ou lote de tradução; os textos de interface permanecem em pt-BR.
+- **Arquivos alterados:** `tests/screen-share.test.js` (novo), `package.json` (script `test:screen-share`) e este roadmap.
+- **Cobertura adicionada:** fallback quando `getDisplayMedia` não existe; comprovação de que a solicitação só ocorre após clique; confirmação de captura sem áudio; encerramento de faixa e limpeza da prévia pelo botão; tratamento de cancelamento/permissão negada.
+- **Testes:** o repositório agora disponibiliza `npm run test:screen-share` usando o test runner nativo do Node.js. Nesta execução, o código foi revisado e as gravações GitHub foram verificadas; o runner não foi executado neste ambiente, portanto nenhum teste automatizado é declarado como aprovado.
+- **Commits:** `ea6a826bd4f80f26dbc0562225b28a15a5e4deb6` (testes) e `34ff5e0009b723358244c5425fba7514ffc6b1ea` (script npm).
+- **Pendências:** executar `npm run test:screen-share` em ambiente com Node.js; adicionar cobertura para término pelo sistema e falhas de reprodução; testar navegador real; continuar a integração segura com IA e a compatibilidade Electron/Android.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
