@@ -30,6 +30,7 @@ function boot(getDisplayMedia) {
     screenSharePreview: createElement()
   };
   const window = { listeners: {}, addEventListener(name, callback) { this.listeners[name] = callback; } };
+  elements.screenShareStop.disabled = true;
   const navigator = getDisplayMedia === undefined
     ? {}
     : { mediaDevices: { getDisplayMedia } };
@@ -46,7 +47,7 @@ test("usa fallback quando getDisplayMedia não existe", async () => {
   await elements.screenShareStart.click();
   assert.match(elements.screenShareStatus.textContent, /indisponível/i);
   assert.equal(elements.screenShareStart.disabled, false);
-  assert.equal(elements.screenShareStop.disabled, false);
+  assert.equal(elements.screenShareStop.disabled, true);
 });
 
 test("inicia somente após clique e encerra todas as faixas pelo botão", async () => {
@@ -82,4 +83,27 @@ test("trata cancelamento/permissão negada sem manter captura", async () => {
   assert.match(elements.screenShareStatus.textContent, /cancelado ou permissão negada/i);
   assert.equal(elements.screenShareStart.disabled, false);
   assert.equal(elements.screenShareStop.disabled, true);
+});
+
+test("encerra a prévia quando a pessoa interrompe pelo seletor do sistema", async () => {
+  let endedHandler = null;
+  let stopped = 0;
+  const track = {
+    addEventListener(name, callback) {
+      if (name === "ended") endedHandler = callback;
+    },
+    stop() { stopped += 1; }
+  };
+  const stream = { getVideoTracks: () => [track], getTracks: () => [track] };
+  const { elements } = boot(async () => stream);
+
+  await elements.screenShareStart.click();
+  assert.equal(typeof endedHandler, "function");
+  endedHandler();
+
+  assert.equal(stopped, 1);
+  assert.equal(elements.screenSharePreview.srcObject, null);
+  assert.equal(elements.screenSharePreviewWrap.hidden, true);
+  assert.equal(elements.screenShareStop.disabled, true);
+  assert.match(elements.screenShareStatus.textContent, /encerrado pelo seletor/i);
 });
