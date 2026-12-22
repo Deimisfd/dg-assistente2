@@ -39,6 +39,16 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Commits:** `ea6a826bd4f80f26dbc0562225b28a15a5e4deb6` (testes) e `34ff5e0009b723358244c5425fba7514ffc6b1ea` (script npm).
 - **Pendências:** executar `npm run test:screen-share` em ambiente com Node.js; adicionar cobertura para término pelo sistema e falhas de reprodução; testar navegador real; continuar a integração segura com IA e a compatibilidade Electron/Android.
 
+## Incremento executado — 22/12/2026: robustez dos testes de encerramento
+
+- **Escopo:** corrigir a simulação do estado inicial do botão de encerrar nos testes e acrescentar cobertura do encerramento disparado pelo seletor do sistema.
+- **Países/idiomas:** nenhum país ou lote de tradução; testes sem alteração de conteúdo de interface, idioma original pt-BR mantido.
+- **Arquivo alterado:** `tests/screen-share.test.js`.
+- **Mudanças:** o mock agora começa com o botão de encerrar desativado, como no HTML real; o caso de fallback confirma que ele continua desativado; foi adicionado um caso para o evento `ended`, verificando a limpeza da prévia, a desativação do botão e a interrupção da faixa.
+- **Testes:** não executei `npm run test:screen-share` neste ambiente. A alteração foi revisada estaticamente e o conteúdo/commit foi relido no GitHub; aprovação dos testes permanece pendente.
+- **Commit:** `64f206dbdaea2eaa308ef2ea853cd2975e28c873`.
+- **Pendências:** executar os testes com Node.js; verificar o fluxo em navegador real; implementar seleção explícita segura no Electron antes de permitir captura nesse build. A documentação atual do Electron distingue a permissão `display-capture` de `media` e oferece `setDisplayMediaRequestHandler`; não alterei permissões do Electron sem desenhar o seletor e o consentimento nativos. Fontes: documentação oficial do Electron e MDN, consultadas em 22/12/2026.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
