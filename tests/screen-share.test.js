@@ -107,3 +107,26 @@ test("encerra a prévia quando a pessoa interrompe pelo seletor do sistema", asy
   assert.equal(elements.screenShareStop.disabled, true);
   assert.match(elements.screenShareStatus.textContent, /encerrado pelo seletor/i);
 });
+
+test("encerra a captura e limpa a prévia ao sair da página", async () => {
+  let stopped = 0;
+  const track = {
+    addEventListener() {},
+    stop() { stopped += 1; }
+  };
+  const stream = { getVideoTracks: () => [track], getTracks: () => [track] };
+  const { elements, window } = boot(async () => stream);
+
+  await elements.screenShareStart.click();
+  assert.equal(elements.screenSharePreview.srcObject, stream);
+  assert.equal(typeof window.listeners.pagehide, "function");
+
+  window.listeners.pagehide();
+
+  assert.equal(stopped, 1);
+  assert.equal(elements.screenSharePreview.srcObject, null);
+  assert.equal(elements.screenSharePreviewWrap.hidden, true);
+  assert.equal(elements.screenShareStart.disabled, false);
+  assert.equal(elements.screenShareStop.disabled, true);
+  assert.match(elements.screenShareStatus.textContent, /encerrado ao sair da página/i);
+});
