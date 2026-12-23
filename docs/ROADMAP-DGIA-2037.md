@@ -49,6 +49,17 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Commit:** `64f206dbdaea2eaa308ef2ea853cd2975e28c873`.
 - **Pendências:** executar os testes com Node.js; verificar o fluxo em navegador real; implementar seleção explícita segura no Electron antes de permitir captura nesse build. A documentação atual do Electron distingue a permissão `display-capture` de `media` e oferece `setDisplayMediaRequestHandler`; não alterei permissões do Electron sem desenhar o seletor e o consentimento nativos. Fontes: documentação oficial do Electron e MDN, consultadas em 22/12/2026.
 
+## Incremento executado — 23/12/2026: limpeza ao sair da página
+
+- **Escopo:** ampliar os testes automatizados do compartilhamento voluntário para verificar que a captura local é encerrada quando a página sai de cena.
+- **Países/idiomas:** nenhum país ou lote de tradução; interface original pt-BR mantida.
+- **Arquivo alterado:** `tests/screen-share.test.js`.
+- **Mudança:** novo teste simula o evento `pagehide` e verifica parada da faixa, remoção do `srcObject`, ocultação da prévia, reativação do botão de iniciar e desativação do botão de encerrar.
+- **Testes:** não executei o Node.js neste ambiente; o teste foi adicionado e o conteúdo foi relido no GitHub. Não há workflow de CI dedicado aos testes de compartilhamento entre os workflows atualmente listados; portanto, nenhuma aprovação automatizada é declarada.
+- **Commit do teste:** `13a8d488953ded66384dfdc1d42e9c6808c011b3`.
+- **Compatibilidade Electron investigada:** a documentação oficial atual descreve a permissão `display-capture` e `setDisplayMediaRequestHandler`; a captura depende de escolha de fonte, e conceder automaticamente a primeira fonte não é apropriado. O projeto declara Electron `33.2.0`; não alterei `main.js` sem confirmar a API disponível nessa versão e desenhar um seletor com escolha explícita. A documentação atual também aponta limitações do PipeWire no Linux. Referências públicas consultadas em 23/12/2026: documentação Electron de sessão e desktopCapturer.
+- **Pendências:** testar `npm run test:screen-share` num ambiente Node.js; adicionar execução no CI em incremento separado; confirmar a API compatível com Electron 33.2.0; implementar seletor nativo que apresente opções e só conceda a fonte escolhida; manter áudio de captura desativado até consentimento específico.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
