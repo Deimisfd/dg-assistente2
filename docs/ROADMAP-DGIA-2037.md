@@ -60,6 +60,17 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Compatibilidade Electron investigada:** a documentação oficial atual descreve a permissão `display-capture` e `setDisplayMediaRequestHandler`; a captura depende de escolha de fonte, e conceder automaticamente a primeira fonte não é apropriado. O projeto declara Electron `33.2.0`; não alterei `main.js` sem confirmar a API disponível nessa versão e desenhar um seletor com escolha explícita. A documentação atual também aponta limitações do PipeWire no Linux. Referências públicas consultadas em 23/12/2026: documentação Electron de sessão e desktopCapturer.
 - **Pendências:** testar `npm run test:screen-share` num ambiente Node.js; adicionar execução no CI em incremento separado; confirmar a API compatível com Electron 33.2.0; implementar seletor nativo que apresente opções e só conceda a fonte escolhida; manter áudio de captura desativado até consentimento específico.
 
+## Incremento executado — 24/12/2026: CI para testes de compartilhamento
+
+- **Escopo:** automatizar a execução dos testes unitários existentes de compartilhamento de tela em pushes e pull requests que alterem os arquivos relevantes, além de permitir execução manual.
+- **Países/idiomas:** nenhum país ou lote de tradução; interface e roadmap permanecem em pt-BR.
+- **Arquivos alterados:** `.github/workflows/screen-share-tests.yml` (novo) e este roadmap.
+- **Mudança:** workflow restrito a `main`, com permissão somente de leitura do conteúdo, Node.js 22 e comando `npm run test:screen-share`. Não instala dependências, não publica artefatos e não usa secrets.
+- **Testes executados nesta execução:** `node --test tests/screen-share.test.js` passou em cópias de trabalho locais dos arquivos atuais recuperados do GitHub: **5 testes aprovados, 0 falhas**. O comando foi executado com Node.js 22.16.0. Essa execução local não substitui a confirmação de CI no próprio GitHub.
+- **Commits:** `cdaa6f1ba538dd0c006a8104623330df731e082e` (workflow); commit do roadmap será registrado após esta gravação.
+- **Limitações e pendências:** ainda não há resultado de execução do GitHub Actions confirmado neste registro; verificar a execução associada ao commit. O build Electron segue sem suporte ao compartilhamento: `main.js` libera apenas pedidos de microfone e nega as demais permissões. Não conceder a primeira fonte automaticamente. A documentação oficial do Electron descreve `display-capture` separadamente de `media` e disponibiliza `setDisplayMediaRequestHandler`; a seleção da fonte deve continuar explícita e não pode ser inferida a partir do primeiro item. Referências consultadas em 24/12/2026: [Electron session](https://www.electronjs.org/docs/latest/api/session) e [Electron desktopCapturer](https://www.electronjs.org/docs/latest/api/desktop-capturer).
+- **Estado:** workflow criado; execução remota pendente; sem publicação de binários/releases e sem alteração de credenciais.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
