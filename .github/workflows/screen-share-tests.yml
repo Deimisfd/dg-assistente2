@@ -1,0 +1,35 @@
+name: Testes de compartilhamento de tela
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "www/js/screen-share.js"
+      - "tests/screen-share.test.js"
+      - "package.json"
+      - ".github/workflows/screen-share-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "www/js/screen-share.js"
+      - "tests/screen-share.test.js"
+      - "package.json"
+      - ".github/workflows/screen-share-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screen-share-tests:
+    name: Node.js — testes de compartilhamento
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Executar testes
+        run: npm run test:screen-share
