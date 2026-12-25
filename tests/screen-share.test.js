@@ -31,6 +31,7 @@ function boot(getDisplayMedia) {
   };
   const window = { listeners: {}, addEventListener(name, callback) { this.listeners[name] = callback; } };
   elements.screenShareStop.disabled = true;
+  elements.screenSharePreviewWrap.hidden = true;
   const navigator = getDisplayMedia === undefined
     ? {}
     : { mediaDevices: { getDisplayMedia } };
