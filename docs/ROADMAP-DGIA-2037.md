@@ -84,6 +84,10 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Próxima etapa:** acompanhar a conclusão do workflow e, em incremento separado, avaliar um seletor Electron compatível com a versão declarada e com escolha explícita da pessoa usuária.
 - **Estado:** teste adicionado; CI remoto aguardando início/conclusão; sem publicação de binários ou alteração de credenciais.
 
+
+- **Resultado CI apurado após a primeira execução:** a execução `51831978029` falhou em 25/12/2026: 5 testes passaram e o novo teste falhou porque o mock de teste não representava o estado inicial real do HTML (`screenSharePreviewWrap.hidden` começa como `true`). O código de captura não foi alterado. Corrigi o estado inicial do mock no commit `ae7d798363ca43ed44c5dd63a00dc56da5a0d84a`.
+- **Reexecução após a correção:** workflow [51832056867](https://github.com/Deimisfd/dg-assistente2/actions/runs/51832056867) foi iniciado para o commit `ae7d798363ca43ed44c5dd63a00dc56da5a0d84a`; estava `queued` na última consulta. Resultado final ainda não confirmado.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
