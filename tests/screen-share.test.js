@@ -76,6 +76,25 @@ test("inicia somente após clique e encerra todas as faixas pelo botão", async 
   assert.match(elements.screenShareStatus.textContent, /encerrado por você/i);
 });
 
+test("interrompe todas as faixas se o seletor não retornar vídeo", async () => {
+  let stopped = 0;
+  const audioLikeTrack = { stop() { stopped += 1; } };
+  const stream = {
+    getVideoTracks: () => [],
+    getTracks: () => [audioLikeTrack]
+  };
+  const { elements } = boot(async () => stream);
+
+  await elements.screenShareStart.click();
+
+  assert.equal(stopped, 1);
+  assert.equal(elements.screenSharePreview.srcObject, null);
+  assert.equal(elements.screenSharePreviewWrap.hidden, true);
+  assert.equal(elements.screenShareStart.disabled, false);
+  assert.equal(elements.screenShareStop.disabled, true);
+  assert.match(elements.screenShareStatus.textContent, /não foi possível iniciar/i);
+});
+
 test("trata cancelamento/permissão negada sem manter captura", async () => {
   const error = Object.assign(new Error("permission denied"), { name: "NotAllowedError" });
   const { elements } = boot(async () => { throw error; });
