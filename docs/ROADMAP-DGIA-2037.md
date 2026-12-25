@@ -71,6 +71,19 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Limitações e pendências:** ainda não há resultado de execução do GitHub Actions confirmado neste registro; verificar a execução associada ao commit. O build Electron segue sem suporte ao compartilhamento: `main.js` libera apenas pedidos de microfone e nega as demais permissões. Não conceder a primeira fonte automaticamente. A documentação oficial do Electron descreve `display-capture` separadamente de `media` e disponibiliza `setDisplayMediaRequestHandler`; a seleção da fonte deve continuar explícita e não pode ser inferida a partir do primeiro item. Referências consultadas em 24/12/2026: [Electron session](https://www.electronjs.org/docs/latest/api/session) e [Electron desktopCapturer](https://www.electronjs.org/docs/latest/api/desktop-capturer).
 - **Estado:** workflow criado; execução remota pendente; sem publicação de binários/releases e sem alteração de credenciais.
 
+## Incremento executado — 25/12/2026: faixa de vídeo ausente
+
+- **Escopo:** cobrir a falha em que o seletor retorna um MediaStream sem faixa de vídeo; confirmar que todas as faixas eventualmente entregues são interrompidas e que a prévia não é exibida.
+- **Países/idiomas:** nenhum país ou lote de tradução; textos de interface existentes permanecem em pt-BR.
+- **Arquivo alterado:** `tests/screen-share.test.js`.
+- **Mudança:** adicionado teste automatizado que simula stream sem faixa de vídeo, mas com outra faixa, e verifica parada da faixa, ausência de prévia, restauração do botão de iniciar e manutenção do botão de encerrar desativado.
+- **Testes:** o arquivo de teste foi publicado e relido no GitHub. O workflow `.github/workflows/screen-share-tests.yml` foi disparado para o commit `511c3c224fab992d0895f701a42552fcc09b6d0c`, mas estava em estado `queued` na última consulta; portanto, ainda não há resultado de execução a declarar. A execução anterior bem-sucedida em 24/12 pertence a outro commit e não valida esta nova alteração.
+- **Commit do teste:** `511c3c224fab992d0895f701a42552fcc09b6d0c`.
+- **Execução CI pendente:** [GitHub Actions run 51831978029](https://github.com/Deimisfd/dg-assistente2/actions/runs/51831978029).
+- **Limitações:** não foi realizado teste em navegador/dispositivo nem compilação Electron/Android. O compartilhamento no Electron continua bloqueado pelo tratamento atual de permissões; a implementação não foi alterada nesta etapa.
+- **Próxima etapa:** acompanhar a conclusão do workflow e, em incremento separado, avaliar um seletor Electron compatível com a versão declarada e com escolha explícita da pessoa usuária.
+- **Estado:** teste adicionado; CI remoto aguardando início/conclusão; sem publicação de binários ou alteração de credenciais.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
