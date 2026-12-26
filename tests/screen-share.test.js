@@ -150,3 +150,11 @@ test("encerra a captura e limpa a prévia ao sair da página", async () => {
   assert.equal(elements.screenShareStop.disabled, true);
   assert.match(elements.screenShareStatus.textContent, /encerrado ao sair da página/i);
 });
+
+test("mantém a captura de tela bloqueada no Electron até existir seletor nativo explícito", () => {
+  const mainSource = fs.readFileSync("main.js", "utf8");
+
+  assert.match(mainSource, /if\s*\(!requestsAudio\)\s*\{\s*callback\(false\);\s*return;\s*\}/);
+  assert.match(mainSource, /return\s+requestsAudio\s*&&\s*microphonePermissionGranted\s*;/);
+  assert.doesNotMatch(mainSource, /callback\(true\)\s*;[^}]*display-capture/i);
+});
