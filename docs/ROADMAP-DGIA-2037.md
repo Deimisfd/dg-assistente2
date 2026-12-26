@@ -88,6 +88,18 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Resultado CI apurado após a primeira execução:** a execução `51831978029` falhou em 25/12/2026: 5 testes passaram e o novo teste falhou porque o mock de teste não representava o estado inicial real do HTML (`screenSharePreviewWrap.hidden` começa como `true`). O código de captura não foi alterado. Corrigi o estado inicial do mock no commit `ae7d798363ca43ed44c5dd63a00dc56da5a0d84a`.
 - **Reexecução após a correção:** workflow [51832056867](https://github.com/Deimisfd/dg-assistente2/actions/runs/51832056867) foi iniciado para o commit `ae7d798363ca43ed44c5dd63a00dc56da5a0d84a`; estava `queued` na última consulta. Resultado final ainda não confirmado.
 
+## Incremento executado — 26/12/2026: regressão da política de captura no Electron
+
+- **Escopo:** adicionar um teste de regressão estático para garantir que o Electron continue negando solicitações de mídia que não sejam exclusivamente de áudio enquanto não existir seletor nativo explícito de tela.
+- **Países/idiomas:** nenhum país ou lote de tradução; documentação e interface permanecem em pt-BR.
+- **Arquivo alterado:** `tests/screen-share.test.js`.
+- **Mudança:** novo teste lê `main.js` e verifica que pedidos não classificados como áudio são negados e que a verificação de permissão continua vinculada à autorização temporária de microfone. Isso impede que a etapa de teste seja confundida com autorização de captura; nenhum comportamento de produção foi alterado.
+- **Testes confirmados anteriormente:** a execução GitHub Actions `51832056867`, referente ao commit `ae7d798363ca43ed44c5dd63a00dc56da5a0d84a`, concluiu com sucesso: **6 testes aprovados, 0 falhas**. Logs do job confirmam `npm run test:screen-share` em Node.js 22.24.0.
+- **Teste do incremento atual:** o arquivo de teste foi gravado no commit `31eea7e0cc56042a0eb781c46bd62b3944e534d8`. Na última consulta, ainda não havia execução GitHub Actions associada a esse commit; portanto, o novo sétimo teste ainda não está confirmado como executado.
+- **Limitações:** teste estático de política, não substitui teste de permissão real nem valida seletor de fontes. O Electron continua sem compartilhamento de tela habilitado, intencionalmente. A documentação oficial consultada em 26/12/2026 informa que `setDisplayMediaRequestHandler` pode conceder fontes e que `useSystemPicker` é experimental e limitado a macOS 15+; conceder automaticamente a primeira fonte seria inseguro. Fontes: [Electron session](https://www.electronjs.org/docs/latest/api/session) e [Electron desktopCapturer](https://www.electronjs.org/docs/latest/api/desktop-capturer).
+- **Próxima etapa:** validar a execução do sétimo teste; depois desenhar um seletor nativo com escolha explícita, sem conceder fontes automaticamente, antes de alterar permissões do Electron.
+- **Estado:** teste de regressão publicado; execução remota pendente; nenhum binário/release publicado e nenhuma credencial alterada.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
