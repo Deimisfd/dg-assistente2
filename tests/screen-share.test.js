@@ -158,3 +158,12 @@ test("mantém a captura de tela bloqueada no Electron até existir seletor nativ
   assert.match(mainSource, /return\s+requestsAudio\s*&&\s*microphonePermissionGranted\s*;/);
   assert.doesNotMatch(mainSource, /callback\(true\)\s*;[^}]*display-capture/i);
 });
+
+test("nega display-capture separadamente da autorização de microfone no Electron", () => {
+  const mainSource = fs.readFileSync("main.js", "utf8");
+  const permissionClassifier = mainSource.match(/const requestsAudio = ([\s\S]*?);\s*if\s*\(!requestsAudio\)/);
+  assert.ok(permissionClassifier, "classificador de permissões deve existir");
+  assert.doesNotMatch(permissionClassifier[1], /display-capture/i);
+  assert.match(mainSource, /if\s*\(!requestsAudio\)\s*\{\s*callback\(false\);\s*return;\s*\}/);
+  assert.match(mainSource, /return\s+requestsAudio\s*&&\s*microphonePermissionGranted\s*;/);
+});
