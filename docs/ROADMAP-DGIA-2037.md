@@ -100,6 +100,19 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Próxima etapa:** validar a execução do sétimo teste; depois desenhar um seletor nativo com escolha explícita, sem conceder fontes automaticamente, antes de alterar permissões do Electron.
 - **Estado:** teste de regressão publicado; execução remota pendente; nenhum binário/release publicado e nenhuma credencial alterada.
 
+## Incremento executado — 27/12/2026: regressão explícita para display-capture no Electron
+
+- **Escopo:** acrescentar um teste de regressão dedicado para assegurar que a permissão `display-capture` não seja confundida com autorização de microfone no Electron.
+- **Países/idiomas:** nenhum país ou lote de tradução; idioma original pt-BR mantido.
+- **Arquivo alterado:** `tests/screen-share.test.js`.
+- **Mudança:** novo teste confirma que o classificador `requestsAudio` não inclui `display-capture`, que solicitações fora do conjunto de áudio são negadas pelo handler e que a verificação de permissão continua condicionada à autorização temporária do microfone. Nenhuma permissão de produção foi ampliada.
+- **Commit do teste:** `822f0847a61854d16c486b4db20a5daa0018edb1`.
+- **Testes confirmados nesta execução:** não foi possível confirmar uma nova execução do workflow para este commit. A consulta das execuções associadas ao SHA não retornou execução do workflow de compartilhamento; os sete testes aprovados em 26/12 pertencem a outro commit e não validam este teste novo. Portanto, o incremento atual está publicado, mas seu teste ainda aguarda execução no GitHub Actions ou em Node.js local.
+- **Auditoria pública atualizada em 27/12/2026:** a documentação oficial do Electron descreve `display-capture` como permissão separada de `media`, informa que `setDisplayMediaRequestHandler` deve decidir a fonte e registra que `useSystemPicker` é experimental e limitado a macOS 15+ quando disponível. Não é seguro conceder automaticamente a primeira fonte retornada por `desktopCapturer`. Fontes: [Electron — Breaking Changes](https://www.electronjs.org/docs/latest/breaking-changes), [Electron — session](https://www.electronjs.org/docs/latest/api/session) e [Electron — desktopCapturer](https://www.electronjs.org/docs/latest/api/desktop-capturer).
+- **Limitações:** o projeto declara Electron `^33.2.0`; ainda não confirmei por teste de execução a API disponível na versão instalada nem um seletor explícito multiplataforma. O Electron continua negando captura de tela; navegador segue oferecendo somente prévia local. Não houve teste em dispositivo, compilação ou publicação de binário.
+- **Próxima etapa:** verificar o resultado do workflow para este commit; em seguida, elaborar uma interface de seleção de fontes com escolha humana explícita e cancelamento antes de alterar o handler do processo principal.
+- **Estado:** teste publicado; validação automatizada deste incremento pendente; sem alteração de secrets, tokens ou credenciais.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
