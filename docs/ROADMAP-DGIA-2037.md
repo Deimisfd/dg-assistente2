@@ -113,6 +113,20 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Próxima etapa:** verificar o resultado do workflow para este commit; em seguida, elaborar uma interface de seleção de fontes com escolha humana explícita e cancelamento antes de alterar o handler do processo principal.
 - **Estado:** teste publicado; validação automatizada deste incremento pendente; sem alteração de secrets, tokens ou credenciais.
 
+
+## Incremento executado — 28/12/2026: garantia de prévia local
+
+- **Escopo:** acrescentar uma regressão automatizada para impedir que o módulo de compartilhamento de tela passe a transmitir ou gravar conteúdo sem uma etapa explícita de arquitetura e consentimento.
+- **Países/idiomas:** nenhum país ou lote de tradução; idioma original pt-BR mantido.
+- **Arquivo alterado:** `tests/screen-share.test.js`.
+- **Mudança:** novo teste estático verifica que o módulo de prévia local não introduza chamadas `fetch`, `XMLHttpRequest`, `WebSocket` ou `MediaRecorder`, e que continue identificando a prévia como local. O código de produção não foi alterado.
+- **Testes:** o teste foi adicionado ao workflow existente por push na branch `main`; nesta execução, não foi executado localmente nem houve confirmação de resultado remoto para o novo commit. Portanto, não declaro aprovação do novo caso. A execução remota deve ser conferida após o workflow terminar.
+- **Commit do teste:** `a639ed0a41f2efe89a852cdffed6ae8eb3cfbbcd`.
+- **Limitações:** é uma guarda estática de regressão, não comprova isolamento de rede em runtime. A captura segue somente como prévia local; nenhuma imagem é enviada à IA ou gravada. Electron continua negando captura de tela até existir um seletor nativo com escolha explícita.
+- **Referência técnica atualizada em 28/12/2026:** a documentação oficial do Electron descreve `setDisplayMediaRequestHandler` e a seleção de fontes por `desktopCapturer`; conceder automaticamente a primeira fonte não atende ao requisito de consentimento. O seletor de sistema documentado é experimental e limitado por plataforma. Fontes: [Electron — session](https://www.electronjs.org/docs/latest/api/session) e [Electron — desktopCapturer](https://www.electronjs.org/docs/latest/api/desktop-capturer).
+- **Próxima etapa:** verificar o resultado do CI deste commit; depois desenhar um seletor nativo próprio compatível com Electron 33 antes de alterar a política de negação.
+- **Estado:** teste publicado; validação automatizada remota pendente; sem binários/releases e sem alterações de credenciais.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
