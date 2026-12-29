@@ -169,8 +169,8 @@ test("nega display-capture separadamente da autorização de microfone no Electr
 });
 
 test("mantém o módulo de compartilhamento restrito à prévia local", () => {
-  assert.doesNotMatch(source, /\\bfetch\\s*\\(/);
-  assert.doesNotMatch(source, /\\bXMLHttpRequest\\b|\\bWebSocket\\b/);
-  assert.doesNotMatch(source, /\\bMediaRecorder\\b/);
+  assert.doesNotMatch(source, /\bfetch\s*\(/);
+  assert.doesNotMatch(source, /\bXMLHttpRequest\b|\bWebSocket\b/);
+  assert.doesNotMatch(source, /\bMediaRecorder\b/);
   assert.match(source, /Prévia local/);
 });
