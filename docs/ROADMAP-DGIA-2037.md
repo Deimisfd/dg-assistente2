@@ -127,6 +127,20 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Próxima etapa:** verificar o resultado do CI deste commit; depois desenhar um seletor nativo próprio compatível com Electron 33 antes de alterar a política de negação.
 - **Estado:** teste publicado; validação automatizada remota pendente; sem binários/releases e sem alterações de credenciais.
 
+## Incremento executado — 29/12/2026: corrigir a guarda automatizada de privacidade
+
+- **Escopo:** corrigir o teste estático que protege a prévia local contra introdução acidental de APIs de rede e gravação.
+- **Países/idiomas:** nenhum país ou lote de tradução; comentário e documentação do teste em pt-BR.
+- **Arquivo alterado:** `tests/screen-share.test.js`.
+- **Problema encontrado na auditoria:** as expressões regulares do teste estavam com barras invertidas duplicadas (`/\\bfetch.../`), de modo que procuravam uma barra invertida literal em vez de usar limites de palavra. Isso enfraquecia a guarda contra chamadas de rede e gravação.
+- **Correção:** ajustadas as expressões para testar efetivamente `fetch(`, `XMLHttpRequest`, `WebSocket` e `MediaRecorder` como tokens/APIs no módulo de prévia local. Nenhum código de produção ou permissão foi alterado.
+- **Commit:** `70457ea9bfe5e054cb753c97243dab6c42807bef`.
+- **Verificação após gravação:** arquivo relido no GitHub; o trecho contém as expressões corrigidas. A branch `main` foi confirmada nesse commit.
+- **Testes:** a execução anterior do workflow de compartilhamento para o commit `a639ed0a41f2efe89a852cdffed6ae8eb3cfbbcd` terminou em falha (run `52357545840`). O novo commit corrige a expressão; ainda não há execução associada confirmada para `70457ea9bfe5e054cb753c97243dab6c42807bef`. Portanto, não declaro os nove testes aprovados. A consulta de workflows do novo SHA ainda não retornou execução.
+- **Limitações:** correção estática não substitui auditoria de tráfego em runtime nem teste em navegador/dispositivo. A prévia permanece local e o Electron continua bloqueando captura de tela. Não houve compilação, teste em dispositivo ou publicação de binário.
+- **Próxima etapa:** confirmar o resultado do workflow para este commit; depois auditar reconhecimento de voz existente antes de alterar funcionalidades ou iniciar o seletor nativo.
+- **Estado:** correção publicada e relida; CI do novo commit pendente; nenhuma credencial ou secret alterado; sem releases/binários.
+
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
