@@ -141,6 +141,19 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Próxima etapa:** confirmar o resultado do workflow para este commit; depois auditar reconhecimento de voz existente antes de alterar funcionalidades ou iniciar o seletor nativo.
 - **Estado:** correção publicada e relida; CI do novo commit pendente; nenhuma credencial ou secret alterado; sem releases/binários.
 
+## Incremento executado — 30/12/2026: normalização de idiomas no ditado existente
+
+- **Escopo:** melhorar a seleção de idioma nos três adaptadores existentes de reconhecimento de voz (plugin nativo, Web Speech e Whisper), sem criar um segundo mecanismo de ditado.
+- **Países/idiomas:** inglês genérico e variantes BCP 47 (en, en-*) são mapeados para en-US; português genérico e variantes (pt, pt-*) são mapeados para pt-BR. Idiomas ainda não suportados mantêm fallback explícito para pt-BR. Isso não representa cobertura multilíngue completa.
+- **Arquivos alterados:** www/shim.js, tests/dictation-language.test.js (novo), package.json, .github/workflows/dictation-language-tests.yml (novo) e este roadmap.
+- **Implementação:** centralizada a normalização de idioma em resolveRecognitionLanguage e aplicada aos adaptadores nativo, Web Speech e Whisper. Separadores underscore são normalizados para hífen; a lista real de idiomas continua limitada a português brasileiro e inglês dos mecanismos já existentes.
+- **Testes adicionados:** três casos Node.js cobrem tags genéricas/regionais de inglês, tags genéricas/regionais de português, separador underscore e fallback para idioma não suportado ou entrada vazia.
+- **Commits:** implementação d3512d9f0644e27ba996b420e07bc689ff9b952b; testes 500c0dfc19781044c1ed8136c0819fd072d90e7c; script npm c19c999365998aa5342b8e6cf2712832ff9d178d; workflow 3988bcc9c4f0952ce67f25047d1c703d8314f50a.
+- **Verificação após gravação:** os arquivos foram relidos no GitHub; confirmado que os três adaptadores usam o normalizador, que o script npm existe e que o workflow aponta para o comando de teste.
+- **Testes executados:** não executei Node.js localmente. O workflow Testes de idioma do ditado foi criado e a execução 52810113107 estava em fila na última consulta; não declaro aprovação até obter conclusão.
+- **Limitações:** o reconhecimento continua suportando somente en-US e pt-BR; o Whisper recebe apenas english ou portuguese. Não foram alterados os fluxos de permissão, gravação temporária ou síntese de voz. Nenhum teste de microfone/dispositivo foi realizado.
+- **Próxima etapa:** auditar acessibilidade e tratamento de estados/erros no fluxo de ditado do app, e planejar expansão de idiomas somente após escolher modelos e validar suporte real.
+- **Estado:** normalização publicada; CI pendente; sem secrets, tokens, credenciais, binários ou releases alterados.
 ## Regras de continuidade
 
 1. Em cada execução, reler o estado atual de `main` e este arquivo antes de escolher a próxima tarefa.
