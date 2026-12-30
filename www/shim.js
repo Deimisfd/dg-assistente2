@@ -96,6 +96,15 @@
     };
   }
 
+  /* Normaliza tags de idioma BCP 47 para os dois idiomas de reconhecimento já suportados.
+     Idiomas não suportados mantêm fallback explícito para pt-BR. */
+  function resolveRecognitionLanguage(lang) {
+    var value = String(lang || "").trim().replace(/_/g, "-").toLowerCase();
+    if (value === "en" || value.indexOf("en-") === 0) return "en-US";
+    if (value === "pt" || value.indexOf("pt-") === 0) return "pt-BR";
+    return "pt-BR";
+  }
+
   function nativeDictation(SR) {
     var ev = emitter(), last = "", isOn = false, timer = null, recognitionLanguage = "pt-BR";
     function setTimer(ms) { if (timer) clearTimeout(timer); timer = setTimeout(function () { try { SR.stop(); } catch (e) {} finishNative(); }, ms); }
@@ -117,7 +126,7 @@
     });
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
-      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
+      setLanguage: function (lang) { recognitionLanguage = resolveRecognitionLanguage(lang); },
       start: async function () {
         var a = await SR.available();
         if (!a || !a.available) throw { code: "unavailable", message: "Reconhecimento de voz indisponível neste aparelho." };
@@ -141,7 +150,7 @@
     var ev = emitter(), rec = null, finalText = "", recognitionLanguage = "pt-BR";
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
-      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
+      setLanguage: function (lang) { recognitionLanguage = resolveRecognitionLanguage(lang); },
       start: function () {
         return new Promise(function (resolve, reject) {
           try {
@@ -231,7 +240,7 @@
 
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
-      setLanguage: function (lang) { recognitionLanguage = lang === "en-US" ? "en-US" : "pt-BR"; },
+      setLanguage: function (lang) { recognitionLanguage = resolveRecognitionLanguage(lang); },
       start: async function () {
         if (recording) return;
         if (!navigator.mediaDevices || !window.MediaRecorder) throw { code: "unavailable", message: "Gravação de áudio indisponível." };
