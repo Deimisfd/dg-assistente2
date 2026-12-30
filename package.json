@@ -23,7 +23,8 @@
     "build:win:portable:ia32": "electron-builder --win portable --ia32 --publish never",
     "build:win:installer:ia32": "electron-builder --win nsis --ia32 --publish never",
     "build:linux:armv7l": "electron-builder --linux AppImage deb --armv7l --publish never",
-    "test:screen-share": "node --test tests/screen-share.test.js"
+    "test:screen-share": "node --test tests/screen-share.test.js",
+    "test:dictation-language": "node --test tests/dictation-language.test.js"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^6.0.0",
