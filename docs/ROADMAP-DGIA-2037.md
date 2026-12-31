@@ -164,3 +164,17 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 6. Não afirmar compatibilidade, tradução completa, compilação, publicação ou conformidade sem evidência verificável.
 7. Não criar, alterar ou expor secrets, tokens, chaves ou credenciais.
 8. Concluir o planejamento e a evolução prevista até **31/12/2037**. Datas posteriores não fazem parte deste escopo.
+
+
+## Incremento executado — 31/12/2026: confirmação dos workflows de voz e compartilhamento
+
+- **Escopo:** reconciliar os resultados reais dos workflows criados nos incrementos anteriores e registrar as limitações antes de avançar para novas alterações de produção.
+- **Países/idiomas:** nenhum país ou lote de tradução. Os testes do ditado cobrem somente os mapeamentos existentes para en-US e pt-BR; não há catálogo regional completo.
+- **Arquivos alterados:** somente este roadmap (docs/ROADMAP-DGIA-2037.md).
+- **Verificação de voz:** o workflow [52810113107](https://github.com/Deimisfd/dg-assistente2/actions/runs/52810113107) terminou com sucesso no commit 3988bcc9c4f0952ce67f25047d1c703d8314f50a. O log confirma Node.js v22.24.0, comando npm run test:dictation-language, **3 testes aprovados, 0 falhas**.
+- **Verificação de compartilhamento:** o workflow [52587994095](https://github.com/Deimisfd/dg-assistente2/actions/runs/52587994095) terminou com sucesso no commit 70457ea9bfe5e054cb753c97243dab6c42807bef. O log confirma **9 testes aprovados, 0 falhas**.
+- **Builds paralelos:** os workflows de empacotamento disparados no push do incremento de voz foram cancelados. Isso não é aprovação nem falha de compilação; nenhum build de binário foi confirmado nesta execução.
+- **Auditoria e bloqueio:** o teste de idioma atual valida apenas o normalizador isolado; não valida a configuração efetiva de cada adaptador nem comprova suporte regional do modelo. O código atual encaminha todas as variantes pt-* para pt-BR e todas as variantes en-* para en-US. Não ampliei essa regra porque isso poderia mascarar variantes regionais não suportadas. Próxima etapa segura: desenhar um contrato explícito entre idioma solicitado, idioma efetivamente suportado e fallback anunciado antes de mudar o comportamento.
+- **Compartilhamento:** os nove testes confirmam o comportamento local e a negação de captura no Electron, mas não comprovam teste em dispositivo, seletor nativo ou transmissão consentida para a IA. O fluxo continua limitado à prévia local no navegador.
+- **Commits:** este registro será confirmado pelo commit retornado após a atualização.
+- **Estado:** resultados dos dois workflows de teste unitário confirmados; nenhum binário publicado; sem alteração de secrets, tokens, chaves ou credenciais. Prazo de planejamento permanece **31/12/2037**.
