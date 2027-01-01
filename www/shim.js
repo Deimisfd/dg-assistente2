@@ -285,22 +285,31 @@
 
   /* Se o reconhecimento nativo do aparelho falhar, usa o plano B: gravar o áudio e transcrever com o Whisper. */
   function withFallback(primary, makeFallback) {
-    var ev = emitter(), fb = null, active = primary, got = false, empty = 0;
+    var ev = emitter(), fb = null, active = primary, got = false, empty = 0, requestedLanguage = null;
     function wire(d, isPrimary) {
       d.onPartial(function (v) { ev.emit("partial", v); });
       d.onFinal(function (v) { if (isPrimary) { got = true; empty = 0; } ev.emit("final", v); });
       d.onState(function (v) {
         if (isPrimary && v && v.state === "idle" && active === primary) {
           if (!got) empty++;
-          if (empty >= 2) { fb = fb || makeFallback(); wire(fb, false); active = fb; ev.emit("partial", { text: "" }); }
+          if (empty >= 2) { ensureFallback(); ev.emit("partial", { text: "" }); }
         }
         ev.emit("state", v);
       });
+    }
+    function ensureFallback() {
+      if (!fb) {
+        fb = makeFallback();
+        if (requestedLanguage && fb.setLanguage) fb.setLanguage(requestedLanguage);
+        wire(fb, false);
+      }
+      active = fb;
     }
     wire(primary, true);
     return {
       onPartial: ev.onPartial, onFinal: ev.onFinal, onState: ev.onState,
       setLanguage: function (lang) {
+        requestedLanguage = lang;
         if (primary && primary.setLanguage) primary.setLanguage(lang);
         if (fb && fb.setLanguage) fb.setLanguage(lang);
       },
@@ -309,7 +318,7 @@
         try { await active.start(); }
         catch (e) {
           if (active !== primary) throw e;
-          fb = fb || makeFallback(); wire(fb, false); active = fb;
+          ensureFallback();
           await active.start();
         }
       },
