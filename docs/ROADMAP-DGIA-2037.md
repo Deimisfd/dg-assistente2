@@ -178,3 +178,18 @@ Este registro acompanha incrementos pequenos e verificáveis no branch `main`. C
 - **Compartilhamento:** os nove testes confirmam o comportamento local e a negação de captura no Electron, mas não comprovam teste em dispositivo, seletor nativo ou transmissão consentida para a IA. O fluxo continua limitado à prévia local no navegador.
 - **Commit do registro inicial:** 62fc520d1a96024d7890b4e1901fa6e05b5145b3.
 - **Estado:** resultados dos dois workflows de teste unitário confirmados; nenhum binário publicado; sem alteração de secrets, tokens, chaves ou credenciais. Prazo de planejamento permanece **31/12/2037**.
+
+## Incremento executado — 01/01/2027: preservar idioma ao ativar fallback do ditado
+
+- **Escopo:** corrigir a propagação do idioma selecionado quando o mecanismo primário de reconhecimento falha e o adaptador de fallback Whisper é ativado.
+- **Países/idiomas:** nenhum país ou lote de tradução. O teste cobre a preservação de en-US; o comportamento suportado permanece limitado a pt-BR e en-US, com fallback atual para pt-BR.
+- **Arquivos alterados:** www/shim.js, tests/dictation-language.test.js e este roadmap.
+- **Problema encontrado:** withFallback.setLanguage() atualizava o mecanismo primário e somente atualizava o fallback se ele já tivesse sido criado. Se o mecanismo primário falhasse depois da seleção de idioma, o Whisper recém-criado mantinha o padrão pt-BR, ignorando por exemplo uma seleção en-US.
+- **Correção:** o adaptador agora guarda o idioma solicitado e aplica-o ao fallback no momento da criação, tanto quando a inicialização primária falha quanto quando o mecanismo primário termina repetidamente sem resultado.
+- **Teste adicionado:** simula falha do reconhecimento primário depois de selecionar en-US; confirma que o fallback recebe en-US e é iniciado.
+- **Commits:** código 4ee8f0a1fc863b30c661d398ddc1bf75c15807e5; teste f6b169e42f9a7914fdf58158929182228e42cc1d; commit do roadmap registrado após esta gravação.
+- **Verificação após gravação:** www/shim.js e tests/dictation-language.test.js foram relidos no GitHub; confirmados o armazenamento de requestedLanguage, a aplicação ao fallback e a presença do teste de regressão.
+- **Testes:** o workflow .github/workflows/dictation-language-tests.yml inclui ambos os arquivos em seus filtros de push para main. A consulta de execuções associadas ao commit do teste ainda não retornou uma execução; portanto, o novo teste não está declarado como aprovado. Nenhum teste local foi executado nesta execução.
+- **Limitações:** o teste cobre a propagação do idioma no adaptador de fallback, não qualidade de transcrição nem suporte adicional de idiomas. Nenhum teste físico de microfone foi realizado. Não houve alterações de captura de tela, persistência de arquivos, credenciais, binários ou releases.
+- **Próxima etapa:** obter o resultado do workflow de idioma e, em incremento separado, auditar se os estados de erro e permissão do ditado são comunicados de forma acessível sem registrar conteúdo de voz.
+- **Estado:** correção e teste publicados; CI remoto pendente de confirmação; prazo permanece 31/12/2037.
